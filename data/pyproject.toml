@@ -1,0 +1,26 @@
+[project]
+name = "retail-lab-data"
+version = "0.1.0"
+description = "English Lumoda dataset: the Turkish Lumoda v4 generator, relabelled through glossary/"
+requires-python = ">=3.11"
+dependencies = [
+    # The generator is not forked: pinned to a commit of the Turkish repo.
+    # Bump the commit deliberately and rerun the equality tests when it changes.
+    "perakende-veri @ git+https://github.com/lumtify-ai/perakendeanalitigi.git@632d0ca682b6686776c30212d6f377a514b5cc0f#subdirectory=veri",
+    "pandas>=2.2,<3",
+    "pyarrow>=16",
+    "duckdb>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

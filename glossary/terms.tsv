@@ -1,0 +1,34 @@
+slug_tr	term_tr	term_en	slug_en	note
+acik-adet	Açık adet	eaches		term_en seeded from TR ingilizce field
+asorti	Asorti	Size ratio / Size pack		term_en seeded from TR ingilizce field
+atil-stok	Atıl stok	Slow-moving stock / Non-selling stock		term_en seeded from TR ingilizce field
+beden-egrisi	Beden eğrisi	size curve		term_en seeded from TR ingilizce field
+benzer-urun	Benzer ürün	Lookalike		term_en seeded from TR ingilizce field
+ciro-sinifi	Ciro sınıfı	sales volume grade		term_en seeded from TR ingilizce field
+cover	Cover	Cover / Weeks of Supply		term_en seeded from TR ingilizce field
+depoda-tutma	Depoda tutma	Hold-back		term_en seeded from TR ingilizce field
+fiyat-esnekligi	Fiyat esnekliği	price elasticity		term_en seeded from TR ingilizce field
+ikame	İkame	Substitution		term_en seeded from TR ingilizce field
+ilk-sevkiyat	İlk sevkiyat	Initial allocation		term_en seeded from TR ingilizce field
+kanibalizasyon	Kanibalizasyon	Cannibalization		term_en seeded from TR ingilizce field
+kiriklik	Kırıklık	Broken size set		term_en seeded from TR ingilizce field
+koli	Koli (lot)	pack / prepack		term_en seeded from TR ingilizce field
+kume	Küme (cluster)	cluster		term_en seeded from TR ingilizce field
+markdown	Markdown	markdown		term_en seeded from TR ingilizce field
+moq	MOQ	Minimum Order Quantity		term_en seeded from TR ingilizce field
+olu-stok	Ölü stok	dead stock		term_en seeded from TR ingilizce field
+option	Option	Option / Style-colour		term_en seeded from TR ingilizce field
+replenishment	Replenishment			
+ros	ROS	Rate of Sale		term_en seeded from TR ingilizce field
+rpt	RPT	Repeat order		term_en seeded from TR ingilizce field
+safety-stock	Safety stock			
+sansurlu-talep	Sansürlü talep	Censored demand		term_en seeded from TR ingilizce field
+satis-karisimi	Satış karışımı	sales mix		term_en seeded from TR ingilizce field
+satis-kaybi	Satış kaybı	Lost sales		term_en seeded from TR ingilizce field
+sku	SKU	Stock Keeping Unit		term_en seeded from TR ingilizce field
+std	STD	Season to date		term_en seeded from TR ingilizce field
+stoksuz-gun	Stoksuz gün	Stockout day		term_en seeded from TR ingilizce field
+str	STR	Sell-Through Rate		term_en seeded from TR ingilizce field
+tedarik-suresi	Tedarik süresi	Lead time		term_en seeded from TR ingilizce field
+tekleme	Tekleme	Consolidation transfer		term_en seeded from TR ingilizce field
+yasam-egrisi	Yaşam eğrisi	Product life cycle curve		term_en seeded from TR ingilizce field

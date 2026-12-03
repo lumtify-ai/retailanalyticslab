@@ -1,0 +1,213 @@
+layer	table_tr	column_tr	table_en	column_en	description_en
+retail	magaza				Store master: 84 physical stores and the online channel (ONL). Hidden store segments (climate, income, customer profile, location) are not published.
+retail	magaza	magaza_id			Store id (M001…M084, ONL for online).
+retail	magaza	ad			Store name.
+retail	magaza	sehir			City.
+retail	magaza	bolge			Region.
+retail	magaza	enlem			Latitude.
+retail	magaza	boylam			Longitude.
+retail	magaza	tip			Store type: AVM (mall), Cadde (high street), Outlet, Online.
+retail	magaza	metrekare			Selling area in square metres.
+retail	magaza	kat_sayisi			Number of floors.
+retail	magaza	kapasite			Stock capacity in units.
+retail	magaza	acilis_tarihi			Opening date.
+retail	magaza	kapanis_tarihi			Closing date; empty if the store is open at the end of the window.
+retail	magaza_olay				Store events: 6 openings, 4 closures and 2 refurbishments.
+retail	magaza_olay	magaza_id			Store id.
+retail	magaza_olay	olay			Event: acilis (opening), kapanis (closure), tadilat (refurbishment).
+retail	magaza_olay	karar_tarihi			Date the decision was made.
+retail	magaza_olay	olay_tarihi			Date the event takes effect.
+retail	magaza_olay	bitis_tarihi			End of refurbishment; empty for other events.
+retail	urun				SKU master with the product hierarchy (model → option = model × colour → SKU = option × size), season, wave, attributes, prices and supplier.
+retail	urun	urun_id			SKU id: model code – colour code – size (e.g. MDL0012-SYH-M).
+retail	urun	option_id			Option id: model × colour (e.g. MDL0012-SYH). Planning and transfer unit.
+retail	urun	model_kodu			Model code (design).
+retail	urun	model_adi			Model name.
+retail	urun	ad			Product name.
+retail	urun	marka			Brand.
+retail	urun	cinsiyet			Gender: Kadın (women), Erkek (men), Unisex.
+retail	urun	ust_kategori			Top category.
+retail	urun	alt_kategori			Sub-category.
+retail	urun	line			Line: Collection (seasonal), Outlet, Basic, NOS (never out of stock).
+retail	urun	sezon_kodu			Season code (SS = spring/summer, AW = autumn/winter + year); DEVAMLI for continuous items.
+retail	urun	dalga			Delivery wave within the season (1–3); 0 for continuous items.
+retail	urun	renk			Colour name.
+retail	urun	renk_kodu			Colour code.
+retail	urun	beden_seti			Size set the SKU belongs to.
+retail	urun	beden			Size label.
+retail	urun	beden_sira			Position of the size within its size set (1 = smallest).
+retail	urun	kumas			Fabric.
+retail	urun	kalip			Fit.
+retail	urun	desen			Pattern.
+retail	urun	detay			Design detail.
+retail	urun	detay_alani			Where the design detail sits.
+retail	urun	fiyat_segmenti			Price segment.
+retail	urun	alis_fiyati			Unit purchase cost, TRY.
+retail	urun	liste_fiyati			Full (list) retail price, TRY.
+retail	urun	lansman_tarihi			Launch date.
+retail	urun	cikis_tarihi			Exit date (end of the selling window).
+retail	urun	tedarikci_id			Supplier id.
+retail	paket				Standard initial-allocation pack per size set: how many units of each size a pack holds (size ratio).
+retail	paket	paket_id			Pack id (PKT01…).
+retail	paket	beden_seti			Size set.
+retail	paket	beden_sira			Position of the size within the size set.
+retail	paket	adet			Units of this size in one pack.
+retail	tedarikci				Suppliers: 10 domestic, 8 abroad. Delay, quality, cost and capacity profiles are hidden.
+retail	tedarikci	tedarikci_id			Supplier id.
+retail	tedarikci	ad			Supplier name.
+retail	tedarikci	ulke			Country.
+retail	tedarikci	mense			Sourcing origin: Yerli (domestic), Yakın (nearshore), Uzak Doğu (Far East).
+retail	tedarikci	ilk_siparis_hafta			Lead time of the initial order, in weeks.
+retail	tedarikci	rpt_hafta			Lead time of a repeat order (RPT), in weeks.
+retail	tedarikci	moq_option			Minimum order quantity per option, units.
+retail	tedarikci	uzmanlik			Product specialisation.
+retail	sezon				Season and delivery-wave calendar (7 seasons × 3 waves, including warm-up AW22).
+retail	sezon	sezon_kodu			Season code.
+retail	sezon	dalga			Delivery wave.
+retail	sezon	lansman_tarihi			Launch date of the wave.
+retail	sezon	indirim_baslangic			Start of the markdown period.
+retail	sezon	cikis_tarihi			Exit date of the wave.
+retail	takvim				Date dimension for the window 2023-01-01 … 2025-12-31.
+retail	takvim	tarih			Date.
+retail	takvim	hafta			Week number.
+retail	takvim	ay			Month.
+retail	takvim	yil			Year.
+retail	takvim	sezon			Season: İlkbahar/Yaz (spring/summer) or Sonbahar/Kış (autumn/winter).
+retail	takvim	sezon_kodu			Season code.
+retail	takvim	tatil_mi			Public holiday flag.
+retail	takvim	indirim_donemi_mi			Markdown period flag.
+retail	kampanya				Promotions (exogenous): category, second-item and Black Friday campaigns. An empty scope field means 'all'; lists are comma separated.
+retail	kampanya	kampanya_id			Campaign id.
+retail	kampanya	tip			Type: kategori, ikinci_urun (second item), black_friday.
+retail	kampanya	baslangic			Start date.
+retail	kampanya	bitis			End date.
+retail	kampanya	kapsam_ust_kategori			Top categories in scope.
+retail	kampanya	kapsam_line			Lines in scope.
+retail	kampanya	kapsam_bolge			Regions in scope; regional campaigns do not cover online.
+retail	kampanya	oran			Discount rate (0–1).
+retail	mfp_plan				Merchandise financial plan by season, month, channel and top category. Deliberately naive: last year's actuals × growth target × management optimism. Units are mixed.
+retail	mfp_plan	sezon_kodu			Season code.
+retail	mfp_plan	ay			Month (YYYY-MM).
+retail	mfp_plan	kanal			Channel: Mağaza (stores) or Online.
+retail	mfp_plan	ust_kategori			Top category.
+retail	mfp_plan	satis_tutari			Planned sales, TRY.
+retail	mfp_plan	adet			Planned sales, units.
+retail	mfp_plan	brut_marj			Planned gross margin, TRY.
+retail	mfp_plan	donem_sonu_stok			Planned end-of-period stock, units.
+retail	mfp_plan	otb			Open-to-buy, units.
+retail	range_plan				Range plan: number of options, average price and depth per sub-category, price segment and line.
+retail	range_plan	sezon_kodu			Season code.
+retail	range_plan	alt_kategori			Sub-category.
+retail	range_plan	fiyat_segmenti			Price segment.
+retail	range_plan	line			Line.
+retail	range_plan	option_sayisi			Planned number of options.
+retail	range_plan	ortalama_fiyat			Planned average price, TRY.
+retail	range_plan	derinlik			Depth: initial buy per option, units.
+retail	magaza_plan				Store sales targets by season and top category; the store share of the initial allocation comes from here.
+retail	magaza_plan	sezon_kodu			Season code.
+retail	magaza_plan	magaza_id			Store id.
+retail	magaza_plan	ust_kategori			Top category.
+retail	magaza_plan	satis_hedefi			Sales target, units.
+retail	siparis				Supplier orders at SKU level: initial buy, repeat order (RPT) and continuous replenishment.
+retail	siparis	siparis_id			Order id.
+retail	siparis	tip			Order type: ilk (initial), rpt (repeat), surekli (continuous).
+retail	siparis	option_id			Option id.
+retail	siparis	urun_id			SKU id.
+retail	siparis	tedarikci_id			Supplier id.
+retail	siparis	siparis_tarihi			Order date.
+retail	siparis	planlanan_teslim			Planned delivery date.
+retail	siparis	gerceklesen_teslim			Actual delivery date; empty if delivered after the window.
+retail	siparis	adet			Ordered units.
+retail	kalite_kontrol				Quality control, one row per delivery. The defect rate applies to the whole delivery; defective units never enter the warehouse.
+retail	kalite_kontrol	siparis_id			Order id.
+retail	kalite_kontrol	teslim_tarihi			Delivery date.
+retail	kalite_kontrol	numune			Sample size inspected.
+retail	kalite_kontrol	hatali			Defective units in the sample.
+retail	satis				Daily sales by store and SKU, including online (ONL). Negative units are returns. Demand lost to stock-outs is NOT recorded (censored demand). Contains deliberate dirty records: 200 duplicated rows and 120 rows with units but zero revenue.
+retail	satis	tarih			Date.
+retail	satis	magaza_id			Store id (ONL = online).
+retail	satis	urun_id			SKU id.
+retail	satis	adet			Units sold; negative = return.
+retail	satis	tutar			Net revenue, TRY.
+retail	satis	indirim_tutari			Total discount versus list price, TRY (markdown, campaign and transaction discounts).
+retail	satis	kampanya_id			Campaign that set the price; empty if none.
+retail	fiyat				Weekly markdown panel: option × Monday × price lane, the markdown rate at the end of the week. Markdowns follow Lumoda's own sell-through rule (endogenous); campaigns are not in this table.
+retail	fiyat	hafta_baslangic			Week start (Monday).
+retail	fiyat	option_id			Option id.
+retail	fiyat	hat			Price lane: normal, outlet, online.
+retail	fiyat	indirim_orani			Markdown rate (0–1).
+retail	stok				Store stock, Monday-morning snapshot per physical store and SKU. Contains 150 'ghost stock' dirty records.
+retail	stok	tarih			Snapshot date (Monday).
+retail	stok	magaza_id			Store id.
+retail	stok	urun_id			SKU id.
+retail	stok	adet			Units on hand.
+retail	stok	stoklu_gun			In-stock days in the previous 7 days: days the SKU was on the shelf while the store was open. Use it as the denominator of the rate of sale.
+retail	depo_stok				Central warehouse stock, daily snapshot. Exited seasonal stock stays here and is never sold again.
+retail	depo_stok	tarih			Date.
+retail	depo_stok	urun_id			SKU id.
+retail	depo_stok	adet			Units on hand.
+retail	sevkiyat				Shipments between the warehouse (DEPO) and stores, and between stores. Contains 40 one-sided transfers (empty arrival date) as dirty records.
+retail	sevkiyat	tarih			Departure date.
+retail	sevkiyat	varis_tarihi			Arrival date; empty if still in transit at the end of the window or a dirty one-sided transfer.
+retail	sevkiyat	kaynak			Source: store id or DEPO.
+retail	sevkiyat	hedef			Destination: store id or DEPO.
+retail	sevkiyat	urun_id			SKU id.
+retail	sevkiyat	adet			Units.
+retail	sevkiyat	tip			Shipment type: ilk_dagitim (initial allocation), replenishment, outlet_akisi, stok_devri, elle_transfer (manual transfer), acilis_transferi, kapanis_transferi, geri_yonlendirme, iade_depoya.
+retail	sevkiyat	paket_id			Pack id; filled only for ilk_dagitim.
+crm	musteri				Identified customers (scanned a loyalty card or ordered online). No names, e-mails or phone numbers.
+crm	musteri	musteri_id			Customer id. Not chronological; use kayit_tarihi for sign-up order.
+crm	musteri	kayit_tarihi			Sign-up date: the day of the first identified receipt.
+crm	musteri	kayit_kanali			Sign-up channel: magaza (store) or online.
+crm	musteri	ev_magaza_id			Home store after store closures.
+crm	musteri	il			Province.
+crm	musteri	yas_grubu			Age group.
+crm	musteri	cinsiyet			Gender.
+crm	fis				Sales and return receipts, stores and online. Line totals reconcile to the clean retail sales table.
+crm	fis	fis_id			Receipt id.
+crm	fis	tarih			Date.
+crm	fis	saat			Time, HH:MM.
+crm	fis	magaza_id			Store id (ONL = online).
+crm	fis	musteri_id			Customer id; empty for anonymous store receipts.
+crm	fis	kanal			Channel: magaza (store) or online.
+crm	fis	fis_tipi			Receipt type: satis (sale) or iade (return).
+crm	fis	adet			Signed sum of units on the receipt.
+crm	fis	tutar			Signed receipt total, TRY.
+crm	fis	teslim_tarihi			Delivery date for online orders.
+crm	fis_satir				Receipt lines. Returns carry negative units, revenue and discount and point to the original sale line.
+crm	fis_satir	fis_satir_id			Receipt line id.
+crm	fis_satir	fis_id			Receipt id.
+crm	fis_satir	satir_no			Line number on the receipt.
+crm	fis_satir	urun_id			SKU id.
+crm	fis_satir	adet			Units; negative for returns.
+crm	fis_satir	birim_fiyat			Net unit price paid, TRY (positive for returns too).
+crm	fis_satir	tutar			Net line revenue, TRY.
+crm	fis_satir	indirim_tutari			Line discount, TRY.
+crm	fis_satir	kampanya_id			Campaign id; empty if none.
+crm	fis_satir	orijinal_fis_satir_id			For returns, the original sale line; empty otherwise.
+crm	online_liste_gunluk				Daily online list summary: day × list × position × option with impressions, clicks, add-to-carts and purchases.
+crm	online_liste_gunluk	tarih			Date.
+crm	online_liste_gunluk	liste			List: kategori:<category>:<gender>, yeni_gelenler (new in), indirim (sale) or arama:<sub-category> (search).
+crm	online_liste_gunluk	sira			Position in the list (first 48 shown).
+crm	online_liste_gunluk	option_id			Option id.
+crm	online_liste_gunluk	gosterim			Impressions.
+crm	online_liste_gunluk	tiklama			Clicks.
+crm	online_liste_gunluk	sepete_ekleme			Add-to-carts.
+crm	online_liste_gunluk	satin_alma			Purchased units.
+crm	online_olay				Event log for 13 weeks of online sessions: list views, clicks, add-to-carts and orders.
+crm	online_olay	oturum_id			Session id.
+crm	online_olay	musteri_id			Customer id; empty for anonymous sessions.
+crm	online_olay	zaman			Event timestamp.
+crm	online_olay	olay_tipi			Event type: liste_goruntuleme (list view), tiklama (click), sepete_ekleme (add to cart), siparis (order).
+crm	online_olay	liste			List the event happened in.
+crm	online_olay	sira			Position in the list.
+crm	online_olay	option_id			Option id.
+crm	online_olay	fis_id			Receipt id; filled only for orders.
+crm	yorum				Product reviews on online sale lines. Ratings 1–5; review text is synthetic Turkish.
+crm	yorum	yorum_id			Review id.
+crm	yorum	fis_satir_id			Receipt line the review belongs to.
+crm	yorum	musteri_id			Customer id.
+crm	yorum	urun_id			SKU id.
+crm	yorum	tarih			Review date.
+crm	yorum	puan			Rating, 1–5.
+crm	yorum	metin			Review text (Turkish).
