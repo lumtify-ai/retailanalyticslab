@@ -1,0 +1,22 @@
+---
+// site/src/components/SeriesCard.astro
+//
+// Series card on the stage page (spec §5): title, summary, article count.
+// It shares the box language of the phase card (PhaseCard.astro): both are the
+// same bordered card on a tinted background; the stage page can lay several
+// series cards side by side (the series-cards grid is in site.css).
+interface Props {
+  title: string
+  url: string
+  summary: string
+  articleCount: number
+}
+
+const { title, url, summary, articleCount } = Astro.props
+---
+
+<li class="series-card">
+  <h3 class="series-card-name"><a href={url}>{title}</a></h3>
+  <p class="series-card-summary">{summary}</p>
+  <p class="series-card-count">{articleCount} {articleCount === 1 ? 'article' : 'articles'}</p>
+</li>

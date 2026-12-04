@@ -1,0 +1,17 @@
+# Cloudflare headers. They apply only once deployed; `astro dev` and
+# `astro preview` do not read this file, so they are checked in the browser
+# console after going live.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  # This line tells the browser the site's "no JavaScript" promise too:
+  # script-src 'none'. ld+json blocks are not executed, so they are unaffected.
+  # style-src needs 'unsafe-inline': the demo island and the theme rules are
+  # generated at build time as inline <style>.
+  Content-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'
+
+# Astro assets are named by a content hash; they can be cached for ever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

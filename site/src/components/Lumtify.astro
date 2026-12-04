@@ -1,0 +1,68 @@
+---
+// site/src/components/Lumtify.astro
+// The single hand-off point. It may appear only in the LAST article of a
+// series; the build validation enforces this (src/lib/validate.ts). The rule
+// looks not at the article's type but at where the reader finishes the series.
+//
+// The definition sentence here is CANONICAL: it reads word for word the same on
+// the site, on LinkedIn and in the GitHub repository's description (main spec
+// §9, entity consistency). If it changes, all three change together. The
+// English wording is this edition's canonical sentence.
+//
+// The first and last paragraphs can be replaced per series (R29). Content
+// written inside the component (the default slot) replaces the first
+// paragraph; an element carrying `slot="end"` replaces the last. Where a
+// paragraph is not given, the default text below is printed; those texts were
+// written for block transfer and stay as they are so that series that give no
+// content do not change. The heading and the canonical definition sentence are
+// always the same.
+//
+//   <Lumtify>
+//
+//   The calculation in this series ... (the series' own opening paragraph)
+//
+//   <Fragment slot="end">
+//
+//   ... (the series' own closing paragraph)
+//
+//   </Fragment>
+//
+//   </Lumtify>
+const seriesOpening = Astro.slots.has('default')
+const seriesClosing = Astro.slots.has('end')
+---
+
+<aside class="lumtify-bridge">
+  <h2>Running this model on your own chain</h2>
+  {
+    seriesOpening ? (
+      <slot />
+    ) : (
+      <p>
+        The calculation above was simplified so that it could be published. In a
+        real chain the margin varies from product to product, the carrier's tariff
+        varies by route, and the same stock moves more than once in a season — so
+        the one-shot assumption I flagged as this article's weakest point does not
+        hold for you from the start.
+      </p>
+    )
+  }
+  <p>
+    <strong>
+      <a href="https://lumtify.com">Lumtify</a> makes retail work smarter with
+      business intelligence and optimisation.
+    </strong>{' '}
+    The name says as much: <em>Let Us Make Trade Intelligent For You</em>.
+  </p>
+  {
+    seriesClosing ? (
+      <slot name="end" />
+    ) : (
+      <p>
+        It builds the cost lines from your own tariff, estimates the probability of
+        selling from your own history and works out the break-even threshold with
+        your own store count.
+      </p>
+    )
+  }
+</aside>

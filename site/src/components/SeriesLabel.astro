@@ -1,0 +1,17 @@
+---
+// site/src/components/SeriesLabel.astro
+//
+// The series label is the only thing on the map that is clicked, not the
+// algorithm name (spec §0.1 item 5): "Block transfer · 7 articles", linking to
+// the series cover. The process line, the phase page and the stage page all
+// print the same label.
+interface Props {
+  title: string
+  url: string
+  articleCount: number
+}
+
+const { title, url, articleCount } = Astro.props
+---
+
+<a class="series-label" href={url}>{title} · {articleCount} {articleCount === 1 ? 'article' : 'articles'}</a>

@@ -1,0 +1,111 @@
+---
+// site/src/pages/[area]/[series]/index.astro
+import { getCollection, getEntry, render } from 'astro:content'
+import Base from '../../../layouts/Base.astro'
+import Breadcrumbs from '../../../components/Breadcrumbs.astro'
+import Badge from '../../../components/Badge.astro'
+import { seriesArticles } from '../../../lib/tree'
+import { required } from '../../../lib/required'
+import { areaTitle } from '../../../lib/areaTitle'
+import { phaseCrumb } from '../../../lib/mapInput'
+
+export async function getStaticPaths() {
+  const series = await getCollection('series')
+  return series.map((entry) => {
+    const [area, seriesSlug] = entry.id.split('/')
+    return { params: { area, series: seriesSlug }, props: { entry } }
+  })
+}
+
+const { entry } = Astro.props
+const [areaId, seriesId] = entry.id.split('/')
+const { Content } = await render(entry)
+
+const [rawArea, all] = await Promise.all([
+  getEntry('area', areaId),
+  getCollection('article'),
+])
+const areaEntry = required(rawArea, 'area', areaId)
+const sorted = seriesArticles(all, areaId, seriesId)
+
+// A series whose articles are all drafts behaves like its articles: the
+// overview is built (the stage page links to it) but prints noindex and stays
+// out of the sitemap (src/lib/publication.mjs · draftSeriesUrls).
+const noindex = !sorted.some((article) => article.status === 'published')
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWorkSeries',
+  name: entry.data.title,
+  description: entry.data.summary,
+  inLanguage: 'en-GB',
+  hasPart: sorted.map((article) => ({
+    '@type': 'Article',
+    name: article.title,
+    url: new URL(article.url, Astro.site).href,
+    position: article.order,
+  })),
+}
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.summary}
+  structuredData={structuredData}
+  noindex={noindex}
+>
+  <Breadcrumbs
+    crumbs={[
+      ...phaseCrumb(areaId),
+      { name: areaTitle(areaId, areaEntry.data), url: `/${areaId}/` },
+      { name: entry.data.title },
+    ]}
+  />
+
+  <h1>{entry.data.title}</h1>
+  <Content />
+
+  <section class="series-contents">
+    <h2>Articles in this series</h2>
+    {
+      sorted.length === 0 ? (
+        // The English edition starts without articles (phase 2); a series is
+        // listed on the map before its articles are adapted from the Turkish
+        // edition, so its cover must not promise a reading order.
+        <p class="reading-tip">
+          The articles in this series are being written. Until then the series
+          is on the <a href="https://perakendeanalitigi.com/" hreflang="tr">Turkish edition</a>.
+        </p>
+      ) : (
+        <p class="reading-tip">
+          You can read the series from start to finish. If you are short of time,
+          the story and results articles each tell the problem and the outcome on
+          their own; the technical articles carry the whole model and the code.
+        </p>
+      )
+    }
+    {
+      sorted.length > 0 && (
+        <ol class="series-article-list">
+          {sorted.map((article) => (
+            <li>
+              <Badge type={article.type as 'story' | 'explainer' | 'technical' | 'results'} />
+              <a href={article.url}>{article.title}</a>
+              {article.status === 'draft' && <span class="status"> · coming soon</span>}
+              <p class="summary">{article.summary}</p>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </section>
+
+  {
+    entry.data.demo && (
+      <p class="demo-link">
+        <a href={`/${areaId}/${seriesId}/demo/`}>Open the demo</a> — change the
+        parameters and see how the result changes.
+      </p>
+    )
+  }
+</Base>

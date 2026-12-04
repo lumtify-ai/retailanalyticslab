@@ -1,0 +1,134 @@
+---
+// site/src/pages/[area]/index.astro
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Breadcrumbs from '../../components/Breadcrumbs.astro'
+import AlgorithmRow from '../../components/AlgorithmRow.astro'
+import SeriesCard from '../../components/SeriesCard.astro'
+import { findStage } from '../../data/map'
+import { areaArticles } from '../../lib/tree'
+import { areaTitle } from '../../lib/areaTitle'
+import { isStageActive } from '../../lib/mapStatus'
+import { seriesLinks, phaseCrumb } from '../../lib/mapInput'
+
+export async function getStaticPaths() {
+  const areas = await getCollection('area')
+  return areas.map((entry) => ({ params: { area: entry.id }, props: { entry } }))
+}
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+
+const [allSeries, allArticles] = await Promise.all([
+  getCollection('series'),
+  getCollection('article'),
+])
+
+const series = allSeries.filter((s) => s.data.area === entry.id)
+const standaloneArticles = areaArticles(allArticles, entry.id)
+
+const title = areaTitle(entry.id, entry.data)
+
+// Foundations is not on the map: instead of an algorithms section it prints the
+// shelf links (Glossary, Dataset).
+const stage = findStage(entry.id)?.stage
+const links = seriesLinks(allSeries, allArticles)
+
+// An inactive stage's page is still built (a draft series' breadcrumb trail
+// links to it) but behaves like a draft article: noindex, not in the sitemap
+// (src/lib/publication.mjs · inactiveStageUrls). Foundations is always open.
+const noindex = stage !== undefined && !isStageActive(stage, links)
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description: entry.data.definition,
+  inLanguage: 'en-GB',
+}
+---
+
+<Base
+  title={entry.data.searchTitle ?? title}
+  description={entry.data.definition}
+  structuredData={structuredData}
+  noindex={noindex}
+  layout="map"
+>
+  <Breadcrumbs crumbs={[...phaseCrumb(entry.id), { name: title }]} />
+
+  {/* Running text stays at the 40rem measure (.measure); only the series cards use the 72rem frame. */}
+  <div class="measure">
+    <h1>{title}</h1>
+
+    {/* The first paragraph opens with the definition itself — a page that opens with a story does not get quoted */}
+    <p class="definition">{entry.data.definition}</p>
+
+    <Content />
+
+    {
+      stage && (
+        <section>
+          <h2>Algorithms</h2>
+          <ul class="algorithms">
+            {stage.algorithms.map((algorithm) => (
+              <AlgorithmRow algorithm={algorithm} series={links} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+
+  {
+    series.length > 0 && (
+      <section>
+        <h2 class="measure">Series</h2>
+        <ul class="series-cards">
+          {series.map((s) => {
+            const [, seriesId] = s.id.split('/')
+            const link = links.find((l) => l.id === s.id)
+            return (
+              <SeriesCard
+                title={s.data.title}
+                url={`/${entry.id}/${seriesId}/`}
+                summary={s.data.summary}
+                articleCount={link?.articleCount ?? 0}
+              />
+            )
+          })}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    standaloneArticles.length > 0 && (
+      <section class="measure">
+        <h2>Articles</h2>
+        <ul class="article-list">
+          {standaloneArticles.map((article) => (
+            <li>
+              <h3>
+                <a href={article.url}>{article.title}</a>
+              </h3>
+              <p>{article.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    !stage && (
+      <section class="measure">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="/glossary/">Glossary</a> — definitions of the terms</li>
+          <li><a href="/dataset/">Dataset</a> — the data behind every case</li>
+        </ul>
+      </section>
+    )
+  }
+</Base>

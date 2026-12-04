@@ -1,0 +1,115 @@
+---
+// site/src/layouts/Article.astro
+import Base from './Base.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import Badge from '../components/Badge.astro'
+import SeriesNav from '../components/SeriesNav.astro'
+import SeriesSideMenu from '../components/SeriesSideMenu.astro'
+import InThisArticle from '../components/InThisArticle.astro'
+import type { ArticleSummary } from '../lib/tree'
+
+interface Props {
+  title: string
+  summary: string
+  type: 'story' | 'explainer' | 'technical' | 'results'
+  author: string
+  status: string
+  crumbs: { name: string; url?: string }[]
+  series?: { title: string; url: string; sorted: ArticleSummary[]; current: string }
+  /** The article's h2 headings (render() → headings, depth 2). */
+  headings: { slug: string; text: string }[]
+}
+
+const { title, summary, type, author, status, crumbs, series, headings } = Astro.props
+
+// The right-hand menu ("In this article") is not printed for a story (spec §0.4,
+// §6): a story is read from start to finish and does not invite skipping
+// sections. Nor is it printed for an article without h2s.
+const rightMenu = type === 'story' ? [] : headings
+// Wide elements (pre, KaTeX, demo, table) spill into the right column in every
+// article; when there is a right menu they pass over it (spec §0.6). When the
+// right column is empty the spill is capped at 52rem (site.css · article
+// layout).
+const layoutClass = rightMenu.length > 0 ? 'article-layout' : 'article-layout article-layout--no-right'
+
+// Technical content is marked TechArticle, narrative content Article
+const schemaType = type === 'technical' || type === 'results' ? 'TechArticle' : 'Article'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  headline: title,
+  description: summary,
+  author: { '@type': 'Person', name: author },
+  publisher: { '@type': 'Organization', name: 'Lumtify' },
+  inLanguage: 'en-GB',
+}
+---
+
+<Base
+  title={title}
+  description={summary}
+  structuredData={structuredData}
+  noindex={status === 'draft'}
+  layout="article"
+>
+  <div class={layoutClass}>
+    <div class="article-body">
+      <Breadcrumbs crumbs={crumbs} />
+
+      <article>
+        <header>
+          <Badge type={type} />
+          <h1>{title}</h1>
+          <p class="summary">{summary}</p>
+          {status === 'draft' && <p class="notice">This article is coming soon.</p>}
+          {
+            series && (
+              <SeriesSideMenu
+                seriesTitle={series.title}
+                seriesUrl={series.url}
+                sorted={series.sorted}
+                current={series.current}
+                form="box"
+              />
+            )
+          }
+        </header>
+
+        <slot />
+
+        <footer>
+          <p class="author">By {author}</p>
+        </footer>
+      </article>
+
+      {
+        series && (
+          <SeriesNav
+            sorted={series.sorted}
+            current={series.current}
+            seriesTitle={series.title}
+            seriesUrl={series.url}
+          />
+        )
+      }
+    </div>
+
+    {
+      /* The left-hand menu sits on the left visually (grid-column: 1, site.css ·
+         article layout) but after the article in the markup: screen readers and
+         keyboards reach the breadcrumbs, the title and the article first; no
+         skip link is needed. */
+      series && (
+        <SeriesSideMenu
+          seriesTitle={series.title}
+          seriesUrl={series.url}
+          sorted={series.sorted}
+          current={series.current}
+        />
+      )
+    }
+
+    <InThisArticle headings={rightMenu} />
+  </div>
+</Base>

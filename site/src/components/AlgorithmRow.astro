@@ -1,0 +1,34 @@
+---
+// site/src/components/AlgorithmRow.astro
+//
+// One algorithm on the map, in one of two states: active or faded
+// (src/lib/mapStatus.ts).
+// The phase page, the home page and the stage page print the same row so that
+// a state never looks different in three places. Class names are fixed; the
+// design pass hooks onto them.
+import type { Algorithm } from '../data/map'
+import { algorithmStatus, type SeriesLink } from '../lib/mapStatus'
+import SeriesLabel from './SeriesLabel.astro'
+import StatusDot from './StatusDot.astro'
+
+interface Props {
+  algorithm: Algorithm
+  series: SeriesLink[]
+}
+
+const { algorithm, series } = Astro.props
+const status = algorithmStatus(algorithm.id, series)
+---
+
+<li class={`algorithm algorithm--${status.kind}`}>
+  <StatusDot active={status.kind === 'active'}><span class="algorithm-name">{algorithm.name}</span></StatusDot>
+  {
+    status.kind === 'active' && (
+      <span class="algorithm-series">
+        {status.series.map((ref) => (
+          <SeriesLabel title={ref.title} url={ref.url} articleCount={ref.articleCount} />
+        ))}
+      </span>
+    )
+  }
+</li>

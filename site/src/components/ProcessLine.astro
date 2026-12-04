@@ -1,0 +1,81 @@
+---
+// site/src/components/ProcessLine.astro
+//
+// The home page's map: fifteen stages on one line split into three phase
+// segments (spec §3). Each stage is a station: number + the stage's own name
+// (there is no separate short-name field; a long name wraps in CSS). An active
+// station has a filled dot, its name links to the stage page and under it sit
+// the labels of the published series that cover that stage. A faded station has
+// an empty ring and no link. State is given by shape and text; colour only
+// supports it (spec §8). Each segment's heading is the phase card
+// (PhaseCard.astro): the phase name links to the phase page, with
+// "a / t algorithms written" below it.
+//
+// On wide screens (64rem and up) each phase is one row: phase card on the left,
+// that phase's horizontal line on the right; below 64rem a vertical line — both
+// pure CSS (src/styles/site.css, "Process line" section). Measurements are
+// printed from the map itself at build time as inline variables, and the CSS
+// never writes a stage count: `--column-count` is the number of columns the
+// three rows share (the stage count of the busiest phase; stations line up
+// across rows), `--column` the station's position within its phase. The phase
+// row that continues the season axis (`line-segment--continues`,
+// axisContinues) is joined to the next by a decorative line. When a stage is
+// added to the map, the line rearranges itself.
+import { axisContinues, MAP, type Stage } from '../data/map'
+import { algorithmStatus, isStageActive, type SeriesRef, type SeriesLink } from '../lib/mapStatus'
+import SeriesLabel from './SeriesLabel.astro'
+import PhaseCard from './PhaseCard.astro'
+
+interface Props {
+  series: SeriesLink[]
+}
+
+const { series } = Astro.props
+
+/** The series covering the stage's active algorithms; each series once. */
+function stageSeries(stage: Stage): SeriesRef[] {
+  const found = new Map<string, SeriesRef>()
+  for (const algorithm of stage.algorithms) {
+    const status = algorithmStatus(algorithm.id, series)
+    if (status.kind !== 'active') continue
+    for (const ref of status.series) found.set(ref.url, ref)
+  }
+  return [...found.values()]
+}
+
+const columnCount = Math.max(...MAP.map((phase) => phase.stages.length))
+---
+
+<ol class="process-line" style={`--column-count: ${columnCount}`}>
+  {
+    MAP.map((phase, phaseIndex) => (
+      <li class={axisContinues(phase, MAP[phaseIndex + 1]) ? 'line-segment line-segment--continues' : 'line-segment'}>
+        <PhaseCard phase={phase} series={series} />
+        <ol class="line-stops">
+          {phase.stages.map((stage, i) => {
+            const active = isStageActive(stage, series)
+            const no = String(stage.no).padStart(2, '0')
+            return (
+              <li class={`station station--${active ? 'active' : 'faded'}`} data-phase={phase.slug} style={`--column: ${i + 1}`}>
+                <span class="stage-no">{no}</span>{' '}
+                {active ? (
+                  <a class="stage-name" href={`/${stage.slug}/`}>{stage.name}</a>
+                ) : (
+                  <span class="stage-name">{stage.name}</span>
+                )}
+                <span class="sr-only">{active ? 'written' : 'not yet written'}</span>
+                {active && (
+                  <p class="line-series">
+                    {stageSeries(stage).map((ref) => (
+                      <SeriesLabel title={ref.title} url={ref.url} articleCount={ref.articleCount} />
+                    ))}
+                  </p>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+      </li>
+    ))
+  }
+</ol>

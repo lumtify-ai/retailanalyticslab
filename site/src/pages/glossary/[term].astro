@@ -1,0 +1,85 @@
+---
+// site/src/pages/glossary/[term].astro
+//
+// A glossary entry's own page. Built only for entries with `page: true`; the
+// rules are in src/lib/glossaryPage.ts. The page opens with the question people
+// search for ("What is sell-through rate?"), its first sentence is the
+// definition itself, and below it are the published articles that use the term.
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Breadcrumbs from '../../components/Breadcrumbs.astro'
+import { articlesMentioningTerm } from '../../lib/glossaryPage'
+import { articleUrl, parseArticlePath } from '../../lib/path'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('glossary', (entry) => entry.data.page)
+  return entries.map((entry) => ({ params: { term: entry.id }, props: { entry } }))
+}
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+const title = entry.data.searchTitle!
+
+const [articles, series] = await Promise.all([getCollection('article'), getCollection('series')])
+const seriesTitle = new Map(series.map((s) => [s.id, s.data.title]))
+const mentions = articlesMentioningTerm(
+  articles.map((a) => ({ ...a, body: a.body ?? '' })),
+  entry.id,
+).map((a) => {
+  const path = parseArticlePath(a.id)
+  return {
+    url: articleUrl(path),
+    title: a.data.title,
+    series: path.series ? seriesTitle.get(`${path.area}/${path.series}`) : undefined,
+  }
+})
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  '@id': new URL(`/glossary/${entry.id}/`, Astro.site).href,
+  name: entry.data.term,
+  ...(entry.data.aliases.length > 0 ? { alternateName: entry.data.aliases } : {}),
+  description: entry.data.short,
+  inLanguage: 'en-GB',
+  inDefinedTermSet: {
+    '@type': 'DefinedTermSet',
+    name: 'Retail Analytics Glossary',
+    url: new URL('/glossary/', Astro.site).href,
+  },
+}
+---
+
+<Base title={title} description={entry.data.short} structuredData={structuredData}>
+  <Breadcrumbs crumbs={[{ name: 'Glossary', url: '/glossary/' }, { name: entry.data.term }]} />
+
+  <article class="term-page">
+    <h1>{title}</h1>
+    <Content />
+
+    {
+      entry.data.aliases.length > 0 && (
+        <p class="aliases">Also called: {entry.data.aliases.join(', ')}.</p>
+      )
+    }
+
+    <section>
+      <h2 id="on-this-site">Where does it come up on this site?</h2>
+      {
+        mentions.length > 0 ? (
+          <ul>
+            {mentions.map((m) => (
+              <li>
+                <a href={m.url}>{m.title}</a>
+                {m.series && <span class="series-name"> · {m.series}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No published article uses this term yet.</p>
+        )
+      }
+      <p><a href="/glossary/">Every term: the Retail Glossary</a></p>
+    </section>
+  </article>
+</Base>

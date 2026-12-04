@@ -1,0 +1,49 @@
+{
+  // That this file EXISTS matters as much as what it says.
+  //
+  // On the Turkish site, 2026-09-03, two deployments in a row failed. The cause
+  // was not in the repository: the build finished cleanly, then `npx wrangler
+  // deploy`, finding no configuration file, ran its own "auto-config" flow. It
+  // recognised the project as Astro, ran `astro add cloudflare` to install the
+  // @astrojs/cloudflare adapter, changed astro.config.mjs and re-ran the build.
+  // That adapter is incompatible with Astro 7.2.8:
+  //   [MISSING_EXPORT] "renderForPrerender" is not exported by "astro/app"
+  //
+  // The site is fully static; it needs no SSR adapter and must not have one.
+  // While this file is here, wrangler guesses nothing: it uploads dist/ and the
+  // counter Worker. DO NOT DELETE.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "retailanalyticslab",
+  "compatibility_date": "2026-09-03",
+
+  // The only server code is the visit counter (Turkish site, 2026-11-05). Pages
+  // stay static: the Worker runs only for `/counter.gif`, no other request
+  // reaches it.
+  "main": "worker/index.ts",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  // The dataset is created on the first write; it is kept for three months.
+  "analytics_engine_datasets": [
+    { "binding": "COUNTER", "dataset": "retaillab_counter" }
+  ],
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/counter.gif"],
+
+    // The default, `none`, answers a missing URL with a bodiless 404; measured
+    // live on the Turkish site (2026-09-03), it returned 0 bytes and 404.html
+    // was never served. `404-page` serves the nearest 404.html with a 404
+    // status code.
+    "not_found_handling": "404-page"
+  }
+
+  // `routes` is left out on purpose: the apex and www are attached to the
+  // Worker as custom domains in the dashboard, and wrangler does not remove
+  // routes the configuration does not list — the Turkish site's successful
+  // deployment of 30 August ran without them and its domains stayed in place.
+  // Writing them here would create a second source of truth.
+}

@@ -1,0 +1,15 @@
+---
+// site/src/pages/in-season.astro — the body is in src/components/PhasePage.astro.
+import PhasePage from '../components/PhasePage.astro'
+
+const INTRO =
+  'In-season is the period of decisions made once the product is in the shops. ' +
+  'There are real sales now, and every week the plan is held up against them. ' +
+  'Initial allocation, replenishment from the warehouse to the stores, repeat ' +
+  'orders, store-to-store transfers and markdowns are the work of this period. ' +
+  'Most of the decisions are small and come round every week. Each is easy for ' +
+  'one product; it gets hard when it has to be made for every product and every ' +
+  'store at once.'
+---
+
+<PhasePage slug="in-season" intro={INTRO} />

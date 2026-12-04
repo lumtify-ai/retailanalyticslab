@@ -1,0 +1,20 @@
+---
+// site/src/components/StatusDot.astro
+//
+// Shows whether an algorithm has been written up by the shape of a dot:
+// ● written, ○ not yet written. Accessibility (spec §8): the visual dot is
+// `aria-hidden`, but the `algorithm-name` next to it carries only the
+// algorithm's name, not its state. So a "written"/"not yet written" text is
+// added that is invisible but read by screen readers (`.sr-only`); the state is
+// given by shape and by text. The algorithm's name goes into the slot and the
+// text comes AFTER the name: the reading order is "Repeat-order need and
+// quantity, written", the same order as the single line of a faded stage
+// (PhaseMap.astro).
+interface Props {
+  active: boolean
+}
+
+const { active } = Astro.props
+---
+
+<span class={`status-dot status-dot--${active ? 'active' : 'faded'}`} aria-hidden="true">{active ? '●' : '○'}</span><slot /> <span class="sr-only">{active ? 'written' : 'not yet written'}</span>

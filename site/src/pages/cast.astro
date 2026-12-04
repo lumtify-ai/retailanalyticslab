@@ -1,0 +1,36 @@
+---
+// site/src/pages/cast.astro
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+
+// Sorted with the English collation (the Turkish site sorted with 'tr').
+const people = (await getCollection('cast')).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, 'en-GB'),
+)
+---
+
+<Base
+  title="Cast — Ali, Veli, Pelin"
+  description="The fictional people in this site's stories and their jobs in retail: what an allocator, a planner and a buyer actually do."
+>
+  <Breadcrumbs crumbs={[{ name: 'Cast' }]} />
+
+  <h1>Cast</h1>
+  <p>
+    The stories on this site follow a handful of people at Lumoda. They are
+    fictional, but their jobs are real: a fashion retailer makes decisions like
+    theirs every day.
+  </p>
+
+  {
+    people.map((person) => (
+      <section>
+        <h2 id={person.id}>
+          {person.data.name} · {person.data.role}
+        </h2>
+        <Fragment set:html={person.rendered?.html ?? ''} />
+      </section>
+    ))
+  }
+</Base>

@@ -1,0 +1,191 @@
+---
+// site/src/components/Demo.astro
+//
+// The calculation layer and the interface layer are separate: scenarios are
+// generated before the build and committed to the repository (see
+// src/data/scenarios/*.json); this component does no maths, it only reads the
+// key. The page always opens instantly, never calls a server, and the build
+// does not depend on Python.
+//
+// Changing the result with radio buttons involves no JavaScript at run time; it
+// is built in pure CSS through the :has() selector. The number of combinations
+// grows multiplicatively (the product of each parameter's number of values), so
+// the rules cannot be written by hand: they are generated here, below, from the
+// result keys.
+//
+// Phase 2 of the English edition ports no scenario files (they are numbers, and
+// numbers arrive with their series in phase 4), so every series has
+// `demo: false` and this component is not rendered yet. The scenario keys and
+// field names below are the English ones the phase 4 ports must write.
+
+import { demoValue } from '../lib/demoFormat'
+
+interface Props {
+  series: string
+}
+
+const { series } = Astro.props
+
+type ScenarioFile = {
+  version: string
+  parameters: {
+    name: string
+    label: string
+    values: (number | string)[]
+    value_labels?: Record<string, string>
+  }[]
+  results: Record<string, { summary: Record<string, number>; rows: object[] }>
+}
+
+const files = import.meta.glob<{ default: ScenarioFile }>('../data/scenarios/*.json', {
+  eager: true,
+})
+
+const fileKey = `../data/scenarios/${series}.json`
+const file = files[fileKey]
+if (!file) {
+  throw new Error(`No scenario file for the "${series}" series: src/data/scenarios/${series}.json`)
+}
+
+const { parameters, results } = file.default
+const combinations = Object.keys(results)
+const firstKey = combinations[0]
+const measures = Object.keys(results[firstKey].summary)
+
+// Money is Turkish lira (Lumoda is a Turkish retailer; owner, 2026-12-04) and
+// is written TRY, as the English dataset writes it.
+const LABELS: Record<string, string> = {
+  option_count: 'Options to move',
+  units_moved: 'Units moved',
+  route_count: 'Shipments opened',
+  stores_emptied: 'Stores left with no stock',
+  net_gain_try: 'Net gain (TRY)',
+  lost_sales_captured_pct: 'Lost sales captured (%)',
+  net_profit_try: 'Net profit (TRY)',
+  revenue_effect_try: 'Revenue effect (TRY)',
+  profit_per_move_try: 'Profit per move (TRY)',
+  breakeven_gap_pts: 'Break-even gap (points)',
+  breakeven_probability_pct: 'Break-even receiver probability (%)',
+  solve_time_s: 'Solve time (s)',
+  availability: 'Availability (%)',
+  lost_sales_rate: 'Lost sales (%)',
+  days_to_sale: 'Days to sale',
+  closing_store_stock: 'Closing store stock',
+  broken_pairs: 'Broken (store, option) pairs',
+  broken_pair_share_pct: 'Broken share of stocked pairs (%)',
+  picking_cost_try: 'Picking cost (TRY)',
+  full_price_str: 'Full-price STR (%)',
+  end_of_season_left_pct: 'Left at end of season (%)',
+  replenishment_units: 'Replenishment (units)',
+  referee_ari: 'Agreement with the referee, ARI',
+  stability: 'Stability',
+  smallest_cluster: 'Smallest cluster',
+  silhouette: 'Silhouette',
+  availability_first4: 'Availability, first 4 weeks (%)',
+  size_loss_share_first4: 'Lost sales from missing sizes, first 4 weeks (%)',
+  broken_pair_share_pct_first4: 'Broken size sets, first 4 weeks (%)',
+  gross_profit_try: 'Gross profit (TRY)',
+  contribution_gap_mtry: "Contribution vs Lumoda's own (TRY m)",
+  dead_stock_k: 'Dead stock (000 units)',
+  markdown_mtry: 'Markdown cost (TRY m)',
+  end_str: 'End-of-season STR (%)',
+  fp_str: 'Full-price STR (%)',
+  net_gap_mtry: 'Net difference (TRY m)',
+  broken_size_gap: 'Change in broken sizes',
+  received_sold_pct: 'Received units sold (%)',
+  incremental_sales_pct: 'True incremental sales (%)',
+  wape: 'Curve error, WAPE',
+  symmetric_wape: 'Curve error, symmetric WAPE',
+  phase2_bias: 'Bias in the markdown phase (forecast ÷ actual)',
+  tail_mean: 'Mean deviation in the tail',
+  contribution_mtry: 'Season contribution (TRY m)',
+}
+
+/**
+ * Escapes backslashes and double quotes inside a CSS attribute value.
+ *
+ * Today scenario values are numbers only, but the contract allows `string`
+ * values too (see ScenarioFile.parameters[].values); if a scenario file ever
+ * carries text values, the generated selector must still be valid.
+ */
+function escapeAttribute(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+}
+
+/**
+ * Turns a result key (such as `"4|0"`) into a chain of `:has()` conditions in
+ * the parameters' declared order. Works for any number of parameters (three,
+ * four, ...): one `:has()` per part of the key.
+ */
+function hasChain(key: string): string {
+  return key
+    .split('|')
+    .map((value, position) => {
+      const parameter = parameters[position]
+      const name = `${series}-${parameter.name}`
+      return `:has(input[name="${escapeAttribute(name)}"][value="${escapeAttribute(value)}"]:checked)`
+    })
+    .join('')
+}
+
+const demoStyle = [
+  // The hidden attribute is not used: [hidden] { display: none } means
+  // overriding the browser stylesheet, which is brittle. Hiding is done
+  // entirely in CSS; the generated rules below show the selected combination.
+  '.demo-result { display: none }',
+  ...combinations.map(
+    (key) => `.demo${hasChain(key)} [data-key="${escapeAttribute(key)}"] { display: block }`,
+  ),
+  // In a browser without :has() no rule matches and the demo would be empty;
+  // this fallback keeps the first combination visible so it degrades without
+  // breaking.
+  '@supports not selector(:has(*)) {',
+  '  .demo-results > .demo-result:first-of-type { display: block }',
+  '}',
+].join('\n')
+---
+
+<div class="demo" id={`demo-${series}`}>
+  <Fragment set:html={`<style>${demoStyle}</style>`} />
+
+  <form>
+    {
+      parameters.map((parameter, column) => (
+        <fieldset>
+          <legend>{parameter.label}</legend>
+          {parameter.values.map((value, row) => (
+            <label>
+              <input
+                type="radio"
+                name={`${series}-${parameter.name}`}
+                value={String(value)}
+                checked={row === 0}
+                data-column={column}
+              />
+              <span>{parameter.value_labels?.[String(value)] ?? value}</span>
+            </label>
+          ))}
+        </fieldset>
+      ))
+    }
+  </form>
+
+  <div class="demo-results">
+    {
+      combinations.map((key) => (
+        <div class="demo-result" data-key={key}>
+          <dl>
+            {measures.map((measure) => (
+              <div>
+                <dt>{LABELS[measure] ?? measure}</dt>
+                <dd>{demoValue(measure, results[key].summary[measure])}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="demo-note">Every combination came with the page; nothing is fetched from a server.</p>
+</div>

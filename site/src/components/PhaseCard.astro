@@ -1,0 +1,24 @@
+---
+// site/src/components/PhaseCard.astro
+//
+// Phase card (spec §3): the phase name links to the phase page, with the
+// progress counter "a / t algorithms written" below it — the same counter as at
+// the top of the phase page (phaseProgress). The card is the heading of its
+// segment of the process line; the phase name is not repeated a second time on
+// the page in a separate row of cards (ProcessLine.astro).
+import type { Phase } from '../data/map'
+import { phaseProgress, type SeriesLink } from '../lib/mapStatus'
+
+interface Props {
+  phase: Phase
+  series: SeriesLink[]
+}
+
+const { phase, series } = Astro.props
+const progress = phaseProgress(phase, series)
+---
+
+<header class="phase-card">
+  <h3 class="line-phase"><a class="phase-card-name" href={`/${phase.slug}/`}>{phase.name}</a></h3>
+  <p class="phase-card-progress">{progress.active} / {progress.total} algorithms written</p>
+</header>

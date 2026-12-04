@@ -1,0 +1,15 @@
+---
+// site/src/pages/pre-season.astro — the body is in src/components/PhasePage.astro.
+import PhasePage from '../components/PhasePage.astro'
+
+const INTRO =
+  'Pre-season is the period of decisions made before the product reaches the ' +
+  'shop floor. The budget, the breadth of the range, the initial price, the size ' +
+  'split and the store groups are all set now. There are no sales yet; there are ' +
+  "last season's lookalike products and a forecast. A decision made here is " +
+  'carried through the whole season: a product bought too thin does not multiply ' +
+  'without a repeat order, and one bought too deep does not clear without a ' +
+  'markdown.'
+---
+
+<PhasePage slug="pre-season" intro={INTRO} />

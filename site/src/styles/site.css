@@ -1,0 +1,487 @@
+/* site/src/styles/site.css
+ *
+ * Structure: (1) font faces, (2) theme tokens, (3) shared base.
+ * Theme: the Lumtify family — body and headings in IBM Plex Serif, interface in
+ * Plex Sans, code in Plex Mono; a cool off-white background, a deep navy accent.
+ * The dark version comes through prefers-color-scheme, pure CSS (the site has no
+ * JavaScript). Fonts are bundled in the repository — no external requests.
+ */
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "@fontsource/ibm-plex-serif/latin-400.css";
+@import "@fontsource/ibm-plex-serif/latin-600.css";
+@import "@fontsource/ibm-plex-serif/latin-ext-400.css";
+@import "@fontsource/ibm-plex-serif/latin-ext-600.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-400.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-ext-400.css";
+@import "@fontsource/ibm-plex-mono/latin-ext-600.css";
+/* ===== Palette — the Lumtify family (colour pass of 2026-09-26 on the Turkish
+   site) ===================================================================
+   Serif body (reading), serif headings, sans interface/data, mono code.
+   Colours from lumtify.com's palette: cool off-white background, navy-black
+   ink, deep navy accent; in the dark theme a slate background and an indigo
+   accent. The site is the open part of Lumtify's planning map, so the two sites
+   look like one family. The contrast contract is in the colour test
+   (tests/colour.test.ts): body 7:1, text 4.5:1, non-text elements such as
+   underlines and rings 3:1. Variables are written as #rrggbb only; the test
+   reads no other form. */
+
+:root {
+  --font-body: 'IBM Plex Serif', Georgia, serif;
+  --font-heading: 'IBM Plex Serif', Georgia, serif;
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-size: 1.1875rem; --line-height: 1.78; --h1: 2.1rem; --h2: 1.45rem;
+  --bg: #fbfbfc; --ink: #232d3b; --strong: #0f1723; --muted: #5b6471;
+  --rule: #e3e6ea; --box-bg: #f2f4f7; --table-head: #f2f4f7;
+  --code-bg: #f4f6f9; --code-rule: #e3e6ea;
+  --accent: #1a4b8f; --accent-bg: #eef3fa; --accent-rule: #6d8dbd;
+  --badge-bg: #f2f4f7; --badge-ink: #414c5c; --badge-rule: #cbd2da;
+  --notice-bg: #fdf6e3; --notice-rule: #e3d199;
+  --tooltip-bg: #0f1723; --tooltip-ink: #f8fafc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a; --ink: #cbd5e1; --strong: #f8fafc; --muted: #94a3b8;
+    --rule: #273449; --box-bg: #1e293b; --table-head: #1e293b;
+    --code-bg: #172033; --code-rule: #273449;
+    --accent: #a5b4fc; --accent-bg: #1e2250; --accent-rule: #6069c4;
+    --badge-bg: #1e293b; --badge-ink: #cbd5e1; --badge-rule: #334155;
+    --notice-bg: #2a2416; --notice-rule: #6b5a2a;
+    --tooltip-bg: #f8fafc; --tooltip-ink: #0f172a;
+  }
+}
+/* --- Shared base: the structure both directions share --------------------- */
+
+/* The body itself no longer imposes a width limit — the limit lives in the
+   layout component, by page type: header/footer in the 72rem outer frame,
+   `main` sets its own measure by page type (.layout-reading 40rem,
+   .layout-map 72rem). One side gutter value, mobile included: 16px (1rem). */
+body { margin-inline: auto; padding: 0 1rem 5rem; color: var(--ink);
+  background: var(--bg); font-family: var(--font-body); font-size: var(--font-size);
+  line-height: var(--line-height); -webkit-font-smoothing: antialiased; }
+body > header, body > footer { max-width: 72rem; margin-inline: auto; }
+main.layout-reading { max-width: 40rem; margin-inline: auto; }
+main.layout-map { max-width: 72rem; margin-inline: auto; }
+/* Reading measure: inside the map layout (72rem) running text still stays on a
+   40rem line. On the home, phase, stage and Foundations pages every block of
+   running text is inside this class; only the process line (.process-line) and
+   the series cards (.series-cards) use the 72rem frame. Left-aligned: it starts
+   from the same left edge as the wide block. */
+.measure { max-width: 40rem }
+/* Wide elements: they extend beyond the reading column up to the reading
+   column plus the right-hand menu area (40rem + 12rem = 52rem); the viewport
+   centre always coincides with the column centre (body and .layout-reading
+   both have margin-inline:auto), so centring on the viewport limits the spill
+   automatically. Below 64rem this rule does not apply — spilling is forbidden on
+   narrow screens (spec §2, §8).
+   Article pages are outside this rule: their spill is set against the side
+   menus (below, "Article page" section).
+   `.wide` is an MDX authoring hook: an author puts a chart, figure or other wide
+   block inside `<div class="wide">` to give it the same spill rule as
+   pre/KaTeX/demo (spec §2 "charts in articles"). No article uses it today; the
+   rule stays on purpose. */
+@media (min-width: 64rem) {
+  .layout-reading pre, .layout-reading .katex-display, .layout-reading .demo, .layout-reading .wide {
+    width: 100vw; max-width: 52rem; margin-left: 50%; transform: translateX(-50%);
+  }
+}
+body > header { display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.5rem;
+  border-bottom: 1px solid var(--rule); margin-bottom: 2.5rem; }
+.logo { font-family: var(--font-heading); font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+body > header nav { display: flex; flex-wrap: wrap; gap: 1.25rem;
+  font-family: var(--font-ui); font-size: .875rem; color: var(--muted); }
+body > header nav a:hover { color: var(--accent); }
+main a { color: var(--accent); text-decoration: underline;
+  text-underline-offset: .18em; text-decoration-thickness: .06em; }
+h1 { font-family: var(--font-heading); font-size: var(--h1); line-height: 1.15;
+  font-weight: 600; letter-spacing: -.02em; margin: .4rem 0 .6rem; }
+h2 { font-family: var(--font-heading); font-size: var(--h2); line-height: 1.25;
+  font-weight: 600; letter-spacing: -.01em; margin: 2.75rem 0 .85rem; }
+h3 { font-family: var(--font-heading); font-size: 1.125rem; font-weight: 600; margin: 2rem 0 .5rem; }
+p { margin-block: 1.15rem; }
+main ul, main ol { margin-block: 1.15rem; padding-left: 1.5rem; }
+main ul { list-style: disc } main ol { list-style: decimal }
+main li { margin-block: .35rem }
+strong { font-weight: 600; color: var(--strong) }
+blockquote { margin: 1.5rem 0; padding: .2rem 0 .2rem 1.25rem;
+  border-left: 3px solid var(--accent); color: var(--strong); font-style: italic; }
+article > header .summary { font-family: var(--font-ui); color: var(--muted);
+  font-size: 1rem; line-height: 1.6; }
+.notice { font-family: var(--font-ui); border: 1px solid var(--notice-rule);
+  background: var(--notice-bg); border-radius: .4rem; padding: .55rem .8rem; font-size: .9rem; }
+.author { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  font-family: var(--font-ui); color: var(--muted); font-size: .875rem; }
+pre { overflow-x: auto; background: var(--code-bg); border: 1px solid var(--code-rule);
+  border-radius: .5rem; padding: 1rem 1.1rem; margin-block: 1.4rem;
+  font-family: var(--font-mono); font-size: .8125rem; line-height: 1.65; }
+:not(pre) > code { font-family: var(--font-mono); background: var(--code-bg);
+  border: 1px solid var(--code-rule); border-radius: .3rem; padding: .08em .34em; font-size: .85em; }
+table { display: block; overflow-x: auto; border-collapse: collapse;
+  margin-block: 1.5rem; font-family: var(--font-ui); font-size: .875rem; }
+th, td { border: 1px solid var(--rule); padding: .45rem .8rem; text-align: left }
+td:not(:first-child) { font-variant-numeric: tabular-nums }
+th { background: var(--table-head); font-weight: 600; color: var(--strong) }
+.term { position: relative; display: inline-block }
+.term > a { text-decoration: underline dotted; text-underline-offset: .2em; color: inherit }
+.term > .definition { position: absolute; bottom: 100%; left: 0; z-index: 20; width: max-content;
+  max-width: min(22rem, 90vw); margin-bottom: .4rem; padding: .6rem .75rem; border-radius: .4rem;
+  font-family: var(--font-ui); font-size: .8125rem; line-height: 1.45;
+  background: var(--tooltip-bg); color: var(--tooltip-ink); display: none; }
+/* A hidden definition is closed with `display: none`, not `visibility: hidden`:
+   a definition that is invisible but keeps its box pushed the page sideways on a
+   term at the end of a line (horizontal scrolling at 375px on the Turkish site,
+   spec §8). */
+.term:hover > .definition, .term:focus-within > .definition { display: block }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 1.25rem;
+  font-family: var(--font-ui); font-size: .8125rem; color: var(--muted) }
+.breadcrumbs li + li::before { content: "›"; margin: 0 .45rem; color: var(--rule) }
+.breadcrumbs a { color: inherit }
+.badge { display: inline-block; font-family: var(--font-ui); font-size: .6875rem;
+  font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+  padding: .18rem .6rem; border-radius: 999px;
+  background: var(--badge-bg); color: var(--badge-ink); border: 1px solid var(--badge-rule) }
+.cast-box { font-family: var(--font-ui); border: 1px solid var(--rule);
+  background: var(--box-bg); border-radius: .5rem; padding: .3rem 1.25rem;
+  margin-block: 1.75rem; font-size: .875rem }
+.cast-box-title { font-weight: 600; color: var(--strong) }
+.cast-box-note { color: var(--muted); font-size: .8125rem }
+.demo { font-family: var(--font-ui); border: 1px solid var(--rule); border-radius: .6rem;
+  background: var(--box-bg); padding: 1.1rem 1.25rem; margin-block: 2rem }
+.demo form { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin-bottom: 1.1rem }
+.demo fieldset { border: 0; padding: 0; margin: 0 }
+.demo legend { font-size: .75rem; font-weight: 600; color: var(--muted);
+  letter-spacing: .04em; text-transform: uppercase; margin-bottom: .45rem }
+.demo label { display: inline-flex; align-items: center; gap: .3rem; margin-right: .7rem;
+  font-size: .875rem; cursor: pointer }
+.demo dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: .9rem 1.25rem; margin: 0; padding-top: 1rem; border-top: 1px solid var(--rule) }
+.demo dt { font-size: .75rem; color: var(--muted); margin-bottom: .15rem }
+.demo dd { margin: 0; font-family: var(--font-mono); font-size: 1.0625rem;
+  font-weight: 600; color: var(--strong); font-variant-numeric: tabular-nums }
+.demo-note { color: var(--muted); font-size: .75rem; margin: 1rem 0 0 }
+.series-nav { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem;
+  font-family: var(--font-ui); font-size: .875rem }
+.series-name { font-weight: 600; color: var(--strong) }
+.neighbours { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.25rem }
+.lumtify-bridge { font-family: var(--font-ui); margin-top: 3.5rem; padding: 1.4rem 1.5rem;
+  border: 1px solid var(--accent-rule); border-radius: .6rem; background: var(--accent-bg) }
+.lumtify-bridge h2 { font-size: 1.0625rem; margin: 0 0 .6rem }
+.lumtify-bridge p { font-size: .9375rem; margin-block: .6rem }
+body > footer { margin-top: 4rem; border-top: 1px solid var(--rule); padding-block: 1.5rem;
+  font-family: var(--font-ui); font-size: .8125rem; color: var(--muted) }
+body > footer p { margin-block: .4rem }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .35rem }
+/* On narrow screens display maths often overflows; one notch smaller rescues
+   most formulas. Horizontal scrolling is the fallback for the rest: wrapping a
+   formula at the end of a line would break the maths, so scrolling is the right
+   behaviour. */
+@media (max-width: 34rem) { .katex-display { font-size: .92em } }
+/* --- Map (src/components/PhaseMap.astro) -----------------------------------
+   The phase page reads like a table of contents (spec §4): inside the 72rem
+   frame, left-aligned, one column the width of the reading column (40rem). Each
+   stage is a row separated by a thin rule: number · name · active/total on the
+   right. An active stage is open, its algorithms in a dotted list below; a faded
+   stage is closed, its algorithms on one small line. The number column
+   (--no-column) has a fixed width; the name, the algorithm list and the faded
+   line align on the same left edge.
+   The home page does not print this list; its map is the process line below.
+   The page's 40rem width comes from the shared .measure class
+   (PhasePage.astro). */
+.phase-progress { font-family: var(--font-ui); font-size: .875rem; color: var(--muted);
+  font-variant-numeric: tabular-nums; margin: 0 0 2.25rem }
+/* The stage's position is the map's own number (01–15); unless the list's
+   browser numbering is switched off, a double number such as "1. 08 Allocation"
+   appears. Beats `main ol` (decimal) on class specificity. */
+.phase-map { list-style: none; padding-left: 0; margin-block: 0 1.5rem;
+  border-bottom: 1px solid var(--rule); --no-column: 2.5rem }
+.phase-map > .stage { margin: 0; padding: .95rem 0 1.05rem; border-top: 1px solid var(--rule) }
+.stage-row { display: flex; align-items: baseline; gap: 1rem }
+/* Hanging indent: when the name wraps onto two lines, the second line starts
+   under the name, not under the number. */
+.stage-title { flex: 1; min-width: 0; margin: 0; font-size: 1.1875rem; line-height: 1.35;
+  padding-left: var(--no-column); text-indent: calc(-1 * var(--no-column)) }
+.stage-no { display: inline-block; width: var(--no-column); text-indent: 0;
+  font-family: var(--font-mono); font-size: .8125rem; font-weight: 400; color: var(--muted);
+  font-variant-numeric: tabular-nums }
+.stage-title a { color: var(--strong); text-decoration-color: var(--accent-rule) }
+.stage-title a:hover { color: var(--accent); text-decoration-color: currentColor }
+.stage-progress { flex: none; font-family: var(--font-ui); font-size: .8125rem;
+  font-variant-numeric: tabular-nums; color: var(--muted) }
+.stage--active .stage-progress { color: var(--accent); font-weight: 600 }
+/* A faded stage differs by weight as well as colour: its name is not bold. */
+.stage--faded .stage-title { color: var(--muted); font-weight: 400 }
+.algorithm--faded { color: var(--muted) }
+/* The algorithm row list (AlgorithmRow.astro) looks the same wherever it is
+   printed — phase map or stage page: it beats `main ul`'s bullet and indent on
+   class specificity; otherwise a disc appears next to the row's own dot
+   ("• ●"). On the phase map the list is also indented to line up with the stage
+   name. */
+.algorithms { list-style: none; padding-left: 0 }
+.phase-map .algorithms { margin: .45rem 0 0; padding-left: var(--no-column) }
+/* The dot has a hanging indent too: when an algorithm name wraps, it falls
+   under the name, not under the dot. */
+.algorithms > .algorithm { margin-block: .2rem; font-size: 1rem; line-height: 1.5;
+  padding-left: 1.1rem; text-indent: -1.1rem }
+.algorithms .status-dot { display: inline-block; width: 1.1rem; margin: 0; text-indent: 0 }
+.faded-algorithms { margin: .3rem 0 0; padding-left: var(--no-column);
+  font-family: var(--font-ui); font-size: .8125rem; line-height: 1.55; color: var(--muted) }
+.algorithm-series a + a::before { content: " · " }
+/* There is already a space character between the name and the label (the one
+   before StatusDot's sr-only text); with it the gap is ~.35rem. */
+.algorithm-series { font-family: var(--font-ui); font-size: .875rem; margin-left: .1rem }
+/* State ● / ○ differs by shape (spec §8); colour only supports it. */
+.status-dot { margin-right: .3rem }
+.status-dot--active { color: var(--accent) }
+.status-dot--faded { color: var(--muted) }
+/* .sr-only (screen-reader-only text) is not written here: Tailwind sees the
+   class in the .astro files and generates its own utility; a second definition
+   would leave the winner to source order. */
+/* --- Process line and phase cards (ProcessLine.astro, PhaseCard.astro) -----
+   The home page's map (spec §3). Each phase segment is headed by that phase's
+   card: name (link to the phase page) and "a / t algorithms written".
+   On narrow screens a vertical line: stations one under the other, dot on the
+   left, name to its right; each segment has its own line.
+   At 64rem and up the phases stack, one row per phase: phase card on the left
+   (--phase-column), that phase's horizontal line on the right. The three rows
+   share the same number of columns so that stations line up across rows. The
+   measurements are not in the CSS; ProcessLine.astro prints inline variables
+   from the map: --column-count (the stage count of the busiest phase), --column
+   (the station's position within its phase). The trailing columns of a phase
+   with fewer stages stay empty; its line ends at its last station. In a station
+   the dot is on the line, the number and name on one row below it.
+   The season axis runs from row to row: the row that continues the axis
+   (.line-segment--continues, derived from the map) is joined to the next by a
+   bracket-shaped connector on the left edge, in the gap between the phase card
+   and the line. The connector relies not on station positions but only on the
+   line's height within its row (--line-y); it lands in the right place even when
+   series labels change the row height. Other processes are not on the axis and
+   get no connector; rows are separated by a thin rule.
+   State differs by shape: active = filled dot, faded = empty ring (colour only
+   supports it, spec §8). Dot, line and connector are pseudo-elements only;
+   screen readers read the state from the station's .sr-only text. */
+.process-line { list-style: none; padding-left: 0; margin: 2.25rem 0 0;
+  font-family: var(--font-ui); --dot: .75rem; --line: 2px }
+.process-line .line-segment { margin: 0 0 2rem }
+.phase-card { margin: 0 0 1rem; padding: .75rem 1rem .8rem; border: 1px solid var(--rule);
+  border-radius: .5rem; background: var(--box-bg) }
+.line-phase { margin: 0; font-size: 1.0625rem; line-height: 1.3 }
+.phase-card-name { font-family: var(--font-heading); font-weight: 600 }
+.process-line .phase-card-name { color: var(--strong); text-decoration-color: var(--accent-rule) }
+.process-line .phase-card-name:hover { color: var(--accent); text-decoration-color: currentColor }
+.phase-card-progress { margin: .2rem 0 0; font-size: .8125rem; line-height: 1.4;
+  color: var(--muted); font-variant-numeric: tabular-nums }
+.line-stops { list-style: none; padding-left: 0; margin: 0 }
+.process-line .station { position: relative; margin: 0; padding: 0 0 1rem 1.75rem;
+  font-size: .9375rem; line-height: 1.4 }
+/* Dot: centred on the first line; the ring filled with the background colour
+   covers the line. */
+.station::before { content: ""; position: absolute; z-index: 1; left: 0;
+  top: calc(.7em - var(--dot) / 2); width: var(--dot); height: var(--dot);
+  box-sizing: border-box; border-radius: 50%;
+  border: var(--line) solid var(--muted); background: var(--bg) }
+.station--active::before { border-color: var(--accent); background: var(--accent) }
+/* Vertical line: from the centre of the dot to the next station's dot. */
+.station::after { content: ""; position: absolute; top: .7em; bottom: -.7em;
+  left: calc(var(--dot) / 2 - var(--line) / 2); border-left: var(--line) solid var(--rule) }
+.station:last-child::after { content: none }
+.process-line .stage-no { width: auto; margin-right: .35rem; font-size: .8125rem }
+.station .stage-name { color: var(--strong) }
+.station a.stage-name { text-decoration-color: var(--accent-rule) }
+.station a.stage-name:hover { color: var(--accent); text-decoration-color: currentColor }
+.station--faded .stage-name { color: var(--muted) }
+.line-series { margin: .25rem 0 0; font-size: .8125rem; line-height: 1.45 }
+.line-series .series-label { display: block }
+@media (min-width: 64rem) {
+  /* --line-offset brings the line down level with the name in the phase card;
+     --line-y is the distance from the row's top edge to the centre of the line
+     (the connector reads it). */
+  .process-line { margin-top: 1rem; --phase-column: 12rem; --phase-gap: 2rem;
+    --row-padding: 1.5rem; --divider: 1px; --line-offset: 1.05rem;
+    --line-y: calc(var(--row-padding) + var(--line-offset) + var(--dot) / 2) }
+  .process-line .line-segment { position: relative; display: grid; align-items: start;
+    grid-template-columns: var(--phase-column) minmax(0, 1fr); column-gap: var(--phase-gap);
+    margin: 0; padding-block: var(--row-padding) }
+  .process-line .line-segment + .line-segment { border-top: var(--divider) solid var(--rule) }
+  .phase-card { margin: 0 }
+  .line-stops { display: grid; padding-top: var(--line-offset);
+    grid-template-columns: repeat(var(--column-count), minmax(0, 1fr)) }
+  .process-line .station { grid-column: var(--column); padding: calc(var(--dot) + .55rem) .75rem 0 0;
+    font-size: .875rem; line-height: 1.4; hyphens: auto; overflow-wrap: break-word }
+  .station::before { top: 0 }
+  /* Horizontal line: from the centre of the dot to the next column's dot; there
+     is no gap between columns, so a station's width is exactly one step. */
+  .station::after { top: calc(var(--dot) / 2 - var(--line) / 2); bottom: auto;
+    left: calc(var(--dot) / 2); width: 100%; border-left: 0;
+    border-top: var(--line) solid var(--rule) }
+  .process-line .stage-no { margin-right: .3rem; font-size: .8125rem }
+  .line-series { margin-top: .35rem; font-size: .8125rem; line-height: 1.4 }
+  /* Connector: from this row's line to the next row's line, a bracket on the
+     left edge; both ends stop at the row's first dot. */
+  .line-segment--continues::after { content: ""; position: absolute;
+    left: calc(var(--phase-column) + var(--phase-gap) / 2);
+    width: calc(var(--phase-gap) / 2 + var(--dot) / 2);
+    top: calc(var(--line-y) - var(--line) / 2);
+    bottom: calc(-1 * (var(--divider) + var(--line-y) + var(--line) / 2));
+    border: var(--line) solid var(--rule); border-right: 0; border-radius: .6rem 0 0 .6rem }
+}
+/* --- Stage page: series card (SeriesCard.astro) ----------------------------
+   Spec §5: definition + algorithm rows (the same component as the phase page,
+   the .algorithms rules above) + series cards (title, summary, article count).
+   The card shares the phase card's box language: ruled frame, box background,
+   rounded corners. When a stage has more than one series, they sit side by side
+   above 64rem and fall back to one column below. */
+.series-cards { list-style: none; padding-left: 0; margin-block: 1.15rem;
+  display: grid; gap: 1rem }
+@media (min-width: 64rem) {
+  .series-cards { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)) }
+}
+.series-card { margin: 0; padding: 1rem 1.25rem 1.1rem; border: 1px solid var(--rule);
+  border-radius: .5rem; background: var(--box-bg) }
+.series-card-name { margin: 0 0 .4rem; font-size: 1.0625rem; line-height: 1.3 }
+.series-card-name a { color: var(--strong); text-decoration-color: var(--accent-rule) }
+.series-card-name a:hover { color: var(--accent); text-decoration-color: currentColor }
+.series-card-summary { margin: 0 0 .6rem; font-family: var(--font-ui); font-size: .9375rem;
+  line-height: 1.55; color: var(--muted) }
+.series-card-count { margin: 0; font-family: var(--font-ui); font-size: .8125rem;
+  color: var(--muted); font-variant-numeric: tabular-nums }
+/* --- Series overview: numbered article list ([series]/index.astro) ---------
+   Spec §5: each row has its position (the browser's own decimal number), type
+   badge, title and summary. The class is `series-article-list` — the
+   `article-list` class was already used by the Foundations shelf on the home
+   page (src/pages/index.astro) and by the standalone "Articles" list on the
+   stage page (src/pages/[area]/index.astro · areaArticles); reusing that name
+   here would have restyled those two lists by accident. The demo link stays
+   outside this list, as a separate paragraph (.demo-link). */
+.series-article-list { margin-block: 1.15rem; padding-left: 1.6rem; font-family: var(--font-ui) }
+.series-article-list > li { margin-block: 1.15rem }
+.series-article-list .badge { margin-right: .55rem; vertical-align: .05em }
+.series-article-list > li > a { font-weight: 600; color: var(--strong); text-decoration-color: var(--accent-rule) }
+.series-article-list > li > a:hover { color: var(--accent); text-decoration-color: currentColor }
+.series-article-list .status { color: var(--muted); font-size: .8125rem }
+.series-article-list .summary { margin: .35rem 0 0; font-size: .9375rem; line-height: 1.55; color: var(--muted) }
+.demo-link { margin-top: 1.75rem; font-family: var(--font-ui); font-size: .9375rem }
+/* --- Article page: three columns with side navigation (Article.astro) ------
+   Spec §6. At 64rem and up, three columns in the 72rem frame: left-hand menu
+   (the series' articles, SeriesSideMenu.astro), an exact 40rem reading column
+   in the middle, right-hand menu ("In this article", InThisArticle.astro). The
+   side columns split the remaining space equally, so the reading column sits
+   exactly in the middle of the frame — it does not shift even when the left
+   column is empty (standalone article) or the right one is (story). The side
+   menus are sticky: wherever readers are in the article, they see their place
+   in the series and the article's sections. A menu taller than the screen
+   scrolls within itself.
+   Below 64rem one column; the side menus go, the series list moves into the
+   <details> box under the title (.series-box), and "In this article" is not
+   shown on mobile.
+   Wide elements (pre, KaTeX, demo, table, .wide) spill out of the reading
+   column to the RIGHT only (the sticky series menu is on the left and is never
+   touched). In an article with a right-hand menu (spec §0.6, option b) the block
+   reaches the right edge of the right column and covers the sticky "In this
+   article" menu as it passes: an opaque background (pre and demo on their own
+   box background, KaTeX, table and .wide on the page background) and a layer
+   above the menu (z-index 2 > 1). The menu is never drawn on top of the block;
+   two texts never overlap. Measure: reading column + gap + right column =
+   20rem + 50cqi (side column = (100cqi − 40rem − 2·gap) / 2); the grid cannot be
+   wider than 72rem, so the block never leaves the frame. When the right column
+   is empty (.article-layout--no-right: a story or an article without h2s) the
+   measure is the same, only with the same 52rem cap as the reading page's
+   spill.
+   Below 64rem nothing spills: the block stays in the column and scrolls within
+   itself. */
+main.layout-article { max-width: 72rem; margin-inline: auto; }
+/* Column gap 2.5rem on wide screens, 1.5rem on narrower ones — as the side
+   columns narrow, the gap leaves them room. The spill measure (--wide-measure)
+   does not depend on the gap.
+   69.5rem = 72rem − 2.5rem: the gap reaches its upper bound
+   (100vw − 69.5rem = 2.5rem) when the viewport is 72rem and drops to its lower
+   bound at 71rem (= 69.5 + 1.5); with a slope of 1 the change happens only in
+   the 1rem between 71 and 72rem; below 71rem (down to 64rem) the gap is a fixed
+   1.5rem, above 72rem a fixed 2.5rem. */
+.article-layout { --gap: clamp(1.5rem, 100vw - 69.5rem, 2.5rem) }
+.series-side-menu, .in-this-article { display: none }
+.side-menu-title { margin: 0 0 .7rem; font-family: var(--font-ui); font-size: .6875rem;
+  font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+  overflow-wrap: anywhere; hyphens: auto }
+.side-menu-title a { color: inherit; text-decoration: none }
+.side-menu-title a:hover { color: var(--accent) }
+/* Beats `main ol`/`main li`/`main a` on class specificity. A thin rail on the
+   left edge; the article being read gets a thick stroke on the rail and bold,
+   darker type — the state does not rely on colour (spec §8). */
+.side-list { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: .8125rem; line-height: 1.2rem }
+.side-list > li { position: relative; margin: 0; padding: .3rem 0 .3rem .9rem }
+/* At 64rem the side column is ~8rem; a long word (on the Turkish site,
+   "Mağazadaki") may break so that it does not overflow the column and open
+   horizontal scrolling in the menu. */
+.side-list a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; hyphens: auto }
+.side-list a:hover { color: var(--accent) }
+.side-list a[aria-current="page"] { color: var(--strong); font-weight: 600 }
+.side-list a[aria-current="page"]::before { content: ""; position: absolute; left: -1px;
+  top: .3rem; bottom: .3rem; border-left: 2px solid var(--accent) }
+.side-list .status { color: var(--muted); font-size: .75rem }
+/* The series' articles are numbered: mono, two digits, like the stage number on
+   the map. */
+.side-list--numbered { counter-reset: article }
+.side-list--numbered > li { padding-left: 2.35rem }
+.side-list--numbered > li::before { counter-increment: article;
+  content: counter(article, decimal-leading-zero); position: absolute; left: .9rem; top: .3rem;
+  font-family: var(--font-mono); font-size: .6875rem; line-height: 1.2rem; color: var(--muted);
+  font-variant-numeric: tabular-nums }
+/* Visible focus: keyboard readers see where they are in the menu. So that the
+   ring (2px + 2px offset = .25rem) is not clipped at the edge of a scrolling
+   menu, the menus have .3rem padding all round (below, 64rem rule). */
+.side-list a:focus-visible, .side-menu-title a:focus-visible,
+.series-box summary:focus-visible, .series-box a:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: .2rem }
+/* Mobile series box: the same box language as the cast box. */
+.series-box { margin: 1.4rem 0 0; font-family: var(--font-ui); font-size: .875rem;
+  border: 1px solid var(--rule); border-radius: .5rem; background: var(--box-bg) }
+.series-box > summary { display: flex; align-items: baseline; gap: .5rem; cursor: pointer;
+  padding: .6rem 1rem; list-style: none; color: var(--strong) }
+.series-box > summary::-webkit-details-marker { display: none }
+.series-box > summary::after { content: "+"; margin-left: auto; font-family: var(--font-mono);
+  color: var(--muted) }
+.series-box[open] > summary::after { content: "−" }
+.series-box-name { font-weight: 600 }
+.series-box-position { color: var(--muted); font-variant-numeric: tabular-nums }
+.series-box > nav { padding: .8rem 1rem .9rem; border-top: 1px solid var(--rule) }
+.series-box-cover { margin: .8rem 0 0; font-size: .8125rem }
+@media (min-width: 64rem) {
+  .article-layout { display: grid; container-type: inline-size; align-items: start;
+    grid-template-columns: minmax(0, 1fr) 40rem minmax(0, 1fr); column-gap: var(--gap) }
+  .article-body { grid-column: 2; grid-row: 1; min-width: 0 }
+  .series-side-menu, .in-this-article { display: block; grid-row: 1; position: sticky; top: 2rem; z-index: 1;
+    max-height: calc(100vh - 4rem); overflow-y: auto; padding: .3rem }
+  .series-side-menu { grid-column: 1 }
+  .in-this-article { grid-column: 3 }
+  /* Visible focus (spec §8): a wide block (z-index 2) passes over the right-hand
+     menu; if keyboard focus landed on a link that is under the block at that
+     moment, its ring would be invisible. While focus is in the menu, the menu
+     rises above the blocks and takes the opaque page background. The left-hand
+     menu needs no such rule: wide blocks spill only to the right and never touch
+     it. */
+  .in-this-article:focus-within { z-index: 3; background: var(--bg) }
+  .series-box { display: none }
+  .article-layout { --wide-measure: calc(20rem + 50cqi) }
+  .article-layout--no-right { --wide-measure: min(52rem, 20rem + 50cqi) }
+  /* The measure includes padding and border (border-box): applied to the
+     content box, pre and demo would spill out of the frame by their padding.
+     Tailwind's preflight already gives this to every element; it is written out
+     here too so the rule does not lean on preflight. */
+  .article-body pre, .article-body .katex-display, .article-body .demo, .article-body .wide {
+    position: relative; z-index: 2; width: var(--wide-measure); box-sizing: border-box }
+  .article-body .katex-display, .article-body .wide { background: var(--bg) }
+  /* A table widens only as far as it needs (a `display: block` table would
+     otherwise stay at the column width; max-content grows it to its content,
+     min-width keeps it from being narrower than the column); if it is wider
+     than the measure, it scrolls within itself. */
+  .article-body table { position: relative; z-index: 2; background: var(--bg);
+    width: max-content; min-width: 100%; max-width: var(--wide-measure); box-sizing: border-box }
+}

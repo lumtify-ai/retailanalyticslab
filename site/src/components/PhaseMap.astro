@@ -1,0 +1,57 @@
+---
+// site/src/components/PhaseMap.astro
+//
+// A phase's stages and algorithms, laid out like a table of contents (spec §4).
+// Each stage is one row: number · name · "active/total" on the right. An active
+// stage is open: its name links to its own page and its algorithms sit below as
+// a list with status dots. A faded stage has no page; its name is plain text and
+// its algorithms sit on one line separated by "·", none of them a link.
+// Only the phase page prints it (PhasePage.astro); stage names are h2.
+import type { Phase } from '../data/map'
+import { isStageActive, stageProgress, type SeriesLink } from '../lib/mapStatus'
+import AlgorithmRow from './AlgorithmRow.astro'
+
+interface Props {
+  phase: Phase
+  series: SeriesLink[]
+}
+
+const { phase, series } = Astro.props
+---
+
+<ol class="phase-map">
+  {
+    phase.stages.map((stage) => {
+      const active = isStageActive(stage, series)
+      const progress = stageProgress(stage, series)
+      return (
+        <li class={`stage stage--${active ? 'active' : 'faded'}`}>
+          <div class="stage-row">
+            <h2 class="stage-title">
+              <span class="stage-no">{String(stage.no).padStart(2, '0')}</span>{' '}
+              {active ? <a href={`/${stage.slug}/`}>{stage.name}</a> : <span>{stage.name}</span>}
+            </h2>
+            <span class="stage-progress">{progress.active} / {progress.total}</span>
+            <span class="sr-only"> algorithms written</span>
+          </div>
+          {active ? (
+            <ul class="algorithms">
+              {stage.algorithms.map((algorithm) => (
+                <AlgorithmRow algorithm={algorithm} series={series} />
+              ))}
+            </ul>
+          ) : (
+            <p class="faded-algorithms">
+              {stage.algorithms.map((algorithm, i) => (
+                <>
+                  {i > 0 && <span class="separator" aria-hidden="true"> · </span>}
+                  <span class="algorithm algorithm--faded">{algorithm.name} <span class="sr-only">not yet written</span></span>
+                </>
+              ))}
+            </p>
+          )}
+        </li>
+      )
+    })
+  }
+</ol>

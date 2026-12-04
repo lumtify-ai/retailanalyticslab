@@ -1,0 +1,65 @@
+---
+// site/src/pages/[area]/[series]/[article].astro
+import { getCollection, getEntry, render } from 'astro:content'
+import Article from '../../../layouts/Article.astro'
+import { seriesArticles } from '../../../lib/tree'
+import { articleHeadings } from '../../../lib/headings'
+import { parseArticlePath } from '../../../lib/path'
+import { required } from '../../../lib/required'
+import { areaTitle } from '../../../lib/areaTitle'
+import { phaseCrumb } from '../../../lib/mapInput'
+
+export async function getStaticPaths() {
+  const articles = await getCollection('article')
+
+  return articles
+    .filter((entry) => parseArticlePath(entry.id).series !== null)
+    .map((entry) => {
+      const path = parseArticlePath(entry.id)
+      return {
+        params: { area: path.area, series: path.series, article: path.slug },
+        props: { entry },
+      }
+    })
+}
+
+const { entry } = Astro.props
+const path = parseArticlePath(entry.id)
+const { Content, headings } = await render(entry)
+const h2s = articleHeadings(headings)
+
+const seriesId = `${path.area}/${path.series}`
+const [rawArea, rawSeries, all] = await Promise.all([
+  getEntry('area', path.area),
+  getEntry('series', seriesId),
+  getCollection('article'),
+])
+const areaEntry = required(rawArea, 'area', path.area)
+const seriesEntry = required(rawSeries, 'series', seriesId)
+
+const sorted = seriesArticles(all, path.area, path.series!)
+const seriesUrl = `/${path.area}/${path.series}/`
+---
+
+<Article
+  title={entry.data.title}
+  summary={entry.data.summary}
+  type={entry.data.type}
+  author={entry.data.author}
+  status={entry.data.status}
+  headings={h2s}
+  crumbs={[
+    ...phaseCrumb(path.area),
+    { name: areaTitle(path.area, areaEntry.data), url: `/${path.area}/` },
+    { name: seriesEntry.data.title, url: seriesUrl },
+    { name: entry.data.title },
+  ]}
+  series={{
+    title: seriesEntry.data.title,
+    url: seriesUrl,
+    sorted,
+    current: path.slug,
+  }}
+>
+  <Content />
+</Article>

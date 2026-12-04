@@ -1,0 +1,14 @@
+# Cloudflare redirects: one rule per line, `<from> <to> <status>`.
+#
+# There are no rules yet, on purpose. Every redirect on the Turkish site moves
+# an address that was once published there (the old /tr/ prefix, the old
+# /planlama/ area); this site has never published those addresses, so none of
+# them applies here.
+#
+# Add a rule the day a published address moves: when a stage slug changes in
+# src/data/map.ts, or a series or article is renamed after it went live.
+# Use 301, because such a move is final and search engines should carry the
+# old address's ranking over to the new one. A pattern ending in `/*` does not
+# catch the bare path without the slash (the Turkish site learnt this from a
+# Search Console "Not found" on 2026-09-03), so write the bare path as a line
+# of its own.

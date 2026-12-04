@@ -1,0 +1,221 @@
+---
+// site/src/pages/dataset.astro
+//
+// The English Lumoda v4 dataset: the Turkish generator's output, pinned to a
+// commit and relabelled through glossary/ (data/README.md). Relabelling changes
+// names, never numbers, so every row count below is the Turkish page's and holds
+// for the English tables too (data/tests/test_relabel.py proves the row counts
+// equal).
+//
+// The download files are the Turkish release's (veri-v4): the same packages the
+// Turkish site links to, with Turkish table and column names. Whether and how
+// the English-named files are published is decided in phase 5 (docs/PLAN.md);
+// until then this page does not link to files that do not exist.
+import Base from '../layouts/Base.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+
+const VERSION = 'v4'
+const REPO = 'https://github.com/lumtify-ai/retailanalyticslab'
+const TR_REPO = 'https://github.com/lumtify-ai/perakendeanalitigi'
+const RELEASE = `${TR_REPO}/releases/tag/veri-${VERSION}`
+const FILES = `${TR_REPO}/releases/download/veri-${VERSION}`
+
+// Layer A: retail data. Row counts from the Turkish generator's
+// veri/src/perakende_veri/v4/README.md, as on the Turkish page.
+// Lost sales are deliberately absent: v4 does not publish demand lost to
+// stock-outs.
+const TABLES_A = [
+  { name: 'store', rows: '85', description: 'Store master: 84 physical stores and online (ONL)' },
+  { name: 'store_event', rows: '12', description: 'Store openings, closures and refurbishments' },
+  { name: 'product', rows: '8,506', description: 'SKU master: product hierarchy, season, wave, launch and supplier' },
+  { name: 'pack', rows: '31', description: 'Standard initial-allocation pack for each size set' },
+  { name: 'supplier', rows: '18', description: 'Suppliers: origin, initial and repeat-order lead times, MOQ' },
+  { name: 'season', rows: '21', description: 'Season and delivery-wave calendar: launch, start of markdown, exit' },
+  { name: 'calendar', rows: '1,096', description: 'Date dimension: week, month, season code, holidays, sale periods' },
+  { name: 'promotion', rows: '53', description: 'Category, second-item and Black Friday promotions' },
+  { name: 'mfp_plan', rows: '595', description: 'Merchandise financial plan by season, month and category' },
+  { name: 'range_plan', rows: '383', description: 'Range plan: sub-category, price segment, number of options, depth' },
+  { name: 'store_plan', rows: '2,975', description: 'Sales targets by store and category; the store share of the initial allocation comes from here' },
+  { name: 'purchase_order', rows: '~38.7k', description: 'Supplier orders: initial buy, repeat orders, continuous replenishment; planned and actual delivery' },
+  { name: 'quality_control', rows: '~7.8k', description: 'Sampled and defective units per delivery' },
+  { name: 'sales', rows: '~17.96 million', description: 'Daily sales; negative units are returns' },
+  { name: 'price', rows: '~121k', description: 'Weekly option × price lane panel: mainline, outlet, online markdown rate' },
+  { name: 'stock', rows: '~10.32 million', description: 'Monday-morning store stock snapshot and days in stock' },
+  { name: 'dc_stock', rows: '~4.58 million', description: 'Daily warehouse stock snapshot' },
+  { name: 'shipment', rows: '~3.74 million', description: 'Initial allocation, replenishment, transfers and end-of-season flows' },
+]
+
+// Layer B: CRM. Row counts from v4/crm/README.md, as on the Turkish page.
+const TABLES_B = [
+  { name: 'customer', rows: '~2.11 million', description: 'Identified customers: scanned a loyalty card or ordered online' },
+  { name: 'receipt', rows: '~16.76 million', description: 'Sales and return receipts, in store and online' },
+  { name: 'receipt_line', rows: '~31.92 million', description: 'Receipt lines; a return line points to its original sale line' },
+  { name: 'online_list_daily', rows: '~610k', description: 'Day × list × position × option summary of online product lists: impressions, clicks, add to basket, purchases' },
+  { name: 'online_event', rows: '~23.90 million', description: 'Thirteen weeks of online event log; published as Parquet only' },
+  { name: 'review', rows: '~78k', description: 'Product reviews and ratings on online sales' },
+]
+
+// Sizes from the Turkish veri/README.md "İndirme" (download) section: they are
+// the sizes of the Turkish release files linked below.
+const ASSETS_A = [
+  { file: 'lumoda-v4.duckdb', size: '209 MB', description: 'DuckDB, a single file' },
+  { file: 'lumoda-v4-parquet.zip', size: '86 MB', description: 'Parquet' },
+  { file: 'lumoda-v4-csv.zip', size: '176 MB', description: 'CSV' },
+]
+const ASSETS_B = [
+  { file: 'lumoda-v4-crm.duckdb', size: '1,217 MB', description: 'DuckDB, six tables including the event log' },
+  { file: 'lumoda-v4-crm-parquet.zip', size: '347 MB', description: 'Parquet, five tables without the event log' },
+  { file: 'lumoda-v4-crm-csv.zip', size: '572 MB', description: 'CSV, five tables without the event log' },
+  { file: 'lumoda-v4-olay-parquet.zip', size: '163 MB', description: 'The event log alone, Parquet' },
+]
+
+const DESCRIPTION =
+  'Lumoda is the synthetic fashion retail dataset behind every case on ' +
+  'retailanalyticslab.com: 84 stores and an online channel, 2023–2025, 8,506 ' +
+  'SKUs, 18 suppliers and a warehouse of finite capacity. A CRM layer sits on ' +
+  'top of the retail layer: customers, receipts, online behaviour and reviews. ' +
+  'Available as CSV, Parquet and a single-file DuckDB database.'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Lumoda — Synthetic Fashion Retail Dataset',
+  description: DESCRIPTION,
+  version: VERSION,
+  inLanguage: 'en-GB',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@type': 'Organization', name: 'Lumtify', url: 'https://lumtify.com' },
+  isAccessibleForFree: true,
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: RELEASE },
+    { '@type': 'DataDownload', encodingFormat: 'application/vnd.apache.parquet', contentUrl: RELEASE },
+    { '@type': 'DataDownload', encodingFormat: 'application/octet-stream', contentUrl: RELEASE },
+  ],
+}
+---
+
+<Base title="Lumoda Dataset" description={DESCRIPTION} structuredData={structuredData}>
+  <Breadcrumbs crumbs={[{ name: 'Dataset' }]} />
+
+  <h1>Lumoda — Synthetic Fashion Retail Dataset</h1>
+  <p class="definition">{DESCRIPTION}</p>
+
+  <p>
+    The data is <strong>entirely synthetic</strong>: it contains no data about any
+    real company, customer or person. Lumoda is a fictional chain, and a Turkish
+    one: its stores are in Turkish cities, its prices are in Turkish lira (TRY)
+    and its calendar follows the Turkish holidays and climate.
+  </p>
+
+  <p>
+    This is the same dataset as on the Turkish edition, <a href="https://perakendeanalitigi.com/veri-seti/" hreflang="tr">perakendeanalitigi.com</a>,
+    with English names for its tables, columns and category values. Only the
+    labels change. Every number is the same, and the tests that build the English
+    tables check it row by row.
+  </p>
+
+  <h2>Tables</h2>
+  <p>
+    The data comes in two layers that share their keys (<code>product_id</code>, <code>store_id</code>, <code>promotion_id</code>);
+    for the full picture, use them together.
+  </p>
+  <p>
+    Demand that went unmet because a product was out of stock is not in the data.
+    No retailer can see it, and neither does this dataset. Estimating it is the
+    job of the lost sales series.
+  </p>
+
+  <h3>Layer A: retail data</h3>
+  <table>
+    <thead>
+      <tr><th>Table</th><th>Rows</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      {
+        TABLES_A.map((table) => (
+          <tr>
+            <td><code>{table.name}</code></td>
+            <td>{table.rows}</td>
+            <td>{table.description}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h3>Layer B: CRM</h3>
+  <table>
+    <thead>
+      <tr><th>Table</th><th>Rows</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      {
+        TABLES_B.map((table) => (
+          <tr>
+            <td><code>{table.name}</code></td>
+            <td>{table.rows}</td>
+            <td>{table.description}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2>Download</h2>
+  <p>
+    The published files are the Turkish edition's release: the same data, but
+    with Turkish table and column names (<code>magaza</code> for <code>store</code>, <code>urun_id</code> for <code>product_id</code>).
+    Files with the English names are not published yet; until they are, the
+    build below produces them from the same source.
+  </p>
+  <p>
+    All three formats carry the same data, except that the CRM's online event log
+    is in DuckDB and Parquet only. Which one to use depends on the job.
+  </p>
+  <ul>
+    <li><strong>CSV</strong> — for everyone, nothing to install</li>
+    <li><strong>Parquet</strong> — for large queries and pandas</li>
+    <li><strong>DuckDB</strong> — a single file; download it and run SQL within seconds</li>
+  </ul>
+  <p>Every file is in the <a href={RELEASE}>{VERSION} release</a>.</p>
+
+  <h3>Layer A</h3>
+  <ul>
+    {
+      ASSETS_A.map((a) => (
+        <li><a href={`${FILES}/${a.file}`}><code>{a.file}</code></a> ({a.size}) · {a.description}</li>
+      ))
+    }
+  </ul>
+
+  <h3>Layer B (CRM)</h3>
+  <ul>
+    {
+      ASSETS_B.map((a) => (
+        <li><a href={`${FILES}/${a.file}`}><code>{a.file}</code></a> ({a.size}) · {a.description}</li>
+      ))
+    }
+  </ul>
+
+  <h2>Building it yourself</h2>
+  <p>
+    The generator is open and its seed is fixed: the same command always produces
+    the same data. This repository does not copy it; it installs the Turkish
+    generator pinned to one commit, runs it, and renames every table, column and
+    value through its glossary. The retail layer and the CRM layer are built with
+    separate commands.
+  </p>
+  <pre><code>git clone {REPO}
+cd retailanalyticslab/data
+pip install -e ".[dev]"
+python -m retail_lab_data.build_tr
+python -m retail_lab_data.build_tr --crm
+python -m retail_lab_data.relabel
+python -m retail_lab_data.relabel --layer crm</code></pre>
+
+  <p>
+    How the build works and what its tests check: <a href={`${REPO}/blob/main/data/README.md`}>data/README.md</a>. The full
+    schema, the flaws left in the data on purpose and where it falls short are
+    documented with the generator: <a href={`${TR_REPO}/blob/main/veri/README.md`} hreflang="tr">veri/README.md</a> (in Turkish).
+  </p>
+</Base>

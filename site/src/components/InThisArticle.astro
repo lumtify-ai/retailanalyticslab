@@ -1,0 +1,29 @@
+---
+// site/src/components/InThisArticle.astro
+//
+// The article's h2 headings as anchor links (spec §6). The list comes from
+// render() → headings at build time; the page templates keep depth 2 only. An
+// empty list prints nothing: an empty box tells the reader "something should
+// have been here". Article.astro never calls this component for a story. With
+// no JavaScript, the section being read is not highlighted.
+interface Props {
+  headings: { slug: string; text: string }[]
+}
+
+const { headings } = Astro.props
+---
+
+{
+  headings.length > 0 && (
+    <nav class="in-this-article" aria-label="In this article">
+      <p class="side-menu-title">In this article</p>
+      <ol class="side-list">
+        {headings.map((heading) => (
+          <li>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

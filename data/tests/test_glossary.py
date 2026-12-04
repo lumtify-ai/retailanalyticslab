@@ -37,6 +37,7 @@ HEADERS = {
     "codes.tsv": ["id_kind", "part", "code_tr", "code_en", "note"],
     "names.tsv": ["kind", "name_tr", "role_tr", "name_en", "role_en", "note"],
     "terms.tsv": ["slug_tr", "term_tr", "term_en", "slug_en", "note"],
+    "site.tsv": ["kind", "slug_tr", "name_tr", "slug_en", "name_en", "note"],
 }
 REQUIRED = {
     "columns.tsv": ["table_tr", "table_en"],
@@ -45,6 +46,7 @@ REQUIRED = {
     "codes.tsv": ["id_kind", "part", "code_tr", "code_en"],
     "names.tsv": ["kind", "name_tr", "name_en"],
     "terms.tsv": ["slug_tr", "term_tr", "term_en", "slug_en"],
+    "site.tsv": ["kind", "slug_tr", "name_tr", "slug_en", "name_en"],
 }
 
 
@@ -118,6 +120,29 @@ def test_terms_and_slugs():
     one_to_one(((r["slug_tr"], r["slug_en"]) for r in rows), "slug")
     for r in rows:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r["slug_en"]), r["slug_en"]
+
+
+def test_site_names():
+    # Phases, stages, algorithms, series, pages and content values of the site.
+    rows = G.rows("site.tsv")
+    kinds = defaultdict(list)
+    for r in rows:
+        kinds[r["kind"]].append(r)
+    for kind, rs in kinds.items():
+        one_to_one(((r["slug_tr"], r["slug_en"]) for r in rs), f"site.tsv {kind} slug")
+        one_to_one(((r["slug_tr"], r["name_en"].lower()) for r in rs), f"site.tsv {kind} name")
+    slug = r"[a-z0-9]+(-[a-z0-9]+)*"
+    for r in rows:
+        pattern = {"series": f"{slug}/{slug}", "page": rf"{slug}(\.gif)?"}.get(r["kind"], slug)
+        assert re.fullmatch(pattern, r["slug_en"]), f"site.tsv {r['kind']}: {r['slug_en']}"
+    # A series sits under the English slug of its Turkish stage.
+    area_en = {r["slug_tr"]: r["slug_en"] for r in kinds["stage"] + kinds["shelf"]}
+    for r in kinds["series"]:
+        area_tr, _ = r["slug_tr"].split("/")
+        assert r["slug_en"].split("/")[0] == area_en[area_tr], r["slug_en"]
+    # Stages, the off-map shelf, phases and pages share the site root.
+    roots = [r["slug_en"] for k in ("stage", "shelf", "phase", "page") for r in kinds[k]]
+    assert len(roots) == len(set(roots)), "site.tsv: two root paths share a slug"
 
 
 def test_value_rules_point_at_existing_entries():

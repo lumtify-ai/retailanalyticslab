@@ -1,0 +1,80 @@
+kind	slug_tr	name_tr	slug_en	name_en	note
+phase	sezon-oncesi	Sezon Öncesi	pre-season	Pre-season	
+phase	sezon-ici	Sezon İçi	in-season	In-season	
+phase	diger-surecler	Diğer Süreçler	other-processes	Other processes	
+stage	mfp	Merchandise Financial Planning (MFP)	mfp	Merchandise Financial Planning (MFP)	
+stage	range-plan	Range Plan	range-plan	Range Plan	
+stage	urun-stratejileri	Ürün stratejileri	product-strategy	Product strategy	
+stage	koleksiyon	Koleksiyon geliştirme	collection	Collection development	
+stage	assortment	Assortment Planning	assortment	Assortment Planning	
+stage	magaza-kumeleme	Mağaza kümeleme (Clustering)	store-clustering	Store clustering	
+stage	allocation	Allocation — ilk sevkiyat	allocation	Allocation	
+stage	replenishment	Replenishment	replenishment	Replenishment	
+stage	rpt	RPT	rpt	Repeat orders (RPT)	slug kept: /repeat-orders/repeat-order/ would repeat itself
+stage	transfer	Mağazalar arası transfer	transfer	Store-to-store transfers	
+stage	indirim	İndirim, promosyon ve kampanya	markdown	Markdowns, promotions and campaigns	
+stage	tedarik	Tedarik ve Üretim	sourcing	Sourcing and production	
+stage	is-zekasi	İş Zekası ve Analitik	business-intelligence	Business intelligence and analytics	
+stage	depo-lojistik	Depo ve lojistik	warehousing	Warehousing and logistics	
+stage	crm	CRM ve müşteri analitiği	crm	CRM and customer analytics	
+shelf	temeller	Temeller	foundations	Foundations	off-map area
+algorithm	uzun-donem-talep	Uzun dönem talep tahmini (makro)	long-range-demand	Long-range demand forecast (macro)	
+algorithm	yasam-egrisi	Ürün yaşam eğrisi tahminleme	life-cycle-curve	Product life cycle curve forecasting	
+algorithm	trend-takip	Tüketici trend takip sistemi	trend-tracking	Consumer trend tracking	
+algorithm	tasarim-oneri	Yapay zeka ürün tasarım öneri modeli	design-suggestion	AI product design suggestions	
+algorithm	urun-performans	Ürün performans tahminleme	product-performance	Product performance forecasting	
+algorithm	sku-rasyonalizasyonu	SKU rasyonalizasyonu	sku-rationalisation	SKU rationalisation	
+algorithm	ilk-fiyat	İlk fiyat belirleme algoritması	initial-pricing	Initial price setting	
+algorithm	orta-donem-talep	Orta dönem talep tahmini	mid-range-demand	Mid-range demand forecast	
+algorithm	beden-prepack	Beden analizi (PrePack optimizasyonu)	size-prepack	Size analysis (prepack optimisation)	
+algorithm	magaza-gruplama	Yapay zeka ile mağaza gruplama	store-grouping	Store grouping with machine learning	
+algorithm	ilk-sevkiyat	Otomatik ilk sevkiyat önerisi	initial-allocation	Automated initial allocation	
+algorithm	strateji-oneri	Strateji öneri modelleri	strategy-suggestion	Strategy recommendation models	
+algorithm	otomatik-ikmal	Tahmin tabanlı otomatik ikmal	forecast-replenishment	Forecast-based automated replenishment	
+algorithm	rpt-gereksinim-adet	RPT gereksinim tahminleme ve adet hesaplama	repeat-order-quantity	Repeat-order need and quantity	
+algorithm	blok-transfer	Blok transfer	block-transfer	Block transfer	
+algorithm	tekleme-transfer	Kırıklık transferi (tekleme)	broken-size-transfer	Broken-size transfer (consolidation)	
+algorithm	acma-kapama-transferi	Mağaza açma-kapama transferi	opening-closing-transfer	Store opening and closing transfers	
+algorithm	fiyat-elastikiyeti	Fiyat elastikiyeti modeli	price-elasticity	Price elasticity model	
+algorithm	markdown	Markdown optimizasyonu	markdown	Markdown optimisation	
+algorithm	tedarikci-performans-secim	Tedarikçi performans ve seçim öneri sistemi	supplier-performance	Supplier performance and selection	
+algorithm	yok-satma	Yok satma ve satış kaybı hesaplama	lost-sales	Stockouts and lost sales	
+algorithm	kiriklik-atil-stok	Kırıklık ve atıl stok analizi	broken-sizes-slow-stock	Broken sizes and slow-moving stock analysis	
+algorithm	algoritma-basari	Algoritma başarı hesaplama	algorithm-success	Measuring algorithm success	
+algorithm	ag-tasarimi	Ağ tasarımı optimizasyonu	network-design	Network design optimisation	
+algorithm	depo-yerlesim	Depo yerleşim optimizasyonu	warehouse-layout	Warehouse layout optimisation	
+algorithm	depo-toplama	Depo toplama optimizasyonu	warehouse-picking	Warehouse picking optimisation	
+algorithm	rota	Rota optimizasyonu	routing	Route optimisation	
+algorithm	iade-kolileme	İade ürün kolileme optimizasyonu	returns-packing	Returns packing optimisation	
+algorithm	musteri-segmentasyonu	Müşteri segmentasyonu	customer-segmentation	Customer segmentation	
+algorithm	musteri-terk	Müşteri terk tahmini	customer-churn	Customer churn prediction	
+algorithm	ltv	Yaşam boyu değer (LTV) tahmini	ltv	Customer lifetime value (LTV) forecasting	
+algorithm	urun-oneri	Ürün öneri sistemleri	product-recommendation	Product recommendation systems	
+algorithm	urun-siralama	Ürün sıralama algoritması	product-ranking	Product ranking	
+algorithm	yorum-siniflandirma	Yorum sınıflandırma	review-classification	Review classification	
+series	allocation/ilk-sevkiyat	İlk sevkiyat	allocation/initial-allocation	Initial allocation	
+series	assortment/beden-koli	Beden ve koli	assortment/size-and-pack	Size and pack	
+series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markdown calendar	
+series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
+series	is-zekasi/satis-kaybi	Satış kaybı	business-intelligence/lost-sales	Lost sales	
+series	magaza-kumeleme/magaza-gruplama	Mağaza gruplama	store-clustering/store-grouping	Store grouping	
+series	range-plan/yasam-egrisi	Yaşam eğrisi	range-plan/life-cycle-curve	Life-cycle curve	
+series	replenishment/depodan-magazaya	Depodan mağazaya	replenishment/warehouse-to-store	Warehouse to store	
+series	rpt/tekrar-siparis	Tekrar sipariş	rpt/repeat-order	Repeat order	
+series	transfer/blok-transfer	Blok transfer	transfer/block-transfer	Block transfer	
+series	transfer/kiriklik-transferi	Kırıklık transferi	transfer/broken-size-transfer	Broken-size transfer	
+page	sozluk	Sözlük	glossary	Glossary	
+page	kadro	Kadro	cast	Cast	
+page	veri-seti	Veri seti	dataset	Dataset	
+page	sayac.gif	Sayaç	counter.gif	Visit counter	JS-free counter pixel served by the Worker
+article_type	hikaye	Hikâye	story	Story	
+article_type	anlatici	Anlatıcı	explainer	Explainer	
+article_type	teknik	Teknik	technical	Technical	
+article_type	sonuc	Sonuç	results	Results	
+article_status	yayinda	Yayında	published	Published	
+article_status	hazirlaniyor	Hazırlanıyor	draft	Coming soon	built and linked, but noindex and out of the sitemap
+collection	alan	Alan	area	Area	
+collection	dizi	Dizi	series	Series	
+collection	yazi	Yazı	article	Article	
+collection	sozluk	Sözlük	glossary	Glossary	
+collection	kadro	Kadro	cast	Cast	

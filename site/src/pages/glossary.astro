@@ -1,0 +1,63 @@
+---
+// site/src/pages/glossary.astro
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import { termUrl } from '../lib/glossaryPage'
+
+// Sorted with the English collation (the Turkish site sorted with 'tr').
+const entries = (await getCollection('glossary')).sort((a, b) =>
+  a.data.term.localeCompare(b.data.term, 'en-GB'),
+)
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Retail Analytics Glossary',
+  hasDefinedTerm: entries.map((entry) => ({
+    '@type': 'DefinedTerm',
+    '@id': new URL(termUrl(entry.id, entry.data.page), Astro.site).href,
+    name: entry.data.term,
+    description: entry.data.short,
+  })),
+}
+---
+
+<Base
+  title="Retail Glossary"
+  description="Plain-English definitions of the terms used in fashion retail and retail analytics."
+>
+  <Breadcrumbs crumbs={[{ name: 'Glossary' }]} />
+
+  <h1>Retail Glossary</h1>
+  <p>
+    Fashion retail runs on its own vocabulary, and the same word can mean
+    different things on different teams. The definitions below hold in every
+    article on this site: when a term is underlined with dots in an article, its
+    definition comes from here.
+  </p>
+
+  {
+    entries.map((entry) => (
+      <section>
+        <h2 id={entry.id}>{entry.data.term}</h2>
+        <p class="short-definition">{entry.data.short}</p>
+        {/* An entry with its own page keeps its body there; printed here as well,
+            two URLs would carry the same text and a search engine could not
+            choose which one to show. */}
+        {entry.data.page ? (
+          <p class="detail">
+            <a href={termUrl(entry.id, true)}>{entry.data.searchTitle} →</a>
+          </p>
+        ) : (
+          <Fragment set:html={entry.rendered?.html ?? ''} />
+        )}
+        {entry.data.aliases.length > 0 && (
+          <p class="aliases">Also: {entry.data.aliases.join(', ')}</p>
+        )}
+      </section>
+    ))
+  }
+
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
+</Base>

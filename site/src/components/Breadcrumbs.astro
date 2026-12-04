@@ -1,0 +1,35 @@
+---
+// site/src/components/Breadcrumbs.astro
+interface Props {
+  crumbs: { name: string; url?: string }[]
+}
+
+const { crumbs } = Astro.props
+
+// The origin is defined in one place, the `site` field of astro.config.mjs.
+// A hand-written copy would silently point the JSON-LD at the wrong URL if the
+// domain changed (on the Turkish site the domain was an open question for a
+// while, design doc §14.3).
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((crumb, position) => ({
+    '@type': 'ListItem',
+    position: position + 1,
+    name: crumb.name,
+    ...(crumb.url ? { item: new URL(crumb.url, Astro.site).href } : {}),
+  })),
+}
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumbs">
+  <ol>
+    {
+      crumbs.map((crumb) => (
+        <li>{crumb.url ? <a href={crumb.url}>{crumb.name}</a> : <span>{crumb.name}</span>}</li>
+      ))
+    }
+  </ol>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
+</nav>

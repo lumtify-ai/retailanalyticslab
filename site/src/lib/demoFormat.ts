@@ -1,0 +1,71 @@
+// site/src/lib/demoFormat.ts
+//
+// The measure keys below are the English names of the Turkish scenario keys
+// (src/data/senaryolar/*.json on the Turkish site). The scenarios themselves
+// are ported in phase 4; until then no series has a demo and these keys are
+// the provisional English names. Money stays in Turkish lira (TRY), because
+// Lumoda stays a Turkish retailer: `_try` is lira, `_mtry` million lira, `_k`
+// thousand units.
+
+/**
+ * Measures printed with a fixed number of decimals on the demo card. The
+ * report and the articles print these measures with this many decimals;
+ * `toLocaleString` drops trailing zeros, so ARI 1.0 would show as "1",
+ * stability 0.970 as "0.97", availability 97.0 as "97".
+ */
+const DECIMALS: Record<string, number> = {
+  referee_ari: 3,
+  stability: 3,
+  silhouette: 3,
+  // Size and pack: the report prints the first-4-weeks percentages with one
+  // decimal and gross profit in whole lira.
+  availability_first4: 1,
+  size_loss_share_first4: 1,
+  broken_pair_share_pct_first4: 1,
+  gross_profit_try: 0,
+  // Markdown calendar: the report prints the money and unit cards with one
+  // decimal (million TRY, thousand units, percent). The full-price STR card
+  // comes as `fp_str`: Initial allocation's `full_price_str` card keeps
+  // printing a whole number and stays out of this table; otherwise that demo's
+  // output would change.
+  contribution_gap_mtry: 1,
+  dead_stock_k: 1,
+  markdown_mtry: 1,
+  end_str: 1,
+  fp_str: 1,
+  // Broken-size transfer: the report prints the net difference in million
+  // TRY and the two percentages with one decimal, and the broken-size
+  // difference as a whole number.
+  net_gap_mtry: 1,
+  broken_size_gap: 0,
+  received_sold_pct: 1,
+  incremental_sales_pct: 1,
+  // Life-cycle curve: the report prints the measure ratios with three
+  // decimals and money with two, and the demo values come straight from those
+  // cells (see vakalar/yasam-egrisi/senaryolar.py on the Turkish site). If the
+  // decimals drifted from the report's, the demo would print a number the
+  // report does not contain.
+  wape: 3,
+  symmetric_wape: 3,
+  phase2_bias: 3,
+  tail_mean: 3,
+  contribution_mtry: 2,
+}
+
+/**
+ * The locale for every number on a demo card. The Turkish site prints with
+ * `tr-TR` (1.234,5); this site prints British English (1,234.5).
+ */
+const LOCALE = 'en-GB'
+
+/** Prints a demo measure's value in English number format. */
+export function demoValue(measure: string, value: number): string {
+  const decimals = DECIMALS[measure]
+  if (decimals === undefined) return value.toLocaleString(LOCALE)
+  // A value that rounds to zero is printed without a minus sign ("0.0", not "-0.0").
+  if (Math.abs(value) < 0.5 / 10 ** decimals) value = 0
+  return value.toLocaleString(LOCALE, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })
+}

@@ -1,0 +1,32 @@
+---
+// site/src/components/SeriesNav.astro
+//
+// At the end of an article: the series name, previous and next. The series'
+// ordered list moved from here to the left-hand menu (SeriesSideMenu.astro,
+// spec §6); when readers finish an article, the one thing they need is the
+// next step.
+import type { ArticleSummary } from '../lib/tree'
+
+import { neighbours } from '../lib/tree'
+
+interface Props {
+  sorted: ArticleSummary[]
+  current: string
+  seriesTitle: string
+  seriesUrl: string
+}
+
+const { sorted, current, seriesTitle, seriesUrl } = Astro.props
+const { previous, next } = neighbours(sorted, current)
+---
+
+<nav class="series-nav" aria-label="Previous and next article in the series">
+  <p class="series-name">
+    Series: <a href={seriesUrl}>{seriesTitle}</a>
+  </p>
+
+  <div class="neighbours">
+    {previous && <a rel="prev" href={previous.url}>← {previous.title}</a>}
+    {next && <a rel="next" href={next.url}>{next.title} →</a>}
+  </div>
+</nav>

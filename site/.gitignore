@@ -1,0 +1,4 @@
+# Generated Worker types (npx wrangler types worker/worker-configuration.d.ts);
+# see worker/tsconfig.json. node_modules, dist, .astro and .wrangler are
+# ignored by the repository root .gitignore.
+worker/worker-configuration.d.ts

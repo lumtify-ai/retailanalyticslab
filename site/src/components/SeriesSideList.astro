@@ -1,0 +1,28 @@
+---
+// site/src/components/SeriesSideList.astro
+//
+// The series' articles as a numbered list. Both forms of SeriesSideMenu.astro
+// (left-hand menu and mobile box) print the same list; the markup lives in one
+// place.
+import type { ArticleSummary } from '../lib/tree'
+
+interface Props {
+  sorted: ArticleSummary[]
+  current: string
+}
+
+const { sorted, current } = Astro.props
+---
+
+<ol class="side-list side-list--numbered">
+  {
+    sorted.map((article) => (
+      <li>
+        <a href={article.url} aria-current={article.slug === current ? 'page' : undefined}>
+          {article.title}
+        </a>
+        {article.status === 'draft' && <span class="status"> · coming soon</span>}
+      </li>
+    ))
+  }
+</ol>

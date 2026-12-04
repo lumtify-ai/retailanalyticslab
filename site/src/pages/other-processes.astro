@@ -1,0 +1,17 @@
+---
+// site/src/pages/other-processes.astro — the body is in src/components/PhasePage.astro.
+//
+// The intro paragraph is a draft; the owner will rewrite it (spec §0.1 item 9).
+import PhasePage from '../components/PhasePage.astro'
+
+const INTRO =
+  'Some processes are not tied to any one moment in the season. Sourcing and ' +
+  'production, measuring the outcome of decisions, warehousing and logistics, ' +
+  'and knowing the customer are among them. They run before the season and ' +
+  'during it, and what they produce feeds every decision the season makes. The ' +
+  "supplier's lead time sets when a repeat order has to be placed. Without " +
+  'measuring lost sales, nobody knows whether replenishment is working. And a ' +
+  'markdown that does not know the customer gives everyone the same price.'
+---
+
+<PhasePage slug="other-processes" intro={INTRO} />

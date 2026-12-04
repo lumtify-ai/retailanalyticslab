@@ -1,0 +1,23 @@
+---
+// site/src/components/T.astro
+import { getEntry } from 'astro:content'
+import { termUrl } from '../lib/glossaryPage'
+
+interface Props {
+  k: string
+}
+
+const { k } = Astro.props
+const entry = await getEntry('glossary', k)
+
+if (!entry) {
+  throw new Error(
+    `Term not in the glossary: "${k}". Add src/content/glossary/${k}.md.`,
+  )
+}
+---
+
+<span class="term">
+  <a href={termUrl(k, entry.data.page)}><slot /></a>
+  <span class="definition" role="note">{entry.data.short}</span>
+</span>

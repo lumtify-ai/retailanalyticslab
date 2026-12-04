@@ -1,0 +1,31 @@
+---
+// site/src/pages/404.astro
+//
+// Deliberately NO noindex: the HTTP status says 404, no meta tag is needed.
+// The "no content page prints noindex" test covers this page too
+// (tests/build.test.ts).
+import Base from '../layouts/Base.astro'
+---
+
+<Base
+  title="Page not found"
+  description="The page you were looking for is not here. Carry on from the map of the site."
+>
+  <h1>Page not found</h1>
+
+  <p>
+    There is nothing at this address. This site is not a blog but a tree of
+    topics: articles sit under stages, and stages under three phases. What you
+    were after is most likely behind one of the doors below.
+  </p>
+
+  <ul>
+    <li><a href="/">Home</a> — the map of the tree</li>
+    <li><a href="/pre-season/">Pre-season</a> — decisions made before the product reaches the shop floor</li>
+    <li><a href="/in-season/">In-season</a> — decisions made once selling has started</li>
+    <li><a href="/other-processes/">Other processes</a> — sourcing, business intelligence, warehousing and customer analytics</li>
+    <li><a href="/foundations/">Foundations</a> — the shared concepts</li>
+    <li><a href="/glossary/">Glossary</a> — definitions of the terms</li>
+    <li><a href="/dataset/">Dataset</a> — the data behind every case</li>
+  </ul>
+</Base>

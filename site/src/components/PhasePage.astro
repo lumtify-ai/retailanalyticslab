@@ -1,0 +1,48 @@
+---
+// site/src/components/PhasePage.astro
+//
+// The shared body of the three phase pages. The phase does not appear in the URL
+// (a stage's URL stays /<stage>/); the phase page is only the start of the
+// navigation and of the breadcrumb trail. The page files
+// (src/pages/pre-season.astro, in-season.astro, other-processes.astro) give only
+// the phase slug and the intro paragraph; that these root names are reserved is
+// written in RESERVED_ROOT_NAMES in src/data/map.ts.
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Breadcrumbs from './Breadcrumbs.astro'
+import PhaseMap from './PhaseMap.astro'
+import type { PhaseSlug } from '../data/map'
+import { seriesLinks, getPhase } from '../lib/mapInput'
+import { phaseProgress } from '../lib/mapStatus'
+
+interface Props {
+  slug: PhaseSlug
+  intro: string
+}
+
+const { slug, intro } = Astro.props
+const phase = getPhase(slug)
+const [series, articles] = await Promise.all([getCollection('series'), getCollection('article')])
+const links = seriesLinks(series, articles)
+const progress = phaseProgress(phase, links)
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: phase.name,
+  description: intro,
+  inLanguage: 'en-GB',
+}
+---
+
+<Base title={phase.name} description={intro} structuredData={structuredData} layout="map">
+  <Breadcrumbs crumbs={[{ name: phase.name }]} />
+
+  <div class="measure phase-page">
+    <h1>{phase.name}</h1>
+    <p class="definition">{intro}</p>
+    <p class="phase-progress">{progress.active} / {progress.total} algorithms written</p>
+
+    <PhaseMap phase={phase} series={links} />
+  </div>
+</Base>

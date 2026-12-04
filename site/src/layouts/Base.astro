@@ -1,0 +1,100 @@
+---
+// site/src/layouts/Base.astro
+import '../styles/site.css'
+
+interface Props {
+  title: string
+  description: string
+  structuredData?: Record<string, unknown>
+  /** Keep the page closed to search engines and AI crawlers? */
+  noindex?: boolean
+  /** Page frame: 'reading' (40rem reading column), 'map' (72rem wide frame —
+   *  home, phase and stage pages; running text still stays at the 40rem
+   *  measure, which the page wraps in the `.measure` class) or 'article' (side
+   *  menus in the 72rem frame with the 40rem reading column in the middle —
+   *  Article.astro). */
+  layout?: 'reading' | 'map' | 'article'
+}
+
+const { title, description, structuredData, noindex = false, layout = 'reading' } = Astro.props
+// Every page follows the same pattern: "Title · retailanalyticslab.com". The
+// home page too — putting only the domain in the title did not say in the tab
+// what the site is about.
+const fullTitle = `${title} · retailanalyticslab.com`
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Lumtify',
+  url: 'https://lumtify.com',
+  subjectOf: Astro.site?.href,
+}
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {
+      /* A placeholder page with a one-sentence body leaves the first
+         impression that is hardest to undo at the first crawl. The page is
+         still built — the series overview links to it — but it is not
+         indexed. */
+      noindex && <meta name="robots" content="noindex" />
+    }
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <script type="application/ld+json" set:html={JSON.stringify(organisation)} is:inline />
+    {
+      structuredData && (
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
+      )
+    }
+  </head>
+  <body>
+    <header>
+      <a href="/" class="logo">retailanalyticslab.com</a>
+      <nav>
+        {/* Design doc §9. "Map" is not a separate page but an anchor to the map
+            section of the home page: the home page already is Lumtify's
+            planning map (three phases and the Foundations shelf). "Cast" stands
+            where "About" would; the reason is in design doc §9. */}
+        <a href="/#map">Map</a>
+        <a href="/dataset/">Dataset</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/cast/">Cast</a>
+        {/* The only external link in the menu. The site's claim is "every
+            number is real, have a look if you like"; the repository is the
+            evidence for that claim and the other half of the dataset page.
+            Lumtify is deliberately NOT here: the funnel rule puts the evidence
+            first and the call to action last (footer + the bridge in the last
+            article of a series). */}
+        <a
+          href="https://github.com/lumtify-ai/retailanalyticslab"
+          target="_blank"
+          rel="noopener"
+          >GitHub<span aria-hidden="true"> ↗</span></a
+        >
+      </nav>
+    </header>
+
+    <main class={`layout-${layout}`}>
+      <slot />
+    </main>
+
+    <footer>
+      <p>
+        A <a href="https://lumtify.com">Lumtify</a> project. All data is
+        synthetic; Lumoda is a fictional chain.
+      </p>
+      <p>
+        In Turkish: <a href="https://perakendeanalitigi.com" hreflang="tr" lang="tr">perakendeanalitigi.com</a>
+      </p>
+    </footer>
+    {/* Visit counter: the only piece of JavaScript-free measurement, explained in
+        worker/index.ts. `display: none` does not stop the image from loading. */}
+    <img src="/counter.gif" alt="" width="1" height="1" style="display: none" />
+  </body>
+</html>

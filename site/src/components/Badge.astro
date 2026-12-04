@@ -1,0 +1,19 @@
+---
+// site/src/components/Badge.astro
+interface Props {
+  type: 'story' | 'explainer' | 'technical' | 'results'
+}
+
+const { type } = Astro.props
+
+// The badge lets readers skip through a series: a CIO reads the story and the
+// results, an analyst goes down into the technical articles.
+const LABELS: Record<Props['type'], string> = {
+  story: 'Story',
+  explainer: 'Explainer',
+  technical: 'Technical',
+  results: 'Results',
+}
+---
+
+<span class={`badge badge-${type}`}>{LABELS[type]}</span>

@@ -1,0 +1,21 @@
+# This site exists to be quoted. Search engines, AI training and the live
+# fetch made when a user asks a question are all explicitly allowed. No
+# crawler is blocked.
+#
+# Content-Signal gives permission in words rather than by silence: when no
+# signal is written, the site owner counts as "neither allowing nor
+# forbidding". All four are written so that the intent is not left unclear.
+#   search    building a search index and showing results
+#   ai-input  feeding a model at question time (RAG, grounding)
+#   ai-train  training or fine-tuning a model
+#   use       how the content may be consumed (immediate | reference | full)
+#
+# Cloudflare's "Managed robots.txt" switch must be OFF; when it is on, it
+# injects its own blocking block at the top of this file and the permission
+# written here no longer applies. The setting lives in the dashboard and has
+# no counterpart in the repository.
+User-agent: *
+Content-Signal: search=yes,ai-input=yes,ai-train=yes,use=full
+Allow: /
+
+Sitemap: https://retailanalyticslab.com/sitemap-index.xml

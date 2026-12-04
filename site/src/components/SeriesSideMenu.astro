@@ -1,0 +1,47 @@
+---
+// site/src/components/SeriesSideMenu.astro
+//
+// Every article of the series, on the article page (spec §6). Printed in two
+// forms with the same content: 'menu' is the sticky navigation in the left
+// column above 64rem, 'box' the <details> box under the title below 64rem. CSS
+// decides which one shows; the two are never visible together at any width.
+// Draft articles are listed too, so the reader sees the whole series, but are
+// marked "coming soon".
+import type { ArticleSummary } from '../lib/tree'
+import SeriesSideList from './SeriesSideList.astro'
+
+interface Props {
+  seriesTitle: string
+  seriesUrl: string
+  sorted: ArticleSummary[]
+  current: string
+  form?: 'menu' | 'box'
+}
+
+const { seriesTitle, seriesUrl, sorted, current, form = 'menu' } = Astro.props
+const position = sorted.findIndex((article) => article.slug === current) + 1
+---
+
+{
+  form === 'menu' ? (
+    <nav class="series-side-menu" aria-label="Articles in this series">
+      <p class="side-menu-title">
+        <a href={seriesUrl}>{seriesTitle}</a>
+      </p>
+      <SeriesSideList sorted={sorted} current={current} />
+    </nav>
+  ) : (
+    <details class="series-box">
+      <summary>
+        <span class="series-box-name">{seriesTitle}</span>
+        <span class="series-box-position"> · {position} / {sorted.length}</span>
+      </summary>
+      <nav aria-label="Articles in this series">
+        <SeriesSideList sorted={sorted} current={current} />
+        <p class="series-box-cover">
+          <a href={seriesUrl}>Series overview</a>
+        </p>
+      </nav>
+    </details>
+  )
+}

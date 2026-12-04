@@ -2,8 +2,10 @@
 
 ## Where we are
 
-Phases 0 and 1 done on branch `phase-0-glossary`, not committed. The owner approved
-the glossary on 2026-12-04. Phase 0: the owner answered the six open decisions of
+Phases 0 and 1 committed on branch `phase-0-glossary`; phase 2 committed on
+`phase-2-site` (branched from it); phase 3 in progress. Nothing pushed or merged. The
+owner approved the glossary on 2026-12-04 and asked for the phases to run back to
+back. Phase 0: the owner answered the six open decisions of
 `docs/PLAN.md`, three more raised by the survey of the generator, the English
 dialect, and ten values that had no certain English (see the decisions log).
 
@@ -28,6 +30,29 @@ Phase 1 (data):
   not from a run in this repo, because a full CRM run needs ~22 GB free memory and the
   machine had ~10.7 GB. No article uses the CRM layer yet; the run from the pinned
   commit (`build_tr --crm`) and its reference check are owed before one does.
+
+Phase 2 (site), `site/`:
+
+- Astro 7 site ported from the Turkish `site/` with its design, build-time checks
+  (`npm run validate`), sitemap, noindex rules and the JS-free visit counter
+  (`/counter.gif`, Worker `retailanalyticslab`, dataset `retaillab_counter`). Every
+  file, identifier, comment and UI string is English; naming map in
+  `docs/site-port.md`; phases, stages, algorithms, series and pages in
+  `glossary/site.tsv` (79 rows, checked one-to-one by `test_glossary.py`).
+- Content: 10 areas, 11 series (all `demo: false`), 33 glossary entries (10 with their
+  own page, each 493–600 words), 5 cast pages. No articles: every stage is inactive,
+  every series a draft (built, noindex, out of the sitemap).
+- `npm run build`: 39 pages. `npx vitest run`: 337 passed, 45 skipped. The skipped
+  checks need a published article or a demo scenario (phase 4); each says so.
+- Checked in the browser: home, phase, series, glossary, term, cast and dataset pages.
+- Found and fixed a bug the Turkish site shares: Astro's HTML compression drops a line
+  break that touches an inline element in a template ("dataset:Lumoda"). A build test
+  now fails on any word glued to a link or inline element. The Turkish site shows
+  "üzerinde çalışır:Lumoda" on its home page.
+- Not done (owner): Cloudflare Worker and domain, analytics dataset, Search Console
+  property, deployment. The GitHub link in the menu points at the private repository.
+
+Phase 0 (glossary):
 
 - `glossary/columns.tsv`: 24 tables, 188 columns; `table_en` and `column_en` filled.
   116 distinct Turkish column names → 116 distinct English names, the same in every
@@ -59,14 +84,14 @@ Phase 1 (data):
 
 ## Next
 
-1. Owner decides whether to commit phases 0 and 1.
-2. Full CRM run from the pinned commit when ~22 GB of memory is free
+1. Phase 3: the shared case library (`cases/shared`), with parity tests against the
+   Turkish library.
+2. Phase 4: the series, foundations and RPT first.
+3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
-3. Phase 2: the site skeleton.
-4. Create the GitHub remote once the owner approves creating it.
-5. Later additions to the glossary: the hidden truth (phase 3); names that appear
-   only in prose, such as Coşkun Abi in the cast pages (when those pages are ported).
+4. Owner: GitHub remote, Cloudflare Worker and domain, Search Console, deployment.
+5. Owner to confirm: the cast's pronouns (see the decisions log).
 
 ## Decisions log
 
@@ -135,3 +160,27 @@ Phase 1 (data):
 - 2026-12-04: `description_en` in `glossary/columns.tsv` stays as published on Kaggle
   (it names Turkish values); the English dataset's own descriptions are written in
   phase 5.
+- 2026-12-04 (owner): phases run back to back without waiting for approval; each
+  finished phase is committed on its own branch. Pushing, merging, publishing and
+  PLAN's open decisions still go to the owner.
+- 2026-12-04: site naming in `glossary/site.tsv`. Stage slugs: `indirim` → `markdown`,
+  `is-zekasi` → `business-intelligence`, `magaza-kumeleme` → `store-clustering`,
+  `depo-lojistik` → `warehousing`, `tedarik` → `sourcing`; `rpt` stays `rpt` (named
+  "Repeat orders (RPT)") because `/repeat-orders/repeat-order/` would repeat itself.
+  Pages `/glossary/`, `/cast/`, `/dataset/`, phases `/pre-season/`, `/in-season/`,
+  `/other-processes/`. Article types story, explainer, technical, results; status
+  `draft` shown as "coming soon".
+- 2026-12-04: the Turkish site's rule that a glossary page term must appear in a
+  published article applies once the first English article is published.
+  `TERM_PAGE_MIN_WORDS` is 450 (Turkish 350; English runs about 1.3 times longer).
+- 2026-12-04: the visit counter keeps counting days on Istanbul time (UTC+3), so the
+  two editions' daily figures line up; share links keep the `?k=` tag.
+- 2026-12-04: a series page without articles says its articles are being written and
+  links to the Turkish edition; the footer links to the Turkish edition.
+- 2026-12-04: the Turkish cast pages give no gender for Ali, Veli, Pelin, Banu or Pars
+  (Turkish has no gendered pronouns). The English cast pages avoid pronouns for now;
+  the owner decides which pronouns each character takes before articles are ported.
+- 2026-12-04: glossary term names: SKU and MOQ as the term; sell-through rate (STR),
+  rate of sale (ROS), repeat order (RPT), season to date (STD) with the acronym as an
+  alias; kırıklık as a measure → "broken-size rate"; koli as an outer box → "carton".
+  Coşkun Abi added to `glossary/names.tsv`.

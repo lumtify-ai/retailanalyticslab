@@ -1,0 +1,26 @@
+---
+// site/src/components/Cast.astro
+import { getCollection } from 'astro:content'
+
+// Sorted with the English collation (the Turkish site sorted with 'tr').
+const people = (await getCollection('cast')).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, 'en-GB'),
+)
+---
+
+<aside class="cast-box">
+  <p class="cast-box-title">People in this article</p>
+  <ul>
+    {
+      people.map((person) => (
+        <li>
+          <strong>{person.data.name}</strong> — {person.data.role}. {person.data.intro}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="cast-box-note">
+    All of them are fictional and work for <a href="/dataset/">Lumoda</a>.
+    More on the <a href="/cast/">cast page</a>.
+  </p>
+</aside>

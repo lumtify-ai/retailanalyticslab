@@ -1,0 +1,95 @@
+---
+// site/src/pages/index.astro
+//
+// The home page is the map itself (spec §3): definition, the fifteen-stage
+// process line (each phase segment headed by that phase's card) and, at the
+// bottom, the off-map Foundations shelf.
+// Algorithms are not listed one by one here; they are on the phase pages.
+// The order of the stages comes from src/data/map.ts; this file keeps no order.
+//
+// The Turkish home page links to its "What is retail analytics?" article under
+// the definition. That link returns when the article is ported (phase 4); until
+// then it would be a dead link.
+import { getCollection, getEntry } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import ProcessLine from '../components/ProcessLine.astro'
+import { FOUNDATIONS } from '../data/map'
+import { areaArticles } from '../lib/tree'
+import { areaTitle } from '../lib/areaTitle'
+import { seriesLinks } from '../lib/mapInput'
+import { required } from '../lib/required'
+
+const [series, articles, rawFoundations] = await Promise.all([
+  getCollection('series'),
+  getCollection('article'),
+  getEntry('area', FOUNDATIONS),
+])
+const links = seriesLinks(series, articles)
+const foundations = required(rawFoundations, 'area', FOUNDATIONS)
+const foundationArticles = areaArticles(articles, FOUNDATIONS)
+
+const DEFINITION =
+  'Retail analytics is the work of using store and product data to make stock, ' +
+  'pricing and distribution decisions measurable. On this site every problem ' +
+  'starts from a concrete question, is set up as a mathematical model and is ' +
+  'solved end to end in SQL and Python.'
+
+// Google reads the site name in search results from the home page's WebSite
+// record. The record lives here only; repeating it on other pages gains nothing.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Retail Analytics Lab',
+  alternateName: 'retailanalyticslab.com',
+  url: new URL('/', Astro.site).href,
+  description: DEFINITION,
+  inLanguage: 'en-GB',
+  publisher: { '@type': 'Organization', name: 'Lumtify', url: 'https://lumtify.com' },
+}
+---
+
+<Base title="Retail Analytics Lab" description={DEFINITION} structuredData={structuredData} layout="map">
+  {/* Running text stays at the 40rem measure (.measure); only the process line uses the 72rem frame. */}
+  <div class="measure">
+    <h1>Retail Analytics Lab</h1>
+    <p class="definition">{DEFINITION}</p>
+    <p>
+      Every solution runs on one open dataset: <a href="/dataset/">Lumoda</a>, a fictional Turkish fashion chain with 84
+      stores and an online channel. The data, the code and the models are open;
+      none of it sits behind a sign-up form.
+    </p>
+  </div>
+
+  {/* Target of the "Map" link in the top menu (design doc §9) */}
+  <section id="map" class="map">
+    <h2 class="sr-only">Process line</h2>
+    <ProcessLine series={links} />
+
+    <section class="foundations-shelf measure">
+      <h2>
+        <a href={`/${FOUNDATIONS}/`}>{areaTitle(FOUNDATIONS, foundations.data)}</a>
+      </h2>
+      <p>{foundations.data.definition}</p>
+      <ul class="article-list">
+        {
+          foundationArticles.map((article) => (
+            <li>
+              <a href={article.url}>{article.title}</a>
+            </li>
+          ))
+        }
+        <li><a href="/glossary/">Glossary</a> — definitions of the terms</li>
+        <li><a href="/dataset/">Dataset</a> — the data behind every case</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="who-writes measure">
+    <h2>Who writes this</h2>
+    <p>
+      This site is the open part of <a href="https://lumtify.com">Lumtify</a>'s
+      work in retail analytics. <a href="/cast/">Ali, Veli and Pelin</a> in the
+      stories are fictional; the problems they face are not.
+    </p>
+  </section>
+</Base>

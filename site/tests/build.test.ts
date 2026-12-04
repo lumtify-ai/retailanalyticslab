@@ -1,0 +1,2068 @@
+// site/tests/build.test.ts
+//
+// Builds the site and checks the output. Ported from the Turkish site's build
+// test. This edition starts with no articles: every stage is inactive, every
+// series is a draft (noindex, out of the sitemap) and term pages list no
+// articles. Every generic check runs now; checks that rewrite a Turkish
+// content-specific assertion hold for the skeleton; checks that only mean
+// something once articles (or demo scenarios) exist are written but skipped,
+// each with the reason "needs a published article; phase 4" (or "needs a demo
+// scenario; phase 4"). Un-skip them as the series are ported.
+import { execSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import matter from 'gray-matter'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { findAlgorithm, findStage, MAP } from '../src/data/map'
+import {
+  activeAlgorithms,
+  AREA_ROOT,
+  ARTICLE_ROOT,
+  expectedNoindex,
+  publishedArticleCount,
+  seriesList,
+  seriesOrder,
+  stages,
+} from './helpers/contentState'
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url))
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
+/** `site` in astro.config.mjs; the sitemap prints absolute URLs. */
+const SITE = 'https://retailanalyticslab.com'
+/** The tag src/layouts/Base.astro prints for `noindex`. */
+const NOINDEX = '<meta name="robots" content="noindex">'
+/** The skip reason for checks that need real articles. */
+const NEEDS_ARTICLE = 'needs a published article; phase 4'
+/** The skip reason for checks that need a demo scenario file. */
+const NEEDS_DEMO = 'needs a demo scenario; phase 4'
+const REPO = 'https://github.com/lumtify-ai/retailanalyticslab'
+
+function read(path: string): string {
+  return readFileSync(DIST + path, 'utf-8')
+}
+
+/** "1 article", "7 articles" — as SeriesLabel and SeriesCard print it. */
+function articles(n: number): string {
+  return `${n} ${n === 1 ? 'article' : 'articles'}`
+}
+
+/** Escapes text the way Astro escapes an expression in markup. */
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+/**
+ * Every HTML file under dist, with slash-separated paths relative to DIST.
+ *
+ * Promises that must hold site-wide (no JavaScript, no dates) would let a new
+ * template quietly break them if they were tested on one or two sample pages.
+ * This helper spreads the check over the whole tree.
+ */
+function allPages(): { path: string; html: string }[] {
+  const result: { path: string; html: string }[] = []
+  function walk(dir: string) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = join(dir, entry.name)
+      if (entry.isDirectory()) walk(fullPath)
+      else if (entry.name.endsWith('.html')) {
+        result.push({
+          path: relative(DIST, fullPath).split(sep).join('/'),
+          html: readFileSync(fullPath, 'utf-8'),
+        })
+      }
+    }
+  }
+  walk(DIST)
+  return result
+}
+
+// Every <script> other than JSON-LD. AI crawlers do not run JS; anything that
+// depends on JavaScript does not exist for them.
+const SCRIPT_PATTERN = /<script(?![^>]*type="application\/ld\+json")/
+
+/** Glossary entries in the content, with their frontmatter. */
+const GLOSSARY_ROOT = fileURLToPath(new URL('../src/content/glossary/', import.meta.url))
+function glossaryEntries(): { id: string; data: Record<string, unknown> }[] {
+  return readdirSync(GLOSSARY_ROOT)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => ({ id: name.slice(0, -3), data: matter(readFileSync(GLOSSARY_ROOT + name, 'utf-8')).data }))
+}
+const pagedEntries = () => glossaryEntries().filter((e) => e.data.page === true)
+
+/** Area entries in the content, with their frontmatter. */
+function areaEntries(): { id: string; data: Record<string, unknown> }[] {
+  return readdirSync(AREA_ROOT)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => ({ id: name.slice(0, -3), data: matter(readFileSync(join(AREA_ROOT, name), 'utf-8')).data }))
+}
+
+/** The `.mdx` article sources, relative to ARTICLE_ROOT with forward slashes. */
+function articleSources(): string[] {
+  if (!existsSync(ARTICLE_ROOT)) return []
+  return (readdirSync(ARTICLE_ROOT, { recursive: true }) as string[])
+    .map((name) => name.split(sep).join('/'))
+    .filter((name) => name.endsWith('.mdx'))
+}
+
+/** An article's frontmatter, by its source path relative to ARTICLE_ROOT. */
+function articleData(source: string): Record<string, unknown> {
+  return matter(readFileSync(join(ARTICLE_ROOT, source), 'utf-8')).data
+}
+
+/** A scenario file, read without importing it (none exist in phase 2). */
+function readScenario(series: string): {
+  parameters: { name: string; label: string; values: unknown[] }[]
+  results: Record<string, { summary: Record<string, number> }>
+} {
+  return JSON.parse(readFileSync(join(ROOT, 'src/data/scenarios', `${series}.json`), 'utf-8'))
+}
+
+/** The first published series with at least `n` articles, for the article-page checks. */
+function sampleSeries(n: number): { area: string; series: string; order: string[] } {
+  const found = seriesList()
+    .filter((s) => s.published)
+    .map((s) => ({ area: s.area, series: s.series, order: seriesOrder(s.area, s.series) }))
+    .find((s) => s.order.length >= n)
+  if (!found) throw new Error(`No published series with ${n} articles yet.`)
+  return found
+}
+
+/** The built page of the first article of a given type, e.g. 'story'. */
+function firstArticleOfType(type: string): string {
+  const source = articleSources().find((s) => articleData(s).type === type)
+  if (!source) throw new Error(`No article of type "${type}" yet.`)
+  return `${source.slice(0, -'.mdx'.length)}/index.html`
+}
+
+beforeAll(() => {
+  execSync('npm run build', { cwd: ROOT, stdio: 'inherit' })
+}, 300_000)
+
+describe('build output', () => {
+  it('the home page is built at the root, with no language prefix', () => {
+    expect(existsSync(DIST + 'index.html')).toBe(true)
+    expect(existsSync(DIST + 'en')).toBe(false)
+    expect(existsSync(DIST + 'tr')).toBe(false)
+  })
+
+  it('every redirect rule is a well-formed permanent move', () => {
+    // The Turkish site's rules (/tr/ and /planlama/) move addresses it once
+    // published; this site never published them, so its _redirects starts with
+    // no rules. When a published address moves, its rule is a 301.
+    const rules = read('_redirects')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line !== '' && !line.startsWith('#'))
+    for (const rule of rules) expect(rule).toMatch(/^\/\S*\s+\/\S*\s+301$/)
+  })
+
+  it('robots.txt is open to every crawler and says so explicitly', () => {
+    // The site's whole strategy is to be quoted; no crawler is blocked. If no
+    // Content-Signal is written, the site owner counts as "neither allowing nor
+    // forbidding", so all four signals are written out (on the Turkish site,
+    // 2026-09-03).
+    const robots = read('robots.txt')
+    expect(robots).toMatch(/^User-agent: \*$/m)
+    expect(robots).toMatch(/^Allow: \/$/m)
+    expect(robots).toMatch(/^Content-Signal: search=yes,ai-input=yes,ai-train=yes,use=full$/m)
+    expect(robots).not.toMatch(/^Disallow:\s*\/\s*$/m)
+    expect(robots).toContain(`Sitemap: ${SITE}/sitemap-index.xml`)
+  })
+
+  it('pages are marked British English', () => {
+    expect(read('index.html')).toContain('<html lang="en-GB"')
+  })
+})
+
+describe('deployment configuration', () => {
+  it('the wrangler configuration points at the dist directory', () => {
+    // The file's existence matters as much as its contents: when wrangler finds
+    // no configuration it runs its own auto-config flow, installs the
+    // @astrojs/cloudflare adapter and breaks the build. On the Turkish site,
+    // 2026-09-03, two deployments in a row failed this way.
+    const config = readFileSync(ROOT + 'wrangler.jsonc', 'utf-8')
+    expect(config).toMatch(/"directory":\s*"\.\/dist"/)
+  })
+
+  it('a missing address serves the custom 404 page', () => {
+    // The default `none` returns a 404 with no body; measured live on the
+    // Turkish site (2026-09-03), 0 bytes came back and the built 404.html was
+    // never served.
+    const config = readFileSync(ROOT + 'wrangler.jsonc', 'utf-8')
+    expect(config).toMatch(/"not_found_handling":\s*"404-page"/)
+    expect(existsSync(DIST + '404.html')).toBe(true)
+  })
+
+  it('the cloudflare adapter is not a dependency', () => {
+    // The site is fully static; it needs no SSR adapter, and the adapter does
+    // not work with Astro 7. If a tool quietly adds it, this test fails.
+    const pkg = JSON.parse(readFileSync(ROOT + 'package.json', 'utf-8'))
+    const all = { ...pkg.dependencies, ...pkg.devDependencies }
+    expect(Object.keys(all)).not.toContain('@astrojs/cloudflare')
+  })
+
+  it('the Worker runs first only on the counter address', () => {
+    // Pages must stay static: if the Worker stepped into every request, its
+    // time, quota and failure surface would spread over the whole site. The file
+    // is JSONC, so the text is checked.
+    const config = readFileSync(ROOT + 'wrangler.jsonc', 'utf-8')
+    expect(config).toMatch(/"run_worker_first":\s*\[\s*"\/counter\.gif"\s*\]/)
+    expect(config).toMatch(/"main":\s*"worker\/index\.ts"/)
+  })
+
+  it('the counter is not shadowed by a real file', () => {
+    expect(existsSync(DIST + 'counter.gif')).toBe(false)
+  })
+
+  it('the wrangler version is pinned', () => {
+    // Without it, `npx wrangler deploy` downloads the latest; that is exactly
+    // how the auto-config behaviour of 4.128.0 arrived on the Turkish site
+    // without anyone changing anything.
+    const pkg = JSON.parse(readFileSync(ROOT + 'package.json', 'utf-8'))
+    expect(pkg.devDependencies.wrangler).toMatch(/^\d+\.\d+\.\d+$/)
+  })
+})
+
+describe('content collections', () => {
+  const content = fileURLToPath(new URL('../src/content/', import.meta.url))
+  const entries = (name: string) =>
+    (readdirSync(content + name, { recursive: true }) as string[]).filter((f) => /\.mdx?$/.test(f))
+
+  it('area, series, glossary and cast are filled', () => {
+    for (const name of ['area', 'series', 'glossary', 'cast']) {
+      expect(entries(name).length, name).toBeGreaterThan(0)
+    }
+  })
+
+  // needs a published article; phase 4
+  it.skip(`the article collection is filled (${NEEDS_ARTICLE})`, () => {
+    expect(entries('article').length).toBeGreaterThan(0)
+  })
+})
+
+describe('base layout', () => {
+  it('the top menu is on the page', () => {
+    const html = read('index.html')
+    expect(html).toContain('href="/dataset/"')
+    expect(html).toContain('href="/glossary/"')
+  })
+
+  it('the page description is printed as a meta tag', () => {
+    expect(read('index.html')).toContain('name="description"')
+  })
+
+  it('the footer names Lumtify and links to the Turkish edition', () => {
+    for (const { path, html } of allPages()) {
+      const footer = html.slice(html.indexOf('<footer>', html.indexOf('</main>')))
+      expect(footer, path).toContain('href="https://lumtify.com"')
+      expect(footer, path).toContain('Lumtify</a> project')
+      expect(footer, path).toContain('href="https://perakendeanalitigi.com"')
+    }
+  })
+})
+
+describe('glossary term pages', () => {
+  // On the Turkish site the glossary was one page; the terms people search for
+  // got their own pages (src/lib/glossaryPage.ts). The first wave was chosen
+  // from Search Console and search suggestions; RPT, replenishment and markdown
+  // are deliberately not among them, as their stage pages answer the same
+  // search.
+  it("the first wave's ten entries have their own page", () => {
+    expect(pagedEntries().map((e) => e.id).sort()).toEqual(
+      [
+        'broken-size-set',
+        'cannibalisation',
+        'minimum-order-quantity',
+        'option',
+        'rate-of-sale',
+        'safety-stock',
+        'sell-through-rate',
+        'size-ratio',
+        'slow-moving-stock',
+        'stock-keeping-unit',
+      ].sort(),
+    )
+  })
+
+  it('every term page carries the search title, the definition and the markup', () => {
+    for (const { id, data } of pagedEntries()) {
+      const html = read(`glossary/${id}/index.html`)
+      const searchTitle = escapeHtml(String(data.searchTitle))
+      expect(html, id).toContain(`<title>${searchTitle} · retailanalyticslab.com</title>`)
+      expect(html, id).toContain(`<h1>${searchTitle}</h1>`)
+      expect(html, id).toContain(`<link rel="canonical" href="${SITE}/glossary/${id}/">`)
+      expect(html, id).toContain('"@type":"DefinedTerm"')
+      expect(html, id).toContain('href="/glossary/"')
+      expect(html, id).toContain('id="on-this-site"')
+      expect(html, id).not.toContain('noindex')
+    }
+  })
+
+  // needs a published article; phase 4
+  it.skip(`every term page lists the published articles that use it (${NEEDS_ARTICLE})`, () => {
+    for (const { id } of pagedEntries()) {
+      const html = read(`glossary/${id}/index.html`)
+      const section = html.slice(html.indexOf('id="on-this-site"'))
+      expect(section.match(/<li><a href="\/[a-z-]+\/[a-z0-9/-]+\/">/g)?.length ?? 0, id).toBeGreaterThan(0)
+    }
+  })
+
+  it('the glossary page leaves a paged entry at its short definition and links to its page', () => {
+    const html = read('glossary/index.html')
+    for (const { id } of pagedEntries()) {
+      const start = html.indexOf(`id="${id}"`)
+      expect(start, id).toBeGreaterThan(-1)
+      const section = html.slice(start, html.indexOf('</section>', start))
+      expect(section, id).toContain(`href="/glossary/${id}/"`)
+      expect(section, id).toContain('class="detail"')
+    }
+  })
+
+  it('no page links to a paged entry by anchor, and every glossary link resolves', () => {
+    const paged = new Set(pagedEntries().map((e) => e.id))
+    const glossary = read('glossary/index.html')
+    for (const { path, html } of allPages()) {
+      for (const [, entry] of html.matchAll(/href="\/glossary\/#([^"]+)"/g)) {
+        expect(paged.has(entry), `${path} → #${entry}`).toBe(false)
+        expect(glossary, `${path} → #${entry}`).toContain(`id="${entry}"`)
+      }
+      for (const [, entry] of html.matchAll(/href="\/glossary\/([a-z0-9-]+)\/"/g)) {
+        expect(existsSync(DIST + `glossary/${entry}/index.html`), `${path} → ${entry}`).toBe(true)
+      }
+    }
+  })
+
+  // needs a published article; phase 4
+  it.skip(`a term link in an article goes to the term page when the term has one (${NEEDS_ARTICLE})`, () => {
+    const paged = new Set(pagedEntries().map((e) => e.id))
+    let checked = 0
+    for (const source of articleSources()) {
+      const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
+      for (const [, href] of html.matchAll(/<span class="term">\s*<a href="([^"]+)"/g)) {
+        const id = href.match(/^\/glossary\/(?:#)?([a-z0-9-]+)\/?$/)?.[1]
+        expect(id, href).toBeDefined()
+        expect(href, href).toBe(paged.has(id!) ? `/glossary/${id}/` : `/glossary/#${id}`)
+        checked++
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+
+  it('term pages are in the sitemap', () => {
+    const sitemap = read('sitemap-0.xml')
+    for (const { id } of pagedEntries()) {
+      expect(sitemap, id).toContain(`<loc>${SITE}/glossary/${id}/</loc>`)
+    }
+  })
+
+  it('a stage page with a search title carries it in <title>; its H1 stays the name on the map', () => {
+    // On the Turkish site: RPT, replenishment and markdown. The rule is
+    // generic: any area whose frontmatter has `searchTitle`.
+    const withSearchTitle = areaEntries().filter((a) => typeof a.data.searchTitle === 'string')
+    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['markdown', 'replenishment', 'rpt'])
+    for (const { id, data } of withSearchTitle) {
+      const html = read(`${id}/index.html`)
+      expect(html, id).toContain(`<title>${escapeHtml(String(data.searchTitle))} · retailanalyticslab.com</title>`)
+      expect(html, id).toContain(`<h1>${escapeHtml(findStage(id)!.stage.name)}</h1>`)
+    }
+  })
+})
+
+describe('glossary', () => {
+  it('the glossary page prints every entry with an anchor', () => {
+    const html = read('glossary/index.html')
+    for (const { id, data } of glossaryEntries()) {
+      expect(html, id).toContain(`id="${id}"`)
+      expect(html, id).toContain(escapeHtml(String(data.term)))
+    }
+    expect(html).toContain('Sell-through rate')
+  })
+
+  it('the broken-size terms are in the glossary, and broken size set carries both definitions', () => {
+    const html = read('glossary/index.html')
+    for (const entry of ['slow-moving-stock', 'consolidation-transfer', 'size-ratio', 'season-to-date']) {
+      expect(html, entry).toContain(`id="${entry}"`)
+    }
+    // The body of broken size set lives on its own page (glossary term pages).
+    const page = read('glossary/broken-size-set/index.html')
+    expect(page).toContain('net broken-size rate')
+    expect(page).toContain('gross broken-size rate')
+  })
+
+  it('the glossary is marked as a DefinedTermSet', () => {
+    expect(read('glossary/index.html')).toContain('DefinedTermSet')
+  })
+
+  it('glossary cross-references run both ways: life cycle curve ↔ substitution and censored demand', () => {
+    const glossary = read('glossary/index.html')
+    const entry = (id: string) => {
+      const start = glossary.indexOf(`id="${id}"`)
+      expect(start, id).toBeGreaterThan(-1)
+      const end = glossary.indexOf('</section>', start)
+      return glossary.slice(start, end).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+    }
+    const curve = entry('life-cycle-curve')
+    expect(curve).toContain('see substitution')
+    expect(curve).toContain('see censored demand')
+    expect(entry('substitution')).toContain('see product life cycle curve')
+    expect(entry('censored-demand')).toContain('see product life cycle curve')
+  })
+
+  // needs a published article; phase 4
+  it.skip(`a term's definition sits in the HTML, with no script (${NEEDS_ARTICLE})`, () => {
+    // AI crawlers do not run JS; the definition must be in the DOM.
+    const pages = articleSources().map((s) => read(`${s.slice(0, -'.mdx'.length)}/index.html`))
+    const withTerm = pages.filter((html) => html.includes('class="term"'))
+    expect(withTerm.length).toBeGreaterThan(0)
+    for (const html of withTerm) {
+      expect(html).toMatch(/<span class="definition" role="note">[^<]+<\/span>/)
+      expect(html).not.toMatch(SCRIPT_PATTERN)
+    }
+  })
+})
+
+describe('cast', () => {
+  it('the cast page introduces the characters', () => {
+    const html = read('cast/index.html')
+    expect(html).toContain('Ali')
+    expect(html).toContain('Veli')
+    expect(html).toContain('Pelin')
+    expect(html).toContain('Allocator')
+    expect(html).toContain('Planner')
+  })
+})
+
+// needs a published article; phase 4
+describe.skip(`article page (${NEEDS_ARTICLE})`, () => {
+  it('an article in a series is built, with badge and breadcrumbs', () => {
+    const { area, series, order } = sampleSeries(1)
+    const html = read(`${area}/${series}/${order[0]}/index.html`)
+    expect(html).toContain('class="badge badge-')
+    expect(html).toContain('BreadcrumbList')
+    expect(html).toContain(`href="/${area}/${series}/"`)
+  })
+
+  it('technical and results articles are marked TechArticle, story and explainer Article', () => {
+    expect(read(firstArticleOfType('technical'))).toContain('"@type":"TechArticle"')
+    expect(read(firstArticleOfType('results'))).toContain('"@type":"TechArticle"')
+    expect(read(firstArticleOfType('story'))).toContain('"@type":"Article"')
+    expect(read(firstArticleOfType('explainer'))).toContain('"@type":"Article"')
+  })
+
+  it('series navigation gives the previous and the next article', () => {
+    const { area, series, order } = sampleSeries(3)
+    const html = read(`${area}/${series}/${order[1]}/index.html`)
+    expect(html).toContain(`href="/${area}/${series}/${order[0]}/"`)
+    expect(html).toContain(`href="/${area}/${series}/${order[2]}/"`)
+  })
+
+  it('a story opens with the cast box, before the first h2', () => {
+    const html = read(firstArticleOfType('story'))
+    expect(html).toContain('cast-box')
+    expect(html).toContain('Allocator')
+    const heading = html.indexOf('<h2', html.indexOf('<article'))
+    if (heading > -1) expect(html.indexOf('cast-box')).toBeLessThan(heading)
+  })
+
+  it('a standalone article in Foundations has no series navigation and a two-step breadcrumb trail', () => {
+    const source = articleSources().find((s) => s.split('/').length === 2)
+    expect(source).toBeDefined()
+    const html = read(`${source!.slice(0, -'.mdx'.length)}/index.html`)
+    expect(html).not.toContain('series-nav')
+    expect(html).not.toContain('rel="prev"')
+    expect(html).not.toContain('rel="next"')
+    expect(html).toContain('href="/foundations/"')
+    expect(html).toContain('"position":2')
+    expect(html).not.toContain('"position":3')
+  })
+
+  it('KaTeX is compiled at build time, inline and display', () => {
+    const pages = articleSources().map((s) => read(`${s.slice(0, -'.mdx'.length)}/index.html`))
+    const maths = pages.find((html) => html.includes('katex-display'))
+    expect(maths).toBeDefined()
+    expect(maths).toContain('class="katex"')
+    // The MathML body sits inside the HTML; no browser JS is needed.
+    expect(maths).toContain('katex-mathml')
+  })
+})
+
+describe('series pages', () => {
+  it('the overview says the shortcut plainly once the series has articles', () => {
+    for (const { area, series } of seriesList()) {
+      const html = read(`${area}/${series}/index.html`)
+      if (seriesOrder(area, series).length === 0) {
+        // No reading order to promise yet: the cover says so and points at the
+        // Turkish edition instead.
+        expect(html, `${area}/${series}`).toMatch(/are being written/)
+        expect(html, `${area}/${series}`).not.toMatch(/the story and results articles/)
+      } else {
+        expect(html, `${area}/${series}`).toMatch(/the story and results articles/)
+      }
+    }
+  })
+
+  it('the overview is marked as a CreativeWorkSeries', () => {
+    expect(read('transfer/block-transfer/index.html')).toContain('CreativeWorkSeries')
+  })
+
+  it('the overview lists every article of the series, in reading order, with type badge and summary', () => {
+    for (const { area, series } of seriesList()) {
+      const html = read(`${area}/${series}/index.html`)
+      const start = html.indexOf('<ol class="series-article-list">')
+      if (seriesOrder(area, series).length === 0) {
+        expect(start, `${area}/${series}: an empty list is not rendered`).toBe(-1)
+        continue
+      }
+      expect(start, `${area}/${series}`).toBeGreaterThan(-1)
+      const list = html.slice(start, html.indexOf('</ol>', start))
+      const items = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, item]) => item)
+      const order = seriesOrder(area, series)
+      expect(items.length, `${area}/${series}`).toBe(order.length)
+      items.forEach((item, i) => {
+        expect(item).toContain(`href="/${area}/${series}/${order[i]}/"`)
+        expect(item).toContain('class="badge')
+        expect(item).toContain('<p class="summary">')
+      })
+    }
+  })
+
+  it('demo flag handover: a series with a scenario file must have demo: true, and the other way round', () => {
+    // Tripwire: if a data file is added and the flag left false, the demo page
+    // is silently never built; a flag set to true without a file breaks the
+    // build in Demo.astro.
+    for (const s of seriesList()) {
+      const file = existsSync(join(ROOT, 'src/data/scenarios', `${s.series}.json`))
+      expect(s.demo, `${s.url}: scenario file ${file ? 'present' : 'missing'}`).toBe(file)
+    }
+  })
+
+  // needs a demo scenario; phase 4
+  it.skip(`a series with a demo links to it below its article list (${NEEDS_DEMO})`, () => {
+    const s = seriesList().find((x) => x.demo)!
+    const html = read(`${s.area}/${s.series}/index.html`)
+    const listEnd = html.indexOf('</ol>', html.indexOf('<ol class="series-article-list">'))
+    const demoStart = html.indexOf('class="demo-link"')
+    expect(listEnd).toBeGreaterThan(-1)
+    expect(demoStart).toBeGreaterThan(listEnd)
+    expect(html).toContain(`href="${s.url}demo/"`)
+  })
+})
+
+describe('Life-cycle curve series', () => {
+  const ROOT_PATH = 'range-plan/life-cycle-curve/'
+
+  it('the area and the series overview are built, and the area lists the series', () => {
+    expect(read('range-plan/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(ROOT_PATH + 'index.html')).toContain('Life-Cycle Curve')
+  })
+
+  it('the range plan stage follows the content: the area exists, being active comes from a published article', () => {
+    // The state is not written by hand: once an article goes live the stage
+    // becomes active by itself, and this expectation follows it
+    // (tests/helpers/contentState.ts).
+    const stage = stages().find((s) => s.slug === 'range-plan')
+    expect(stage?.hasArea).toBe(true)
+    const published = publishedArticleCount('range-plan', 'life-cycle-curve') > 0
+    expect(stage?.active).toBe(published)
+    expect(read('pre-season/index.html').includes('href="/range-plan/"')).toBe(published)
+    expect(read('range-plan/index.html').includes(NOINDEX)).toBe(!published)
+  })
+
+  it('no article source names a season code', () => {
+    // Writing rule, every series: published text does not name a calendar
+    // date, a year or a season code — the seasons measured are called by their
+    // season name (the report prints `AW24 (winter)` so that the prose can use
+    // the season word). On the Turkish site branch review C1 measured that the
+    // rule was not visible when read per task. The gate enforces only the
+    // season-code part; years and dates are not in it (each deserves its own
+    // review). One `expect` names the file that slips.
+    const codes = articleSources().flatMap((name) => {
+      const text = readFileSync(join(ARTICLE_ROOT, name), 'utf-8')
+      return [...text.matchAll(/\b(?:AW|SS)\d{2}\b/g)].map(([code]) => `${name}: ${code}`)
+    })
+    expect(codes).toEqual([])
+  })
+
+  // needs a demo scenario; phase 4
+  it.skip(`the demo page is built, its cards are labelled and no raw key leaks (${NEEDS_DEMO})`, () => {
+    // The cards (two WAPEs, phase 2 bias, tail mean, season contribution) get
+    // their labels from LABELS in Demo.astro and their decimals from
+    // demoFormat.ts; without a label the reader would see 'phase2_bias'.
+    const data = readScenario('life-cycle-curve')
+    const first = Object.keys(data.results)[0]
+    const measures = Object.keys(data.results[first].summary)
+    expect([...measures].sort()).toEqual(['contribution_mtry', 'phase2_bias', 'symmetric_wape', 'tail_mean', 'wape'])
+    const html = read(ROOT_PATH + 'demo/index.html')
+    for (const label of [
+      'Curve error, WAPE',
+      'Curve error, symmetric WAPE',
+      'Bias in the markdown phase (forecast ÷ actual)',
+      'Mean deviation in the tail',
+      'Season contribution (TRY m)',
+    ]) {
+      expect(html, label).toContain(`<dt>${label}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    expect(html).toContain('winter season')
+    expect(html).not.toContain('AW24')
+    expect(read(ROOT_PATH + 'index.html')).toContain(`href="/${ROOT_PATH}demo/"`)
+  })
+
+  // needs a demo scenario; phase 4
+  it.skip(`the life-cycle scenario keeps the contract; ratio cards print three decimals (${NEEDS_DEMO})`, () => {
+    const data = readScenario('life-cycle-curve')
+    const expected = data.parameters.reduce((product, p) => product * p.values.length, 1)
+    expect(Object.keys(data.results).length).toBe(expected)
+    const html = read(ROOT_PATH + 'demo/index.html')
+    for (const [label, decimals] of [
+      ['Curve error, WAPE', 3],
+      ['Season contribution (TRY m)', 2],
+    ] as [string, number][]) {
+      const values = html
+        .split(`<dt>${label}</dt><dd>`)
+        .slice(1)
+        .map((part) => part.slice(0, part.indexOf('</dd>')))
+      expect(values.length, label).toBe(expected)
+      // en-GB: thousands with commas, decimals with a point (the Turkish site
+      // printed tr-TR, 1.234,567).
+      for (const value of values) expect(value, label).toMatch(new RegExp(`^-?\\d{1,3}(,\\d{3})*\\.\\d{${decimals}}$`))
+    }
+  })
+})
+
+// needs a published article; phase 4
+describe.skip(`a published series on the map (${NEEDS_ARTICLE})`, () => {
+  // On the Turkish site these were written per series (block transfer, store
+  // grouping, size and pack, markdown calendar, broken-size transfer, broken
+  // sizes and slow-moving stock). Written once here, for every published
+  // series.
+  it('a published series is active on its phase map, its overview and articles are indexed', () => {
+    const published = seriesList().filter((s) => s.published)
+    expect(published.length).toBeGreaterThan(0)
+    const sitemap = read('sitemap-0.xml')
+    for (const s of published) {
+      const { phase, stage } = findStage(s.area)!
+      const map = read(`${phase.slug}/index.html`)
+      expect(map, s.url).toContain(`href="/${stage.slug}/"`)
+      expect(map, s.url).toContain(`href="${s.url}"`)
+      expect(read(`${stage.slug}/index.html`), s.url).not.toContain(NOINDEX)
+      expect(read(`${s.area}/${s.series}/index.html`), s.url).not.toContain(NOINDEX)
+      for (const slug of seriesOrder(s.area, s.series)) {
+        const data = articleData(`${s.area}/${s.series}/${slug}.mdx`)
+        if (data.status === 'draft') continue
+        expect(sitemap, slug).toContain(`${s.url}${slug}/`)
+      }
+    }
+  })
+
+  it('every glossary link in a series resolves to an anchor in the glossary', () => {
+    const glossary = read('glossary/index.html')
+    for (const source of articleSources()) {
+      const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
+      for (const [, entry] of html.matchAll(/href="\/glossary\/#([^"]+)"/g)) {
+        expect(glossary, `${source} → ${entry}`).toContain(`id="${entry}"`)
+      }
+    }
+  })
+})
+
+describe('area page', () => {
+  it('an area with series lists them', () => {
+    expect(read('transfer/index.html')).toContain('href="/transfer/block-transfer/"')
+  })
+
+  it('opens with the definition paragraph', () => {
+    // A page that opens with a story does not get quoted (main spec §9).
+    for (const { id } of areaEntries()) {
+      const html = read(`${id}/index.html`)
+      const h1 = html.indexOf('<h1>')
+      expect(h1, id).toBeGreaterThan(-1)
+      expect(html.indexOf('<p', h1), id).toBe(html.indexOf('<p class="definition">', h1))
+    }
+    const transfer = read('transfer/index.html')
+    expect(transfer.slice(transfer.indexOf('<main'))).toMatch(/A transfer is the decision to move/)
+  })
+
+  // On the Turkish site this test once looked for `<pre` only on the transfer
+  // page, whose text had no code block: it could never fail. The rule is now
+  // enforced in the build validation (src/lib/validate.ts, tests/validate.test.ts);
+  // here only the result is checked, on every area page.
+  it('no area page contains code', () => {
+    for (const { id } of areaEntries()) {
+      expect(read(`${id}/index.html`), id).not.toContain('<pre')
+    }
+  })
+
+  // needs a published article; phase 4
+  it.skip(`a standalone area lists its articles (${NEEDS_ARTICLE})`, () => {
+    const source = articleSources().find((s) => s.split('/').length === 2)!
+    const [area, file] = source.split('/')
+    expect(read(`${area}/index.html`)).toContain(`href="/${area}/${file.slice(0, -'.mdx'.length)}/"`)
+  })
+})
+
+describe('home page', () => {
+  it('opens with the definition paragraph', () => {
+    expect(read('index.html')).toMatch(/<p class="definition">Retail analytics is /)
+  })
+
+  it('marks the site name as a WebSite', () => {
+    // Google reads the site name in search results from the home page's WebSite
+    // record; without one it prints the domain or a name it guesses.
+    const records = [...read('index.html').matchAll(
+      /<script type="application\/ld\+json">(.*?)<\/script>/g,
+    )].map((m) => JSON.parse(m[1]))
+    const site = records.find((r) => r['@type'] === 'WebSite')
+    expect(site).toMatchObject({
+      name: 'Retail Analytics Lab',
+      alternateName: 'retailanalyticslab.com',
+      url: `${SITE}/`,
+      inLanguage: 'en-GB',
+    })
+  })
+
+  it("introduces Lumoda with the published dataset's store count", () => {
+    // The dataset page says 84 stores and an online channel; the Turkish home
+    // page once gave v1's 25 stores.
+    const html = read('index.html')
+    expect(html).not.toMatch(/25 stores/)
+    expect(html).toMatch(/84\s+stores/)
+  })
+
+  it('the WebSite record is on the home page only', () => {
+    // Google reads the record only on the home page; repeating it elsewhere is noise.
+    for (const { path, html } of allPages()) {
+      if (path === 'index.html') continue
+      expect(html, path).not.toContain('"@type":"WebSite"')
+    }
+  })
+
+  it('has no feed or latest-articles section', () => {
+    expect(read('index.html')).not.toMatch(/latest articles|recent posts|newest|recently published/i)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`links to the "What is retail analytics?" article under the definition (${NEEDS_ARTICLE})`, () => {
+    // Besides the shelf list there is a link right under the definition: a
+    // searcher landing on the home page finds the full definition on the first
+    // screen. The article's English slug is decided when it is ported (glossary
+    // first); fill WHAT_IS then.
+    const WHAT_IS = ''
+    const html = read('index.html')
+    const intro = html.slice(html.indexOf('<main'), html.indexOf('id="map"'))
+    expect(intro).toContain(`href="/foundations/${WHAT_IS}/"`)
+  })
+})
+
+describe('dataset page', () => {
+  it('is marked as a Dataset', () => {
+    // Competitors publish no data; this markup sets the site apart.
+    expect(read('dataset/index.html')).toContain('"@type":"Dataset"')
+  })
+
+  it("lists v4's tables under their English names", () => {
+    const html = read('dataset/index.html')
+    for (const table of [
+      'store', 'store_event', 'product', 'pack', 'supplier', 'season', 'calendar',
+      'promotion', 'mfp_plan', 'range_plan', 'store_plan', 'purchase_order',
+      'quality_control', 'sales', 'price', 'stock', 'dc_stock', 'shipment',
+      'customer', 'receipt', 'receipt_line', 'online_list_daily', 'online_event', 'review',
+    ]) {
+      expect(html, table).toContain(`<code>${table}</code>`)
+    }
+  })
+
+  it('does not list lost sales as a table', () => {
+    // v4 does not publish lost sales; estimating them is the lost sales series' job.
+    expect(read('dataset/index.html')).not.toContain('lost_sales')
+  })
+
+  it('links only to files that exist: the v4 release, and the English build', () => {
+    // Files with English names are not published yet (phase 5); every download
+    // link points at the Turkish release's v4 files.
+    const html = read('dataset/index.html')
+    expect(html).toContain('releases/tag/veri-v4')
+    const downloads = [...html.matchAll(/href="([^"]*\/releases\/download\/[^"]*)"/g)].map(([, url]) => url)
+    expect(downloads.length).toBeGreaterThan(0)
+    for (const url of downloads) {
+      expect(url).toMatch(/^https:\/\/github\.com\/lumtify-ai\/perakendeanalitigi\/releases\/download\/veri-v4\//)
+    }
+    expect(html).toContain('python -m retail_lab_data.build_tr')
+    expect(html).toContain('python -m retail_lab_data.relabel')
+  })
+
+  it('announces all three formats', () => {
+    const html = read('dataset/index.html')
+    expect(html).toContain('CSV')
+    expect(html).toContain('Parquet')
+    expect(html).toContain('DuckDB')
+  })
+})
+
+describe('name of stage 13', () => {
+  it("the map names stage 13 'Business intelligence and analytics'", () => {
+    const stage = MAP.flatMap((phase) => phase.stages).find((s) => s.no === 13)!
+    expect(stage.name).toBe('Business intelligence and analytics')
+    expect(stage.slug).toBe('business-intelligence')
+  })
+
+  it('the home page and the phase page print the name', () => {
+    for (const path of ['index.html', 'other-processes/index.html']) {
+      expect(read(path), path).toContain('Business intelligence and analytics')
+    }
+  })
+})
+
+// needs a demo scenario; phase 4
+describe.skip(`demo (${NEEDS_DEMO})`, () => {
+  // The Turkish site's checks, on its block-transfer demo and its other demos.
+  // English paths, keys and labels; the scenario keys are the ones in
+  // src/lib/demoFormat.ts and Demo.astro.
+  const BLOCK = 'transfer/block-transfer/demo/index.html'
+  const product = (data: ReturnType<typeof readScenario>) =>
+    data.parameters.reduce((p, parameter) => p * parameter.values.length, 1)
+
+  it('the demo page is built and every combination is ready in the HTML', () => {
+    // No server; the page always opens instantly.
+    const html = read(BLOCK)
+    expect(html).toContain('data-key="6|0|greedy"')
+    expect(html).toContain('data-key="26|14|mip"')
+    expect(html).toContain('type="radio"')
+  })
+
+  it('the scenario file stays within budget and keeps the contract', () => {
+    // The number of combinations grows multiplicatively; the limit is file size.
+    expect(statSync(join(ROOT, 'src/data/scenarios/block-transfer.json')).size).toBeLessThan(500 * 1024)
+    for (const series of ['block-transfer', 'store-grouping', 'size-and-pack', 'markdown-calendar', 'transfer-return']) {
+      const data = readScenario(series)
+      expect(Array.isArray(data.parameters), series).toBe(true)
+      expect(Object.keys(data.results).length, series).toBe(product(data))
+    }
+  })
+
+  it('result visibility is generated in pure CSS with :has(), not a script', () => {
+    // Instead of the hidden attribute, a <style> block generated at build time
+    // opens the [data-key] block matching the selected radio combination.
+    const html = read(BLOCK)
+    expect(html).toContain('<style')
+    expect(html).toContain(':has(')
+    // The `hidden` ATTRIBUTE is looked for, not the substring: `aria-hidden` is
+    // an accessibility note and has nothing to do with visibility.
+    expect(html).not.toMatch(/\shidden(=|>|\s)/)
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(html).toContain('@supports not selector(:has(*))')
+  })
+
+  it('the number of generated rules equals the number of combinations', () => {
+    const data = readScenario('block-transfer')
+    const style = read(BLOCK).match(/<style[^>]*>([\s\S]*?)<\/style>/)
+    expect(style).not.toBeNull()
+    const rules = (style![1].match(/\[data-key="[^"]+"\]\s*\{\s*display:\s*block\s*\}/g) ?? []).length
+    expect(rules).toBe(product(data))
+  })
+
+  it('the closed cap shows with its label, and lost sales captured is on screen', () => {
+    // A raw "0" tells the reader nothing; the first notch of the dial is the
+    // published reference scenario and has a name. Why a bad combination is bad
+    // does not show in net gain; it shows only in this measure.
+    const html = read(BLOCK)
+    expect(html).toContain('closed')
+    expect(html).toContain('Lost sales captured')
+    expect(html).not.toContain('lost_sales_captured_pct')
+  })
+
+  it('every measure of every scenario has a label in Demo.astro', () => {
+    // Without a label the component prints the raw key; the reader sees 'net_profit_try'.
+    const source = readFileSync(join(ROOT, 'src/components/Demo.astro'), 'utf8')
+    for (const name of readdirSync(join(ROOT, 'src/data/scenarios'))) {
+      const data = readScenario(name.replace(/\.json$/, ''))
+      const first = Object.keys(data.results)[0]
+      for (const measure of Object.keys(data.results[first].summary)) {
+        expect(source, `${name}: ${measure}`).toContain(`${measure}:`)
+      }
+    }
+  })
+
+  it('store grouping: labelled cards, no raw key', () => {
+    const data = readScenario('store-grouping')
+    const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
+    expect([...measures].sort()).toEqual(['referee_ari', 'silhouette', 'smallest_cluster', 'stability'])
+    const html = read('store-clustering/store-grouping/demo/index.html')
+    for (const label of ['Agreement with the referee, ARI', 'Stability', 'Smallest cluster', 'Silhouette']) {
+      expect(html, label).toContain(`<dt>${label}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+  })
+
+  it("size and pack: labelled cards, values with the report's decimals", () => {
+    // The report prints these as 96.5% and 535,940,376.
+    const data = readScenario('size-and-pack')
+    const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
+    expect([...measures].sort()).toEqual([
+      'availability_first4',
+      'broken_pair_share_pct_first4',
+      'gross_profit_try',
+      'size_loss_share_first4',
+    ])
+    const html = read('assortment/size-and-pack/demo/index.html')
+    for (const label of [
+      'Availability, first 4 weeks (%)',
+      'Lost sales from missing sizes, first 4 weeks (%)',
+      'Broken size sets, first 4 weeks (%)',
+      'Gross profit (TRY)',
+    ]) {
+      expect(html, label).toContain(`<dt>${label}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    const card = excerpt(html, 'data-key="1|7"', '</dl>')
+    for (const value of ['96.5', '58.4', '2.2', '535,940,376']) {
+      expect(card, value).toContain(`<dd>${value}</dd>`)
+    }
+  })
+
+  it('markdown calendar: labelled cards, one decimal for money and units, no minus zero', () => {
+    const data = readScenario('markdown-calendar')
+    const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
+    expect([...measures].sort()).toEqual(['contribution_gap_mtry', 'dead_stock_k', 'end_str', 'fp_str', 'markdown_mtry'])
+    const html = read('markdown/markdown-calendar/demo/index.html')
+    for (const label of [
+      "Contribution vs Lumoda's own (TRY m)",
+      'Dead stock (000 units)',
+      'Markdown cost (TRY m)',
+      'Full-price STR (%)',
+      'End-of-season STR (%)',
+    ]) {
+      expect(html, label).toContain(`<dt>${label.replace("'", '&#39;')}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    // The values change with every FULL run; what is checked is the format:
+    // one digit after the point and no "-0.0" (the contribution gap is zero on
+    // Lumoda's own card).
+    for (const label of ['Dead stock (000 units)', 'Markdown cost (TRY m)', 'Full-price STR (%)', 'End-of-season STR (%)']) {
+      const values = html
+        .split(`<dt>${label}</dt><dd>`)
+        .slice(1)
+        .map((part) => part.slice(0, part.indexOf('</dd>')))
+      expect(values.length, label).toBeGreaterThan(0)
+      for (const value of values) expect(value, label).toMatch(/^-?\d{1,3}(,\d{3})*\.\d$/)
+    }
+    expect(html).not.toContain('<dd>-0.0</dd>')
+  })
+
+  it('the demo is embedded in its results article, its style compiled inside the article', () => {
+    // Design doc §5: term, cast and demo use the same pattern — one source, a
+    // second view. The demo completes the pattern.
+    const html = read(firstArticleOfType('results'))
+    const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
+    expect(article).toContain('<style')
+    expect(article).toContain(':has(')
+    expect(article).toContain('demo-results')
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+  })
+
+  it('the breadcrumb trail of a demo page starts with the phase', () => {
+    const html = read(BLOCK)
+    const start = html.indexOf('class="breadcrumbs"')
+    const trail = html.slice(start, html.indexOf('</nav>', start))
+    const order = ['href="/in-season/"', 'In-season', 'href="/transfer/"', 'href="/transfer/block-transfer/"', 'Demo']
+    const positions = order.map((part) => trail.indexOf(part))
+    expect(positions.every((p) => p > -1), positions.join(',')).toBe(true)
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions)
+  })
+})
+
+describe('deployment', () => {
+  it('the sitemap is built', () => {
+    expect(existsSync(DIST + 'sitemap-index.xml')).toBe(true)
+  })
+
+  it('robots.txt points at the sitemap', () => {
+    expect(read('robots.txt')).toContain(`Sitemap: ${SITE}/sitemap-index.xml`)
+  })
+})
+
+describe('site-wide promises', () => {
+  it('the crawler finds every built page', () => {
+    // The site-wide tests below would pass silently on an empty list; this
+    // keeps them out of a vacuum.
+    const pages = allPages().map(({ path }) => path)
+    expect(pages.length).toBeGreaterThanOrEqual(15)
+    expect(pages).toContain('index.html')
+    expect(pages).toContain('glossary/index.html')
+    expect(pages).toContain('transfer/block-transfer/index.html')
+  })
+
+  it('no word runs into a link or inline element, or into the text after it', () => {
+    // Astro's HTML compression drops a line break that touches an inline
+    // element in a template, so "dataset:\n<a>Lumoda</a>" rendered as
+    // "dataset:Lumoda" (also on the Turkish site, found 2026-12-04). In .astro
+    // files, break lines between plain words, never next to a tag.
+    const glued = /[\p{L}\p{N}:,;.)]<(a|code|strong|em)[\s>]|<\/(a|code|strong|em)>[\p{L}\p{N}(]/u
+    const offenders = allPages()
+      .filter(({ html }) => glued.test(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')))
+      .map(({ path }) => path)
+    expect(offenders).toEqual([])
+  })
+
+  it('every page has exactly one counter image', () => {
+    // Visits are measured with this image, without JavaScript; a page without
+    // it shows zero in the visit report and looks unread.
+    const offenders = allPages()
+      .filter(({ html }) => (html.match(/<img[^>]*src="\/counter\.gif"/g) ?? []).length !== 1)
+      .map(({ path }) => path)
+    expect(offenders).toEqual([])
+  })
+
+  it('no page has JavaScript', () => {
+    // Tooltip, demo and navigation work in pure CSS; the only exception is JSON-LD.
+    const offenders = allPages()
+      .filter(({ html }) => SCRIPT_PATTERN.test(html))
+      .map(({ path }) => path)
+    expect(offenders).toEqual([])
+  })
+
+  it('no page shows a date', () => {
+    // The main spec's sign of failure comes in two forms: an absolute date and
+    // a relative phrase. The real sign is the second: "last article: 4 months
+    // ago". English month names and phrases (the Turkish site checked Turkish
+    // ones).
+    const absolute =
+      /\d{1,2}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b/
+    const relative = /\d+\s+(days?|weeks?|months?|years?)\s+ago\b/i
+    const offenders = allPages()
+      .filter(({ html }) => absolute.test(html) || relative.test(html))
+      .map(({ path }) => path)
+    expect(offenders).toEqual([])
+  })
+
+  it('every internal link resolves to a built page or file', () => {
+    // A draft is built and linked, never dropped; an inactive stage is not
+    // linked at all. Either way no link may point at nothing. /counter.gif is
+    // the Worker's, not a file.
+    const missing: string[] = []
+    for (const { path, html } of allPages()) {
+      for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
+        if (href.startsWith('//') || href === '/counter.gif') continue
+        const target = href.endsWith('/') ? `${href.slice(1)}index.html` : href.slice(1)
+        if (!existsSync(DIST + target)) missing.push(`${path} → ${href}`)
+      }
+    }
+    expect(missing).toEqual([])
+  })
+
+  it('the Lumtify bridge appears exactly once in the last article of each series, and on no other page', () => {
+    // Funnel rule: the bridge sits in the LAST article of every series and
+    // nowhere else. When a series grows, its place moves; a new series brings
+    // its own bridge.
+    //
+    // EXPECTED_BRIDGE_PAGES is deliberately exhaustive: a bridge appearing on a
+    // page not in this list is exactly the bug this test exists to catch — a
+    // <Lumtify /> or a plain "lumtify-bridge" text leaking into a cast bio, a
+    // glossary entry, a series summary or a shared layout piece. When a series
+    // is published with its bridge, add one line here. The skeleton has no
+    // articles, so the list is empty and no page may carry the bridge.
+    const EXPECTED_BRIDGE_PAGES: string[] = []
+
+    const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))
+    for (const { html } of carriers) {
+      expect(html.split('lumtify-bridge').length - 1).toBe(1)
+    }
+    expect(carriers.map(({ path }) => path).sort()).toEqual([...EXPECTED_BRIDGE_PAGES].sort())
+  })
+
+  // needs a published article; phase 4
+  it.skip(`a series' bridge prints its own paragraphs or the defaults, and the canonical sentence always (R29) (${NEEDS_ARTICLE})`, () => {
+    // The Lumtify component can take a first and a last paragraph per series;
+    // with no content it prints the default (block transfer) paragraphs, so the
+    // other series' pages do not change. On the Turkish site this was written
+    // per series with each series' own phrases; here it is derived from the
+    // source of each series' last article.
+    const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))
+    expect(carriers.length).toBeGreaterThan(0)
+    for (const { path, html } of carriers) {
+      const start = html.indexOf('lumtify-bridge')
+      const bridge = html.slice(start, html.indexOf('</aside>', start))
+      expect(bridge, path).toContain('business intelligence and optimisation')
+      expect(bridge, path).toContain('Let Us Make Trade Intelligent For You')
+      const source = readFileSync(join(ARTICLE_ROOT, path.replace(/\/index\.html$/, '.mdx')), 'utf-8')
+      const ownOpening = /<Lumtify>\s*\S/.test(source)
+      const ownClosing = source.includes('slot="end"')
+      expect(bridge.includes("carrier's tariff") || bridge.includes('carrier&#39;s tariff'), path).toBe(!ownOpening)
+      expect(bridge.includes('break-even threshold'), path).toBe(!ownClosing)
+    }
+  })
+
+  it('in the bridge there is a space between the bold sentence and the next', () => {
+    for (const { path, html } of allPages().filter(({ html }) => html.includes('lumtify-bridge'))) {
+      expect(html, path).toContain('</strong> The name says as much')
+    }
+  })
+})
+
+describe('top menu', () => {
+  // Design doc §9. Without the anchor in the menu there was no top-level way
+  // from a deep article page to the map. On the Turkish site the anchor was
+  // first "Areas"; when the content tree was fitted to Lumtify's map it became
+  // "Map".
+  it('prints all five links on every page', () => {
+    for (const { path, html } of allPages()) {
+      expect(html, path).toContain('<a href="/#map">Map</a>')
+      expect(html, path).toContain('href="/dataset/"')
+      expect(html, path).toContain('href="/glossary/"')
+      expect(html, path).toContain('href="/cast/"')
+      expect(html, path).toContain(`href="${REPO}"`)
+    }
+  })
+
+  it('the only external link in the menu is the repository, and it opens safely', () => {
+    // The other four are internal. An external link opening in a new tab needs
+    // rel="noopener"; and external links must NOT pile up in the menu — the
+    // funnel rule: evidence first, call to action last (Lumtify only in the
+    // footer and in the bridge of a series' last article).
+    const html = read('glossary/index.html')
+    const menu = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'))
+    const external = menu.match(/href="https?:\/\/[^"]+"/g) ?? []
+    expect(external).toEqual([`href="${REPO}"`])
+    expect(menu).toContain('rel="noopener"')
+  })
+
+  it("the Map link's target really exists on the home page", () => {
+    expect(read('index.html')).toContain('id="map"')
+  })
+})
+
+describe('publication state', () => {
+  // Design doc §3's draft mechanism: a draft article, the page of an inactive
+  // stage, and the overview and demo of a series whose articles are all drafts
+  // are built but print noindex and stay out of the sitemap. The mechanism
+  // itself is tested on a synthetic tree in tests/publication.test.ts; here the
+  // expected set is derived from the content and compared with the build
+  // output (tests/helpers/contentState.ts).
+  it('noindex is printed on exactly the draft pages derived from the content', () => {
+    const printing = allPages()
+      .filter(({ html }) => html.includes(NOINDEX))
+      .map(({ path }) => '/' + path.replace(/index\.html$/, ''))
+      .sort()
+    expect(printing).toEqual(expectedNoindex())
+    // No page should carry "noindex" outside the meta tag either (e.g. a
+    // malformed tag); if the pattern drifted, the check above would pass
+    // for nothing.
+    const bare = allPages()
+      .filter(({ html }) => html.includes('noindex') && !html.includes(NOINDEX))
+      .map(({ path }) => path)
+    expect(bare).toEqual([])
+  })
+
+  it('in the skeleton every stage is inactive and every series is a draft', () => {
+    // True until the first article is published; then delete this test.
+    expect(stages().filter((s) => s.active)).toEqual([])
+    expect(seriesList().filter((s) => s.published)).toEqual([])
+    for (const s of seriesList()) expect(read(`${s.area}/${s.series}/index.html`), s.url).toContain(NOINDEX)
+  })
+
+  it('the sitemap lists every page without noindex and none with it', () => {
+    // On the Turkish site the earlier version looked at a /^tr\/…/ pattern;
+    // once the prefix was dropped it matched no page and passed for nothing.
+    const sitemap = read('sitemap-0.xml')
+    const excluded = new Set(expectedNoindex())
+    const urls = allPages()
+      .map(({ path }) => path)
+      .filter((path) => path.endsWith('index.html'))
+      .map((path) => '/' + path.replace(/index\.html$/, ''))
+    expect(urls.length).toBeGreaterThanOrEqual(15)
+    const missing = urls.filter((u) => !excluded.has(u) && !sitemap.includes(`<loc>${SITE}${u}</loc>`))
+    const extra = urls.filter((u) => excluded.has(u) && sitemap.includes(`<loc>${SITE}${u}</loc>`))
+    expect(missing).toEqual([])
+    expect(extra).toEqual([])
+  })
+
+  it('open pages print no noindex and stay in the sitemap', () => {
+    const sitemap = read('sitemap-0.xml')
+    for (const path of [
+      'index.html',
+      'glossary/index.html',
+      'dataset/index.html',
+      'cast/index.html',
+      'foundations/index.html',
+      'pre-season/index.html',
+      'in-season/index.html',
+      'other-processes/index.html',
+    ]) {
+      expect(read(path), path).not.toContain('noindex')
+      expect(sitemap, path).toContain(`<loc>${SITE}/${path.replace(/index\.html$/, '')}</loc>`)
+    }
+  })
+})
+
+describe('schema.org coverage', () => {
+  it('standalone pages have a BreadcrumbList too', () => {
+    // Design doc §11 says "every page". Except the home page, where a
+    // breadcrumb trail means nothing.
+    for (const path of ['glossary/index.html', 'cast/index.html', 'dataset/index.html']) {
+      expect(read(path), path).toContain('BreadcrumbList')
+    }
+  })
+
+  it('JSON-LD URLs are built from the origin in the configuration', () => {
+    // A hand-written origin would silently print wrong URLs in the JSON-LD the
+    // day the domain changed (on the Turkish site the domain was an open
+    // question for a while).
+    expect(read('transfer/block-transfer/index.html')).toContain(`"item":"${SITE}/transfer/"`)
+    expect(read('glossary/index.html')).toContain(`"@id":"${SITE}/glossary/`)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`a series overview lists its articles with configured-origin URLs (${NEEDS_ARTICLE})`, () => {
+    const { area, series } = sampleSeries(1)
+    expect(read(`${area}/${series}/index.html`)).toContain(`"url":"${SITE}/${area}/${series}/`)
+  })
+})
+
+describe('URLs', () => {
+  it('every stage page sits at its slug on the map, every series under its area', () => {
+    for (const s of stages().filter((x) => x.hasArea)) {
+      expect(existsSync(DIST + `${s.slug}/index.html`), s.slug).toBe(true)
+    }
+    for (const s of seriesList()) {
+      expect(existsSync(DIST + `${s.area}/${s.series}/index.html`), s.url).toBe(true)
+    }
+  })
+
+  // needs a published article; phase 4
+  it.skip(`published article URLs never change (${NEEDS_ARTICLE})`, () => {
+    // Every link shared outside depends on this list; if one slips it becomes a
+    // 404 with no redirect. Add each article as it is published, and when an
+    // address has to move, add its 301 to public/_redirects.
+    const PUBLISHED: string[] = []
+    expect(PUBLISHED.length).toBeGreaterThan(0)
+    const missing = PUBLISHED.filter((path) => !existsSync(DIST + path + '/index.html'))
+    expect(missing).toEqual([])
+  })
+})
+
+/** The combined contents of every stylesheet a page links to. */
+function linkedCss(html: string): string {
+  return [...html.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)]
+    .map(([, file]) => read(file))
+    .join('')
+}
+
+describe('page frame', () => {
+  it('the body carries no width limit', () => {
+    const css = linkedCss(read('index.html'))
+    expect(css).not.toMatch(/body\s*\{[^}]*max-width/)
+    expect(css).not.toMatch(/body\{[^}]*max-width/)
+  })
+
+  it('map pages use the wide frame, reading pages the reading column', () => {
+    for (const path of ['index.html', 'in-season/index.html', 'rpt/index.html']) {
+      expect(read(path), path).toContain('<main class="layout-map"')
+    }
+    expect(read('glossary/index.html')).toContain('<main class="layout-reading"')
+  })
+
+  // needs a published article; phase 4
+  it.skip(`an article page uses its own frame (${NEEDS_ARTICLE})`, () => {
+    // 72rem with side menus and the 40rem reading column (spec §6; Base.astro ·
+    // layout="article").
+    expect(read(firstArticleOfType('results'))).toContain('<main class="layout-article"')
+  })
+
+  it('the measurements are in the CSS', () => {
+    const css = linkedCss(read('index.html'))
+    expect(css).toContain('72rem')
+    expect(css).toContain('40rem')
+  })
+
+  it('tables and code scroll within themselves', () => {
+    const css = linkedCss(read('index.html'))
+    expect(/table\s*\{[^}]*overflow-x:\s*auto/.test(css)).toBe(true)
+    expect(/pre\s*\{[^}]*overflow-x:\s*auto/.test(css)).toBe(true)
+  })
+
+  it('no dead class, sr-only defined once', () => {
+    // On the Turkish site .yatay-kaydir ("horizontal scroll") was used by no
+    // markup. Tailwind already generates .sr-only (the class appears in the
+    // .astro files); a second, hand-written definition would leave the winner to
+    // source order.
+    const css = linkedCss(read('index.html'))
+    expect(css).not.toContain('.horizontal-scroll')
+    expect((css.match(/\.sr-only\{/g) ?? []).length).toBe(1)
+  })
+})
+
+const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
+
+/**
+ * Every opening tag inside `<main>`: its name, its own classes and its
+ * ancestors' classes. A small stack walker — not a full HTML parser, but enough
+ * for the well-formed markup Astro produces.
+ */
+function mainTags(html: string): { name: string; classes: string[]; ancestors: string[] }[] {
+  const start = html.indexOf('<main')
+  const body = html.slice(start, html.indexOf('</main>', start)).replace(/<!--[\s\S]*?-->/g, '')
+  const stack: { name: string; classes: string[] }[] = []
+  const result: { name: string; classes: string[]; ancestors: string[] }[] = []
+  for (const [tag, closing, rawName] of body.matchAll(/<(\/?)([a-zA-Z][\w-]*)\b[^>]*>/g)) {
+    const name = rawName.toLowerCase()
+    if (closing) {
+      const at = stack.map((e) => e.name).lastIndexOf(name)
+      if (at > -1) stack.length = at
+      continue
+    }
+    const classes = tag.match(/class="([^"]*)"/)?.[1].split(/\s+/).filter(Boolean) ?? []
+    result.push({ name, classes, ancestors: stack.flatMap((e) => e.classes) })
+    if (!VOID_TAGS.has(name) && !tag.endsWith('/>')) stack.push({ name, classes })
+  }
+  return result
+}
+
+const PHASE_PAGES = ['pre-season/index.html', 'in-season/index.html', 'other-processes/index.html']
+
+describe('reading measure', () => {
+  // The map layout (72rem) gives the wide frame only to the process line and
+  // the series cards; a line of running text stays at 40rem on every page
+  // (spec §2). The measure comes from the shared .measure class. Blocks allowed
+  // to stay wide: the process line, series cards, breadcrumbs and
+  // screen-reader headings (invisible).
+  const RUNNING_TEXT = new Set(['p', 'ul', 'ol', 'dl', 'h1', 'h2', 'h3', 'h4', 'blockquote', 'table', 'pre'])
+  const ALLOWED_WIDE = ['process-line', 'series-cards', 'breadcrumbs', 'sr-only']
+
+  it('.measure is 40rem in the CSS', () => {
+    expect(linkedCss(read('index.html'))).toMatch(/\.measure\{[^}]*max-width:40rem/)
+  })
+
+  it('every running-text block of the map layout is inside the measure', () => {
+    for (const path of ['index.html', 'rpt/index.html', 'foundations/index.html', ...PHASE_PAGES]) {
+      const blocks = mainTags(read(path)).filter((t) => RUNNING_TEXT.has(t.name))
+      expect(blocks.length, path).toBeGreaterThan(3)
+      for (const block of blocks) {
+        const all = [...block.classes, ...block.ancestors]
+        if (ALLOWED_WIDE.some((c) => all.includes(c))) continue
+        expect(all, `${path} <${block.name} class="${block.classes.join(' ')}">`).toContain('measure')
+      }
+    }
+  })
+
+  it('wide blocks are outside the measure', () => {
+    const wide = [
+      ['index.html', 'process-line'],
+      ['rpt/index.html', 'series-cards'],
+    ] as const
+    for (const [path, cls] of wide) {
+      const block = mainTags(read(path)).find((t) => t.classes.includes(cls))
+      expect(block, path).toBeDefined()
+      expect(block!.ancestors, path).not.toContain('measure')
+    }
+  })
+})
+
+/**
+ * How many elements carry a class token. Counting in the raw text would be
+ * wrong: Astro can inline component CSS in the page and the same class name
+ * appears there too. Only the class="..." values in the markup are looked at.
+ */
+function countClass(html: string, matches: (token: string) => boolean): number {
+  let count = 0
+  for (const [, value] of html.matchAll(/class="([^"]*)"/g)) {
+    if (value.split(/\s+/).some(matches)) count++
+  }
+  return count
+}
+
+/**
+ * The markup of each stage on the phase map, in order. Stage <li>s are not
+ * nested; a stage ends where the next begins (or where the list closes). There
+ * is no other <ol> in the list, so the first </ol> is the end of the map.
+ */
+function stageBlocks(html: string): string[] {
+  const start = html.indexOf('<ol class="phase-map">')
+  if (start === -1) return []
+  const body = html.slice(start, html.indexOf('</ol>', start))
+  return body
+    .split('<li class="stage ')
+    .slice(1)
+    .map((part) => '<li class="stage ' + part)
+}
+
+describe('map', () => {
+  it('phase pages are built, each printing all its stages', () => {
+    for (const path of PHASE_PAGES) expect(existsSync(DIST + path), path).toBe(true)
+    // Spec §0.1 item 8: each phase page prints every one of its stages on the
+    // map. The numbers come from MAP; when map.ts changes, the test is not
+    // updated by hand.
+    expect(MAP.map((phase) => `${phase.slug}/index.html`)).toEqual(PHASE_PAGES)
+    for (const phase of MAP) {
+      expect(countClass(read(`${phase.slug}/index.html`), (t) => t === 'stage'), phase.slug).toBe(
+        phase.stages.length,
+      )
+    }
+  })
+
+  it("every algorithm on the map is visible", () => {
+    // Spec §0.1 item 10: each phase page prints all its algorithms (10 / 9 / 15
+    // today). The expected count comes from MAP.
+    const isAlgorithm = (t: string) => t.startsWith('algorithm--')
+    for (const phase of MAP) {
+      const expected = phase.stages.reduce((sum, s) => sum + s.algorithms.length, 0)
+      expect(countClass(read(`${phase.slug}/index.html`), isAlgorithm), phase.slug).toBe(expected)
+    }
+  })
+
+  it('exactly the algorithms of published series are active, and link to their series', () => {
+    // The expected set comes from the content (tests/helpers/contentState.ts):
+    // when a new series goes live, the test expects the new count by itself.
+    // In the skeleton the set is empty.
+    const active = activeAlgorithms()
+    const isActive = (t: string) => t === 'algorithm--active'
+    for (const phase of MAP) {
+      const expected = [...active].filter((id) => findAlgorithm(id)?.phase.slug === phase.slug)
+      expect(countClass(read(`${phase.slug}/index.html`), isActive), phase.slug).toBe(expected.length)
+    }
+    for (const s of seriesList().filter((x) => x.published)) {
+      const phase = findStage(s.area)!.phase.slug
+      expect(read(`${phase}/index.html`), s.url).toContain(`href="${s.url}"`)
+    }
+  })
+
+  it('state reaches screen readers as text too: every algorithm row says written / not yet written', () => {
+    // Spec §8: state is given not only by colour and shape but in text. The
+    // StatusDot's ● / ○ is aria-hidden; the algorithm-name next to it carries
+    // only the name, not the state — so an invisible but readable sr-only text
+    // is added. The expected count comes from the class count, not by hand.
+    const isActive = (t: string) => t === 'algorithm--active'
+    const isFaded = (t: string) => t === 'algorithm--faded'
+    for (const path of PHASE_PAGES) {
+      const html = read(path)
+      const activeRows = [...html.matchAll(/<li class="algorithm algorithm--active">([\s\S]*?)<\/li>/g)]
+      // A faded algorithm is printed in two forms: an <li> in an active stage's
+      // list, a <span> in a faded stage's single line (spec §4).
+      const fadedRows = [
+        ...html.matchAll(/<li class="algorithm algorithm--faded">([\s\S]*?)<\/li>/g),
+        ...html.matchAll(
+          /<span class="algorithm algorithm--faded">([^<]*<span class="sr-only">[^<]*<\/span>)<\/span>/g,
+        ),
+      ]
+      expect(activeRows.length, path).toBe(countClass(html, isActive))
+      expect(fadedRows.length, path).toBe(countClass(html, isFaded))
+
+      // Reading order "name, state": the sr-only text comes after the
+      // algorithm's name — the same order as a faded stage's single line.
+      for (const [, body] of activeRows) {
+        expect(body, path).toContain('<span class="sr-only">written</span>')
+        expect(body.indexOf('class="algorithm-name"'), path).toBeGreaterThan(-1)
+        expect(body.indexOf('class="sr-only"'), path).toBeGreaterThan(body.indexOf('class="algorithm-name"'))
+      }
+      for (const [, body] of fadedRows) {
+        expect(body, path).toContain('<span class="sr-only">not yet written</span>')
+        const name = body.indexOf('class="algorithm-name"')
+        if (name > -1) expect(body.indexOf('class="sr-only"'), path).toBeGreaterThan(name)
+      }
+    }
+  })
+
+  it("the stage page's algorithm list prints no bullet", () => {
+    // The row has its own dot (● / ○); if `main ul`'s disc stayed too, a double
+    // mark "• ●" would appear. The reset rule must not be scoped to the phase
+    // map: it holds wherever an AlgorithmRow list is printed.
+    const html = read('rpt/index.html')
+    expect(html).toContain('<ul class="algorithms">')
+    const css = linkedCss(html)
+    // The selector starts with `.algorithms` (preceded by `{`, `}` or `,`): a
+    // rule with an ancestor class in front (`.phase-map `) would not cover the
+    // stage page.
+    expect(css).toMatch(/(?:^|[{},])\.algorithms\{[^}]*list-style(-type)?:none/)
+    expect(css).toMatch(/(?:^|[{},])\.algorithms>\.algorithm\{[^}]*text-indent:-1\.1rem/)
+  })
+
+  it('the phase page states its progress', () => {
+    // Spec §4: "3 / 9 algorithms written". The active count comes from the content.
+    const active = activeAlgorithms()
+    for (const phase of MAP) {
+      const algorithms = phase.stages.flatMap((s) => s.algorithms)
+      const count = algorithms.filter((a) => active.has(a.id)).length
+      expect(read(`${phase.slug}/index.html`), phase.slug).toContain(
+        `${count} / ${algorithms.length} algorithms written`,
+      )
+    }
+  })
+
+  it('every stage row carries active/total', () => {
+    const active = activeAlgorithms()
+    for (const phase of MAP) {
+      const blocks = stageBlocks(read(`${phase.slug}/index.html`))
+      expect(blocks.length, phase.slug).toBe(phase.stages.length)
+      phase.stages.forEach((stage, i) => {
+        const count = stage.algorithms.filter((a) => active.has(a.id)).length
+        expect(blocks[i], stage.slug).toContain(
+          `<span class="stage-progress">${count} / ${stage.algorithms.length}</span>`,
+        )
+      })
+    }
+  })
+
+  it('a faded stage is one block, its algorithms unlinked and on one line', () => {
+    let faded = 0
+    for (const path of PHASE_PAGES) {
+      for (const block of stageBlocks(read(path))) {
+        if (!block.startsWith('<li class="stage stage--faded"')) continue
+        faded++
+        expect(block, path).not.toContain('<a')
+        expect(block, path).not.toContain('<ul')
+        const lines = [...block.matchAll(/<p class="faded-algorithms">([\s\S]*?)<\/p>/g)]
+        expect(lines.length, path).toBe(1)
+        const [, line] = lines[0]
+        const count = countClass(line, (t) => t === 'algorithm--faded')
+        expect(count, path).toBeGreaterThan(0)
+        // n algorithms, n-1 separators.
+        expect((line.match(/·/g) ?? []).length, path).toBe(count - 1)
+      }
+    }
+    expect(faded).toBeGreaterThan(0)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`an active stage lists its algorithms (${NEEDS_ARTICLE})`, () => {
+    let active = 0
+    for (const path of PHASE_PAGES) {
+      for (const block of stageBlocks(read(path))) {
+        if (!block.startsWith('<li class="stage stage--active"')) continue
+        active++
+        expect(block, path).toContain('<ul')
+        const items = [...block.matchAll(/<li class="algorithm[^"]*">([\s\S]*?)<\/li>/g)]
+        expect(items.length, path).toBeGreaterThan(0)
+        for (const [, body] of items) expect(body, path).toContain('status-dot')
+      }
+    }
+    expect(active).toBeGreaterThan(0)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`the series label carries the article count; the algorithm name stays unlinked (${NEEDS_ARTICLE})`, () => {
+    // The series label is the only thing clicked on the map, not the algorithm
+    // name (spec §0.1 item 5). Its name and count come from the content: the
+    // series title and its number of published articles.
+    const s = seriesList().find((x) => x.published)!
+    const phase = findStage(s.area)!.phase.slug
+    const html = read(`${phase}/index.html`)
+    const count = publishedArticleCount(s.area, s.series)
+    expect(count).toBeGreaterThan(0)
+    expect(html).toContain(`class="series-label" href="${s.url}">${escapeHtml(s.title)} · ${articles(count)}<`)
+
+    // Inside an active algorithm row only <a>s with the series-label class may
+    // appear; the algorithm name itself is not a link.
+    const rows = [...html.matchAll(/<li class="algorithm algorithm--active">([\s\S]*?)<\/li>/g)]
+    expect(rows.length).toBeGreaterThan(0)
+    for (const [, body] of rows) {
+      const links = [...body.matchAll(/<a[^>]*>/g)]
+      expect(links.length).toBeGreaterThan(0)
+      for (const [link] of links) expect(link).toContain('class="series-label"')
+      expect(body).not.toMatch(/<span class="algorithm-name"><a/)
+    }
+  })
+
+  it('no page carries a trace of "mentions"', () => {
+    // The "mention" concept was dropped (spec §0.1 item 7): readers should not
+    // meet "touched on in series X" notes. An algorithm is either active or
+    // faded.
+    const offenders = allPages()
+      .filter(({ html }) => html.includes('mention-note') || /touched on in the/i.test(html))
+      .map(({ path }) => path)
+    expect(offenders).toEqual([])
+  })
+
+  it('a faded stage is not linked, and its page (if any) is noindex and out of the sitemap', () => {
+    // Approved deviation: the page of a stage that has an area file but is not
+    // active is still built (a draft series' breadcrumb trail links to it), it
+    // only prints noindex and stays out of the sitemap. Each stage's state comes
+    // from the content; no slug list is kept by hand.
+    const sitemap = read('sitemap-0.xml')
+    const mapPages = [...PHASE_PAGES, 'index.html']
+    const isActive = (t: string) => t === 'stage--active'
+    for (const stage of stages()) {
+      const url = `/${stage.slug}/`
+      if (!stage.hasArea) {
+        expect(existsSync(DIST + stage.slug), `${stage.slug}: no area file`).toBe(false)
+      } else if (!stage.active) {
+        expect(existsSync(DIST + stage.slug + '/index.html'), stage.slug).toBe(true)
+        expect(read(stage.slug + '/index.html'), stage.slug).toContain(NOINDEX)
+        expect(sitemap, stage.slug).not.toContain(`<loc>${SITE}${url}</loc>`)
+      }
+      if (stage.active) {
+        expect(read(`${stage.phase}/index.html`), stage.slug).toContain(`href="${url}"`)
+      } else {
+        for (const path of mapPages) {
+          expect(read(path), `${path} → ${stage.slug}`).not.toContain(`href="${url}"`)
+        }
+      }
+    }
+    for (const phase of MAP) {
+      const expected = stages().filter((s) => s.phase === phase.slug && s.active).length
+      expect(countClass(read(`${phase.slug}/index.html`), isActive), phase.slug).toBe(expected)
+    }
+  })
+
+  it("the stage list prints no browser numbers, only the map's own", () => {
+    // The "1. 07 Allocation" bug: the <ol> printed its own number and the
+    // component the map's. The rule that switches the numbering off is in the
+    // shared stylesheet; this checks it is really in the CSS the page links.
+    for (const path of PHASE_PAGES) {
+      const html = read(path)
+      expect(html, path).toContain('<ol class="phase-map">')
+      expect(linkedCss(html), path).toMatch(/\.phase-map\{[^}]*list-style(-type)?:none/)
+    }
+    // Each phase's first stage carries the map's own number (07, 12 …), two
+    // digits; the number comes from MAP.
+    for (const phase of MAP) {
+      const no = String(phase.stages[0].no).padStart(2, '0')
+      expect(read(`${phase.slug}/index.html`), phase.slug).toContain(`<span class="stage-no">${no}</span>`)
+    }
+  })
+
+  it('the home page shows the three phases and the Foundations shelf', () => {
+    const html = read('index.html')
+    expect(html).toContain('href="/pre-season/"')
+    expect(html).toContain('href="/in-season/"')
+    expect(html).toContain('href="/other-processes/"')
+    expect(html).toContain('href="/foundations/"')
+    expect(html).toContain('id="map"')
+  })
+
+  it('on the home page the process line and the Foundations shelf come in order', () => {
+    // Spec §3: definition, process line (phase cards inside it as segment
+    // headings), Foundations shelf. The menu's "Map" anchor (id="map") is on
+    // the line's section.
+    const html = read('index.html')
+    const section = html.indexOf('id="map"')
+    const line = html.indexOf('<ol class="process-line"')
+    const shelf = html.indexOf('class="foundations-shelf')
+    const order = [section, line, shelf]
+    expect(order.every((p) => p > -1), order.join(',')).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
+    // The section opens right before the line; no other section in between.
+    expect(html.slice(section, line)).not.toContain('<section')
+  })
+
+  it('the Other processes page starts with its phase, and the 404 page links to it', () => {
+    const html = read('other-processes/index.html')
+    expect(html).toContain('<h1>Other processes</h1>')
+    expect(html).toContain('"@type":"CollectionPage"')
+    expect(read('404.html')).toContain('href="/other-processes/"')
+  })
+
+  it('the breadcrumb trail starts with the phase', () => {
+    const trail = (path: string) => {
+      const html = read(path)
+      const start = html.indexOf('class="breadcrumbs"')
+      expect(start, path).toBeGreaterThan(-1)
+      return html.slice(start, html.indexOf('</nav>', start))
+    }
+    // On the Turkish site this was checked on an article; a series overview
+    // has the same trail minus the article.
+    const series = trail('replenishment/warehouse-to-store/index.html')
+    const order = ['href="/in-season/"', 'In-season', 'Replenishment', 'Warehouse to Store']
+    const positions = order.map((part) => series.indexOf(part))
+    expect(positions.every((p) => p > -1), positions.join(',')).toBe(true)
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions)
+
+    expect(trail('foundations/index.html')).not.toContain('season')
+  })
+
+  it('the Foundations shelf links to the glossary and the dataset', () => {
+    const html = read('foundations/index.html')
+    const body = html.slice(html.indexOf('<main'))
+    expect(body).toContain('href="/glossary/"')
+    expect(body).toContain('href="/dataset/"')
+  })
+})
+
+/** The process line's stations on the home page, in order: opening tag and body. */
+function stations(html: string): { opening: string; body: string }[] {
+  return [...html.matchAll(/(<li class="station[ "][^>]*>)([\s\S]*?)<\/li>/g)].map(
+    ([, opening, body]) => ({ opening, body }),
+  )
+}
+
+describe('series card on the stage page', () => {
+  // Spec §5: the stage page is definition + algorithm rows + series cards
+  // (title, summary, article count). The class is the fixed name the component
+  // (SeriesCard.astro) prints. The expected count comes from the content
+  // (tests/helpers/contentState.ts · publishedArticleCount).
+  it('prints a series card with its published article count', () => {
+    const html = read('rpt/index.html')
+    const count = publishedArticleCount('rpt', 'repeat-order')
+    expect(html).toContain('class="series-card"')
+    expect(html).toContain('href="/rpt/repeat-order/"')
+    expect(html).toContain(`<p class="series-card-count">${articles(count)}</p>`)
+  })
+})
+
+describe('process line on the home page', () => {
+  it('every stage on the map is a station', () => {
+    // Spec §3: 15 stages today, filled = active, empty ring = faded. The station
+    // count comes from MAP, the active count from the content
+    // (tests/helpers/contentState.ts).
+    const html = read('index.html')
+    const stageCount = MAP.flatMap((phase) => phase.stages).length
+    expect(countClass(html, (t) => t === 'station')).toBe(stageCount)
+    const activeExpected = stages().filter((s) => s.active).length
+    expect(countClass(html, (t) => t === 'station--active')).toBe(activeExpected)
+    expect(countClass(html, (t) => t === 'station--faded')).toBe(stageCount - activeExpected)
+    // State is given in text as well as shape.
+    for (const { opening, body } of stations(html)) {
+      const active = opening.includes('station--active')
+      expect(body, opening).toContain(`<span class="sr-only">${active ? 'written' : 'not yet written'}</span>`)
+    }
+  })
+
+  it('stations come in phase order', () => {
+    const html = read('index.html')
+    const order = stations(html).map(({ opening }) => opening.match(/data-phase="([^"]+)"/)?.[1])
+    expect(order).toEqual(MAP.flatMap((phase) => phase.stages.map(() => phase.slug)))
+    // The number is the map's own, two digits.
+    const numbers = stations(html).map(({ body }) => body.match(/<span class="stage-no">(\d+)<\/span>/)?.[1])
+    expect(numbers).toEqual(MAP.flatMap((phase) => phase.stages.map((s) => String(s.no).padStart(2, '0'))))
+    // Segment headings link to the phase page, inside the line.
+    const line = html.slice(html.indexOf('<ol class="process-line"'))
+    for (const phase of MAP) expect(line, phase.slug).toContain(`href="/${phase.slug}/"`)
+  })
+
+  it('phases are stacked; the shared column count is printed from the map', () => {
+    // So that the line rearranges itself when a stage is added, the CSS writes
+    // no stage count; ProcessLine.astro prints inline variables from the map.
+    // The three phase rows share one column count (the stage count of the
+    // busiest phase) so that stations line up across rows.
+    const html = read('index.html')
+    const columnCount = Math.max(...MAP.map((phase) => phase.stages.length))
+    expect(html).toContain(`<ol class="process-line" style="--column-count: ${columnCount}">`)
+    // Each phase row carries its own line: one stop list per segment, with as
+    // many stations as the phase has stages.
+    const segments = lineSegments(html)
+    expect(segments.length).toBe(MAP.length)
+    MAP.forEach((phase, i) => {
+      expect(segments[i].match(/<ol class="line-stops"/g)?.length, phase.slug).toBe(1)
+      expect(stations(segments[i]).length, phase.slug).toBe(phase.stages.length)
+    })
+    // Each station carries its 1-based position within its phase; even if a
+    // seventh stage were added, the layout reads it from this value.
+    const columns = stations(html).map(({ opening }) => Number(opening.match(/style="--column: (\d+)"/)?.[1]))
+    expect(columns).toEqual(MAP.flatMap((phase) => phase.stages.map((_, i) => i + 1)))
+  })
+
+  it('the season axis joins the Pre-season row to the In-season row', () => {
+    // The connector is only on the phase row that continues the axis:
+    // Pre-season, if In-season comes right after it. Other processes are not
+    // on the axis and get no connector. The expectation comes from MAP's order.
+    const html = read('index.html')
+    const expected = MAP.map((phase, i) => phase.slug === 'pre-season' && MAP[i + 1]?.slug === 'in-season')
+    expect(expected.filter(Boolean).length).toBe(1)
+    const openings = [...html.matchAll(/<li class="(line-segment[^"]*)"/g)].map(([, s]) => s.split(/\s+/))
+    expect(openings.map((s) => s.includes('line-segment--continues'))).toEqual(expected)
+    expect(countClass(html, (t) => t === 'line-segment--continues')).toBe(1)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`an active station links to its stage and its series (${NEEDS_ARTICLE})`, () => {
+    const html = read('index.html')
+    const active = new Set(stages().filter((s) => s.active).map((s) => s.slug))
+    const published = seriesList().filter((s) => s.published)
+    let checked = 0
+    for (const { opening, body } of stations(html)) {
+      if (!opening.includes('station--active')) continue
+      checked++
+      const slug = [...active].find((s) => body.includes(`<a class="stage-name" href="/${s}/">`))
+      expect(slug, opening).toBeDefined()
+      for (const s of published.filter((x) => findStage(x.area)?.stage.slug === slug)) {
+        expect(body, s.url).toMatch(new RegExp(`class="series-label" href="${s.url}">[^<]+ · \\d+ articles?<`))
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+
+  it('a faded station is not linked', () => {
+    let faded = 0
+    for (const { opening, body } of stations(read('index.html'))) {
+      if (!opening.includes('station--faded')) continue
+      faded++
+      expect(body, opening).not.toContain('<a')
+    }
+    expect(faded).toBeGreaterThan(0)
+  })
+
+  it('one phase card per phase', () => {
+    // Spec §3: phase name (link), "a / t algorithms written". The active count
+    // comes from the content; a phase with no active stage shows "0 / N". The
+    // card is the segment's heading: inside the line, before the segment's stop
+    // list; the phase name is not repeated in a separate card row.
+    const html = read('index.html')
+    expect(countClass(html, (t) => t === 'phase-card')).toBe(MAP.length)
+    expect(html).not.toContain('phase-cards')
+    const cards = [...html.matchAll(/<header class="phase-card">([\s\S]*?)<\/header>/g)].map(([, g]) => g)
+    expect(cards.length).toBe(MAP.length)
+    const segments = lineSegments(html)
+    expect(segments.length).toBe(MAP.length)
+    for (const segment of segments) {
+      expect(segment.indexOf('<header class="phase-card">')).toBe(0)
+      expect(segment.indexOf('</header>')).toBeLessThan(segment.indexOf('<ol class="line-stops"'))
+    }
+    const active = activeAlgorithms()
+    MAP.forEach((phase, i) => {
+      const algorithms = phase.stages.flatMap((s) => s.algorithms)
+      const count = algorithms.filter((a) => active.has(a.id)).length
+      expect(cards[i], phase.slug).toContain(`href="/${phase.slug}/"`)
+      expect(cards[i], phase.slug).toContain(`${count} / ${algorithms.length} algorithms written`)
+      const noActiveStage = stages().every((s) => s.phase !== phase.slug || !s.active)
+      if (noActiveStage) expect(cards[i], phase.slug).toContain(`0 / ${algorithms.length} algorithms written`)
+    })
+  })
+
+  it('the home page no longer prints the algorithm list', () => {
+    // Algorithms are on the phase pages (spec §3).
+    const html = read('index.html')
+    expect(countClass(html, (t) => t.startsWith('algorithm--'))).toBe(0)
+    expect(html).not.toContain('algorithm--')
+  })
+
+  it('the process line is phase rows on wide screens and vertical on narrow ones', () => {
+    // At 64rem and up each phase is a row: phase card on the left, line on the
+    // right. The stop list uses the line's shared column count; the station's
+    // column comes in a variable too, and the CSS writes no stage count.
+    const css = linkedCss(read('index.html'))
+    expect(css).toMatch(/\.process-line\{[^}]*list-style(-type)?:none/)
+    // The compiled CSS turns the media query into range syntax: (width>=64rem).
+    const wide = css.match(/@media \((?:min-width:\s*|width>=)64rem\)\{[^@]*\.process-line[,{\s][^@]*/)?.[0] ?? ''
+    expect(wide).toMatch(/\.line-stops\{[^}]*grid-template-columns:repeat\(var\(--column-count\),\s*minmax\(0,\s*1fr\)\)/)
+    expect(wide).toMatch(/\.station\{[^}]*grid-column:var\(--column\)/)
+    expect(wide).toMatch(/\.line-segment--continues::?after\{/)
+    // Names are no longer written alternately above and below the line: one
+    // row, under the line. No leftovers of the old layout.
+    expect(css).not.toMatch(/\.station:nth-child\((odd|even)\)/)
+    expect(css).not.toContain('subgrid')
+    expect(wide).not.toMatch(/nth-child\(\d+\)/)
+    expect(wide).not.toMatch(/\dfr \dfr/)
+  })
+})
+
+/** The process line's phase rows (line-segment) on the home page, in order. */
+function lineSegments(html: string): string[] {
+  return html
+    .slice(html.indexOf('<ol class="process-line"'))
+    .split(/<li class="line-segment[^"]*">/)
+    .slice(1)
+}
+
+/** The markup of the element starting at `opening`, up to the first `closing`; '' if absent. */
+function excerpt(html: string, opening: string, closing: string): string {
+  const start = html.indexOf(opening)
+  if (start === -1) return ''
+  return html.slice(start, html.indexOf(closing, start) + closing.length)
+}
+
+/** Every built article page: each .mdx in the content is a page. */
+function articlePages(): { path: string; html: string }[] {
+  return articleSources()
+    .map((name) => `${name.slice(0, -'.mdx'.length)}/index.html`)
+    .map((path) => ({ path, html: read(path) }))
+}
+
+/** The CSS rules of a stylesheet: selector parts and body. */
+function cssRules(css: string): { parts: string[]; body: string }[] {
+  return [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
+    parts: selector.split(',').map((p) => p.trim()),
+    body,
+  }))
+}
+
+describe('article page side navigation', () => {
+  // Spec §6: above 64rem three columns — left menu (the series' articles),
+  // reading column, right menu ("In this article", the h2 headings). No right
+  // menu in a story, nor in an article without h2s. Below 64rem the series list
+  // is a <details> box under the title. Counts come from the content
+  // (tests/helpers/contentState.ts).
+
+  // needs a published article; phase 4
+  it.skip(`a technical article has as many "In this article" links as h2s (${NEEDS_ARTICLE})`, () => {
+    const html = read(firstArticleOfType('technical'))
+    const menu = excerpt(html, '<nav class="in-this-article"', '</nav>')
+    const targets = [...menu.matchAll(/<a href="#([^"]+)"/g)].map(([, id]) => id)
+    const body = excerpt(html, '<article', '</article>')
+    const h2s = (body.match(/<h2[\s>]/g) ?? []).length
+    expect(h2s).toBeGreaterThan(0)
+    expect(targets.length).toBe(h2s)
+    for (const id of targets) expect(html, id).toContain(`id="${id}"`)
+    expect(menu).toContain('aria-label="In this article"')
+  })
+
+  // needs a published article; phase 4
+  it.skip(`a story has no "In this article" (${NEEDS_ARTICLE})`, () => {
+    const html = read(firstArticleOfType('story'))
+    expect(html).toContain('badge-story')
+    expect(countClass(html, (t) => t === 'in-this-article')).toBe(0)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`an article without h2s has no empty box (${NEEDS_ARTICLE})`, () => {
+    const pages = articlePages()
+    expect(pages.length).toBeGreaterThan(0)
+    for (const { path, html } of pages) {
+      if (countClass(html, (t) => t === 'in-this-article') === 0) continue
+      expect(excerpt(html, '<nav class="in-this-article"', '</nav>'), path).toContain('<a ')
+    }
+  })
+
+  // needs a published article; phase 4
+  it.skip(`the left menu carries every article of the series (${NEEDS_ARTICLE})`, () => {
+    const { area, series, order } = sampleSeries(4)
+    const current = order[2]
+    const html = read(`${area}/${series}/${current}/index.html`)
+    const menu = excerpt(html, '<nav class="series-side-menu"', '</nav>')
+    expect(menu).toContain('aria-label="Articles in this series"')
+    expect((menu.match(/<li[\s>]/g) ?? []).length).toBe(order.length)
+    for (const slug of order) expect(menu).toContain(`href="/${area}/${series}/${slug}/"`)
+    expect(menu).toMatch(new RegExp(`href="/${area}/${series}/${current}/"[^>]*aria-current="page"`))
+    expect((menu.match(/aria-current="page"/g) ?? []).length).toBe(1)
+    expect(menu).toContain(`href="/${area}/${series}/"`)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`draft articles are marked in the left menu (${NEEDS_ARTICLE})`, () => {
+    // When there is no draft in the content, this only checks that the series'
+    // published articles carry no mark.
+    let checked = 0
+    for (const { area, series } of seriesList()) {
+      const order = seriesOrder(area, series)
+      if (order.length === 0) continue
+      checked++
+      const menu = excerpt(read(`${area}/${series}/${order[0]}/index.html`), '<nav class="series-side-menu"', '</nav>')
+      const marked = (menu.match(/coming soon/g) ?? []).length
+      expect(marked, `${area}/${series}`).toBe(order.length - publishedArticleCount(area, series))
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`the left menu comes after the title and the body in the DOM (${NEEDS_ARTICLE})`, () => {
+    // Visually it is on the left through the grid; in the markup it sits after
+    // the article so that screen readers and keyboards reach the breadcrumbs,
+    // title and article first (no skip link needed).
+    const { area, series, order } = sampleSeries(3)
+    const html = read(`${area}/${series}/${order[2]}/index.html`)
+    const menu = html.indexOf('class="series-side-menu"')
+    expect(menu).toBeGreaterThan(-1)
+    expect(html.indexOf('class="breadcrumbs"')).toBeLessThan(menu)
+    expect(html.indexOf('<h1')).toBeLessThan(menu)
+    expect(html.indexOf('</article>')).toBeLessThan(menu)
+  })
+
+  it('the left menu is placed in the first grid column', () => {
+    expect(linkedCss(read('glossary/index.html'))).toMatch(/\.series-side-menu\{[^}]*grid-column:1/)
+  })
+
+  // needs a published article; phase 4
+  it.skip(`mobile series box (${NEEDS_ARTICLE})`, () => {
+    const { area, series, order } = sampleSeries(3)
+    const html = read(`${area}/${series}/${order[2]}/index.html`)
+    const box = excerpt(html, '<details class="series-box"', '</details>')
+    expect(box).not.toBe('')
+    const summary = excerpt(box, '<summary', '</summary>')
+    expect(summary).toContain(`3 / ${order.length}`)
+    expect((box.match(/<li[\s>]/g) ?? []).length).toBe(order.length)
+    // The box is under the title, before the article body.
+    expect(html.indexOf('<details class="series-box"')).toBeGreaterThan(html.indexOf('<h1'))
+  })
+
+  // needs a published article; phase 4
+  it.skip(`a standalone article has no left menu (${NEEDS_ARTICLE})`, () => {
+    const source = articleSources().find((s) => s.split('/').length === 2)!
+    const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
+    expect(countClass(html, (t) => t === 'series-side-menu')).toBe(0)
+    expect(countClass(html, (t) => t === 'series-box')).toBe(0)
+    expect(html).toContain('<article')
+  })
+
+  // needs a published article; phase 4
+  it.skip(`previous/next stay at the end of the article; the list moved to the left menu (${NEEDS_ARTICLE})`, () => {
+    const { area, series, order } = sampleSeries(4)
+    const html = read(`${area}/${series}/${order[2]}/index.html`)
+    const end = excerpt(html, '<nav class="series-nav"', '</nav>')
+    expect(end).toContain(`rel="prev" href="/${area}/${series}/${order[1]}/"`)
+    expect(end).toContain(`rel="next" href="/${area}/${series}/${order[3]}/"`)
+    expect(end).toContain(`href="/${area}/${series}/"`)
+    expect(end).not.toContain('<ol')
+  })
+
+  // needs a published article; phase 4
+  it.skip(`an article page is marked no-right exactly when it has no right menu (${NEEDS_ARTICLE})`, () => {
+    // Spec §0.6 (option b): when the right column is empty only the cap (52rem)
+    // differs; the markup is then `article-layout--no-right`.
+    const pages = articlePages()
+    expect(pages.length).toBeGreaterThan(0)
+    for (const { path, html } of pages) {
+      const rightMenu = countClass(html, (t) => t === 'in-this-article') > 0
+      const noRight = countClass(html, (t) => t === 'article-layout--no-right') > 0
+      expect(noRight, path).toBe(!rightMenu)
+    }
+  })
+
+  it('wide elements pass over the right-hand menu', () => {
+    // Spec §0.6 (option b): in an article with a right menu, pre, KaTeX, demo,
+    // table and .wide spill from the reading column into the right column; an
+    // opaque background and a layer above the menu let them cover the sticky
+    // menu as they pass. The CSS is the same on every page (Base.astro imports
+    // site.css), so the rules are checked without an article.
+    const rules = cssRules(linkedCss(read('glossary/index.html')))
+    const zIndex = (body: string) => Number(/z-index:\s*(\d+)/.exec(body)?.[1] ?? NaN)
+
+    const menu = rules.find((r) => r.parts.includes('.in-this-article') && /position:\s*sticky/.test(r.body))
+    expect(menu).toBeDefined()
+    const menuLayer = zIndex(menu!.body)
+    expect(Number.isFinite(menuLayer)).toBe(true)
+
+    // The widening rules do not depend on the no-right modifier: they hold on a
+    // page with a right menu too.
+    const widening = rules.filter((r) => /(?:^|[;\s])(?:width|max-width):\s*var\(--wide-measure\)/.test(r.body))
+    for (const element of ['pre', '.katex-display', '.demo', '.wide', 'table']) {
+      const selector = `.article-body ${element}`
+      const rule = widening.find((r) => r.parts.includes(selector))
+      expect(rule, selector).toBeDefined()
+      expect(rule!.body, selector).toMatch(/box-sizing:\s*border-box/)
+      expect(rule!.body, selector).toMatch(/position:\s*relative/)
+      expect(zIndex(rule!.body), selector).toBeGreaterThan(menuLayer)
+      // Opaque background: either in the article layout rule or in the
+      // element's own base rule.
+      const opaque = rules.some(
+        (r) => (r.parts.includes(selector) || r.parts.includes(element)) && /background:\s*var\(--/.test(r.body),
+      )
+      expect(opaque, selector).toBe(true)
+    }
+    // A table widens only as far as it needs and scrolls within itself if wider.
+    const table = widening.find((r) => r.parts.includes('.article-body table'))!
+    expect(table.body).toMatch(/width:\s*max-content/)
+    expect(table.body).toMatch(/min-width:\s*100%/)
+    // Visible focus (spec §8): while keyboard focus is in the right menu, the
+    // menu rises above the blocks and takes an opaque background; otherwise the
+    // focus ring of a link under a block would be invisible.
+    const focus = rules.find((r) => r.parts.includes('.in-this-article:focus-within'))
+    expect(focus, '.in-this-article:focus-within').toBeDefined()
+    expect(focus!.body).toMatch(/background:\s*var\(--bg\)/)
+    const blockLayer = Math.max(...widening.map((r) => zIndex(r.body)).filter((z) => Number.isFinite(z)))
+    expect(zIndex(focus!.body)).toBeGreaterThan(blockLayer)
+    // Measure: the right edge of the right column; 52rem cap when it is empty.
+    const css = linkedCss(read('glossary/index.html'))
+    expect(css).toMatch(/(?:^|[}\s])table\s*\{[^}]*overflow-x:\s*auto/)
+    expect(css).toMatch(/\.article-layout\s*\{\s*--wide-measure:\s*calc\(20rem \+ 50cqi\)/)
+    expect(css).toMatch(/\.article-layout--no-right\s*\{\s*--wide-measure:\s*min\(52rem,\s*20rem \+ 50cqi\)/)
+  })
+
+  it('side menus are sticky, in pure CSS', () => {
+    const css = linkedCss(read('glossary/index.html'))
+    expect(css).toMatch(/\.series-side-menu[^{]*\{[^}]*position:\s*sticky/)
+    expect(css).toMatch(/\.in-this-article[^{]*\{[^}]*position:\s*sticky/)
+  })
+})
