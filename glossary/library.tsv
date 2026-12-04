@@ -116,3 +116,2839 @@ key	sevkiyat_satir	shipment_rows	referee check
 key	gunluk_satis	daily_sales	referee check: units sold per day
 key	satir_sayilari	row_counts	referee meta
 key	toplamlar	totals	referee meta
+module	blok_transfer	block_transfer	block transfer: the case package
+module	cekirdek	core	block transfer: data, metrics, candidates, weighting
+module	cozuculer	solvers	block transfer: greedy and MIP
+module	parametreler	parameters	block transfer: every numeric constant
+module	terazi	weighting	block transfer: net value w per candidate
+module	veri	data	block transfer: connection, decision date, bt_* views
+module	adaylar	candidates	block transfer: donor × receiver × option candidates, capacity gap
+module	metrikler	metrics	block transfer: rate of sale, snapshot, broken sets, cover, STR
+module	tip	plan	block transfer: the Plan type
+module	degerlendirme	evaluation	block transfer: pipeline, plan cache, summary
+module	olcum	measure	block transfer: forward-looking measurement of a plan
+module	hazirla	prep	block transfer: daily table, multipliers, Simple loss in the window
+module	hikaye_sec	story	block transfer: the scene of article 1
+module	senaryolar	scenarios	block transfer: the demo scenarios
+module	getiri	profit	block transfer: the transfer's money return (demo transfer-profit)
+module	rapor	report	block transfer: every published number
+view	bt_magaza	bt_store	block transfer: universe stores
+view	bt_stok	bt_stock	block transfer: stock without phantom stock, universe
+view	bt_satis	bt_sales	block transfer: clean sales, universe
+view	bt_sevkiyat	bt_shipment	block transfer: arrived shipments to the universe
+view	_bt_bloklar	bt_blocks	block transfer: a plan's blocks, registered for a join
+column	verici	donor	block transfer: sending store
+column	alici	receiver	block transfer: receiving store
+column	hiz	rate	block transfer: mean weekly net sales of the in-stock weeks
+column	hiz_verici	donor_rate	block transfer: the donor's rate
+column	hiz_alici	receiver_rate	block transfer: the receiver's rate
+column	fiyat	list_price	block transfer: candidate's product.list_price (profit.py's liste too)
+column	alis	cost_price	block transfer: candidate's product.cost_price
+column	kazanc	gain	block transfer: min(units, receiver rate × H) × unit value
+column	terazi.kayip	donor_loss	block transfer: min(units, donor rate × H) × unit value (weighting's kayip)
+column	tasima	transport_cost	block transfer: units × unit cost
+column	w	w	block transfer: net value of a candidate
+column	cover	cover	block transfer: units ÷ rate (weeks)
+column	str_orani	sell_through	block transfer: sold ÷ shipped up to the decision
+column	sevk_adet	shipped_units	block transfer: STR denominator
+column	satis_adet	sold_units	block transfer: STR numerator
+column	bosluk	gap	block transfer: capacity gap (peak − stock)
+column	tepe	peak	block transfer: peak store stock
+column	toplam	total	block transfer: stock total of a (store, option) cell
+column	tam	full	block transfer: every size of the cell > 0
+column	orta_sifir	core_zero	block transfer: sizes S-M-L all 0
+column	orta_eksik	core_missing	block transfer: one of S-M-L 0
+column	n_beden	size_count	block transfer: number of sizes of an option
+column	kategori_sira	category_rank	block transfer: story subcategory priority
+column	greedy_var	in_greedy	block transfer: the greedy plan moves the block
+column	mip_var	in_mip	block transfer: the MIP plan moves the block
+column	tutmayan	missed	block transfer: story criteria a scene misses
+column	n_tutmayan	n_missed	block transfer: their number
+column	kurtarilan	recovered	block transfer: moved units that covered a window loss
+column	p_alici	p_receiver	block transfer: receiver sell ratio
+column	p_verici	p_donor	block transfer: donor sell ratio
+column	alici_sehir	receiver_city	block transfer: story
+column	alici_tip	receiver_type	block transfer: story
+column	verici_sehir	donor_city	block transfer: story
+column	verici_tip	donor_type	block transfer: story
+column	alici_orta_sifir	receiver_core_zero	block transfer: story
+column	alici_toplam	receiver_total	block transfer: story
+column	verici_tam	donor_full	block transfer: story
+column	satir	rows	block transfer: report, past transfers
+column	ilk	first	block transfer: report, past transfers
+column	son	last	block transfer: report, past transfers
+column	hucre	cells	block transfer: report, cooling cells
+value	sezgisel	heuristic	block transfer: plan status, greedy
+value	optimal	optimal	block transfer: plan status, within the MIP gap tolerance
+value	limit	limit	block transfer: plan status, stopped at a safety limit
+value	hata	error	block transfer: plan status, no solution
+value	ciro	revenue	block transfer: value weighting at list price
+value	kar	margin	block transfer: value weighting at list − cost
+value	dusuk	low	block transfer: cost package
+value	orta	medium	block transfer: cost package
+value	yuksek	high	block transfer: cost package
+value	greedy	greedy	block transfer: method
+value	mip	mip	block transfer: method
+value	kapalı	off	block transfer: receiver cap 0, demo value label
+value	urun	product	block transfer: story criterion
+value	alt_kategori	subcategory	block transfer: story criterion
+value	alici_istanbul	receiver_istanbul	block transfer: story criterion
+value	cadde	high_street	block transfer: story criterion
+value	alici_kirik	receiver_broken	block transfer: story criterion
+value	trabzon	trabzon	block transfer: story criterion
+value	verici_bolge	donor_region	block transfer: story criterion
+value	verici_tam_set	donor_full_set	block transfer: story criterion
+value	greedy_hareketi	greedy_move	block transfer: story criterion
+value	plan_bloklari	plan_blocks	block transfer: story funnel start
+value	ikinci_alici_yok	no_second_receiver	block transfer: story side role missing
+value	karsi_verici_yok	no_counter_donor	block transfer: story side role missing
+value	karsi_verici_baska_option	counter_donor_other_option	block transfer: story side role
+key	hiz_penceresi_hafta	rate_window_weeks	block transfer: parameter
+key	ufuk_hafta	horizon_weeks	block transfer: parameter
+key	soguma_hafta	cooling_weeks	block transfer: parameter
+key	min_koli	min_route_units	block transfer: parameter, minimum units per route
+key	adet_maliyeti_tl	unit_cost_try	block transfer: parameter
+key	rota_sabiti_tl	route_fixed_cost_try	block transfer: parameter
+key	buyuk_cover	large_cover	block transfer: parameter
+key	tepe_hafta	peak_weeks	block transfer: parameter
+key	olcum_hafta	measure_weeks	block transfer: parameter; source.json
+key	mip_zaman_limiti_sn	mip_time_limit_s	block transfer: parameter
+key	mip_dugum_limiti	mip_node_limit	block transfer: parameter
+key	mip_bosluk_orani	mip_gap_rel	block transfer: parameter
+key	verici_cover_esigi	donor_cover_floor	block transfer: parameter; demo dial
+key	alici_cover_tavani	receiver_cover_cap	block transfer: parameter; demo dial
+key	min_satis	min_rate	block transfer: parameter
+key	hareketler	moves	block transfer: Plan
+key	durum	status	block transfer: Plan, plan cache, summary
+key	sayaclar	counters	block transfer: Plan, greedy
+key	amac	objective	block transfer: Plan
+key	sinir	bound	block transfer: Plan, CBC's last bound
+key	pozitif	positive	block transfer: greedy counter
+key	blok	block	block transfer: greedy counter
+key	kapasite	capacity	block transfer: greedy counter
+key	secilen	selected	block transfer: greedy counter
+key	min_koli_kesilen	min_route_cut	block transfer: greedy counter
+key	bosluk_yuzde	gap_pct	block transfer: summary, demo result
+key	karar	decision_date	block transfer: cache key, source.json, story summary
+key	parametreler	parameters	block transfer: cache key; demo JSON
+key	yontem	method	block transfer: cache key; demo dial
+key	deger	value	block transfer: cache key (revenue / margin)
+key	kaynak	source	block transfer: cache key, the v4 file's trace
+key	kod	code	block transfer: cache key, code digest
+key	yol	path	block transfer: source.json
+key	boyut	size	block transfer: source.json
+key	adimlar	steps	block transfer: timing.json
+key	saniye	elapsed_s	block transfer: timing.json
+key	satir	row_count	block transfer: timing.json
+key	olcum	measurement	block transfer: timing.json note
+key	gunluk	daily	block transfer: prep step
+key	carpanlar	multipliers	block transfer: prep step
+key	basit	simple	block transfer: prep step
+key	surum	version	block transfer: demo JSON
+key	sonuclar	results	block transfer: demo JSON
+key	ozet	summary	block transfer: demo JSON
+key	satirlar	rows	block transfer: demo JSON
+key	ad	name	block transfer: demo JSON parameter; story role
+key	etiket	label	block transfer: demo JSON
+key	degerler	values	block transfer: demo JSON
+key	deger_etiketleri	value_labels	block transfer: demo JSON
+key	olculen	measured	block transfer: demo JSON transfer-profit
+key	alici_ihtimal	receiver_probability	block transfer: demo dial
+key	verici_ihtimal	donor_probability	block transfer: demo dial
+key	maliyet_paketi	cost_package	block transfer: demo dial
+key	option	option	block transfer: story summary
+key	mip_de_tasiyor	mip_moves_too	block transfer: story
+key	gevseyen	relaxed	block transfer: story, criteria the scene misses
+key	rakip_alici_sayisi	rival_receiver_count	block transfer: story
+key	alici	receiver	block transfer: story role
+key	verici	donor	block transfer: story role
+key	ikinci_alici	second_receiver	block transfer: story role
+key	karsi_verici	counter_donor	block transfer: story role
+key	karsi_option_id	counter_option_id	block transfer: story
+key	hareket	block_moves	block transfer: story summary
+key	greedy_ikinci	greedy_second	block transfer: story summary
+key	mip_ikinci	mip_second	block transfer: story summary
+key	blok_alici_adaylari	block_receiver_candidates	block transfer: story summary
+key	bedenler	sizes	block transfer: story summary
+key	toplam	total	block transfer: story role
+key	hiz_8h	rate_8w	block transfer: story role
+key	str	sell_through	block transfer: story role
+key	pencere_kaybi	window_loss	block transfer: story role
+key	kayip_beden	loss_by_size	block transfer: story role
+key	tasinan_adet	units_moved	block transfer: Measurement
+key	kurtarilan	recovered	block transfer: Measurement
+key	payda	denominator	block transfer: Measurement
+key	yakalama	capture	block transfer: Measurement
+key	p_alici	p_receiver	block transfer: Measurement
+key	p_verici	p_donor	block transfer: Measurement
+key	cift_basina_dakika	minutes_per_pair	block transfer: narrative assumption
+key	haftalik_mesai_saat	weekly_working_hours	block transfer: narrative assumption
+key	aksam_cozulen_cift	pairs_solved_in_evening	block transfer: narrative assumption
+key	toplama_birim_tl	picking_unit_try	block transfer: cost package
+key	kargo_rota_tl	carriage_route_try	block transfer: cost package
+key	yipranma_orani	wear_rate	block transfer: cost package
+measure	option_sayisi	option_count	block transfer: demo measure
+measure	tasinan_adet	units_moved	block transfer: demo measure
+measure	rota_sayisi	route_count	block transfer: demo measure
+measure	bosalan_magaza	stores_emptied	block transfer: demo measure
+measure	net_kazanc_tl	net_gain_try	block transfer: demo measure
+measure	kayip_yakalama_yuzde	lost_sales_captured_pct	block transfer: demo measure
+measure	sure_sn	solve_time_s	block transfer: demo measure
+measure	net_kar_tl	net_profit_try	block transfer: demo measure, transfer-profit
+measure	ciro_etkisi_tl	revenue_effect_try	block transfer: demo measure, transfer-profit
+measure	hareket_basina_kar_tl	profit_per_move_try	block transfer: demo measure, transfer-profit
+measure	basabas_fark_puan	breakeven_gap_pts	block transfer: demo measure, transfer-profit
+measure	basabas_ihtimal_yuzde	breakeven_probability_pct	block transfer: demo measure, transfer-profit
+rpt_module	aday	candidate	RPT candidate model
+rpt_module	anlik	snapshot	decision-time computations on the engine's view
+rpt_module	bilgi	policy_info	the constants a policy sees
+rpt_module	dagitim	allocation	allocation rules for an arriving RPT
+rpt_module	egri	curve	life-cycle curve
+rpt_module	hazirla	prepare	the case's daily table
+rpt_module	hikaye	story	the story article's numbers
+rpt_module	hikaye_sec	story_select	the two scenes
+rpt_module	kahin	oracle	the arm that knows the demand
+rpt_module	kaynak	source	published tables and panels
+rpt_module	miktar	quantity	RPT quantity rules
+rpt_module	motor	engine	the generator's only door
+rpt_module	olcutler	metrics	arm metrics
+rpt_module	oyun	game	the arms in the engine
+rpt_module	politika	policy	the RPT arms
+rpt_module	sansur	censoring	censored demand at the decision date
+rpt_module	yollar	paths	alternative demand paths
+rpt_module	rapor	report	every published number
+rpt_module	rapor_b	report_b	the report's game sections
+rpt_module	rpt	repeat_order	the case package
+rpt_column	acik_gun	open_days	days the cell was open in the week
+rpt_column	satis_io	sales_full_price	sales before the markdown start
+rpt_column	acik_io	open_full_price	open days before the markdown start
+rpt_column	ilk_dagitim	initial_allocation	units of the initial allocation
+rpt_column	h	h	weeks since launch
+rpt_column	magaza_satis	store_sales	chain sales in physical stores
+rpt_column	online_satis	online_sales	online sales
+rpt_column	sevk	store_arrivals	initial allocation + replenishment arriving at stores
+rpt_column	depo_stok	dc_stock	DC stock, Monday snapshot
+rpt_column	magaza_stok	store_stock	store stock, Monday snapshot
+rpt_column	tasiyan_magaza	carrying_stores	stores carrying the option
+rpt_column	stoklu_magaza	in_stock_stores	stores with stock in a size
+rpt_column	kum_satis	cum_sales	cumulative sales
+rpt_column	kum_sevk	cum_store_arrivals	cumulative store arrivals
+rpt_column	hafta_basi	h_start	the first day of week h
+rpt_column	tedarikci	supplier	supplier name
+rpt_column	tedarikci_adi	supplier_name	supplier name (policy view)
+rpt_column	satis_hafta	selling_weeks	launch to markdown, weeks
+rpt_column	ilk_alim	initial_buy	initial buy units
+rpt_column	plan_sezon	season_plan	plan λ, launch to markdown
+rpt_column	plan_cikis	exit_plan	plan λ, launch to exit
+rpt_column	plan_magaza	store_plan	weekly store plan
+rpt_column	plan_online	online_plan	weekly online plan
+rpt_column	plan	plan	plan
+rpt_column	x	x	gross sales so far
+rpt_column	stoklu_pay	in_stock_share	in-stock or sold-out cell-days ÷ cell-days
+rpt_column	hucre_gun	cell_days	cell-days
+rpt_column	k_ham	k_raw	raw curve share
+rpt_column	k_duz	k_adj	adjusted curve share
+rpt_column	a	a	layer a
+rpt_column	b	b	layer b
+rpt_column	c	c	layer c; cost price in the features
+rpt_column	d	d	layer d
+rpt_column	a_hiz	a_rate	raw rate × weeks
+rpt_column	c_duz_egri	c_adj_curve	raw sales ÷ adjusted curve
+rpt_column	karar_ani	decision_date	decision Monday
+rpt_column	gercek_io	true_to_markdown	true demand, launch to markdown
+rpt_column	gercek_cikis	true_to_exit	true demand, launch to exit
+rpt_column	katman	layer	estimate layer
+rpt_column	kesit	slice	all / hit / miss
+rpt_column	tutan	hit	true / plan ≥ 1.5
+rpt_column	n	n	count
+rpt_column	mape	mape	mean APE
+rpt_column	medyan_ape	median_ape	median APE
+rpt_column	satilan	sold	gross sales to yesterday evening
+rpt_column	gonderilen	shipped	DC to stores
+rpt_column	str	str	sell-through rate
+rpt_column	depo	dc_units	DC units on the decision morning
+rpt_column	magaza	store_units	store units on the decision morning
+rpt_column	yolda	in_transit	in transit
+rpt_column	acik	on_order	open orders
+rpt_column	stoklu_magaza_payi	in_stock_store_share	share of stores in stock
+rpt_column	kirik_magaza_payi	broken_store_share	share of stores with a broken size set
+rpt_column	rpt_sayisi	rpt_count	RPTs so far
+rpt_column	hiz_q1	rate_q1	weekly rate ÷ initial buy
+rpt_column	d_q1	d_q1	d estimate ÷ initial buy
+rpt_column	frr_q1	frr_q1	FRR estimate ÷ initial buy
+rpt_column	kapsama	cover	stock cover, weeks
+rpt_column	hafta_indirime	weeks_to_markdown	weeks to markdown
+rpt_column	kalan_tf	remaining_fp	full-price curve left after arrival
+rpt_column	ekstra_q1	extra_q1	extra demand ÷ initial buy
+rpt_column	moq_oran	moq_ratio	MOQ ÷ extra demand
+rpt_column	uzak	far_east	Far East supplier
+rpt_column	moq	moq	MOQ
+rpt_column	p	p	list price; probability in a log
+rpt_column	p_ind	p_md	expected markdown price
+rpt_column	ip	ip	inventory position
+rpt_column	q_nv	q_nv	newsvendor quantity
+rpt_column	q_etiket	q_label	the label's quantity
+rpt_column	beklenen_kar	expected_profit	expected profit
+rpt_column	d_kestirim	d_estimate	d estimate
+rpt_column	tf	full_price	full-price demand of a week
+rpt_column	tum	total	demand of a week
+rpt_column	etiket_gercek	label_true	label (i)
+rpt_column	etiket_duz	label_adjusted	label (ii)
+rpt_column	kar_gercek	profit_true	hindsight profit (i)
+rpt_column	kar_duz	profit_adjusted	hindsight profit (ii)
+rpt_column	tf_gercek	full_price_true	full-price sales (i)
+rpt_column	tf_duz	full_price_adjusted	full-price sales (ii)
+rpt_column	p_lgbm	p_lgbm	LightGBM probability
+rpt_column	p_lojistik	p_logistic	logistic probability
+rpt_column	banu	banu	Banu's rule
+rpt_column	ilk_giren	initial_in	initial units entering the DC
+rpt_column	rpt	rpt	RPT units
+rpt_column	rpt_giren	rpt_in	RPT units entering the DC
+rpt_column	rpt_siparis_tarihi	rpt_order_date	RPT order date
+rpt_column	rpt_teslim	rpt_delivery	RPT delivery
+rpt_column	satis_tf	sales_fp	full-price sales
+rpt_column	satis_ind	sales_md	markdown sales
+rpt_column	iade	returns	returns
+rpt_column	gelir	revenue	realised sales value
+rpt_column	maliyet	cost	cost of units entered
+rpt_column	kar	profit	revenue − cost
+rpt_column	magazaya	to_stores	DC to stores
+rpt_column	stoklu_pay_tf	in_stock_share_fp	in-stock day share, full-price period
+rpt_column	karsilanmayan_tf	unmet_demand_fp	unmet demand, full-price period
+rpt_column	kalan_son	left_at_end	left at the end of the window
+rpt_column	rpt_bosa	rpt_wasted	unsold RPT units
+rpt_column	d_kar	d_profit	profit against the base
+rpt_column	d_gelir	d_revenue	revenue against the base
+rpt_column	d_satis_tf	d_sales_fp	full-price sales against the base
+rpt_column	d_satis_ind	d_sales_md	markdown sales against the base
+rpt_column	kurtarilan	recovered	recovered unmet demand
+rpt_column	kurtarilan_tf	recovered_fp	recovered, full-price period
+rpt_column	kurtarilan_kalici	recovered_permanent	recovered permanent loss
+rpt_column	kurtarilan_ikame	recovered_substituted	recovered substitution
+rpt_column	yanlis_alarm	false_alarm	RPT that did not pay
+rpt_column	kol	arm	arm
+rpt_column	kural	rule	allocation rule
+rpt_column	gun	day	engine day
+rpt_column	option	option	option index
+rpt_column	bitti_h	done_h	week the option is done
+rpt_column	stoklu_gun_ort	in_stock_days_mean	in-stock days, size mean
+rpt_column	stoksuz_gun_ort	out_of_stock_days_mean	out-of-stock days, size mean
+rpt_column	stok	stock	store stock
+rpt_column	stoklu_beden	in_stock_sizes	sizes in stock
+rpt_column	beden	sizes	sizes carried
+rpt_column	red	rejected	quality rejection
+rpt_column	giren	entered	units entering the DC
+rpt_column	siparis_h	order_h	order week
+rpt_column	gelis_h	arrival_h	arrival week
+rpt_column	indirimden_sonra	after_markdown	arrived after the markdown start
+rpt_column	indirime_kalan_gun	days_before_markdown	arrival to markdown, days
+rpt_column	indirime_kalan_hafta	weeks_before_markdown	arrival to markdown, weeks
+rpt_column	siparis	orders	number of RPT orders
+rpt_column	gelis	arrival	RPT arrival day
+rpt_column	depo_cikista	dc_at_exit	DC on the exit morning
+rpt_column	depo_son	dc_last	DC on the last Monday
+rpt_column	online_gelisten_cikisa	online_arrival_to_exit	net online sales, arrival to exit
+rpt_column	gelisten_cikisa_cikan	arrival_to_exit_out	DC to stores, arrival to exit
+rpt_column	cikis_sonrasi_cikan	out_after_exit	outlet transfer after exit
+rpt_column	stok_devri	recall	back to the DC at exit
+rpt_column	rpt_depoda_cikista	rpt_dc_at_exit	RPT in the DC at exit (FIFO)
+rpt_column	rpt_cikisa_kadar	rpt_to_exit	RPT out before exit (FIFO)
+rpt_column	rpt_magazaya_alt	rpt_to_stores_low	RPT to stores, lower bound
+rpt_column	rpt_magazaya_ust	rpt_to_stores_high	RPT to stores, upper bound
+rpt_column	rpt_outlete	rpt_to_outlet	RPT to the outlet
+rpt_column	rpt_depoda_kalan	rpt_dc_left	RPT left in the DC
+rpt_column	str_h	str_h	STR on story Monday
+rpt_column	satilan_h	sold_h	sold by story Monday
+rpt_column	gonderilen_h	shipped_h	shipped by story Monday
+rpt_column	depo_h	dc_h	DC on story Monday
+rpt_column	magaza_h	store_h	stores on story Monday
+rpt_column	stoklu_pay_h	in_stock_share_h	in-stock store share on story Monday
+rpt_column	kirik_pay_h	broken_share_h	broken store share on story Monday
+rpt_column	banu_h	banu_h	Banu's rule fires on story Monday
+rpt_column	satis_ilk_alim	sales_to_initial	sales ÷ initial buy
+rpt_column	stoksuz_magaza	out_of_stock_stores	stores with ≥ 3 out-of-stock days
+rpt_column	stoksuz_en_cok	out_of_stock_max	most out-of-stock days
+rpt_column	stoksuz	out_of_stock	out-of-stock days
+rpt_column	rpt_siparis	rpt_order	RPT order date
+rpt_column	rpt_h	rpt_h	RPT order week
+rpt_column	rpt_planlanan	rpt_planned	RPT planned delivery
+rpt_column	rpt_gelis_h	rpt_arrival_h	RPT arrival week
+rpt_column	rpt_gelis_gun	rpt_arrival_days	RPT arrival to markdown, days
+rpt_column	rpt_red	rpt_rejected	RPT quality rejection
+rpt_column	banu_rpt	banu_rpt	a published RPT exists
+rpt_column	depoda_pay	in_dc_share	RPT share in the DC at exit
+rpt_column	gelis_tasiyan	arrival_carrying	carrying stores in the arrival week
+rpt_column	gelis_bos	arrival_empty	empty stores in the arrival week
+rpt_column	gelis_satissiz	arrival_no_sales	empty stores without sales in 28 days
+rpt_column	bos_pay	empty_share	empty store share
+rpt_column	banu_dkar	banu_d_profit	Banu's RPT against no RPT
+rpt_column	pzt	monday	the Monday of the arrival
+rpt_column	satis_28	sales_28	sales of the last 28 days
+rpt_column	satis_toplam	sales_total	sales since launch
+rpt_column	bos	empty	store empty
+rpt_column	satissiz	no_sales	empty and no sales
+rpt_column	tutmayan	missed	criteria missed
+rpt_column	gevseyen	relaxed	criteria relaxed
+rpt_key	option	option_count	options in a season summary
+rpt_key	rpt_option	rpt_options	options with an RPT
+rpt_key	rpt_ek_tf	rpt_extra_fp	extra full-price sales of RPT options
+rpt_key	rpt_ek_ind	rpt_extra_md	extra markdown sales of RPT options
+rpt_key	rpt_str	rpt_str	extra sales ÷ RPT units entered
+rpt_key	kacirilan	missed	options the oracle profited on
+rpt_key	kacirilan_tl	missed_try	the oracle's profit on them
+rpt_key	yol	path	demand path
+rpt_key	en_iyi	best	chosen rule
+rpt_key	secim	choice	the SS24 allocation choice
+rpt_key	hazirlik_sure	preparation_times	preparation times
+rpt_key	sezon	season	game season
+rpt_key	sinama_satir	validation_rows	validation rows
+rpt_key	sure	duration	seconds
+rpt_key	kosu	run	run
+rpt_key	veritabani	database	path DuckDB
+rpt_key	gunluk_tablo	daily_table	daily table
+rpt_key	ogrenme	learning	learning
+rpt_key	gunluk	daily	daily rows
+rpt_key	egri	curve	curve
+rpt_key	karar_kaydi	records	decision rows
+rpt_key	model	model	model
+rpt_key	toplam	total	total
+rpt_key	ad	name	run name; store name
+rpt_key	sn	seconds	seconds
+rpt_key	onbellekten	from_cache	read from the cache
+rpt_key	zaman	time	time
+rpt_key	motor_sn	engine_seconds	engine seconds
+rpt_key	tepe_gb	peak_gb	peak memory
+rpt_key	adimlar	steps	steps
+rpt_key	satir	rows	rows
+rpt_key	taban	base	demand seed base
+rpt_key	yollar	paths	paths
+rpt_key	ozet	summary	summary
+rpt_key	talep_tohumu	demand_seed	demand seed
+rpt_key	egitim_satir	training_rows	training rows
+rpt_key	egitim_pozitif	training_positive	positive training rows
+rpt_key	mu	mu	μ
+rpt_key	sigma	sigma	σ
+rpt_key	lumoda	lumoda	the Lumoda run's key
+rpt_key	anahtarlar	keys	run keys
+rpt_key	kod	code	code digest
+rpt_key	min	min	min
+rpt_key	medyan	median	median
+rpt_key	max	max	max
+rpt_key	onde	ahead	paths ahead
+rpt_key	oneri_onde	recommend_ahead	recommend ahead of a rival
+rpt_key	anahtar	key	run key
+rpt_key	parametreler	parameters	parameters
+rpt_key	turler	types	policy types
+rpt_key	politikalar	policies	policy identities
+rpt_key	operasyon_tohumu	operations_seed	operations seed
+rpt_key	olcek	scale	world scale
+rpt_key	gun_sayisi	n_days	days
+rpt_key	veri	data	data fingerprint
+rpt_key	surumler	versions	versions
+rpt_key	sure_sn	total_seconds	run seconds
+rpt_key	tepe_bellek_gb	peak_memory_gb	peak memory
+rpt_key	tablolar	tables	tables
+rpt_key	kayitlar	logs	policy logs
+rpt_key	satir_sayilari	row_counts	row counts
+rpt_key	gercek_toplamlari	truth_totals	truth totals
+rpt_key	gercek	truth	the hidden truth table
+rpt_key	temel	base_policy	wrapped policy
+rpt_key	tur	class_name	policy type
+rpt_key	db	db	data file
+rpt_key	pencere	window	window
+rpt_key	gunluk_sha256	daily_sha256	daily table digest
+rpt_key	boyut	size	file size
+rpt_key	mtime_ns	mtime_ns	modification time
+rpt_key	saniye	build_seconds	build seconds
+rpt_key	ayni_icerik	same_content	same content
+rpt_key	kol	arm	arm
+rpt_key	oyun_sezonlari	game_seasons	game seasons
+rpt_key	hafta	week	FRR week
+rpt_key	egriler	curves	curves
+rpt_key	haftalar	weeks	decision weeks
+rpt_key	ogrenilen	learnt	learnt
+rpt_key	talep	demand	demand identity
+rpt_key	p_ind	p_md	markdown price
+rpt_key	tutma	hold_back	hold-back share
+rpt_key	egriler_cx	curves_exit	exit curves
+rpt_key	optionlar	options	option table
+rpt_key	belirsizlik	uncertainty	μ, σ
+rpt_key	modeller	models	models
+rpt_key	carpanlar	multipliers	multipliers
+rpt_key	esik	threshold	threshold
+rpt_key	kimlik	identity	identity
+rpt_key	ikisi	both	both labels positive
+rpt_key	yalniz_gercek	only_true	only (i)
+rpt_key	yalniz_duz	only_adjusted	only (ii)
+rpt_key	hicbiri	neither	both negative
+rpt_key	uyum	agreement	agreement
+rpt_key	kappa	kappa	κ
+rpt_key	pozitif_gercek	positive_true	positives (i)
+rpt_key	pozitif_duz	positive_adjusted	positives (ii)
+rpt_key	pozitif	positive	positives
+rpt_key	tp	tp	true positives
+rpt_key	fp	fp	false positives
+rpt_key	fn	fn	false negatives
+rpt_key	tn	tn	true negatives
+rpt_key	isabet	precision	precision
+rpt_key	duyarlilik	recall	recall
+rpt_key	yanlis_alarm_tl	false_alarm_try	false-alarm cost
+rpt_key	kacirma_tl	miss_try	miss cost
+rpt_key	ilk_alarm_option	first_alarm_options	options alarmed
+rpt_key	ilk_alarm_kar_tl	first_alarm_profit_try	first-alarm profit
+rpt_key	n	n	count
+rpt_key	mape	mape	mean APE
+rpt_key	wape	wape	WAPE
+rpt_key	medyan_ape	median_ape	median APE
+rpt_key	yanlilik	bias	bias
+rpt_key	q	q	newsvendor quantity
+rpt_key	q_serbest	q_free	without the MOQ gate
+rpt_key	beklenen_tf	expected_fp	expected full-price sales
+rpt_key	beklenen_ind	expected_md	expected markdown sales
+rpt_key	beklenen_kar	expected_profit	expected profit
+rpt_key	ip	ip	inventory position
+rpt_key	Xtf	x_fp	full-price demand after arrival
+rpt_key	Xind	x_md	markdown demand after arrival
+rpt_key	model_adi	model_name	model name
+rpt_key	renk	colour	colour
+rpt_key	alt_kategori	subcategory	subcategory
+rpt_key	sezon_kodu	season_code	season
+rpt_key	dalga	wave	wave
+rpt_key	lansman	launch	launch date
+rpt_key	indirim	markdown	markdown start
+rpt_key	tedarikci	supplier	supplier
+rpt_key	ulke	country	country
+rpt_key	mense	origin	origin
+rpt_key	rpt_hafta	repeat_order_weeks	RPT lead time
+rpt_key	moq	moq	MOQ
+rpt_key	ilk_alim	initial_buy	initial buy
+rpt_key	plan	plan	plan
+rpt_key	hikaye_haftasi	story_week	story Monday
+rpt_key	haftalik_satis	weekly_sales	weekly sales
+rpt_key	online_satis	online_sales	online sales
+rpt_key	satilan	sold	sold
+rpt_key	satilan_ilk_alim	sold_to_initial	sold ÷ initial buy
+rpt_key	gonderilen	shipped	shipped
+rpt_key	str	str	STR
+rpt_key	depo_stok	dc_stock	DC stock
+rpt_key	magaza_stok	store_stock	store stock
+rpt_key	stoklu_magaza	in_stock_stores	in-stock stores
+rpt_key	tasiyan_magaza	carrying_stores	carrying stores
+rpt_key	stoksuz_magaza	out_of_stock_stores	stores with out-of-stock days
+rpt_key	stoksuz_en_cok	out_of_stock_max	most out-of-stock days
+rpt_key	banu_esik	banu_threshold	Banu's STR threshold
+rpt_key	banu_tetik	banu_trigger	Banu's rule fires
+rpt_key	rpt	rpt	RPT
+rpt_key	adet	units	units
+rpt_key	red	rejected	rejected
+rpt_key	giren	entered	entered
+rpt_key	siparis	order	order date
+rpt_key	siparis_h	order_h	order week
+rpt_key	planlanan_teslim	planned_delivery	planned delivery
+rpt_key	teslim	delivery	delivery
+rpt_key	teslim_h	delivery_h	delivery week
+rpt_key	gecikme_gun	delay_days	delay
+rpt_key	indirime_kalan_gun	days_before_markdown	days before markdown
+rpt_key	depo_cikista	dc_at_exit	DC at exit
+rpt_key	depoda_cikista	rpt_dc_at_exit	RPT in the DC at exit
+rpt_key	depoda_pay	in_dc_share	share in the DC at exit
+rpt_key	cikisa_kadar	to_exit	out before exit
+rpt_key	magazaya_alt	to_stores_low	to stores, lower
+rpt_key	magazaya_ust	to_stores_high	to stores, upper
+rpt_key	outlete	to_outlet	to the outlet
+rpt_key	depoda_kalan	dc_left	left in the DC
+rpt_key	gelis_tasiyan	arrival_carrying	carrying at arrival
+rpt_key	gelis_bos	arrival_empty	empty at arrival
+rpt_key	gelis_satissiz	arrival_no_sales	empty and no sales at arrival
+rpt_key	bos_pay	empty_share	empty share
+rpt_key	depo_son	dc_last	DC at the end
+rpt_key	raf_son	shelf_last	shelf at the end
+rpt_key	kalan_son	left_at_end	left at the end
+rpt_key	bosa	wasted	unsold RPT
+rpt_key	magazalar	stores	stores named
+rpt_key	gevseyen	relaxed	relaxed criteria
+rpt_key	hit	hit	the hit scene
+rpt_key	gec	late	the late scene
+rpt_key	magaza_id	store_id	store id
+rpt_key	sehir	city	city
+rpt_key	tip	type	store type
+rpt_key	satis	sales	sales
+rpt_key	stoklu_gun_ort	in_stock_days_mean	in-stock days
+rpt_key	stoksuz_gun_ort	out_of_stock_days_mean	out-of-stock days
+rpt_key	acik_gun	open_days	open days
+rpt_key	stok	stock	stock
+rpt_key	stoklu_beden	in_stock_sizes	in-stock sizes
+rpt_key	beden	sizes	sizes
+rpt_key	satis_28	sales_28	last 28 days
+rpt_key	satis_toplam	sales_total	since launch
+rpt_key	merdiven	ladder	the ladder's first
+rpt_key	gelir	revenue	revenue
+rpt_key	maliyet	cost	cost
+rpt_key	kar	profit	profit
+rpt_key	d_kar	d_profit	profit against the base
+rpt_key	satis_tf	sales_fp	full-price sales
+rpt_key	satis_ind	sales_md	markdown sales
+rpt_key	kurtarilan	recovered	recovered
+rpt_key	kurtarilan_tf	recovered_fp	recovered, full price
+rpt_key	kurtarilan_kalici	recovered_permanent	recovered permanent loss
+rpt_key	kurtarilan_ikame	recovered_substituted	recovered substitution
+rpt_key	karsilanmayan	unmet_demand	unmet demand
+rpt_key	kalici_kayip	permanent_loss	permanent loss
+rpt_key	ikameye_giden	substituted	substituted
+rpt_key	rpt_giren	rpt_in	RPT entered
+rpt_key	rpt_bosa	rpt_wasted	unsold RPT
+rpt_key	yanlis_alarm	false_alarm	false alarms
+rpt_key	magazaya	to_stores	to stores
+rpt_key	stoklu_pay_tf	in_stock_share_fp	in-stock share, full price
+rpt_key	iade	returns	returns
+rpt_key	ilk_giren	initial_in	initial entered
+rpt_key	d_gelir	d_revenue	revenue against the base
+rpt_key	d_satis_tf	d_sales_fp	full-price sales against the base
+rpt_key	d_satis_ind	d_sales_md	markdown sales against the base
+rpt_key	karsilanmayan_tf	unmet_demand_fp	unmet demand, full price
+rpt_value	rpt_yok	no_rpt	arm
+rpt_value	mevcut	current	arm: Banu's rule
+rpt_value	frr	frr	arm
+rpt_value	frr2	frr2	arm
+rpt_value	frr3	frr3	arm
+rpt_value	oneri	recommend	arm: candidate model + newsvendor
+rpt_value	oneri_lojistik	recommend_logistic	arm
+rpt_value	kahin	oracle	arm
+rpt_value	lumoda	lumoda	run
+rpt_value	secim	choice	run name part
+rpt_value	ham	raw	curve method
+rpt_value	duzeltilmis	adjusted	curve method; label (ii)
+rpt_value	gercek	true	curve method; label (i)
+rpt_value	indirim	markdown	curve target
+rpt_value	cikis	exit	curve target
+rpt_value	tümü	all	slice
+rpt_value	tutan	hit	slice
+rpt_value	tutmayan	miss	slice
+rpt_value	lgbm	lgbm	model
+rpt_value	lojistik	logistic	model
+rpt_value	varis	arrival	allocation event
+rpt_value	lansman	relaunch	allocation event
+rpt_value	havuz	pool	funnel start
+rpt_value	tam	full	world scale
+rpt_value	kucuk	small	world scale
+rpt_value	a	a	rule
+rpt_value	b	b	rule
+rpt_value	c	c	rule
+rpt_value	d	d	rule
+rpt_criterion	yerli	domestic	hit
+rpt_criterion	banu_h	banu_h	hit and late
+rpt_criterion	dalga3	wave3	hit
+rpt_criterion	stoksuz	out_of_stock	hit
+rpt_criterion	uzak_dogu	far_east	late
+rpt_criterion	banu_rpt	banu_rpt	late
+rpt_criterion	zarar	loss	late, R9
+rpt_criterion	gelis	arrival	late
+rpt_criterion	bos	empty	late
+rpt_criterion	depoda	in_dc	late
+rpt_engine	hucre_magaza	cell_store	world field
+rpt_engine	hucre_sku	cell_sku	world field
+rpt_engine	hucre_option	cell_option	world field
+rpt_engine	hucre_online	cell_online	world field
+rpt_engine	hucre_acilis	cell_open	world field
+rpt_engine	hucre_kapanis	cell_close	world field
+rpt_engine	hucre_outlet_akisi	cell_outlet_transfer	world field
+rpt_engine	sku_option	sku_option	world field
+rpt_engine	sku_beden_payi	sku_size_share	world field
+rpt_engine	ilk_alim	initial_buy	world field
+rpt_engine	sapma_rpt	rpt_deviation	world field
+rpt_engine	tohum	seed	world field
+rpt_engine	gun_sayisi	n_days	world field
+rpt_engine	sezonluk	seasonal	world option field
+rpt_engine	lansman_gun	launch_day	world option field
+rpt_engine	indirim_gun	markdown_day	world option field
+rpt_engine	cikis_gun	exit_day	world option field
+rpt_engine	pazartesi_mi	is_monday	world calendar field
+rpt_engine	black_friday_mi	is_black_friday	world calendar field
+rpt_engine	gun	day	decision-morning view field
+rpt_engine	tarih	date	decision-morning view field
+rpt_engine	magaza_stok	store_stock	decision-morning view field
+rpt_engine	depo	dc_stock	decision-morning view field
+rpt_engine	yolda	in_transit	decision-morning view field
+rpt_engine	satis_gecmisi	sales_history	decision-morning view field
+rpt_engine	stoklu_gecmisi	in_stock_history	decision-morning view field
+rpt_engine	satis_28	sales_28	decision-morning view field
+rpt_engine	gonderilen_option	shipped_option	decision-morning view field
+rpt_engine	satilan_option	sold_option	decision-morning view field
+rpt_engine	satilan_option_magaza	sold_option_store	decision-morning view field
+rpt_engine	rpt_sayisi	rpt_count	decision-morning view field
+rpt_engine	ilk_dagitim_gun	initial_allocation_day	decision-morning view field
+rpt_engine	fiyat_orani	price_rate	decision-morning view field
+rpt_engine	acik_magaza	store_open	decision-morning view field
+rpt_engine	kapanacak	closing_decided	decision-morning view field
+rpt_engine	operasyon_tohumu	operations_seed	decision-morning view field
+rpt_engine	satis_oncesi_gecmisi	before_sales_history	decision-morning view field
+rpt_engine	fiyat_gecmisi	price_history	decision-morning view field
+rpt_engine	stok_fotograflari	stock_snapshots	decision-morning view field
+rpt_engine	tip	kind	open-order field
+rpt_engine	option	option	open-order field
+rpt_engine	siparis_gun	order_day	open-order field
+rpt_engine	planlanan_gun	planned_day	open-order field
+rpt_engine	skular	skus	open-order field
+rpt_engine	adetler	units	open-order field
+rpt_engine	tedarikci	supplier	open-order field
+rpt_engine	ilk_dagitim	initial_allocation	engine policy hook
+rpt_engine	paket_secimi	pack_choice	engine policy hook
+rpt_engine	acilis	opening	engine policy hook
+rpt_engine	kapanis	closing	engine policy hook
+rpt_engine	elle_transfer	manual_transfer	engine policy hook
+rpt_engine	outlet_akisi	outlet_transfer	engine policy hook
+rpt_engine	baslangic	opening_stock	engine order kind: the opening stock of day 0
+rpt_engine	magazalar	stores	world frame
+rpt_engine	magaza_olay	store_events	world frame
+rpt_engine	urunler	products	world frame
+rpt_engine	optionlar	options	world frame
+rpt_engine	paketler	packs	world frame
+rpt_engine	tedarikciler	suppliers	world frame
+rpt_engine	kampanya	promotions	world frame
+rpt_engine	sezon	seasons	world frame
+rpt_engine	takvim	calendar	world frame
+rpt_engine	plan_tablolari	plan_tables	world frame
+rpt_engine	ileri_plan	forward_plan	world method
+rpt_engine	ileri_plan_option	forward_plan_option	world method
+rpt_engine	plan_ozeti	plan_daily	the plan summary's daily array (plan_ozeti.gunluk)
+rpt_engine	dunya	world	the view's world
+rpt_engine	acik_siparisler	open_orders	view field
+wts_module	replenishment	warehouse_to_store	warehouse to store: the case package
+wts_module	sabitler	constants	warehouse to store: windows, loose share, picking costs, cap ratio, buy levels
+wts_module	motor	engine	warehouse to store: the generator's only door, recorders, the run cache
+wts_module	kaynak	source	warehouse to store: published tables, daily matrices, the cell map
+wts_module	defter	ledger	warehouse to store: the DC shadow ledger (closed cartons, loose units)
+wts_module	ihtiyac	need	warehouse to store: special-day factors, safety stock, rule forecast, size split
+wts_module	dagitim	allocation	warehouse to store: constrained allocation (mask, loose stage, carton stage, priority)
+wts_module	tahmin	forecast	warehouse to store: the LightGBM forecaster
+wts_module	anlik	snapshot	warehouse to store: the in-engine decision-time Simple estimate
+wts_module	politika	policy	warehouse to store: the arms
+wts_module	kalibrasyon	calibration	warehouse to store: safety stock family, pack rule and reference cap in AW24
+wts_module	olcutler	metrics	warehouse to store: run metrics
+wts_module	oyun	game	warehouse to store: preparation, calibration, grid, equality check, story input
+wts_module	yollar	paths	warehouse to store: alternative demand paths
+wts_module	hikaye_sec	story	warehouse to store: the scene ladder
+wts_module	senaryolar	scenarios	warehouse to store: the demo dial
+wts_module	rapor	report	warehouse to store: every published number
+wts_module	rapor_b	report_b	warehouse to store: the report's inputs from the cache
+wts_engine	kaydedici	record	run flag and meta key: Lumoda's initial allocation and outlet transfer recorded
+wts_engine	ilk_alim_orani	initial_buy_ratio	run argument and meta key: AW25 initial buy as a fraction of plan
+wts_engine	kaynak	source	outlet transfer request field (store row; -1 the DC)
+wts_engine	hedef	destination	outlet transfer request field
+wts_engine	sku	sku	outlet transfer request field
+wts_engine	adet	units	outlet transfer request field
+wts_engine	gun	day	recorder log entry and log table column
+wts_engine	args	args	recorder log entry
+wts_engine	cikti	output	recorder log entry
+wts_engine	indis	index	recorder log table column: the array position
+wts_engine	deger	value	recorder log table column: the array value
+wts_engine	arg	arg	recorder log table column prefix (arg0, arg1 …)
+wts_engine	gercek	truth	a run's hidden-truth table
+wts_column	bulunabilirlik	availability	metric: share of demand cell-days with own sales
+wts_column	talep_adet	demand_units	metric
+wts_column	satis_adet	sales_units	metric: own sales
+wts_column	kayip_orani	lost_sales_rate	metric: unmet demand / demand
+wts_column	ikame_payi	substitution_share	metric: substituted / unmet demand
+wts_column	kalici_kayip_orani	permanent_loss_rate	metric
+wts_column	gonderilen_adet	shipped_units	metric and week-table item
+wts_column	acik_adet	loose_units	metric and week-table item: units picked loose from opened cartons
+wts_column	koli_sayisi	carton_count	metric and week-table item
+wts_column	koli_adet	carton_units	metric and week-table item
+wts_column	toplama_maliyeti_tl	picking_cost_try	metric
+wts_column	acik_doluluk_ort	loose_fill_mean	metric: weekly loose units / cap, mean
+wts_column	acik_doluluk_tepe	loose_fill_peak	metric: weekly loose units / cap, highest week
+wts_column	kesilen_pay_yuzde	cut_share_pct	metric: unmet request / request inside the mask
+wts_column	tavan_bagli_hafta_yuzde	cap_bound_weeks_pct	metric
+wts_column	hafta_sayisi	week_count	metric
+wts_column	depo_bos_kayip_pay_yuzde	dc_empty_loss_share_pct	metric: unmet demand while the DC held none of the SKU
+wts_column	magaza_stok_son	store_stock_end	metric: physical store stock at the last snapshot
+wts_column	stoklu_cift	in_stock_pairs	metric: store–option pairs with stock
+wts_column	bos_cift	empty_pairs	metric
+wts_column	kirik_cift	broken_pairs	metric
+wts_column	kirik_cift_pay_yuzde	broken_pair_share_pct	metric
+wts_column	beden_sapmasi	size_deviation	metric: mean TVD of stock against the size share × 100
+wts_column	satisa_donme_gun	days_to_sale	metric: FIFO days from arrival to sale
+wts_column	satilan_gonderilen	shipped_sold	metric
+wts_column	satilmayan_gonderilen	shipped_unsold	metric
+wts_column	fifo_negatif_adet	fifo_negative_units	metric
+wts_column	satis_fiziksel_adet	physical_sales_units	metric
+wts_column	str	str	metric: sell-through rate
+wts_column	hedef_adet	target_units	week-table item: target before shelf and in transit
+wts_column	istek_adet	request_units	week-table item: request split to sizes, before the mask
+wts_column	maske_disi_adet	off_mask_units	week-table item
+wts_column	karsilanmayan_adet	unmet_request_units	week-table item: request inside the mask not shipped
+wts_column	tavan	cap	week-table item and setting: weekly loose picking cap
+wts_column	tavan_dolulugu	cap_fill	week-table item
+wts_column	defter_kapali_adet	ledger_closed_units	week-table item: after dispatch
+wts_column	defter_acik_adet	ledger_loose_units	week-table item: after dispatch
+wts_column	pazartesi	monday	week-table item marking a window Monday
+wts_column	gun	day	log and FIFO column: engine day
+wts_column	tarih	date	log column
+wts_column	kalem	item	log column: the log item
+wts_column	hucre	cell	log and FIFO column: cell index
+wts_column	deger	value	log and calibration column
+wts_column	adet	units	request-table and FIFO column
+wts_column	tur	kind	FIFO column
+wts_column	giris_gun	in_day	FIFO column
+wts_column	giris_tur	in_kind	FIFO column
+wts_column	cikis_gun	out_day	FIFO column
+wts_column	cikis_tur	out_kind	FIFO column
+wts_column	istek	request	request column (shipment comparison, story input)
+wts_column	sevk	shipped	shipment comparison column
+wts_column	istanbul	istanbul	physical store column: Ali's store (city Istanbul)
+wts_column	asama	stage	calibration table column
+wts_column	aile	family	safety stock family
+wts_column	bulunabilirlik_kural	availability_rule	story input column
+wts_column	bulunabilirlik_lumoda	availability_lumoda	story input column
+wts_column	kayip_orani_kural	lost_sales_rate_rule	story input column
+wts_column	kayip_orani_lumoda	lost_sales_rate_lumoda	story input column
+wts_column	talep_adet_kural	demand_units_rule	story input column
+wts_column	talep_adet_lumoda	demand_units_lumoda	story input column
+wts_column	lag1	lag1	forecast feature
+wts_column	lag2	lag2	forecast feature
+wts_column	lag3	lag3	forecast feature
+wts_column	lag4	lag4	forecast feature
+wts_column	ort4	mean4	forecast feature: mean of the last 4 weeks
+wts_column	ort8	mean8	forecast feature: mean of the last 8 weeks
+wts_column	zincir_lag1	chain_lag1	forecast feature: chain sales of the last week
+wts_column	stoklu_gun	in_stock_days	forecast feature
+wts_column	kategori	category	forecast feature
+wts_column	magaza_tipi	store_type	forecast feature
+wts_column	tatil_gunu	holiday_days	forecast feature
+wts_column	bf_gunu	bf_days	forecast feature
+wts_column	uzl_baslangic	rec_start	week-table item: reconciliation (Reconciliation.start)
+wts_column	uzl_onceki_gun	rec_previous_day	week-table item: reconciliation
+wts_column	uzl_kendi_sevk_adet	rec_own_shipped_units	week-table item: reconciliation
+wts_column	uzl_teslim_sayisi	rec_delivery_count	week-table item: reconciliation
+wts_column	uzl_teslim_adet	rec_delivered_units	week-table item: reconciliation
+wts_column	uzl_teslim_kapali_koli	rec_delivered_closed_cartons	week-table item: reconciliation
+wts_column	uzl_teslim_acik_adet	rec_delivered_loose_units	week-table item: reconciliation
+wts_column	uzl_online_adet	rec_online_units	week-table item: reconciliation
+wts_column	uzl_ilk_dagitim_kayit_koli	rec_initial_allocation_logged_cartons	week-table item: reconciliation
+wts_column	uzl_ilk_dagitim_kapali_koli	rec_initial_allocation_closed_cartons	week-table item: reconciliation
+wts_column	uzl_ilk_dagitim_kapali_adet	rec_initial_allocation_closed_units	week-table item: reconciliation
+wts_column	uzl_ilk_dagitim_acik_adet	rec_initial_allocation_loose_units	week-table item: reconciliation
+wts_column	uzl_ilk_dagitim_dusen_koli	rec_initial_allocation_dropped_cartons	week-table item: reconciliation
+wts_column	uzl_ilk_dagitim_bekleyen_koli	rec_initial_allocation_pending_cartons	week-table item: reconciliation
+wts_column	uzl_outlet_kayit_adet	rec_outlet_logged_units	week-table item: reconciliation
+wts_column	uzl_outlet_adet	rec_outlet_units	week-table item: reconciliation
+wts_column	uzl_aciklanamayan_arti_adet	rec_unexplained_plus_units	week-table item: reconciliation
+wts_column	uzl_aciklanamayan_eksi_adet	rec_unexplained_minus_units	week-table item: reconciliation
+wts_column	uzl_acilan_koli	rec_opened_cartons	week-table item: reconciliation
+wts_column	uzl_kapali_koli	rec_closed_cartons	week-table item: reconciliation
+wts_column	uzl_kapali_adet	rec_closed_units	week-table item: reconciliation
+wts_column	uzl_acik_adet	rec_loose_units	week-table item: reconciliation
+wts_key	kosular	runs	game.json, story input source.json
+wts_key	grup	group	game.json run record: grid block
+wts_key	kol	arm	run record and policy parameters
+wts_key	alim	buy_level	run record and run spec: AW25 initial buy level
+wts_key	yol	path	run record and run spec: demand path
+wts_key	talep_tohumu	demand_seed	run record
+wts_key	kosum	run_spec	run record
+wts_key	ayar	settings	run record and policy parameters
+wts_key	anahtar	key	run record
+wts_key	olcum_kodu	measure_code	run record
+wts_key	sevkiyat_farki	shipment_diff	run record
+wts_key	motor_sn	engine_seconds	run record and meta
+wts_key	sure_sn	total_seconds	run record, meta and summaries
+wts_key	tepe_bellek_gb	peak_memory_gb	run record and meta
+wts_key	olcutler	metrics	run record
+wts_key	line	line	run record: the line breakdown
+wts_key	kalibrasyon	calibration	game.json
+wts_key	pencere	window	game.json, settings, calibration
+wts_key	kitlik	scarcity	game.json: the scarcity decision
+wts_key	aralik	range	scarcity decision
+wts_key	baglayici	binding	scarcity decision
+wts_key	esik_puan	threshold_pts	scarcity decision
+wts_key	daha_kit	scarcer	scarcity decision at buy 0.2
+wts_key	kisitsiz_kesilen_pay_yuzde	unconstrained_cut_share_pct	scarcity decision
+wts_key	kisitsiz_depo_bos_kayip_pay_yuzde	unconstrained_dc_empty_loss_share_pct	scarcity decision
+wts_key	gs	safety_stock	settings, calibration
+wts_key	koli	pack	settings, calibration, run spec
+wts_key	oncelik	priority	settings, run spec
+wts_key	kisitsiz	unconstrained	settings, run spec
+wts_key	tavan_kat	cap_multiple	run spec
+wts_key	gs_deger	safety_stock_value	run spec
+wts_key	ad	name	run spec, pack rule, progress line, story input
+wts_key	alfa	alpha	pack rule
+wts_key	beta	beta	pack rule
+wts_key	gamma	gamma	pack rule
+wts_key	aile	family	safety stock
+wts_key	deger	value	safety stock
+wts_key	tavan	cap	settings, calibration
+wts_key	secilen_aile	chosen_family	calibration
+wts_key	secilen_koli	chosen_pack	calibration
+wts_key	hedef_bulunabilirlik	target_availability	calibration
+wts_key	tablo	table	calibration
+wts_key	carpanlar	multipliers	policy parameters: the multipliers' digest
+wts_key	tahminci	forecaster	policy parameters and equality check: the forecaster's identity
+wts_key	egitim	training	policy parameters: the source of the training data
+wts_key	parametreler	parameters	meta, forecaster summary
+wts_key	politikalar	policies	meta
+wts_key	turler	types	meta
+wts_key	temel	base_policy	meta: the wrapped policy
+wts_key	tur	class_name	meta: a policy's type
+wts_key	operasyon_tohumu	operations_seed	meta
+wts_key	olcek	scale	meta
+wts_key	gun_sayisi	n_days	meta
+wts_key	kod	code	meta, paths.json
+wts_key	veri	data	meta, forecaster summary, paths.json
+wts_key	surumler	versions	meta
+wts_key	tablolar	tables	meta
+wts_key	kayitlar	logs	meta
+wts_key	satir_sayilari	row_counts	meta
+wts_key	gercek_toplamlari	truth_totals	meta
+wts_key	sn	seconds	progress line
+wts_key	onbellekten	from_cache	progress line
+wts_key	zaman	time	progress line
+wts_key	tepe_gb	peak_gb	progress line
+wts_key	olcum_sn	measure_seconds	progress line
+wts_key	satir	rows	progress line and forecaster summary
+wts_key	ayni_kimlik	same_identity	progress line
+wts_key	dogrulama_sapma	validation_deviance	forecaster summary
+wts_key	dogrulama_sapma_lag1	validation_deviance_lag1	forecaster summary: the lag-1 baseline
+wts_key	dogrulama_sapma_ort4	validation_deviance_mean4	forecaster summary: the 4-week-mean baseline
+wts_key	dogrulama_ortalama_tahmin	validation_mean_prediction	forecaster summary
+wts_key	dogrulama_ortalama_y	validation_mean_y	forecaster summary
+wts_key	dogrulama_pazartesi	validation_mondays	forecaster summary
+wts_key	dogrulama_satir	validation_rows	forecaster summary
+wts_key	sure_matris_sn	matrix_seconds	forecaster summary
+wts_key	sure_set_sn	set_seconds	forecaster summary
+wts_key	sure_egitim_sn	training_seconds	forecaster summary
+wts_key	sure_dogrulama_sn	validation_seconds	forecaster summary
+wts_key	kimlik	identity	forecaster summary and paths.json
+wts_key	onceki_kimlik	previous_identity	forecaster summary
+wts_key	tarih	date	equality.json
+wts_key	oc	pairs	equality.json: store–option pairs
+wts_key	fiziksel_oc	physical_pairs	equality.json
+wts_key	fiziksel	physical	equality.json
+wts_key	tum	all	equality.json
+wts_key	tahmin	forecast	equality.json; paths.json decomposition component
+wts_key	esit_pay	equal_share	equality.json
+wts_key	ort_cevrimdisi	mean_offline	equality.json
+wts_key	ort_gorunum	mean_view	equality.json
+wts_key	ort_fark	mean_diff	equality.json
+wts_key	ort_mutlak_fark	mean_abs_diff	equality.json
+wts_key	en_buyuk_mutlak_fark	max_abs_diff	equality.json
+wts_key	goreli_mutlak_fark	relative_abs_diff	equality.json
+wts_key	istekler	requests	story input: Lumoda's store requests
+wts_key	sevkiyat	shipments	story input
+wts_key	kural_olcut	rule_metrics	story input: per-option metrics of the two arms
+wts_key	yollar	paths	paths.json
+wts_key	ozet	summary	paths.json
+wts_key	ayrisim	decomposition	paths.json
+wts_key	ongoru	forecast_effect	paths.json decomposition: forecast_floor − rule
+wts_key	politika	policy_effect	paths.json decomposition: forecast − forecast_floor
+wts_key	taban	base	paths.json
+wts_key	kollar	arms	paths.json
+wts_key	kosu	run	paths.json: the run code digest
+wts_key	disi	excluded	paths.json: digests of the modules outside the run digest
+wts_key	tamam	done	paths.json: the path is complete
+wts_key	sure	duration	paths.json
+wts_key	n	n	paths.json
+wts_key	min	min	paths.json
+wts_key	medyan	median	paths.json
+wts_key	max	max	paths.json
+wts_key	onde	ahead	paths.json
+wts_key	pozitif	positive	paths.json decomposition
+wts_key	negatif	negative	paths.json decomposition
+wts_value	lumoda	lumoda	arm; story role
+wts_value	kural	rule	arm; story role
+wts_value	kural_basit	rule_simple	arm
+wts_value	tahmin	forecast	arm
+wts_value	tahmin_taban	forecast_floor	arm
+wts_value	lumoda_kisitsiz	lumoda_unconstrained	run: the equivalence run (Lumoda + recorders)
+wts_value	lumoda_ref	lumoda_ref	run
+wts_value	kural_ref	rule_ref	run
+wts_value	kural_basit_ref	rule_simple_ref	run
+wts_value	tahmin_ref	forecast_ref	run
+wts_value	tahmin_taban_ref	forecast_floor_ref	run
+wts_value	kural_gs_ros	rule_ss_ros	run
+wts_value	kural_gs_istatistik	rule_ss_statistical	run
+wts_value	kural_ufuk_	rule_horizon_	run-name prefix (+ days)
+wts_value	kural_koli_yok	rule_pack_none	run
+wts_value	kural_koli_	rule_pack_	run-name prefix (+ the pack rule: B, C)
+wts_value	kural_oncelik_	rule_priority_	run-name prefix (+ priority)
+wts_value	kural_tavan_x040	rule_cap_x040	run
+wts_value	kural_tavan_inf	rule_cap_inf	run
+wts_value	kural_	rule_	run-name prefix (+ buy level)
+wts_value	oncelik	priority	run-name infix (rule_a040_priority_cover)
+wts_value	demo_	demo_	run-name prefix (+ arm, buy level, position)
+wts_value	y	p	run-name prefix of path p > 0 (p1_rule_ref)
+wts_value	kal_gs_	cal_ss_	calibration run-name prefix
+wts_value	kal_koli_	cal_pack_	calibration run-name prefix
+wts_value	esitlik	equality	run name of the equality check
+wts_value	kisitsiz	unconstrained	demo position; pack rule
+wts_value	gevsek	loose	demo position
+wts_value	siki	tight	demo position
+wts_value	sabit	fixed	safety stock family
+wts_value	ros	ros	safety stock family
+wts_value	istatistik	statistical	safety stock family
+wts_value	cover	cover	priority
+wts_value	ihtiyac	need	priority
+wts_value	esit	equal	priority
+wts_value	orantili	proportional	priority
+wts_value	yok	none	pack rule
+wts_value	esdegerlik	equivalence	grid block
+wts_value	demo	demo	grid block
+wts_value	tarama	sweep	grid block
+wts_value	tarama_kit	sweep_scarce	grid block
+wts_value	hepsi	all	grid blocks
+wts_value	tam	full	scale
+wts_value	kucuk	small	scale
+wts_value	istek	request	log item: a cell's shipment
+wts_value	baslangic	opening	FIFO kind: the window's opening snapshot
+wts_value	diger	other	FIFO kind
+wts_value	kol	arm	FIFO kind
+wts_value	iade	return	FIFO kind
+wts_value	satis	sale	FIFO kind
+wts_value	sevk	shipment	FIFO kind
+wts_value	hedef	target	calibration stage
+wts_value	koli_	pack_	calibration stage prefix
+wts_value	yayimlanan	published	training source
+wts_value	kosu	run	training source
+wts_key	bas	start	forecaster summary: the first day of the training matrices
+wts_key	bit	end	forecaster summary: the end of training (exclusive)
+wts_key	pazartesi	mondays	forecaster summary: the number of training Mondays
+wts_column	kayip	lost_sales	decision-time loss table column (the shared column name)
+wts_column	ad	name	calibration table column: the run name
+wts_column	koli	pack	calibration table column: the pack rule's name
+wts_column	alfa	alpha	calibration table column
+wts_column	beta	beta	calibration table column
+wts_column	gamma	gamma	calibration table column
+wts_key	lumoda	lumoda	paths.json: the key of the path's Lumoda run
+wts_key	surum	version	measure code content: the measurement version
+wts_key	db	db	preparation CLI output: the path's DuckDB
+wts_value	gunluk	daily	progress-line step: the path's daily table (p<p>_daily)
+wts_value	tahmin_egitimi	forecast_training	progress-line step: the path's forecaster training
+wts_value	veritabani	database	progress-line step: the path's DuckDB
+wts_value	izgara	grid	game CLI command
+wts_value	hazirlik	preparation	game CLI command
+wts_value	kalibrasyon	calibration	game CLI command
+wts_file	cikti	output	the case's output folder
+wts_file	oyun	game	output/game.json
+wts_file	yollar	paths	output/paths.json and output/paths/path<p>/
+wts_file	yol	path	output/paths/path<p>/, output/forecast/path<p>.json
+wts_file	kalibrasyon	calibration	output/calibration.json
+wts_file	esitlik	equality	output/equality.json
+wts_file	ilerleme	progress	output/progress.jsonl
+wts_file	gunluk	daily	output/daily.parquet (+ .source)
+wts_file	kaynak	source	daily.source; story_input/source.json
+wts_file	kosu	run	lumoda-v4.run beside a path's DuckDB
+wts_file	kosular	runs	output/runs/ (the run cache)
+wts_file	tahmin	forecast	output/forecast/
+wts_file	ozet	summary	output/forecast/path<p>_summary.json
+wts_file	hikaye_girdi	story_input	output/story_input/
+wts_file	istekler	requests	story_input/requests.parquet
+wts_file	sevkiyat	shipments	story_input/shipments.parquet
+wts_file	kural_olcut	rule_metrics	story_input/rule_metrics.parquet
+wts_file	duckdb_gecici	duckdb_temp	output/duckdb_temp/ (DuckDB spill folder)
+wts_story	sahne	scene	story.json: the chosen scene
+wts_story	alternatif	alternative	story.json and Story: the ladder's first place outside the chosen option
+wts_story	secim	choice	story.json
+wts_story	yurutucu	executor	story.json choice: the executor's choice
+wts_story	zorla	forced	story.json choice; --story
+wts_story	merdiven_ilk	ladder_first	story.json choice
+wts_story	merdiven_ilk_pazartesi	ladder_first_monday	story.json choice
+wts_story	merdiven	ladder	story.json
+wts_story	olcutler	criteria	story.json ladder and scene
+wts_story	gevsetme_sirasi	relaxing_order	story.json ladder
+wts_story	huni	funnel	story.json ladder
+wts_story	havuz	pool	the funnel's first step
+wts_story	tekil	single	story.json ladder: candidates per single criterion
+wts_story	rapor	report	story.json ladder: report counts
+wts_story	birebir	full_match	candidates meeting every criterion
+wts_story	birebir_kural_iyi	full_match_rule_better	story.json ladder report
+wts_story	birebir_olcek	full_match_scale	story.json ladder report
+wts_story	olcek_istek	scale_request	story.json ladder: SCALE_REQUEST
+wts_story	kumeler	sets	story.json ladder: the relaxing sets
+wts_story	gevseyen	relaxed	the criteria a scene fails
+wts_story	aday	candidates	story.json ladder sets
+wts_story	tutmayan	failed	--candidates column: failed criteria count
+wts_story	sansur	censoring	story.json: the empty-shelf example
+wts_story	kaynak	source	story.json: the input's runs
+wts_story	kapsam	scope	censoring example: sku or option
+wts_story	model_adi	model_name	scene summary
+wts_story	renk	colour	scene summary
+wts_story	alt_kategori	subcategory	scene summary
+wts_story	beden	size	scene summary
+wts_story	beden_seti	size_set	scene summary and store table
+wts_story	lansman	launch	scene summary
+wts_story	tarih	date	store table and features
+wts_story	pazartesi	monday	Story and scene summary
+wts_story	pazartesi_indeksi	monday_index	Story, features, scene summary (from 0)
+wts_story	pazartesi_sirasi	monday_number	scene summary (from 1)
+wts_story	lansmandan_gun	days_since_launch	scene summary
+wts_story	hiz_penceresi_gun	rate_window_days	scene summary
+wts_story	istek_toplam	request_total	features and scene summary
+wts_story	giden_toplam	shipped_total	features and scene summary
+wts_story	n_istek	n_request	features
+wts_story	n_istek_magaza	n_request_stores	scene summary
+wts_story	n_ali_istek	n_ali_request	features and scene summary
+wts_story	n_veli_istek	n_veli_request	features and scene summary
+wts_story	n_ali_gitmeyen	n_ali_not_shipped	features
+wts_story	n_veli_giden	n_veli_shipped	features
+wts_story	ali_magazalari	ali_stores	Story and scene summary
+wts_story	veli_magazalari	veli_stores	Story and scene summary
+wts_story	giden	shipped	store table, Story, scene summary
+wts_story	gitmeyen	not_shipped	Story and scene summary
+wts_story	ali_gitmeyen	ali_not_shipped	the store set and scene group
+wts_story	veli_giden	veli_shipped	the store set and scene group
+wts_story	kural_iyi	rule_better	report column (not on the ladder)
+wts_story	iyi	better	scene rule metrics: which metric is better
+wts_story	kanit	evidence	the ladder's ranking evidence
+wts_story	z_once	z_before	evidence
+wts_story	z_sonra	z_after	evidence
+wts_story	olcek	scale	evidence: the scale preference
+wts_story	gruplar	groups	scene summary
+wts_story	kural_olcut	rule_metrics	scene summary
+wts_story	magazalar	stores	scene summary and groups
+wts_story	magaza_id	store_id	scene summary
+wts_story	ad	name	scene summary: store name
+wts_story	sehir	city	scene summary
+wts_story	kisi	person	scene summary: Ali or Veli
+wts_story	istek	request	store table and scene summary
+wts_story	sonra	after	the RATE_DAYS days from the Monday
+wts_story	once	before	the RATE_DAYS days before the Monday
+wts_story	once_	before_	column prefix (before_in_stock_days, before_sd_ali …)
+wts_story	stoklu_gun	in_stock_days	store table and rates
+wts_story	satis	sales	store table and rates
+wts_story	hiz	rate	in-stock-day rate
+wts_story	sg_	sd_	features prefix: in-stock store-days of a set
+wts_story	sat_	sales_	features prefix: sales of a set
+wts_story	hiz_	rate_	features prefix: rate of a set
+wts_story	stoklu	in_stock	daily input column: eligible cell-day in stock
+wts_story	takvim_gun	calendar_days	cell rates
+wts_story	satis_stoklu	sales_in_stock	cell rates
+wts_story	hiz_takvim	rate_calendar	cell rates
+wts_story	hiz_stoklu	rate_in_stock	cell rates
+wts_story	fark	gap	cell rates: in stock − calendar
+wts_story	hikaye	story	file name story.json
+wts_criterion	kesim	cut	story ladder criterion
+wts_criterion	iki_bolge	two_regions	story ladder criterion
+wts_criterion	once_de	before_too	story ladder criterion
+wts_criterion	sonra_da	after_too	story ladder criterion
+wts_criterion	bedenli	sized	story ladder criterion
+wts_report	kesit	slice	diagnosis table column
+wts_report	grup	group	diagnosis and broken table column
+wts_report	yari	half	diagnosis table column: first / second
+wts_report	ilk	first	window half (weeks 1–9)
+wts_report	ikinci	second	window half (weeks 10–18)
+wts_report	beden	size_class	diagnosis table column: core, edge, one size
+wts_report	pencerede	in_window	diagnosis table column: launched in the window
+wts_report	hafta	week	diagnosis slice and column
+wts_report	lansman	launch	diagnosis slice
+wts_report	line_yari	line_half	diagnosis slice
+wts_report	line_beden	line_size	diagnosis slice
+wts_report	talepli	demand_days	diagnosis count: demand cell-days
+wts_report	bulunan	available_days	diagnosis count: available cell-days
+wts_report	talep	demand	diagnosis count
+wts_report	karsilanmayan	unmet_demand	diagnosis count
+wts_report	stoklu	in_stock	broken table column
+wts_report	kirik	broken	broken table column
+wts_report	pay_a	share_a	group contribution column
+wts_report	bul_a	avail_a	group contribution column
+wts_report	pay_b	share_b	group contribution column
+wts_report	bul_b	avail_b	group contribution column
+wts_report	katki	contribution	group contribution column
+wts_report	katki_b	contribution_p	group contribution as printed
+wts_report	cift	pairs	published replenishment / last-7-days column
+wts_report	satir	rows	published replenishment column
+wts_report	gun	days	published arrival column: lead time in days
+wts_report	adet	units	published and DC frames column
+wts_report	bos_pay	empty_share	NOS + Basic DC frame column
+wts_report	dagilim	distribution	pack frame column: units by size order
+wts_report	option	options	initial buy and plan column: option count
+wts_report	sku	skus	DC end column: SKU count
+wts_report	bos	empty	DC end column: SKUs at 0
+wts_report	pazartesi	monday	the story's DC stock: that Monday
+wts_report	ertesi	next_day	the story's DC stock: the next morning
+wts_report	sevk	shipped	the story's DC stock: the shipments of that Monday
+wts_report	veli_giris_saati	veli_entry_time	narrative assumption
+wts_report	ali_giris_saati	ali_entry_time	narrative assumption
+wts_scenario	alim	buy_level	demo parameter
+wts_scenario	yontem	method	demo parameter
+wts_scenario	tavan	cap	demo parameter
+wts_scenario	ad	name	demo file key
+wts_scenario	etiket	label	demo file key
+wts_scenario	degerler	values	demo file key
+wts_scenario	deger_etiketleri	value_labels	demo file key
+wts_scenario	surum	version	demo file key
+wts_scenario	parametreler	parameters	demo file key
+wts_scenario	sonuclar	results	demo file key
+wts_scenario	ozet	summary	demo file key
+wts_scenario	satirlar	rows	demo file key
+wts_scenario	senaryolar	scenarios	the site's scenario folder
+measure	bulunabilirlik	availability	warehouse to store: demo measure
+measure	kayip_orani	lost_sales_rate	warehouse to store: demo measure
+measure	satisa_donme_gun	days_to_sale	warehouse to store: demo measure
+measure	magaza_stok_son	closing_store_stock	warehouse to store: demo measure (the site's name; run metric store_stock_end)
+measure	toplama_maliyeti_tl	picking_cost_try	warehouse to store: demo measure
+measure	kirik_cift_pay_yuzde	broken_pair_share_pct	warehouse to store: demo measure
+ls_module	yok_satma	stockout	lost sales: the case package (cases/lost-sales; Turkish vakalar/yok-satma)
+ls_module	hazirla	prep	lost sales: python -m stockout.prep: daily table, multipliers, three loss tables
+ls_module	hikaye_sec	story	lost sales: the story product of article 1 (search, relaxing, check)
+ls_module	rapor	report	lost sales: report.py: every published number
+ls_module	sayi_denetimi	number_check	lost sales: number_check.py: the wrapper around the shared number check
+ls_module	test_hazirla	test_prep	lost sales: test module
+ls_module	test_hikaye_sec	test_story	lost sales: test module
+ls_module	test_rapor	test_report	lost sales: test module
+ls_module	test_sayi_denetimi	test_number_check	lost sales: test module
+ls_module	test_sizinti	test_leak	lost sales: test module
+ls_file	cikti	output	lost sales: the case's output folder
+ls_file	gunluk	daily	lost sales: output/daily.parquet
+ls_file	carpanlar	multipliers	lost sales: output/multipliers.pkl
+ls_file	kayip_naif	lost_sales_naive	lost sales: output/lost_sales_naive.parquet
+ls_file	kayip_basit	lost_sales_simple	lost sales: output/lost_sales_simple.parquet
+ls_file	kayip_ml	lost_sales_ml	lost sales: output/lost_sales_ml.parquet
+ls_file	sure	timing	lost sales: output/timing.json
+ls_file	kaynak	source	lost sales: output/source.json: the v4 file's fingerprint
+ls_file	rapor	report	lost sales: output/report.txt
+ls_cli	cikti	output	lost sales: --output (prep, story, report)
+ls_cli	yeniden	rebuild	lost sales: --rebuild (prep)
+ls_cli	adim	step	lost sales: --step (prep)
+ls_cli	hakem	referee	lost sales: --referee (report)
+ls_cli	hikaye	story	lost sales: --story (report)
+ls_cli	arama	search	lost sales: --story search (report): the search's first candidate
+ls_key	adimlar	steps	lost sales: timing.json
+ls_key	saniye	elapsed_s	lost sales: timing.json step
+ls_key	tepe_gb	peak_gb	lost sales: timing.json step: sampled peak RSS
+ls_key	surec_tepe_gb	process_peak_gb	lost sales: timing.json step: the process's peak working set
+ls_key	olcum	measurement	lost sales: timing.json: how time and memory were measured
+ls_key	satir	row_count	lost sales: timing.json step; the measurement dictionary
+ls_key	havuz_satir	pool_rows	lost sales: timing.json step (the shared prepare's key)
+ls_key	hedef_satir	target_rows	lost sales: timing.json step (the shared prepare's key)
+ls_key	kuyruk_satir	tail_rows	lost sales: timing.json step (the shared prepare's key)
+ls_key	toplam_kayip	total_lost_sales	lost sales: timing.json step (the shared prepare's key)
+ls_key	gunluk	daily	lost sales: prep step
+ls_key	carpanlar	multipliers	lost sales: prep step
+ls_key	naif	naive	lost sales: prep step and estimator
+ls_key	basit	simple	lost sales: prep step and estimator
+ls_key	ml	ml	lost sales: prep step and estimator
+ls_key	yol	path	lost sales: source.json
+ls_key	boyut	size	lost sales: source.json
+ls_key	mtime_ns	mtime_ns	lost sales: source.json
+ls_key	option_id	option_id	lost sales: story choice
+ls_key	urun_id_ali	product_id_ali	lost sales: story choice: Ali's SKU (the smaller size_order)
+ls_key	urun_id_veli	product_id_veli	lost sales: story choice: Veli's SKU
+ls_key	magaza_id	store_id	lost sales: story choice
+ls_key	tarih	date	lost sales: story choice: the story day
+ls_key	depoya_giris	dc_arrival	lost sales: story choice: the night the goods reached the DC
+ls_key	planlanan_teslim	planned_delivery	lost sales: story choice: Ali's SKU's late order
+ls_key	gerceklesen_teslim	actual_delivery	lost sales: story choice: Ali's SKU's late order
+ls_key	planlanan_teslim_veli	planned_delivery_veli	lost sales: story choice: if Veli's SKU's differs
+ls_key	gerceklesen_teslim_veli	actual_delivery_veli	lost sales: story choice: if Veli's SKU's differs
+ls_key	donem_baslangic	period_start	lost sales: story choice: the R23 stock-out period's first day
+ls_key	donem_gun	period_days	lost sales: story choice
+ls_key	donem_kayip	period_loss	lost sales: story choice
+ls_key	gevsetilen	relaxed	lost sales: story choice: criteria relaxed (or not met)
+ls_key	elle	manual	lost sales: story choice: chosen by hand
+ls_key	etiket	label	lost sales: story choice: how the report names the choice
+ls_key	duzey	levels	lost sales: report measurement dictionary
+ls_key	kir	breakdowns	lost sales: report measurement dictionary
+ls_key	tukenen	sold_out	lost sales: report measurement dictionary: the sold-out day metrics
+ls_key	ayrisim	decomposition	lost sales: report measurement dictionary
+ls_key	tukenen_satir	sold_out_rows	lost sales: report measurement dictionary
+ls_column	option_id	option_id	lost sales: candidate table
+ls_column	model_adi	model_name	lost sales: candidate table (the product's column)
+ls_column	renk	colour	lost sales: candidate table (the product's column)
+ls_column	line	line	lost sales: candidate table
+ls_column	magaza_id	store_id	lost sales: candidate table
+ls_column	tarih	date	lost sales: candidate table: the story day
+ls_column	urun_id_ali	product_id_ali	lost sales: candidate table
+ls_column	urun_id_veli	product_id_veli	lost sales: candidate table
+ls_column	donem_baslangic	period_start	lost sales: candidate table
+ls_column	donem_gun	period_days	lost sales: candidate table
+ls_column	donem_kayip	period_loss	lost sales: candidate table: the option's chain loss in the period
+ls_column	birikmis_kayip	cumulative_loss	lost sales: candidate table: the option's loss up to the day (context only)
+ls_column	depoya_giris	dc_arrival	lost sales: candidate table
+ls_column	planlanan_teslim_ali	planned_delivery_ali	lost sales: candidate table
+ls_column	gerceklesen_teslim_ali	actual_delivery_ali	lost sales: candidate table
+ls_column	planlanan_teslim_veli	planned_delivery_veli	lost sales: candidate table
+ls_column	gerceklesen_teslim_veli	actual_delivery_veli	lost sales: candidate table
+ls_column	opt	opt	lost sales: story working column: option code
+ls_column	mag	store	lost sales: story working column: store code
+ls_column	gun	day	lost sales: story working column: days since 1970
+ls_column	sku	sku	lost sales: story working column: SKU code
+ls_column	sira	size_order	lost sales: story working column
+ls_column	no	no	lost sales: story working column: rank in the group
+ls_column	sku_ali	sku_ali	lost sales: story working column
+ls_column	sku_veli	sku_veli	lost sales: story working column
+ls_column	baslangic	start	lost sales: story working column: period start
+ls_column	ger	actual	lost sales: story working column: actual delivery day
+ls_column	gecikme	delay	lost sales: story working column: days late
+ls_column	anahtar	key	lost sales: story working column: (SKU, delivery day) key
+ls_column	son	last	lost sales: report: a cell's last in-stock opening day
+ls_column	tur	kind	lost sales: report: operational / final stock-out
+ls_column	uyan	matched	lost sales: report DATA: cell-weeks that hold
+ls_column	toplam	total	lost sales: report DATA
+ls_column	bos	oos	lost sales: report SQL alias: out_of_stock count
+ls_column	kayip	lost	lost sales: report SQL alias in the final stock-out table
+ls_column	kars	unmet	lost sales: report SQL alias in the final stock-out table
+ls_column	ciro	revenue	lost sales: report: net revenue
+ls_column	adet	units	lost sales: report: net sales units
+ls_criterion	cinsiyet	gender	lost sales: criterion 1: Men or Unisex
+ls_criterion	veli_bolgesi	veli_region	lost sales: criterion 2: a physical store outside Istanbul (R27)
+ls_criterion	iki_beden	two_sizes	lost sales: criterion 3: two sizes out of stock that day
+ls_criterion	onceki_gece_gec_teslim	late_delivery_previous_night	lost sales: criterion 4
+ls_criterion	tedarik	supply	lost sales: criterion 5: the loss is put down to supply
+ls_criterion	donem_kayip	period_loss	lost sales: criterion 6: at least 1 unit in the period (R23)
+ls_value	operasyonel	operational	lost sales: kind: the cell was restocked later in the window
+ls_value	son_tukenis	final_stockout	lost sales: kind: the cell's last in-stock day and after (R26)
+ls_value	son	final	lost sales: final stock-out table key
+ls_value	diger	other	lost sales: final stock-out table key: restocked later
+ls_value	hic	never	lost sales: final stock-out table key: never in stock in the window
+ls_value	toplam	total	lost sales: report row label
+ls_value	hepsi	all	lost sales: report row label: every year
+ls_report	veri	data	lost sales: section === DATA ===
+ls_report	hikaye	story	lost sales: section === STORY ===
+ls_report	carpanlar	multipliers	lost sales: section === MULTIPLIERS ===
+ls_report	kestirim	estimation	lost sales: section === ESTIMATION ===
+ls_report	ayrisim	decomposition	lost sales: section === DECOMPOSITION ===
+ls_report	lumoda	lumoda	lost sales: section === LUMODA ===
+ls_report	agac	cause_tree	lost sales: section === CAUSE TREE ===
+ls_report	magaza_option_hafta	store_option_week	lost sales: level label: store × option × week
+ls_report	zincir_hafta	chain_week	lost sales: level label: chain × week
+ls_report	hucre_gun	cell_day	lost sales: level label: cell-day
+ls_report	pzt	mon	lost sales: weekday label Mon
+ls_report	sal	tue	lost sales: weekday label Tue
+ls_report	car	wed	lost sales: weekday label Wed
+ls_report	per	thu	lost sales: weekday label Thu
+ls_report	cum	fri	lost sales: weekday label Fri
+ls_report	cmt	sat	lost sales: weekday label Sat
+ls_report	paz	sun	lost sales: weekday label Sun
+ls_report	kullanicinin_secimi	owners_choice	lost sales: story label: the owner's choice, the fiction gate (R25)
+ls_function	_Olcer	meter	lost sales: prep (class _Meter) (private: a leading underscore in code)
+ls_function	_ayristir	parse	lost sales: prep, report (private: a leading underscore in code)
+ls_function	_parmak_izi	fingerprint	lost sales: prep (private: a leading underscore in code)
+ls_function	_sil	delete	lost sales: prep (private: a leading underscore in code)
+ls_function	_bagimlilari	dependants	lost sales: prep (private: a leading underscore in code)
+ls_function	main	main	lost sales: prep, story, report, number_check
+ls_function	_gun	day	lost sales: story (private: a leading underscore in code)
+ls_function	_tarih	date	lost sales: story (private: a leading underscore in code)
+ls_function	_kodla	encode	lost sales: story (private: a leading underscore in code)
+ls_function	_Hazir	prepared	lost sales: story (class _Prepared) (private: a leading underscore in code)
+ls_function	daralt	narrow	lost sales: story
+ls_function	_anahtar	key	lost sales: story (private: a leading underscore in code)
+ls_function	onceki_birikim	cumulative_before	lost sales: story
+ls_function	son_stoklu_gun	last_stocked_day	lost sales: story
+ls_function	teslim	delivery	lost sales: story
+ls_function	adaylar	candidates	lost sales: story (and its private twin _candidates)
+ls_function	gevsetme_sirasi	relax_order	lost sales: story
+ls_function	ara	search	lost sales: story (and its private twin _search)
+ls_function	denetle	check	lost sales: story (and its private twin _check)
+ls_function	_oku	read	lost sales: story (private: a leading underscore in code)
+ls_function	secim_ve_adaylar	choice_and_candidates	lost sales: story
+ls_function	_gunu	day_of	lost sales: story (private: a leading underscore in code)
+ls_function	secim	choice	lost sales: story
+ls_function	_sozluk	as_dict	lost sales: story (private: a leading underscore in code)
+ls_function	hatta_gore	by_line	lost sales: story
+ls_function	s	s	lost sales: report: an English number
+ls_function	y	pct	lost sales: report: a percentage
+ls_function	yi	spct	lost sales: report: a signed percentage
+ls_function	mn	mn	lost sales: report: millions
+ls_function	t_	d_	lost sales: report: a date
+ls_function	baslik	heading	lost sales: report
+ls_function	alt	sub	lost sales: report
+ls_function	KorunumHatasi	conservation_error	lost sales: report (class ConservationError)
+ls_function	korunum	conservation	lost sales: report
+ls_function	eksikler	missing_inputs	lost sales: report
+ls_function	kaynak_uyusmazligi	source_mismatch	lost sales: report
+ls_function	_parquet	parquet	lost sales: report (private: a leading underscore in code)
+ls_function	_yil_araligi	year_range	lost sales: report (private: a leading underscore in code)
+ls_function	_haftalik_korunum	weekly_conservation	lost sales: report (private: a leading underscore in code)
+ls_function	_stoklu_gun_eslesmesi	in_stock_days_match	lost sales: report (private: a leading underscore in code)
+ls_function	_depo_zinciri	dc_chain	lost sales: report (private: a leading underscore in code)
+ls_function	veri_bolumu	data_section	lost sales: report
+ls_function	_gecikme	delay	lost sales: report (private: a leading underscore in code)
+ls_function	_gun_no	day_no	lost sales: report (private: a leading underscore in code)
+ls_function	_kosu	run	lost sales: report (private: a leading underscore in code)
+ls_function	_secim_yazdir	print_choice	lost sales: report (private: a leading underscore in code)
+ls_function	_zincir_stoksuzlugu	chain_stockout	lost sales: report (private: a leading underscore in code)
+ls_function	_hikaye_gunu	story_day	lost sales: report (private: a leading underscore in code)
+ls_function	_yeniden_stok	restock	lost sales: report (private: a leading underscore in code)
+ls_function	_hikaye_kaybi	story_loss	lost sales: report (private: a leading underscore in code)
+ls_function	_hat_tablosu	line_table	lost sales: report (private: a leading underscore in code)
+ls_function	hikaye_bolumu	story_section	lost sales: report
+ls_function	carpanlar_bolumu	multipliers_section	lost sales: report
+ls_function	_kayip_2025	loss_2025	lost sales: report (private: a leading underscore in code)
+ls_function	olcum_yap	measure	lost sales: report
+ls_function	_olcut_hucre	metric_cell	lost sales: report (private: a leading underscore in code)
+ls_function	kestirim_bolumu	estimation_section	lost sales: report
+ls_function	ayrisim_bolumu	decomposition_section	lost sales: report
+ls_function	basit_tam	simple_full	lost sales: report
+ls_function	_ozet_denetimli	checked_summary	lost sales: report (private: a leading underscore in code)
+ls_function	lumoda_bolumu	lumoda_section	lost sales: report
+ls_function	_hat_kirilimi	line_breakdown	lost sales: report (private: a leading underscore in code)
+ls_function	_son_tukenis	final_stockout	lost sales: report (private: a leading underscore in code)
+ls_function	_son_stoklu_gunler	last_stocked_days	lost sales: report (private: a leading underscore in code)
+ls_function	_son_tukenis_mi	is_final_stockout	lost sales: report (private: a leading underscore in code)
+ls_function	_turlu	with_kind	lost sales: report (private: a leading underscore in code)
+ls_function	_operasyonel_son	operational_final	lost sales: report (private: a leading underscore in code)
+ls_function	_agac_tur	tree_by_kind	lost sales: report (private: a leading underscore in code)
+ls_function	agac_bolumu	cause_tree_section	lost sales: report
+ls_function	_hikaye_arg	story_arg	lost sales: report (private: a leading underscore in code)
+ls_constant	PENCERE	window	lost sales: prep (upper case in code)
+ls_constant	OGRENME_BITIS	learn_end	lost sales: prep (upper case in code)
+ls_constant	VARSAYILAN_CIKTI	default_output	lost sales: prep, story (upper case in code)
+ls_constant	ADIMLAR	steps	lost sales: prep (upper case in code)
+ls_constant	BAGIMLILIKLAR	dependencies	lost sales: prep (upper case in code)
+ls_constant	DOSYALAR	files	lost sales: prep (upper case in code)
+ls_constant	OLCUTLER	criteria	lost sales: story (upper case in code)
+ls_constant	GEVSETME_SIRASI	relax_order	lost sales: story (upper case in code)
+ls_constant	CINSIYETLER	genders	lost sales: story (upper case in code)
+ls_constant	ALI_SEHRI	ali_city	lost sales: story (upper case in code)
+ls_constant	EN_AZ_DONEM_KAYBI	min_period_loss	lost sales: story (upper case in code)
+ls_constant	HATLAR	lines	lost sales: story (upper case in code)
+ls_constant	ADAY_SUTUNLARI	candidate_columns	lost sales: story (upper case in code)
+ls_constant	GOSTER	show	lost sales: story (upper case in code)
+ls_constant	KESTIRICILER	estimators	lost sales: report (upper case in code)
+ls_constant	AD	name	lost sales: report (upper case in code)
+ls_constant	YILLAR	years	lost sales: report (upper case in code)
+ls_constant	OLCUM_YILI	measure_year	lost sales: report (upper case in code)
+ls_constant	KANALLAR	channels	lost sales: report (upper case in code)
+ls_constant	HAZIRLA_KOMUTU	prep_command	lost sales: report (upper case in code)
+ls_constant	HAKEM_KOMUTU	referee_command	lost sales: report (upper case in code)
+ls_constant	HAKEM_DOSYALARI	referee_files	lost sales: report (upper case in code)
+ls_constant	GUNLER	weekdays	lost sales: report (upper case in code)
+ls_constant	DUZEYLER	levels	lost sales: report (upper case in code)
+ls_constant	HIKAYE_SECIMI	story_choice	lost sales: report (upper case in code)
+ls_constant	_TOLERANS	tolerance	lost sales: report (upper case in code) (private: a leading underscore in code)
+ls_constant	_YOK	absent	lost sales: report (upper case in code) (private: a leading underscore in code)
+ls_constant	_HIC	never	lost sales: report (upper case in code) (private: a leading underscore in code)
+ls_constant	KOK	root	lost sales: number_check (upper case in code)
+ls_constant	YAZI_DIZINI	articles	lost sales: number_check (upper case in code)
+ls_constant	RAPOR	report	lost sales: number_check (upper case in code)
+ls_constant	RAPOR_KOMUTU	report_command	lost sales: number_check (upper case in code)
+ia_arm	belirsizlik	uncertainty	initial allocation
+ia_arm	benzer	lookalike	initial allocation
+ia_arm	eniyi	best	initial allocation
+ia_arm	esit	equal	initial allocation
+ia_arm	gizli	hidden	initial allocation
+ia_arm	hiz	ros	initial allocation
+ia_arm	kahin	oracle	initial allocation
+ia_arm	kume	cluster	initial allocation
+ia_arm	lumoda_tut	lumoda_hold	initial allocation
+ia_arm	tahmin	forecast	initial allocation
+ia_arm	tavanli	capped	initial allocation
+ia_arm	tavansiz	uncapped	initial allocation
+ia_block	demo	demo	initial allocation
+ia_block	esdegerlik	equivalence	initial allocation
+ia_block	eslesik	matched	initial allocation
+ia_block	kume	cluster	initial allocation
+ia_block	pay	share	initial allocation
+ia_block	sabit_takvim	fixed_schedule	initial allocation
+ia_block	strateji	strategy	initial allocation
+ia_block	tutma	hold	initial allocation
+ia_class	Ayar	settings	initial allocation: in code Settings
+ia_class	Basamak	step	initial allocation: in code Step
+ia_class	BelirsizlikKol	uncertainty_arm	initial allocation: in code UncertaintyArm
+ia_class	BenzerKol	lookalike_arm	initial allocation: in code LookalikeArm
+ia_class	Cevrimdisi	offline	initial allocation: in code Offline
+ia_class	Eksik	missing	initial allocation: in code Missing
+ia_class	Endeks	lookalike_index	initial allocation: in code LookalikeIndex
+ia_class	EsitKol	equal_arm	initial allocation: in code EqualArm
+ia_class	Girdi	inputs	initial allocation: in code Inputs
+ia_class	Harita	cell_map	initial allocation: in code CellMap
+ia_class	Hikaye	story	initial allocation: in code Story
+ia_class	HikayeBulunamadi	story_not_found	initial allocation: in code StoryNotFound
+ia_class	HizReplenishment	ros_replenishment	initial allocation: in code RosReplenishment
+ia_class	IlkDagitimKolu	initial_allocation_arm	initial allocation: in code InitialAllocationArm
+ia_class	KahinKol	oracle_arm	initial allocation: in code OracleArm
+ia_class	KalKol	calibration_arm	initial allocation: in code CalibrationArm
+ia_class	Kapsam	scope	initial allocation: in code Scope
+ia_class	Kaydedici	recorder	initial allocation: in code Recorder
+ia_class	Kosu	run	initial allocation: in code Run
+ia_class	KosuKaydi	run_record	initial allocation: in code RunRecord
+ia_class	Kosum	run_spec	initial allocation: in code RunSpec
+ia_class	LumodaTutKol	lumoda_hold_arm	initial allocation: in code LumodaHoldArm
+ia_class	Onbellek	cache	initial allocation: in code Cache
+ia_class	Ortam	setup	initial allocation: in code Setup
+ia_class	OyuncakDunya	toy_world	initial allocation: in code ToyWorld
+ia_class	Simulasyon	simulation	initial allocation: in code Simulation
+ia_class	TahminKol	forecast_arm	initial allocation: in code ForecastArm
+ia_class	Tahminci	forecaster	initial allocation: in code Forecaster
+ia_class	Takvim	schedule	initial allocation: in code Schedule
+ia_class	TakvimMarkdown	scheduled_markdown	initial allocation: in code ScheduledMarkdown
+ia_class	TakvimRPT	scheduled_rpt	initial allocation: in code ScheduledRPT
+ia_class	Veri	report_data	initial allocation: in code ReportData
+ia_class	_Takvimli	scheduled	initial allocation: in code _Scheduled
+ia_cli	--ad	name	initial allocation
+ia_cli	--adaylar	candidates	initial allocation
+ia_cli	--blok	block	initial allocation
+ia_cli	--cikti	output	initial allocation: story CLI
+ia_cli	--hikaye	story	initial allocation
+ia_cli	--onbellek	cache	initial allocation: story CLI
+ia_cli	--taslak	draft	initial allocation
+ia_cli	hepsi	all	initial allocation: --block all
+ia_cli	izgara	grid	initial allocation: (in map)
+ia_cli	kalibrasyon	calibration	initial allocation: subcommand
+ia_cli	komut	command	initial allocation: argparse dest
+ia_cli	kume_kalibrasyon	cluster_calibration	initial allocation
+ia_clustering	GIZLI_ALAN	hidden_field	initial allocation: in code HIDDEN_FIELD
+ia_clustering	KAL_KARAR_GUNU	calibration_decision_day	initial allocation: in code CALIBRATION_DECISION_DAY
+ia_clustering	KUMELER	clusters	initial allocation: in code CLUSTERS
+ia_clustering	ONERI_AILELERI	recommended_families	initial allocation: in code RECOMMENDED_FAMILIES
+ia_clustering	SUTUNLAR	columns	initial allocation: in code COLUMNS
+ia_clustering	X	x	initial allocation: key of store_clustering.game.inputs; in code X
+ia_clustering	aile	family	initial allocation
+ia_clustering	anadolu_aile	anatolian_family	initial allocation: TENTATIVE (fake report only): a hidden store segment label; the Store Clustering port decides
+ia_clustering	ari_ami	ari_ami	initial allocation
+ia_clustering	ata	assign	initial allocation
+ia_clustering	atama	assignment	initial allocation
+ia_clustering	bolme_kimligi	partition_identity	initial allocation
+ia_clustering	duzeyler	levels	initial allocation: cluster_share index method
+ia_clustering	en_kucuk	smallest	initial allocation: kwarg of store_clustering.learn.recommend
+ia_clustering	etiket	label	initial allocation: clusters.json key and cluster_share index attribute (.label)
+ia_clustering	girdiler	inputs	initial allocation
+ia_clustering	gizli_segment	hidden_segment	initial allocation
+ia_clustering	hiyerarsi	hierarchy	initial allocation: cluster_share index attribute
+ia_clustering	k_aralik	k_range	initial allocation: kwarg of store_clustering.learn.recommend
+ia_clustering	kapsam	scope	initial allocation: key of store_clustering.game.inputs and clusters.json
+ia_clustering	karar_gunu	decision_day	initial allocation: clusters.json key
+ia_clustering	kimlik	identity	initial allocation: recommendation / index attribute and clusters.json key
+ia_clustering	kod	code	initial allocation: clusters.json key
+ia_clustering	kumeleme	store_clustering	initial allocation
+ia_clustering	kumeleme.hakem	store_clustering_referee	initial allocation
+ia_clustering	kumeleme.kume_payi	store_clustering_cluster_share	initial allocation
+ia_clustering	kumeleme.ogren	store_clustering_learn	initial allocation
+ia_clustering	kumeleme.olcutler	store_clustering_metrics	initial allocation
+ia_clustering	kumeleme.oyun	store_clustering_game	initial allocation
+ia_clustering	kumeleme.sabitler	store_clustering_constants	initial allocation
+ia_clustering	kumeleme.yeni_magaza	store_clustering_new_store	initial allocation
+ia_clustering	kumelenen	clustered	initial allocation: clusters.json scope.clustered
+ia_clustering	kumelenir	clusterable	initial allocation: scope column
+ia_clustering	kumeler.json	clusters_json	initial allocation
+ia_clustering	kumeler_oku	read_clusters	initial allocation
+ia_clustering	kural	rule	initial allocation: clusters.json section
+ia_clustering	medyan_olcekliler	median_scaled	initial allocation
+ia_clustering	metropol_genc	metro_young	initial allocation: TENTATIVE (fake report only): a hidden store segment label; the Store Clustering port decides
+ia_clustering	olcek	scale	initial allocation
+ia_clustering	olcum	measure	initial allocation: kwarg of read_clusters
+ia_clustering	oneri	recommend	initial allocation
+ia_clustering	ozellik	features	initial allocation: kwarg of store_clustering.learn.recommend
+ia_clustering	paylar	shares	initial allocation
+ia_clustering	yeni	new	initial allocation: scope column / clusters.json scope key
+ia_clustering	yeni_magaza	new_store	initial allocation
+ia_clustering	yontem	method	initial allocation
+ia_column	U	u	initial allocation: policy log: kept as the symbol U (upper bound); not a glossary-valid lowercase name, so NOT for library.tsv; in code U
+ia_column	adet	units	initial allocation: story tables (glossary column)
+ia_column	deger	value	initial allocation: forecast.mix column
+ia_column	duzey	level	initial allocation: policy log: the lookalike hierarchy level
+ia_column	fiziksel	physical	initial allocation: store_table
+ia_column	geri_dusus	fallback	initial allocation: policy log
+ia_column	giden	shipped	initial allocation: arm_decision_summary
+ia_column	giden_paket	shipped_packs	initial allocation
+ia_column	istanbul	istanbul	initial allocation: store_table
+ia_column	istenen_paket	requested_packs	initial allocation
+ia_column	kol	arm	initial allocation: policy log (initial_allocation log): the arm's own decision?
+ia_column	kol_adet	arm_units	initial allocation: story cells
+ia_column	magaza	store	initial allocation: learning table / mix column (store index)
+ia_column	magaza (story)	store_name	initial allocation: story cells column: the store's name
+ia_column	magaza_bolge	store_region	initial allocation: forecast feature
+ia_column	magaza_sayisi	store_count	initial allocation: story cells
+ia_column	magaza_sehir	store_city	initial allocation: forecast feature
+ia_column	magaza_tip	store_type	initial allocation: forecast feature
+ia_column	oturan	sitting	initial allocation: story pairs column
+ia_column	ozellik	feature	initial allocation: forecast.mix column
+ia_column	pay	share	initial allocation: forecast.mix column
+ia_column	pay_alt_kategori	share_subcategory	initial allocation: forecast feature
+ia_column	pay_fiyat_segmenti	share_price_segment	initial allocation: forecast feature
+ia_column	pay_kalip	share_fit	initial allocation: forecast feature
+ia_column	pay_sirasi	share_rank	initial allocation: story cells (in map)
+ia_column	satis	sales	initial allocation: learning table column (window sales)
+ia_column	sezon_tipi	season_type	initial allocation: forecast feature (already in map)
+ia_column	siparis	ordered	initial allocation: report_b SQL alias: ordered initial-buy units
+ia_column	sira	rank	initial allocation: plan_rank output
+ia_column	stoklu_gun	in_stock_days	initial allocation: learning table column
+ia_column	talep	demand	initial allocation: learning table column (corrected early demand)
+ia_column	tavanda	at_cap	initial allocation: policy log
+ia_column	teslim	delivered	initial allocation: report_b published waves: delivered initial-buy units
+ia_column	toplam	total	initial allocation: policy log: ⌊U(1−t)⌋
+ia_column	varis	arrival	initial allocation: story initial table
+ia_column	veli	veli	initial allocation: store_table (cast name)
+ia_constant	(none)	clustering_package	initial allocation: report_b: "store_clustering" (new)
+ia_constant	ARM_ORDER	arm_order	initial allocation: paths: new, the Turkish order of the summary's arms; in code ARM_ORDER
+ia_constant	BELIRSIZLIK_OLCULERI	uncertainty_measures	initial allocation: in code UNCERTAINTY_MEASURES
+ia_constant	BELIRSIZLIK_TBAR	uncertainty_tbar	initial allocation: in code UNCERTAINTY_TBAR
+ia_constant	BES_BEDEN	five_sizes	initial allocation: metrics; in code FIVE_SIZES
+ia_constant	BITEN_GUN	sellout_days	initial allocation: story; in code SELLOUT_DAYS
+ia_constant	BITEN_PAY	sellout_share	initial allocation: story; in code SELLOUT_SHARE
+ia_constant	BLOK_SIRASI	block_order	initial allocation: in code BLOCK_ORDER
+ia_constant	CEKIRDEK_BEDENLER	core_sizes	initial allocation: metrics; in code CORE_SIZES
+ia_constant	CIKTI	output	initial allocation: in code OUTPUT
+ia_constant	DEMO_TUTMA	demo_hold	initial allocation: in code DEMO_HOLD
+ia_constant	DOGRULAMA_PAYI	validation_share	initial allocation: forecast; in code VALIDATION_SHARE
+ia_constant	DOGRULAMA_TOHUMU	validation_seed	initial allocation: forecast; in code VALIDATION_SEED
+ia_constant	DOSYA	file	initial allocation: in code FILE
+ia_constant	EN_AZ_DOGRULAMA_OPTION	min_validation_options	initial allocation: forecast; in code MIN_VALIDATION_OPTIONS
+ia_constant	EN_AZ_IZGARASI	min_count_grid	initial allocation: in code MIN_COUNT_GRID
+ia_constant	EN_AZ_STOKLU_GUN	min_in_stock_days	initial allocation: learning; in code MIN_IN_STOCK_DAYS
+ia_constant	ERKEN_GUN	early_days	initial allocation: in code EARLY_DAYS
+ia_constant	ERKEN_KESIM_GUN	early_cutoff_days	initial allocation: in code EARLY_CUTOFF_DAYS
+ia_constant	ERKEN_SUTUNLARI	early_columns	initial allocation: learning.EARLY_COLUMNS = (option, store, sales, in_stock_days, demand); in code EARLY_COLUMNS
+ia_constant	ESDEGERLIK	equivalence	initial allocation: in code EQUIVALENCE
+ia_constant	ESIK_PUAN	threshold_pts	initial allocation: in code THRESHOLD_PTS
+ia_constant	GAMMA_IZGARASI	gamma_grid	initial allocation: in code GAMMA_GRID
+ia_constant	GERCEK	truth_columns_used	initial allocation: in code TRUTH_COLUMNS_USED
+ia_constant	GERCEK_SUTUNLARI	truth_columns	initial allocation: in code TRUTH_COLUMNS
+ia_constant	GEREKEN_OLCUTLER	required_metrics	initial allocation: calibration; in code REQUIRED_METRICS
+ia_constant	GUNLUK_TABLOLARI	daily_tables	initial allocation: in code DAILY_TABLES
+ia_constant	HAREKET_TABLOLARI	movement_tables	initial allocation: learning; in code MOVEMENT_TABLES
+ia_constant	HAT_SAYISI	lane_count	initial allocation: in code LANE_COUNT
+ia_constant	HIYERARSI	hierarchy	initial allocation: in code HIERARCHY
+ia_constant	HIZLI_GUN	fast_days	initial allocation: metrics; in code FAST_DAYS
+ia_constant	HIZLI_PAY	fast_share	initial allocation: metrics; in code FAST_SHARE
+ia_constant	HIZ_GECMIS_GUN	ros_history_days	initial allocation: in code ROS_HISTORY_DAYS
+ia_constant	HIZ_HEDEF_GUN	ros_target_days	initial allocation: in code ROS_TARGET_DAYS
+ia_constant	ILERLEME	progress	initial allocation: in code PROGRESS
+ia_constant	ILK4_GUN	first4_days	initial allocation: metrics; in code FIRST4_DAYS
+ia_constant	IZGARA	grid	initial allocation: in code GRID
+ia_constant	KAL_SEZONU	calibration_season	initial allocation: in code CALIBRATION_SEASON
+ia_constant	KARISIM_KATI	mix_folds	initial allocation: forecast; in code MIX_FOLDS
+ia_constant	KARISIM_OZELLIKLERI	mix_features	initial allocation: forecast; in code MIX_FEATURES
+ia_constant	KARSILASTIRMALAR	comparisons	initial allocation: in code COMPARISONS
+ia_constant	KATEGORIK	categorical	initial allocation: forecast; in code CATEGORICAL
+ia_constant	KATLAMA_TOHUMU	fold_seed	initial allocation: forecast; in code FOLD_SEED
+ia_constant	KAYDEDILENLER	recorded	initial allocation: in code RECORDED
+ia_constant	KAYIT_SUTUNLARI	log_columns	initial allocation: in code LOG_COLUMNS
+ia_constant	KIRPMA_SUTUNLARI	clip_columns	initial allocation: in code CLIP_COLUMNS
+ia_constant	KOD_KOKLERI	code_roots	initial allocation: engine; in code CODE_ROOTS
+ia_constant	KOK	root	initial allocation: in code ROOT
+ia_constant	KOLLAR	arms	initial allocation: in code ARMS
+ia_constant	KOSU_DISI	run_excluded	initial allocation: in code RUN_EXCLUDED
+ia_constant	KOSU_DIZINI	run_dir	initial allocation: in code RUN_DIR
+ia_constant	KOSU_MODULLERI	run_modules	initial allocation: in code RUN_MODULES
+ia_constant	KUME_BAS_IZGARASI	cluster_start_grid	initial allocation: in code CLUSTER_START_GRID
+ia_constant	KUME_EN_AZ_IZGARASI	cluster_min_count_grid	initial allocation: in code CLUSTER_MIN_COUNT_GRID
+ia_constant	KUME_KAL_DOSYASI	cluster_calibration_file	initial allocation: in code CLUSTER_CALIBRATION_FILE
+ia_constant	KUME_PAYLARI_DOSYASI	cluster_shares_file	initial allocation: in code CLUSTER_SHARES_FILE
+ia_constant	KUME_YAPILARI	cluster_structures	initial allocation: in code CLUSTER_STRUCTURES
+ia_constant	LINE	line	initial allocation: in code LINE
+ia_constant	LUMODA_ILK_PAYI	lumoda_initial_share	initial allocation: in code LUMODA_INITIAL_SHARE
+ia_constant	MERDIVEN	ladder	initial allocation: in code LADDER
+ia_constant	MEVCUT_ANAHTARLAR	existing_keys	initial allocation: in code EXISTING_KEYS
+ia_constant	MEVCUT_ANAHTARLAR (run list)	existing_key_runs	initial allocation: new: the five runs whose keys EXISTING_KEYS records (English keys recorded after the share block); in code EXISTING_KEY_RUNS
+ia_constant	MEVSIMLER	season_kinds	initial allocation: in code SEASON_KINDS
+ia_constant	OLCEKLER	scales	initial allocation: engine; in code SCALES
+ia_constant	OLCUM_SURUMU	measure_version	initial allocation: in code MEASURE_VERSION
+ia_constant	OLCUTLER_OZETI	metrics_digest	initial allocation: in code METRICS_DIGEST
+ia_constant	OPTION_KATEGORIK	option_categorical	initial allocation: forecast; in code OPTION_CATEGORICAL
+ia_constant	OPTION_SAYISAL	option_numeric	initial allocation: forecast; in code OPTION_NUMERIC
+ia_constant	ORTAK_PAKET	shared_package	initial allocation: engine; in code SHARED_PACKAGE
+ia_constant	ORTAK_TOHUM	shared_seed	initial allocation: engine; in code SHARED_SEED
+ia_constant	OTURAN_GUN	sitting_days	initial allocation: metrics; in code SITTING_DAYS
+ia_constant	OTURAN_PAY	sitting_share	initial allocation: metrics; in code SITTING_SHARE
+ia_constant	OYUN_SEZONU	game_season	initial allocation: in code GAME_SEASON
+ia_constant	OZELLIKLER	features	initial allocation: forecast.FEATURES (function ozellikler -> features); in code FEATURES
+ia_constant	OZET_OLCUTLERI	summary_metrics	initial allocation: in code SUMMARY_METRICS
+ia_constant	OZNITELIKLER	attributes	initial allocation: learning.ATTRIBUTES; in code ATTRIBUTES
+ia_constant	PAKET_ADI	package_name	initial allocation: engine; in code PACKAGE_NAME
+ia_constant	PAKET_KOKU	package_root	initial allocation: engine; in code PACKAGE_ROOT
+ia_constant	PARAMETRE_ANAHTARLARI	parameter_keys	initial allocation: forecast; in code PARAMETER_KEYS
+ia_constant	PAY_SUTUNLARI	share_columns	initial allocation: forecast: share_subcategory, share_fit, share_price_segment; in code SHARE_COLUMNS
+ia_constant	POLITIKA_DERINLIGI	policy_depth	initial allocation: engine; in code POLICY_DEPTH
+ia_constant	SATIS	sales_columns	initial allocation: in code SALES_COLUMNS
+ia_constant	SECIM_GEREKEN	needs_choice	initial allocation: in code NEEDS_CHOICE
+ia_constant	SEVK	shipment_columns	initial allocation: in code SHIPMENT_COLUMNS
+ia_constant	SIPARIS	order_columns	initial allocation: in code ORDER_COLUMNS
+ia_constant	SURUM_PAKETLERI	version_packages	initial allocation: in code VERSION_PACKAGES
+ia_constant	SUTUNLAR	columns	initial allocation: lookalike.COLUMNS; in code COLUMNS
+ia_constant	TAKVIMLI	scheduled	initial allocation: in code SCHEDULED
+ia_constant	TALEP_TOHUM_TABANI	demand_seed_base	initial allocation: in code DEMAND_SEED_BASE
+ia_constant	TASAN_GUN	overflow_days	initial allocation: story; in code OVERFLOW_DAYS
+ia_constant	TAVANLI	cappable	initial allocation: in code CAPPABLE
+ia_constant	TAVANSIZ	uncapped	initial allocation: in code UNCAPPED
+ia_constant	TAVAN_KAPSAMA	cap_coverage	initial allocation: in code CAP_COVERAGE
+ia_constant	TOHUM	seed	initial allocation: in code SEED
+ia_constant	TUTMA_DUZEYLERI	hold_levels	initial allocation: in code HOLD_LEVELS
+ia_constant	VARSAYILAN	defaults	initial allocation: forecast.DEFAULTS (LightGBM default parameters); in code DEFAULTS
+ia_constant	VARSAYILAN_YOL	default_path	initial allocation: in code DEFAULT_PATH
+ia_constant	VERITABANI	database	initial allocation: in code DATABASE
+ia_constant	VERI_YOLU	data_path	initial allocation: engine; in code DATA_PATH
+ia_constant	YOL_KOLLARI	path_arms	initial allocation: in code PATH_ARMS
+ia_constant	YOL_KUME_KOLLARI	path_cluster_arms	initial allocation: in code PATH_CLUSTER_ARMS
+ia_constant	YOL_SAYISI	path_count	initial allocation: in code PATH_COUNT
+ia_constant	YUKSEK_IYI	higher_is_better	initial allocation: in code HIGHER_IS_BETTER
+ia_constant	YUVALAR	hook_names	initial allocation: in code HOOK_NAMES
+ia_constant	anahtar_alanlari	key_fields	initial allocation: report_b (upper case in code)
+ia_constant	anlati_varsayimlari	narrative_assumptions	initial allocation: report (upper case in code)
+ia_constant	bagimsizlik_gruplari	independence_groups	initial allocation: report_b (upper case in code)
+ia_constant	bicim	format	initial allocation: report (upper case in code)
+ia_constant	bolumler	sections	initial allocation: report (upper case in code)
+ia_constant	butce	budget	initial allocation: scenarios (upper case in code)
+ia_constant	fiziksel_tipler	physical_types	initial allocation: report_b (upper case in code)
+ia_constant	hedef	target	initial allocation: scenarios (upper case in code)
+ia_constant	kiyas	compare	initial allocation: report (upper case in code)
+ia_constant	kume_karsilastirma	cluster_comparison	initial allocation: report (upper case in code)
+ia_constant	kume_kollari	cluster_arms	initial allocation: report (upper case in code)
+ia_constant	kume_yol_ciftleri	cluster_path_pairs	initial allocation: report (upper case in code)
+ia_constant	kume_yol_kollari	cluster_path_arms	initial allocation: report (upper case in code)
+ia_constant	mal	goods	initial allocation: report (upper case in code)
+ia_constant	olcut_sirasi	metric_order	initial allocation: report (upper case in code)
+ia_constant	onbellek	cache	initial allocation: report_b, scenarios (upper case in code)
+ia_constant	ondalik	decimals	initial allocation: report (upper case in code)
+ia_constant	parametreler	parameters	initial allocation: scenarios (upper case in code)
+ia_constant	pay_satirlari	share_rows	initial allocation: report (upper case in code)
+ia_constant	paylar	shares	initial allocation: scenarios (upper case in code)
+ia_constant	sabit_kollar	fixed_arms	initial allocation: report (upper case in code)
+ia_constant	sabit_olcutler	fixed_metrics	initial allocation: report (upper case in code)
+ia_constant	tavan_olcutler	cap_metrics	initial allocation: report (upper case in code)
+ia_constant	tut_olcutler	hold_metrics	initial allocation: report (upper case in code)
+ia_constant	tutmalar	holds	initial allocation: scenarios (upper case in code)
+ia_constant	yalniz_yol0_kume	path0_only_clusters	initial allocation: report (upper case in code)
+ia_engine	alt	sub	initial allocation: recorder log table column: the position in an RPT SKU array (-1 for a scalar value)
+ia_engine	arg0	arg0	initial allocation
+ia_engine	args	args	initial allocation
+ia_engine	cikti	output	initial allocation
+ia_engine	deger	value	initial allocation
+ia_engine	gun	day	initial allocation
+ia_engine	ilk_dagitim	initial_allocation	initial allocation
+ia_engine	indis	index	initial allocation
+ia_engine	magaza_fiziksel	store_physical	initial allocation
+ia_engine	magaza_istanbul	store_istanbul	initial allocation
+ia_engine	markdown	markdown	initial allocation
+ia_engine	markdown_gunu	markdown_on	initial allocation: schedule method: the day's [O, 3] markdown rate
+ia_engine	option_dalga	option_wave	initial allocation
+ia_engine	option_line	option_line	initial allocation
+ia_engine	option_sayisi	option_count	initial allocation: schedule field: the number of options O
+ia_engine	option_sezon	option_season	initial allocation
+ia_engine	replenishment	replenishment	initial allocation
+ia_engine	rpt	rpt	initial allocation
+ia_engine	rpt_gunu	rpt_on	initial allocation: schedule method: the day's RPT decision
+ia_engine	sku_beden_sira	sku_size_order	initial allocation
+ia_engine	sutun	column	initial allocation: recorder log table column: the 2-D array's column (markdown: the price lane)
+ia_file	.yaziliyor	writing	initial allocation
+ia_file	cikti	output	initial allocation
+ia_file	gercek.parquet	truth_parquet	initial allocation
+ia_file	hikaye.json	story_json	initial allocation
+ia_file	ilerleme.jsonl	progress_jsonl	initial allocation
+ia_file	ilk-sevkiyat.json	initial_allocation_json	initial allocation
+ia_file	kalibrasyon.json	calibration_json	initial allocation
+ia_file	kayit_	log	initial allocation
+ia_file	kosular	runs	initial allocation
+ia_file	kume_kalibrasyon.json	cluster_calibration_json	initial allocation
+ia_file	kume_paylari.json	cluster_shares_json	initial allocation
+ia_file	meta.json	meta_json	initial allocation
+ia_file	oyun.json	game_json	initial allocation
+ia_file	rapor.txt	report_txt	initial allocation
+ia_file	secim.json	choice_json	initial allocation
+ia_file	tablo_	table	initial allocation
+ia_file	yollar.json	paths_json	initial allocation
+ia_function	_hesap	compute_index	initial allocation: LookalikeIndex._compute (private; used only inside lookalike); in code _compute_index
+ia_function	aday_maskesi	candidate_mask	initial allocation
+ia_function	aday_yaklasik	candidate_approx	initial allocation
+ia_function	adaylar	candidates	initial allocation
+ia_function	alt	sub	initial allocation: report
+ia_function	anahtar	key	initial allocation: scenarios
+ia_function	anahtar_icerigi	key_content	initial allocation
+ia_function	ayrisim	decomposition	initial allocation: report
+ia_function	bagimsizlik	independence	initial allocation: report_b
+ia_function	baglan	attach	initial allocation
+ia_function	basamaklar	steps	initial allocation
+ia_function	baslangiclar	starts	initial allocation
+ia_function	baslik	heading	initial allocation: report
+ia_function	belirsizlik	uncertainty	initial allocation: lookalike.uncertainty(index, attributes, candidates)
+ia_function	belirsizlik_gammasi	uncertainty_gamma	initial allocation
+ia_function	belirsizlik_olculeri	uncertainty_measures	initial allocation
+ia_function	benzer_duzeyleri	lookalike_levels	initial allocation: report_b
+ia_function	bolum	ratio	initial allocation: report
+ia_function	bos_veri	empty_data	initial allocation: tests/fake_report
+ia_function	boz	break_	initial allocation: tests/fake_report
+ia_function	bulunabilirlik	availability	initial allocation: metrics.availability
+ia_function	cozumle	resolve	initial allocation
+ia_function	daralt	narrow	initial allocation
+ia_function	demo_haritasi	demo_map	initial allocation
+ia_function	depoda_tutar	holds_back	initial allocation: report
+ia_function	dogrula	validate	initial allocation
+ia_function	dunya	world	initial allocation
+ia_function	egit	train	initial allocation: classmethod Forecaster.train(table, stores, parameters)
+ia_function	egitim_ozellikleri	training_features	initial allocation
+ia_function	en_az_etkin	min_display_active	initial allocation: InitialAllocationArm property
+ia_function	endeks	index	initial allocation: method LookalikeIndex.index(attributes, candidates) -> (index, level, absolute)
+ia_function	erken_birincil_talep	early_primary_demand	initial allocation
+ia_function	erken_gercek	early_truth	initial allocation
+ia_function	erken_hucre_gunleri	early_cell_days	initial allocation
+ia_function	erken_kesim	early_cutoff	initial allocation
+ia_function	erken_pencere	early_window	initial allocation
+ia_function	erken_talep	early_demand	initial allocation
+ia_function	eslesik_tutma	matched_hold	initial allocation
+ia_function	etkin_ayar	effective_settings	initial allocation: InitialAllocationArm
+ia_function	etkin_duzey	effective_level	initial allocation: report
+ia_function	fark	diff	initial allocation: report
+ia_function	fark1	diff1	initial allocation: report
+ia_function	gecmis_gerekir	needs_history	initial allocation
+ia_function	gercek_tablosu	truth_table	initial allocation
+ia_function	gereken_kosular	required_runs	initial allocation: report_b
+ia_function	girdi_kaydi	inputs_record	initial allocation
+ia_function	govde	body	initial allocation: report
+ia_function	guncel_kimlik	current_identity	initial allocation: report_b
+ia_function	gunluk_matrisler	daily_matrices	initial allocation
+ia_function	harita_anahtari	map_key	initial allocation: scenarios
+ia_function	harita_kur	build_map	initial allocation
+ia_function	hazirla	prepare	initial allocation: report_b
+ia_function	hesapla	compute	initial allocation
+ia_function	hiz	rate	initial allocation: RosReplenishment.rate (arm value hiz stays ros)
+ia_function	hucre_anahtari	cell_key	initial allocation
+ia_function	hucreler	cells	initial allocation
+ia_function	ice_aktarimlar	imports	initial allocation
+ia_function	ilk_tablosu	initial_table	initial allocation
+ia_function	ilk_varislar	first_arrivals	initial allocation
+ia_function	isaretli	signed	initial allocation: report (format)
+ia_function	izgara_ucundakiler	at_grid_edges	initial allocation
+ia_function	json_oku	read_json	initial allocation
+ia_function	json_yaz	write_json	initial allocation
+ia_function	kahin_olculur	oracle_measured	initial allocation: report
+ia_function	kal_olcutleri	calibration_metrics	initial allocation
+ia_function	kalibrasyon_kos	run_calibration	initial allocation
+ia_function	kalibrasyon_kosucusu	calibration_runner	initial allocation
+ia_function	kapanan_pay	closed_share	initial allocation: report
+ia_function	kapanmis_sezonlar	closed_seasons	initial allocation
+ia_function	karar_gunu	decision_day	initial allocation
+ia_function	karisim	mix	initial allocation: forecast.mix (map)
+ia_function	kayit_sorunlari	record_problems	initial allocation: report_b
+ia_function	kayit_tablosu	log_table	initial allocation
+ia_function	kaynak.baglan	connect	initial allocation: source.baglan (the shared source.connect); CONFLICT: map has baglan->attach (ia_function) for Recorder/arm method
+ia_function	kendi_mi	is_own	initial allocation: InitialAllocationArm.is_own
+ia_function	kirpma_tablosu	clip_table	initial allocation
+ia_function	kod_dosyalari	code_files	initial allocation
+ia_function	kod_ozeti	code_digest	initial allocation
+ia_function	kol_karar_ozeti	arm_decision_summary	initial allocation: report_b
+ia_function	kol_kur	build_arm	initial allocation
+ia_function	kol_metni	arm_text	initial allocation: report
+ia_function	korunum	conservation	initial allocation: report
+ia_function	kos	run	initial allocation
+ia_function	kos_bir	run_one	initial allocation
+ia_function	kos_hepsi	run_all	initial allocation
+ia_function	kosu_adi	run_name	initial allocation: scenarios
+ia_function	kosu_dizini	run_folder	initial allocation
+ia_function	kosu_dizini_yolu	run_folder_path	initial allocation
+ia_function	kosu_sayisi	run_count	initial allocation
+ia_function	kosusuz	without_runs	initial allocation
+ia_function	kume_adaylari	cluster_candidates	initial allocation
+ia_function	kume_denetimi	cluster_check	initial allocation: report_b
+ia_function	kume_izgara_ucunda	cluster_at_grid_edge	initial allocation
+ia_function	kume_kalibrasyon_kos	run_cluster_calibration	initial allocation
+ia_function	kume_kalibrasyon_oku	read_cluster_calibration	initial allocation
+ia_function	kume_kalibrasyon_tazeligi	cluster_calibration_freshness	initial allocation: report
+ia_function	kume_kalibre	calibrate_clusters	initial allocation
+ia_function	kume_ogrenme_tablosu	cluster_learning_table	initial allocation
+ia_function	kume_option_tablosu	cluster_option_table	initial allocation
+ia_function	kume_sozlugu	cluster_dict	initial allocation
+ia_function	kume_sozlugu_yaz	write_cluster_dict	initial allocation
+ia_function	kume_uyumu	cluster_agreement	initial allocation: report_b
+ia_function	kumeler_json_yapilari	clusters_json_structures	initial allocation
+ia_function	kumeleri_kur	build_clusters	initial allocation
+ia_function	kural_hucreleri	rule_cells	initial allocation: report_b
+ia_function	lumoda	lumoda	initial allocation
+ia_function	lumoda_adi	lumoda_name	initial allocation
+ia_function	lumoda_kurali	lumoda_rule	initial allocation: report_b
+ia_function	magaza_tablosu	store_table	initial allocation
+ia_function	markdown_gunu	markdown_on	initial allocation
+ia_function	metin	text	initial allocation: scenarios
+ia_function	ogren	learn	initial allocation
+ia_function	ogrenme_tablosu	learning_table	initial allocation
+ia_function	oku	read	initial allocation
+ia_function	olcum_kodu	measure_code	initial allocation
+ia_function	onbellek_anahtari	cache_key	initial allocation
+ia_function	option_katlari	option_folds	initial allocation
+ia_function	option_oznitelikleri	option_attributes	initial allocation
+ia_function	option_wape	option_wape	initial allocation
+ia_function	ortak_kapanisi	shared_closure	initial allocation
+ia_function	oyun_optionlari	game_options	initial allocation
+ia_function	ozellikler	features	initial allocation
+ia_function	ozetle	summarise	initial allocation
+ia_function	paket_adedi	pack_units	initial allocation
+ia_function	paket_icerigi	pack_content	initial allocation
+ia_function	pay_karsiligi	share_counterpart	initial allocation: report
+ia_function	pay_kollari	share_arms	initial allocation: report
+ia_function	pay_satirlari	share_rows	initial allocation: report
+ia_function	paylastir	apportion	initial allocation
+ia_function	plan_sirasi	plan_rank	initial allocation
+ia_function	plan_tablosu	plan_table	initial allocation: report_b
+ia_function	poisson_sapma	poisson_deviance	initial allocation
+ia_function	politika_kimligi	policy_identity	initial allocation
+ia_function	politika_kur	build_policy	initial allocation
+ia_function	rpt_gunu	rpt_on	initial allocation
+ia_function	sabitle	freeze	initial allocation
+ia_function	satis_tablosu	sales_table	initial allocation
+ia_function	sec	select	initial allocation
+ia_function	secim	choice	initial allocation: calibration.choice (the selection rule)
+ia_function	secim_adi	choice_name	initial allocation: report
+ia_function	secim_yap	make_choice	initial allocation
+ia_function	sezon_sonu_kalan_yuzde	season_end_leftover_pct	initial allocation: metrics.season_end_leftover_pct
+ia_function	sinyal_metni	signal_text	initial allocation: report
+ia_function	sonuclar	results	initial allocation: scenarios
+ia_function	soru	question	initial allocation: report
+ia_function	sozluk	as_dict	initial allocation
+ia_function	spearman	spearman	initial allocation
+ia_function	tablo	table	initial allocation
+ia_function	tahmin	predict	initial allocation: method Forecaster.predict(feature_rows) (Turkish Tahminci.tahmin)
+ia_function	takvim	schedule	initial allocation
+ia_function	talep_tohumu	demand_seed	initial allocation
+ia_function	tam_veri	full_data	initial allocation: tests/fake_report
+ia_function	tamponla	buffered	initial allocation: report
+ia_function	tavan_etkin	cap_active	initial allocation: InitialAllocationArm property
+ia_function	tek_ondalik	one_decimal	initial allocation: report
+ia_function	tl	try_	initial allocation: report (format: TRY amount)
+ia_function	tum_kosumlar	all_run_specs	initial allocation
+ia_function	tutma_egrisi	hold_curve	initial allocation
+ia_function	tutma_ozeti	hold_summary	initial allocation: report_b
+ia_function	uret	build	initial allocation: scenarios
+ia_function	ust_sinir	upper_bound	initial allocation
+ia_function	uyanik_tut	keep_awake	initial allocation
+ia_function	veri_parmak_izi	data_fingerprint	initial allocation
+ia_function	yayimlanan_bicim	published_form	initial allocation
+ia_function	yayimlanan_kur	build_published	initial allocation: report_b
+ia_function	yayimlanan_tablolar	published_tables	initial allocation: source (already in map; listed for the source module)
+ia_function	yaz	write	initial allocation
+ia_function	yd	pct	initial allocation: report (format: a percentage already in percent)
+ia_function	yol_farklari	path_diffs	initial allocation: report
+ia_function	yol_kos	run_path	initial allocation
+ia_function	yol_listesi	path_list	initial allocation
+ia_function	yol_yonu	path_direction	initial allocation: report
+ia_function	yon	direction	initial allocation: report
+ia_function	yon1	direction1	initial allocation: report
+ia_function	yukle	load	initial allocation
+ia_function	yuv	shown	initial allocation: report
+ia_function	yuvarla	round_to	initial allocation: scenarios
+ia_input	kume_kal	cluster_calibration	initial allocation
+ia_key	U_adet	u_units	initial allocation
+ia_key	U_baglayan	u_binding	initial allocation
+ia_key	U_kural_ustu	u_above_rule	initial allocation
+ia_key	U_paket	u_packs	initial allocation
+ia_key	_kapsam	scope	initial allocation: game.json inputs.cluster / cluster info; in code _scope
+ia_key	ad	name	initial allocation
+ia_key	aday	candidate	initial allocation
+ia_key	aday_hucre	candidate_cells	initial allocation
+ia_key	aday_magaza	candidate_stores	initial allocation
+ia_key	aday_magaza_max	candidate_stores_max	initial allocation
+ia_key	aday_magaza_min	candidate_stores_min	initial allocation
+ia_key	aday_magaza_ort	candidate_stores_mean	initial allocation
+ia_key	aday_pozitif	candidate_positive	initial allocation
+ia_key	aday_sayilari	candidate_counts	initial allocation
+ia_key	aday_sku_hucre	candidate_sku_cells	initial allocation
+ia_key	aday_sozlukte	candidates_in_dict	initial allocation
+ia_key	adaysiz_option	options_without_candidates	initial allocation
+ia_key	akis_depo	flow_dc	initial allocation
+ia_key	akis_magaza	flow_store	initial allocation
+ia_key	alimdan_kalan_beden	left_from_buy_size	initial allocation
+ia_key	alternatif	alternative	initial allocation
+ia_key	alternatif_sahne	alternative_scene	initial allocation
+ia_key	ami_kumelenen	ami_clustered	initial allocation
+ia_key	anahtar	key	initial allocation
+ia_key	anahtar_kaynagi	key_source	initial allocation
+ia_key	arama_gunu	call_day	initial allocation: report NARRATIVE_ASSUMPTIONS key
+ia_key	ari_kumelenen	ari_clustered	initial allocation
+ia_key	asama	stage	initial allocation
+ia_key	ayar	settings	initial allocation: arm parameters()
+ia_key	ayni	same_as	initial allocation
+ia_key	ayrinti	detail	initial allocation
+ia_key	ayrisan	diverging	initial allocation
+ia_key	bas	start	initial allocation: cluster calibration / cluster info: the hierarchy's first level
+ia_key	basamak	step	initial allocation
+ia_key	beden	size_units	initial allocation: report_b published["size_units"]: the initial buy per size (map ia_key boyutlar → sizes is taken)
+ia_key	beden_kayip_payi	size_loss_share	initial allocation
+ia_key	belirsizlik_gamma	uncertainty_gamma	initial allocation: game.json key
+ia_key	belirsizlik_olcusu	uncertainty_measure	initial allocation
+ia_key	belirsizlik_spearman	uncertainty_spearman	initial allocation
+ia_key	belirsizlik_taban	uncertainty_base	initial allocation
+ia_key	benzer_dk	lookalike_spread	initial allocation
+ia_key	benzer_duzey	lookalike_level	initial allocation
+ia_key	benzer_tahmin_ayrisma	lookalike_forecast_divergence	initial allocation
+ia_key	bes_bedenli_option	five_size_options	initial allocation
+ia_key	bilgi	info	initial allocation
+ia_key	biten	sellout	initial allocation
+ia_key	biten_ilk_adet	sellout_initial_units	initial allocation
+ia_key	biten_magaza	sellout_store	initial allocation
+ia_key	biten_magaza_id	sellout_store_id	initial allocation
+ia_key	biten_oran	sellout_ratio	initial allocation
+ia_key	biten_pay	sellout_share	initial allocation
+ia_key	biten_satis_14	sellout_sales_14	initial allocation
+ia_key	blok	block	initial allocation
+ia_key	boyutlar	sizes	initial allocation
+ia_key	brut_kar_tl	gross_profit_try	initial allocation
+ia_key	brut_kar_tl_fiziksel	gross_profit_try_physical	initial allocation
+ia_key	brut_kar_tl_online	gross_profit_try_online	initial allocation
+ia_key	bulunabilirlik	availability	initial allocation
+ia_key	bulunabilirlik_ilk4	availability_first4	initial allocation
+ia_key	cekirdek_bos	core_empty	initial allocation
+ia_key	cevrimdisi	offline	initial allocation
+ia_key	cift	pairs	initial allocation: cluster info
+ia_key	cift_toplam	pair_total	initial allocation
+ia_key	cozum	resolution	initial allocation
+ia_key	dalga	waves	initial allocation: report_b published["waves"] (the table; column wave)
+ia_key	deger	value	initial allocation
+ia_key	deger_etiketleri	value_labels	initial allocation: demo file
+ia_key	degerler	values	initial allocation: demo file parameter values
+ia_key	depo_ek	dc_extra	initial allocation
+ia_key	depoda_kalan_beden	left_in_dc_size	initial allocation
+ia_key	devir_fiziksel	recall_physical	initial allocation
+ia_key	disi	excluded	initial allocation
+ia_key	dizin	folder	initial allocation: story.json source record
+ia_key	dogrulama	validation	initial allocation: Forecaster.validation (dict)
+ia_key	duzey	level	initial allocation
+ia_key	duzey_tam	level_full	initial allocation
+ia_key	elle_transfer_adet	manual_transfer_units	initial allocation
+ia_key	en_az	min_count	initial allocation
+ia_key	en_az_gosterim	min_display	initial allocation: Settings field
+ia_key	en_cok_magaza	most_stores	initial allocation
+ia_key	en_iyi	best	initial allocation
+ia_key	endeks	index	initial allocation
+ia_key	erken_talep	early_demand	initial allocation: OracleArm parameters()
+ia_key	esik_puan	threshold_pts	initial allocation
+ia_key	eslesik_tutma	matched_hold	initial allocation: game.json key
+ia_key	etiket	label	initial allocation: demo file parameter label
+ia_key	etiketsiz_aday	unlabelled_candidates	initial allocation
+ia_key	gamma	gamma	initial allocation
+ia_key	gamma_bulunabilirlik_araligi_puan	gamma_availability_range_pts	initial allocation
+ia_key	gamma_esik_puan	gamma_threshold_pts	initial allocation
+ia_key	gamma_kalan_araligi_puan	gamma_leftover_range_pts	initial allocation
+ia_key	gecmis_gun	history_days	initial allocation: RosReplenishment.parameters()
+ia_key	gecmis_karisim	history_mix	initial allocation: Forecaster.history_mix (map param)
+ia_key	genel	overall	initial allocation
+ia_key	gercek_toplamlari	truth_totals	initial allocation: run meta
+ia_key	geri_dusus	fallback	initial allocation
+ia_key	gevseyen	relaxed	initial allocation
+ia_key	giden_adet	shipped_units	initial allocation
+ia_key	girdi	inputs	initial allocation
+ia_key	goreli	relative	initial allocation: LookalikeIndex.relative [K, M]
+ia_key	grup	group	initial allocation
+ia_key	gun_sayisi	n_days	initial allocation: run meta / key content
+ia_key	ham	raw	initial allocation: matched_hold record
+ia_key	hatali	defective	initial allocation: metrics._received internal dict (= quality_control.defective)
+ia_key	hedef_gun	target_days	initial allocation: RosReplenishment.parameters()
+ia_key	hepsi	all	initial allocation
+ia_key	hiyerarsi	hierarchy	initial allocation
+ia_key	hizli_biten_hucre	fast_sellout_cells	initial allocation
+ia_key	ikame_payi	substitution_share	initial allocation
+ia_key	ilk_dagitim_adet	initial_allocation_units	initial allocation
+ia_key	ilk_hucre	initial_cells	initial allocation
+ia_key	ilk_tukenen_beden	first_sold_out_size	initial allocation
+ia_key	imza	signature	initial allocation
+ia_key	izgara	grid	initial allocation: calibration.json
+ia_key	izgara_ucunda	at_grid_edge	initial allocation
+ia_key	kalan_depo_adet	leftover_dc_units	initial allocation
+ia_key	kalan_depo_ek_adet	leftover_dc_extra_units	initial allocation
+ia_key	kalan_magaza_adet	leftover_store_units	initial allocation
+ia_key	kalici_kayip_orani	permanent_loss_rate	initial allocation
+ia_key	kapanmis_sezonlar	closed_seasons	initial allocation: inputs info / cluster calibration
+ia_key	karar_gunu	decision_day	initial allocation: calibration.json
+ia_key	kayip_orani	lost_sales_rate	initial allocation
+ia_key	kayitlar	logs	initial allocation: run meta: the run's log names
+ia_key	kaynak	source	initial allocation: calibration.json: chosen share source; offline uncertainty rows
+ia_key	kimlik	identity	initial allocation
+ia_key	kimlik_kayit	identity_log	initial allocation
+ia_key	kimlik_kosu	identity_run	initial allocation
+ia_key	kimlik_sozluk	identity_dict	initial allocation
+ia_key	kirik_cift_pay_yuzde	broken_pair_share_pct	initial allocation
+ia_key	kirpilan_adet	clipped_units	initial allocation
+ia_key	kirpilan_hucre	clipped_cells	initial allocation
+ia_key	kirpilan_option	clipped_options	initial allocation
+ia_key	kirpilan_paket	clipped_packs	initial allocation
+ia_key	kod	code	initial allocation
+ia_key	kol	arm	initial allocation
+ia_key	kol_adet	arm_units	initial allocation
+ia_key	kol_biten_adet	arm_sellout_units	initial allocation
+ia_key	kol_orani	arm_ratio	initial allocation
+ia_key	kol_tasan_adet	arm_overflow_units	initial allocation
+ia_key	kollar	arms	initial allocation
+ia_key	kosu	run	initial allocation
+ia_key	kosu_sn	run_seconds	initial allocation
+ia_key	kosum	run_spec	initial allocation
+ia_key	kosusuz_sn	without_runs_seconds	initial allocation: calibration.json (game.run_calibration passes it to calibration.write)
+ia_key	kume_kalibrasyon	cluster_calibration	initial allocation: game.json key and cluster info key
+ia_key	kume_kollari	cluster_arms	initial allocation
+ia_key	kume_oneri	cluster_recommendation	initial allocation: Setup field (tests only)
+ia_key	kume_yapilari	cluster_structures	initial allocation
+ia_key	kumeleme	clustering	initial allocation: cluster info: the clustering structure's info
+ia_key	kumelenen	clustered	initial allocation
+ia_key	kumelenir	clusterable	initial allocation
+ia_key	kumeler	clusters	initial allocation
+ia_key	kumeler_json_kod	clusters_json_code	initial allocation
+ia_key	kural	rule	initial allocation
+ia_key	kural_adet	rule_units	initial allocation
+ia_key	kural_paket	rule_packs	initial allocation
+ia_key	lansman	launch	initial allocation: report_b published["launch"]
+ia_key	magaza	stores	initial allocation: cluster info: number of stores
+ia_key	magaza_idleri	store_ids	initial allocation
+ia_key	magaza_plan	store_plan	initial allocation
+ia_key	magaza_sayisi	store_count	initial allocation
+ia_key	markdown_tl	markdown_try	initial allocation
+ia_key	markdown_tl_fiziksel	markdown_try_physical	initial allocation
+ia_key	markdown_tl_online	markdown_try_online	initial allocation
+ia_key	medyan	median	initial allocation
+ia_key	medyan_olcekli	median_scaled	initial allocation
+ia_key	merdiven	ladder	initial allocation
+ia_key	ml_cogunluk	ml_majority	initial allocation
+ia_key	motor_sn	engine_seconds	initial allocation
+ia_key	n_dogrulama	n_validation	initial allocation: forecast.validate output
+ia_key	n_dogrulama_option	n_validation_options	initial allocation: forecast.validate output
+ia_key	n_egitim	n_training	initial allocation: forecast.validate output (calibration.json)
+ia_key	n_egitim_option	n_training_options	initial allocation: forecast.validate output
+ia_key	n_option	n_option	initial allocation: calibration.json offline rows
+ia_key	notlar	notes	initial allocation
+ia_key	ogrenme_satir	learning_rows	initial allocation: inputs info / cluster calibration
+ia_key	olcek	scale	initial allocation
+ia_key	olcu	measure	initial allocation
+ia_key	olcum_kodu	measure_code	initial allocation
+ia_key	olcum_sn	measure_seconds	initial allocation
+ia_key	olcutler	metrics	initial allocation
+ia_key	onbellekten	from_cache	initial allocation
+ia_key	onde	ahead	initial allocation
+ia_key	oneri_kimligi	recommendation_identity	initial allocation: cluster info (ml)
+ia_key	online_satis	online_sales	initial allocation
+ia_key	operasyon_tohumu	operations_seed	initial allocation: run meta / key content
+ia_key	option	option_count	initial allocation: matched_hold record (number of options)
+ia_key	optionlar	options	initial allocation: _Scheduled.parameters()
+ia_key	ortalama_hedef	mean_target	initial allocation: forecast.validate output
+ia_key	ortalama_tahmin	mean_prediction	initial allocation: forecast.validate output
+ia_key	oturan	sitting	initial allocation: story.json detail (units that sit)
+ia_key	oturan_hucre	sitting_cells	initial allocation
+ia_key	ozet	summary	initial allocation: demo file key (results.<combination>.summary; map has ozet→summary)
+ia_key	oznitelik	attributes	initial allocation: LookalikeIndex.attributes; also param
+ia_key	paket	packs	initial allocation: report_b published["packs"]
+ia_key	parametreler	parameters	initial allocation: run meta / key content; policy identity
+ia_key	pay	share	initial allocation: demo parameter name (values lumoda, equal, lookalike, forecast)
+ia_key	pay_sirasi	share_rank	initial allocation
+ia_key	pay_wape	share_wape	initial allocation
+ia_key	paylar	shares	initial allocation
+ia_key	plan_sirasi	plan_rank	initial allocation
+ia_key	politikalar	policies	initial allocation: run meta / key content: hook -> policy identity
+ia_key	referans	reference	initial allocation
+ia_key	repl	repl	initial allocation
+ia_key	replenishment_adet	replenishment_units	initial allocation
+ia_key	rpt_adet	rpt_units	initial allocation
+ia_key	sahne	scene	initial allocation
+ia_key	sapma_model	deviance_model	initial allocation
+ia_key	sapma_pay_model	deviance_share_model	initial allocation
+ia_key	sapma_pay_taban	deviance_share_base	initial allocation
+ia_key	sapma_taban	deviance_base	initial allocation
+ia_key	satir_sayilari	row_counts	initial allocation: run meta
+ia_key	satirlar	rows	initial allocation: demo file key
+ia_key	satis_14	sales_14	initial allocation
+ia_key	satis_28	sales_28	initial allocation
+ia_key	satis_adet	sales_units	initial allocation
+ia_key	satis_hedefi	sales_target	initial allocation
+ia_key	secildi	chosen	initial allocation
+ia_key	secim	choice	initial allocation
+ia_key	sezon	season	initial allocation: calibration.json; Settings field; RosReplenishment.parameters()
+ia_key	sezon_sonu_kalan	season_end_leftover	initial allocation: progress line
+ia_key	sezon_sonu_kalan_yuzde	season_end_leftover_pct	initial allocation
+ia_key	sifir_pay	zero_share	initial allocation
+ia_key	simulasyon	simulation	initial allocation
+ia_key	simulasyon_sn	simulation_seconds	initial allocation: calibration.json
+ia_key	siparis	order	initial allocation: metrics._received internal dict
+ia_key	sn	seconds	initial allocation
+ia_key	sonuclar	results	initial allocation: demo file key
+ia_key	sozluk_cift	dict_pairs	initial allocation
+ia_key	stoklu_cift_gun	in_stock_pair_days	initial allocation
+ia_key	sure_sn	total_seconds	initial allocation
+ia_key	surec_tepe_gb	process_peak_gb	initial allocation: progress line
+ia_key	surum	version	initial allocation: demo file key
+ia_key	surumler	versions	initial allocation
+ia_key	t_en_az	t_min	initial allocation
+ia_key	t_en_cok	t_max	initial allocation
+ia_key	t_o	t_o	initial allocation
+ia_key	t_ortalama	t_mean	initial allocation
+ia_key	tablolar	tables	initial allocation: run meta: the run's table names
+ia_key	tahmin_parametreleri	forecast_parameters	initial allocation
+ia_key	tahminci	forecaster	initial allocation
+ia_key	takvim	schedule	initial allocation
+ia_key	talep_adet	demand_units	initial allocation
+ia_key	talep_tohumu	demand_seed	initial allocation: run meta / key content
+ia_key	tam_fiyat_str	full_price_str	initial allocation
+ia_key	tamam	done	initial allocation
+ia_key	tasan	overflow	initial allocation
+ia_key	tasan_ilk_adet	overflow_initial_units	initial allocation
+ia_key	tasan_magaza	overflow_store	initial allocation
+ia_key	tasan_magaza_id	overflow_store_id	initial allocation
+ia_key	tasan_pay	overflow_share	initial allocation
+ia_key	tasan_plan_sirasi	overflow_plan_rank	initial allocation
+ia_key	tasan_satis	overflow_sales	initial allocation: Step field
+ia_key	tasan_satis_28	overflow_sales_28	initial allocation
+ia_key	tavan	cap	initial allocation
+ia_key	tavan_baglayan	cap_binding	initial allocation
+ia_key	tavan_kalan_adet	cap_left_units	initial allocation
+ia_key	tavanda	at_cap	initial allocation
+ia_key	tbar	tbar	initial allocation
+ia_key	tembel	lazy	initial allocation
+ia_key	temel	base_policy	initial allocation: policy identity: the wrapped policy
+ia_key	tepe_bellek_gb	peak_memory_gb	initial allocation
+ia_key	tepe_gb	peak_gb	initial allocation: progress line
+ia_key	toplam_mal	total_goods	initial allocation
+ia_key	tukenen_hucre_yuzde	sold_out_cell_pct	initial allocation
+ia_key	tur	class_name	initial allocation: policy identity: the wrapped policy's type
+ia_key	turler	types	initial allocation: run meta / key content: injected hook -> policy type
+ia_key	tutma	hold	initial allocation: Settings field (parameters()["settings"])
+ia_key	tutma_kaynagi	hold_source	initial allocation
+ia_key	veri	data	initial allocation
+ia_key	yapi	structure	initial allocation
+ia_key	yayimlanan	published	initial allocation
+ia_key	yeni	new	initial allocation
+ia_key	yeni_atama	new_assignment	initial allocation: cluster info (ml)
+ia_key	yol	path	initial allocation
+ia_key	yol0	path0	initial allocation
+ia_key	zaman	time	initial allocation
+ia_key	zorla	force	initial allocation: story.json key
+ia_module	allocation	initial_allocation	initial allocation
+ia_module	benzer	lookalike	initial allocation
+ia_module	hikaye_sec	story	initial allocation
+ia_module	kalibrasyon	calibration	initial allocation
+ia_module	kaynak	source	initial allocation
+ia_module	motor	engine	initial allocation
+ia_module	ogrenme	learning	initial allocation
+ia_module	olcutler	metrics	initial allocation
+ia_module	oyun	game	initial allocation
+ia_module	paylastir	apportion	initial allocation
+ia_module	politika	policy	initial allocation
+ia_module	rapor	report	initial allocation
+ia_module	rapor_b	report_b	initial allocation
+ia_module	sabitler	constants	initial allocation
+ia_module	sahte_rapor	fake_report	initial allocation: already in map
+ia_module	senaryolar	scenarios	initial allocation
+ia_module	tahmin	forecast	initial allocation
+ia_module	test_benzer	test_lookalike	initial allocation
+ia_module	test_esdegerlik	test_equivalence	initial allocation
+ia_module	test_hikaye_sec	test_story	initial allocation
+ia_module	test_kalibrasyon	test_calibration	initial allocation
+ia_module	test_kaynak	test_source	initial allocation
+ia_module	test_motor	test_engine	initial allocation
+ia_module	test_ogrenme	test_learning	initial allocation
+ia_module	test_olcutler	test_metrics	initial allocation
+ia_module	test_ordering	test_ordering	initial allocation: new in this edition (copy of RPT's tests/test_ordering.py)
+ia_module	test_oyun	test_game	initial allocation
+ia_module	test_paylastir	test_apportion	initial allocation
+ia_module	test_politika	test_policy	initial allocation
+ia_module	test_rapor	test_report	initial allocation
+ia_module	test_sabitler	test_constants	initial allocation
+ia_module	test_senaryolar	test_scenarios	initial allocation
+ia_module	test_sizinti	test_leak	initial allocation
+ia_module	test_tahmin	test_forecast	initial allocation
+ia_module	yollar	paths	initial allocation
+ia_report	anlati_varsayimlari	narrative_assumptions	initial allocation: section === NARRATIVE ASSUMPTIONS ===
+ia_report	beden	sizes	initial allocation: section === SIZES ===
+ia_report	demo	demo	initial allocation: section === DEMO ===
+ia_report	esit	level	initial allocation: direction word (Turkish eşit; "equal" is an arm)
+ia_report	geride	behind	initial allocation: direction word (Turkish geride)
+ia_report	hikaye	story	initial allocation: section === STORY ===
+ia_report	isabet	accuracy	initial allocation: section === ACCURACY ===
+ia_report	kalibrasyon	calibration	initial allocation: section === CALIBRATION ===
+ia_report	korunum	conservation	initial allocation: section === CONSERVATION ===
+ia_report	kume	cluster	initial allocation: section === CLUSTER ===
+ia_report	kume_soru	cluster_question	initial allocation: line "CLUSTER QUESTION 7 · …" (Turkish "KÜME SORU 7 · …")
+ia_report	kural	rule	initial allocation: section === RULE ===
+ia_report	onde	ahead	initial allocation: direction word (Turkish önde)
+ia_report	puan	pts	initial allocation: percentage points
+ia_report	sabit_takvim	fixed_schedule	initial allocation: section === FIXED SCHEDULE ===
+ia_report	soru	question	initial allocation: headline line "QUESTION n · …" (Turkish "SORU n · …")
+ia_report	strateji	strategy	initial allocation: section === STRATEGY ===
+ia_report	taslak	draft	initial allocation: --draft mode, "DRAFT:" line, "[missing: …]" (Turkish --taslak, TASLAK, [eksik: …])
+ia_report	tavan	cap	initial allocation: section === CAP ===
+ia_report	tutma	hold_back	initial allocation: section === HOLD-BACK === (glossary term Depoda tutma = Hold-back)
+ia_report	veri	data	initial allocation: section === DATA ===
+ia_report	yol_0	path_0	initial allocation: section === PATH 0 === (Turkish YOL 0)
+ia_report	yollar	paths	initial allocation: section === PATHS ===
+ia_report_data	acilan	opened	initial allocation: ReportData field (also Cache.opened)
+ia_report_data	bagimsizlik	independence	initial allocation: ReportData field
+ia_report_data	belirsizlik_t	uncertainty_t	initial allocation: ReportData field
+ia_report_data	benzer_duzey	lookalike_level	initial allocation: ReportData field
+ia_report_data	demo_dosya	demo_file	initial allocation: ReportData field
+ia_report_data	eksik	missing	initial allocation: ReportData field
+ia_report_data	gecerli	valid	initial allocation: ReportData field
+ia_report_data	hikaye	story	initial allocation: ReportData field
+ia_report_data	hucreler	cells	initial allocation: ReportData field
+ia_report_data	kal	cal	initial allocation: ReportData field
+ia_report_data	kume_denetim	cluster_check	initial allocation: ReportData field
+ia_report_data	kume_kal	cluster_cal	initial allocation: ReportData field
+ia_report_data	kume_uyum	cluster_agreement	initial allocation: ReportData field
+ia_report_data	kural	rule	initial allocation: ReportData field
+ia_report_data	olcum_kodu	measure_code	initial allocation: ReportData field
+ia_report_data	oyun	game	initial allocation: ReportData field
+ia_report_data	secim	choice	initial allocation: ReportData field
+ia_report_data	taslak	draft	initial allocation: ReportData field
+ia_report_data	yayimlanan	published	initial allocation: ReportData field
+ia_report_data	yol_bagimsizlik	path_independence	initial allocation: ReportData field
+ia_report_data	yol_gecerli	path_valid	initial allocation: ReportData field
+ia_report_data	yollar	paths	initial allocation: ReportData field
+ia_report_data	yollar_kodu	paths_code	initial allocation: ReportData field
+ia_run	belirsizlik	uncertainty	initial allocation
+ia_run	es_benzer	matched_lookalike	initial allocation
+ia_run	es_tahmin	matched_forecast	initial allocation
+ia_run	kume_gizli	cluster_hidden	initial allocation
+ia_run	kume_k1	cluster_k1	initial allocation
+ia_run	kume_k2	cluster_k2	initial allocation
+ia_run	kume_k3	cluster_k3	initial allocation
+ia_run	kume_ml	cluster_ml	initial allocation
+ia_run	lumoda	lumoda	initial allocation
+ia_run	lumoda_takvimli	lumoda_scheduled	initial allocation
+ia_run	pay_benzer_tavanli	share_lookalike_capped	initial allocation
+ia_run	pay_benzer_tavansiz	share_lookalike_uncapped	initial allocation
+ia_run	pay_esit	share_equal	initial allocation
+ia_run	pay_kahin	share_oracle	initial allocation
+ia_run	pay_tahmin_tavanli	share_forecast_capped	initial allocation
+ia_run	pay_tahmin_tavansiz	share_forecast_uncapped	initial allocation
+ia_run	sabit_benzer	fixed_lookalike	initial allocation
+ia_run	sabit_esit	fixed_equal	initial allocation
+ia_run	sabit_kahin	fixed_oracle	initial allocation
+ia_run	sabit_tahmin	fixed_forecast	initial allocation
+ia_run	tut_eniyi_t00	hold_best_t00	initial allocation
+ia_run	tut_lumoda_t00	hold_lumoda_t00	initial allocation
+ia_value	genel	overall	initial allocation: level label (in map as ia_key)
+ia_value	kucuk	small	initial allocation: run scale: the SMALL test world (engine SCALES)
+ia_value	taban	base	initial allocation: calibration stage value (asama = taban) and parameters() key of the uncertainty arm / CalibrationArm
+ia_value	tam	full	initial allocation: run scale: the published world (engine SCALES)
+ia_value	tavan	cap	initial allocation: calibration simulation stage value; Settings field
+ia_value	yeniden kuruldu	rebuilt	initial allocation: cluster info source text
+measure	replenishment_adet	replenishment_units	initial allocation: demo measure
+measure	sezon_sonu_kalan_yuzde	end_of_season_left_pct	initial allocation: demo measure (the site's name; run metric season_end_leftover_pct)
+measure	tam_fiyat_str	full_price_str	initial allocation: demo measure (the site's LABELS name)
+ia_run_word	tut	hold	initial allocation: run-name word (hold_<source>_t<NN>[_ros])
+ia_run_word	y	p	initial allocation: path prefix of a run name (p<n>_<name>)
+ia_run_word	kal	cal	initial allocation: calibration run prefix (cal_<arm>_<capped|uncapped>, cal_uncertainty_g<γ>)
+ia_run_word	es	matched	initial allocation: matched-hold run prefix
+ia_run_word	sabit	fixed	initial allocation: fixed-schedule run prefix
+ia_run_word	takvimli	scheduled	initial allocation: lumoda_scheduled
+ia_run_word	pay	share	initial allocation: share-block run prefix
+sc_module	kumeleme	store_clustering	store clustering: the case package
+sc_module	sabitler	constants	store clustering: decision days, thresholds, seed
+sc_module	kaynak	source	store clustering: connection, published tables, scope, city → climate
+sc_module	ozellikler	features	store clustering: window, feature table, families, standardising, identity
+sc_module	kural	rules	store clustering: K1 region, K2 volume grade, K3 region × grade, K4 location
+sc_module	ogren	learn	store clustering: clusters, canonical labels, partition identity, silhouette, k, stability, recommendation
+sc_module	hakem	referee	store clustering: the hidden segment (measurement only)
+sc_module	olcutler	metrics	store clustering: ARI/AMI, crosstab, purity, stability, leave-one-out accuracy
+sc_module	yeni_magaza	new_store	store clustering: static table, assignment, leave-one-out
+sc_module	kume_payi	cluster_share	store clustering: the cluster-level lookalike share (Initial Allocation's cluster arms)
+sc_module	hikaye_sec	story	store clustering: the scene of article 1
+sc_module	hikaye_kos	story_run	store clustering: the story CLI (measurement side)
+sc_module	oyun	game	store clustering: the run: result.json, story.json, clusters.json
+sc_module	rapor	report	store clustering: output/report.txt
+sc_module	senaryolar	scenarios	store clustering: the demo JSON
+sc_file	kumeler.json	clusters_json	store clustering: clusters.json, in git
+sc_file	sonuc.json	result_json	store clustering: output/result.json
+sc_file	hikaye.json	story_json	store clustering: output/story.json
+sc_file	rapor.txt	report_txt	store clustering: output/report.txt
+sc_file	cikti	output	store clustering: the output folder
+sc_file	magaza-gruplama.json	store_grouping_json	store clustering: site/src/data/scenarios/store-grouping.json
+sc_file	sahte_sonuc	fake_result	store clustering: tests/fake_result.py
+sc_file	test_sabitler	test_constants	store clustering
+sc_file	test_kaynak	test_source	store clustering
+sc_file	test_ozellikler	test_features	store clustering
+sc_file	test_kural	test_rules	store clustering
+sc_file	test_ogren	test_learn	store clustering
+sc_file	test_olcutler	test_metrics	store clustering
+sc_file	test_yeni_magaza	test_new_store	store clustering
+sc_file	test_kume_payi	test_cluster_share	store clustering
+sc_file	test_hikaye_sec	test_story	store clustering
+sc_file	test_hikaye_kos	test_story_run	store clustering
+sc_file	test_oyun	test_game	store clustering
+sc_file	test_rapor	test_report	store clustering
+sc_file	test_senaryolar	test_scenarios	store clustering
+sc_file	test_sizinti	test_leak	store clustering
+sc_constant	KOK	root	store clustering: in code ROOT
+sc_constant	CIKTI	output	store clustering: in code OUTPUT
+sc_constant	KARAR_GUNU	decision_day	store clustering: in code DECISION_DAY
+sc_constant	KAL_KARAR_GUNU	calibration_decision_day	store clustering: in code CALIBRATION_DECISION_DAY
+sc_constant	GECMIS_HAFTA_ESIGI	history_weeks_threshold	store clustering: in code HISTORY_WEEKS_THRESHOLD
+sc_constant	TAM_YIL_HAFTA	full_year_weeks	store clustering: in code FULL_YEAR_WEEKS
+sc_constant	OZELLIK_HAFTA	feature_weeks	store clustering: in code FEATURE_WEEKS
+sc_constant	CIRO_A	grade_a	store clustering: in code GRADE_A
+sc_constant	CIRO_B	grade_b	store clustering: in code GRADE_B
+sc_constant	K3_EN_AZ	k3_min	store clustering: in code K3_MIN
+sc_constant	K_ARALIK	k_range	store clustering: in code K_RANGE
+sc_constant	EN_KUCUK_KUME	smallest_cluster	store clustering: in code SMALLEST_CLUSTER
+sc_constant	KMEANS_N_INIT	kmeans_n_init	store clustering: in code KMEANS_N_INIT
+sc_constant	TOHUM	seed	store clustering: in code SEED
+sc_constant	YOL_SAYISI	path_count	store clustering: in code PATH_COUNT
+sc_constant	VERITABANI	database	store clustering: in code DATABASE
+sc_constant	GIZLI_TABLO_ONEKI	hidden_table_prefix	store clustering: in code HIDDEN_TABLE_PREFIX (value hidden_)
+sc_constant	YASAK_TIP	excluded_types	store clustering: in code EXCLUDED_TYPES
+sc_constant	METROPOL	metro	store clustering: in code METRO
+sc_constant	SEHIR_IKLIM	city_climate	store clustering: in code CITY_CLIMATE
+sc_constant	TURISTIK	resorts	store clustering: in code RESORTS
+sc_constant	AYRAC	separator	store clustering: in code SEPARATOR (features '/', rules '×')
+sc_constant	LINE_GRUPLARI	line_groups	store clustering: in code LINE_GROUPS
+sc_constant	NITELIKLER	attributes	store clustering: in code ATTRIBUTES
+sc_constant	AYLAR	months	store clustering: in code MONTHS
+sc_constant	BLOKLAR	blocks	store clustering: in code BLOCKS
+sc_constant	AILELER	families	store clustering: in code FAMILIES
+sc_constant	SINIFLAR	grades	store clustering: in code GRADES
+sc_constant	YONTEMLER	methods	store clustering: in code METHODS (learn: kmeans, ward; new_store: knn, centroid)
+sc_constant	ONERI_AILELERI	recommended_families	store clustering: in code RECOMMENDED_FAMILIES
+sc_constant	SILUET_ESITLIK	silhouette_tie	store clustering: in code SILHOUETTE_TIE
+sc_constant	KARARLILIK_ORNEK	stability_samples	store clustering: in code STABILITY_SAMPLES
+sc_constant	KARARLILIK_ORAN	stability_fraction	store clustering: in code STABILITY_FRACTION
+sc_constant	KARARLILIK_ESITLIK	stability_tie	store clustering: in code STABILITY_TIE
+sc_constant	BOS_ORNEK	null_samples	store clustering: in code NULL_SAMPLES
+sc_constant	DONEMLER	periods	store clustering: in code PERIODS
+sc_constant	ONYUKLEME_ORNEK	bootstrap_samples	store clustering: in code BOOTSTRAP_SAMPLES
+sc_constant	KAPSAM_DISI_SEGMENT	out_of_scope_segments	store clustering: in code OUT_OF_SCOPE_SEGMENTS
+sc_constant	STATIKLER	statics	store clustering: in code STATICS
+sc_constant	KATEGORIK	categorical	store clustering: in code CATEGORICAL
+sc_constant	SAYISAL	numeric	store clustering: in code NUMERIC
+sc_constant	KOMSU	neighbours	store clustering: in code NEIGHBOURS
+sc_constant	HIYERARSI	hierarchy	store clustering: in code HIERARCHY
+sc_constant	SUTUNLAR	columns	store clustering: in code COLUMNS
+sc_constant	MEVSIMLER	season_kinds	store clustering: in code SEASON_KINDS
+sc_constant	GEREKEN	required	store clustering: in code REQUIRED
+sc_constant	AILE	family	store clustering: story: in code FAMILY
+sc_constant	KALEM_FARK_MIN	item_diff_min	store clustering: in code ITEM_DIFF_MIN
+sc_constant	KALEM_SAYISI	item_count	store clustering: in code ITEM_COUNT
+sc_constant	KALEM_EN_AZ	item_min	store clustering: in code ITEM_MIN
+sc_constant	UST	upper	store clustering: in code UPPER
+sc_constant	ALT	lower	store clustering: in code LOWER
+sc_constant	ADIMLAR	steps	store clustering: in code STEPS
+sc_constant	MERDIVEN	ladder	store clustering: in code LADDER
+sc_constant	YOL	path	store clustering: story_run: in code PATH
+sc_constant	KAYIT_SURUMU	record_version	store clustering: in code RECORD_VERSION
+sc_constant	PAKET	package	store clustering: in code PACKAGE
+sc_constant	SONUC	result	store clustering: in code RESULT
+sc_constant	HIKAYE	story	store clustering: in code STORY
+sc_constant	KUMELER	clusters	store clustering: in code CLUSTERS
+sc_constant	OZELLIK_AILELERI	feature_families	store clustering: in code FEATURE_FAMILIES
+sc_constant	ABLASYON_AILELERI	ablation_families	store clustering: in code ABLATION_FAMILIES
+sc_constant	SUTUN_AGIRLIK_AILELERI	column_weight_families	store clustering: in code COLUMN_WEIGHT_FAMILIES
+sc_constant	DEMO_AILELERI	demo_families	store clustering: in code DEMO_FAMILIES
+sc_constant	DEMO_K	demo_k	store clustering: in code DEMO_K
+sc_constant	DEMO_YONTEM	demo_method	store clustering: in code DEMO_METHOD
+sc_constant	YORUM_N	profile_n	store clustering: in code PROFILE_N
+sc_constant	KURALLAR	rules	store clustering: in code RULES
+sc_constant	GIZLI_ALAN	hidden_field	store clustering: in code HIDDEN_FIELD
+sc_constant	ANLATI_VARSAYIMLARI	narrative_assumptions	store clustering: report: in code NARRATIVE_ASSUMPTIONS
+sc_constant	CIRO_BENZERLIK	revenue_likeness	store clustering: report: in code REVENUE_LIKENESS
+sc_constant	SEGMENT_ADLARI	segment_names	store clustering: report: in code SEGMENT_NAMES
+sc_constant	BOLUMLER	sections	store clustering: report: in code SECTIONS
+sc_constant	DIZI	series	store clustering: scenarios: in code SERIES
+sc_constant	HEDEF	target	store clustering: scenarios: in code TARGET
+sc_constant	BUTCE	budget	store clustering: scenarios: in code BUDGET
+sc_constant	KLER	ks	store clustering: scenarios: in code KS
+sc_constant	PARAMETRELER	parameters	store clustering: scenarios: in code PARAMETERS
+sc_constant	OZET_OLCUTLERI	summary_metrics	store clustering: scenarios: in code SUMMARY_METRICS
+sc_function	baglan	connect	store clustering
+sc_function	yayimlanan_tablolar	published_tables	store clustering
+sc_function	lansman_gunu	launch_day	store clustering
+sc_function	kapsam	scope	store clustering
+sc_function	gecmis_hafta	history_weeks	store clustering: private: in code _history_weeks
+sc_function	pencere	window	store clustering
+sc_function	ozellik_tablosu	feature_table	store clustering
+sc_function	standartla	standardise	store clustering
+sc_function	alt_blok	sub_block	store clustering
+sc_function	ozellik_kimligi	feature_identity	store clustering
+sc_function	paya	to_shares	store clustering: private: in code _to_shares
+sc_function	notr_doldur	neutral_fill	store clustering: private: in code _neutral_fill
+sc_function	adlandir	name	store clustering: private: in code _name
+sc_function	karisim	mix	store clustering: private: in code _mix
+sc_function	beden	size	store clustering: private: in code _size
+sc_function	mevsim	season	store clustering: private: in code _season
+sc_function	hafta_aylara	weeks_to_months	store clustering: private: in code _weeks_to_months
+sc_function	dilimler	slices	store clustering: private: in code _slices
+sc_function	bolge	region	store clustering
+sc_function	net_ciro	net_revenue	store clustering
+sc_function	ciro_sinifi	volume_grade	store clustering
+sc_function	bolge_ciro	region_grade	store clustering
+sc_function	konum	location	store clustering
+sc_function	birlestir	merge	store clustering: private: in code _merge
+sc_function	kume	cluster	store clustering
+sc_function	kanonik	canonical	store clustering
+sc_function	bolme_kimligi	partition_identity	store clustering
+sc_function	siluet	silhouette	store clustering
+sc_function	k_kurali	k_rule	store clustering
+sc_function	k_sec	choose_k	store clustering
+sc_function	kararlilik	stability	store clustering
+sc_function	bos_siluet	null_silhouette	store clustering
+sc_function	yorum	profile	store clustering
+sc_function	oneri	recommend	store clustering
+sc_function	oneri_kurali	recommendation_rule	store clustering
+sc_function	dunya	world	store clustering
+sc_function	gizli_segment	hidden_segment	store clustering
+sc_function	ari_ami	ari_ami	store clustering
+sc_function	capraz	crosstab	store clustering
+sc_function	saflik	purity	store clustering
+sc_function	toplam_saflik	total_purity	store clustering
+sc_function	satisli_hafta	selling_weeks	store clustering: private: in code _selling_weeks
+sc_function	eslesik_degisen	matched_changed	store clustering: private: in code _matched_changed
+sc_function	_cogunluk	majority	store clustering
+sc_function	birakbir_dogruluk	leave_one_out_accuracy	store clustering
+sc_function	statik_tablo	static_table	store clustering
+sc_function	kodla	encode	store clustering: private: in code _encode
+sc_function	ata	assign	store clustering
+sc_function	tam_etikete	to_full_label	store clustering: private: in code _to_full_label
+sc_function	birakbir	leave_one_out	store clustering
+sc_function	ogren	learn	store clustering: cluster_share.learn
+sc_function	olcek	scale	store clustering: cluster_share.scale
+sc_function	medyan_olcekliler	median_scaled	store clustering
+sc_function	sabitle	freeze	store clustering
+sc_function	kume_endeksi	cluster_index	store clustering
+sc_function	duzeyler	levels	store clustering
+sc_function	paylar	shares	store clustering
+sc_function	sec	choose	store clustering: story.choose
+sc_function	olcu	reading	store clustering: story.reading
+sc_function	sozluk	as_dict	store clustering
+sc_function	girdiler	inputs	store clustering
+sc_function	calistir	run	store clustering: story_run.run
+sc_function	kayit	record	store clustering
+sc_function	argumanlar	arguments	store clustering
+sc_function	kod_ozeti	code_digest	store clustering
+sc_function	veri_parmak_izi	data_fingerprint	store clustering
+sc_function	metin	text	store clustering
+sc_function	aile_tablosu	family_table	store clustering
+sc_function	veri_blogu	data_block	store clustering
+sc_function	kural_blogu	rule_block	store clustering
+sc_function	ozellik_blogu	feature_block	store clustering
+sc_function	ml_blogu	ml_block	store clustering
+sc_function	sehir_iklim_uyumu	city_climate_agreement	store clustering
+sc_function	hakem_blogu	referee_block	store clustering
+sc_function	kararlilik_blogu	stability_block	store clustering
+sc_function	yeni_magaza_blogu	new_store_block	store clustering
+sc_function	ablasyon_blogu	ablation_block	store clustering
+sc_function	demo_blogu	demo_block	store clustering
+sc_function	kumeler_kaydi	clusters_record	store clustering
+sc_function	kumeler_oku	read_clusters	store clustering
+sc_function	kos	run_all	store clustering: game.run (the Turkish kos; run_all to keep one-to-one with story_run.run)
+sc_function	yaz	write	store clustering
+sc_function	hazirla	prepare	store clustering
+sc_function	govde	body	store clustering
+sc_function	tamponla	buffered	store clustering
+sc_function	korunum	conservation	store clustering
+sc_function	yuv	shown	store clustering
+sc_function	fark	diff	store clustering
+sc_function	tek_ondalik	one_decimal	store clustering
+sc_function	fark1	diff1	store clustering
+sc_function	bolum	ratio	store clustering
+sc_function	oran	count_share	store clustering
+sc_function	pay	share	store clustering
+sc_function	puan	points	store clustering
+sc_function	isaretli	signed	store clustering
+sc_function	tl	try_	store clustering
+sc_function	yd	pct	store clustering
+sc_function	baslik	heading	store clustering
+sc_function	soru	question	store clustering
+sc_function	bilimsel	scientific	store clustering
+sc_function	iyelik	possessive	store clustering: Turkish possessive suffix; not ported (English needs none)
+sc_function	ozellik_adi	feature_name	store clustering
+sc_function	anahtar	key	store clustering
+sc_function	yuvarla	round_to	store clustering
+sc_function	oku	read	store clustering
+sc_function	sonuclar	results	store clustering
+sc_function	uret	build	store clustering
+sc_class	Oneri	recommendation	store clustering: in code Recommendation
+sc_class	KumeEndeksi	cluster_index	store clustering: in code ClusterIndex
+sc_class	Hikaye	story	store clustering: in code Story
+sc_class	Kademe	rung	store clustering: in code Rung
+sc_class	Veri	data	store clustering: report: in code Data
+sc_class	Okuyucu	reader	store clustering: features: in code _Reader
+sc_class	Dunya	world	store clustering: story: in code _World
+sc_argument	tablolar	tables	store clustering
+sc_argument	magazalar	stores	store clustering
+sc_argument	urunler	products	store clustering
+sc_argument	karar_gunu	decision_day	store clustering
+sc_argument	aile	family	store clustering
+sc_argument	aileler	families	store clustering
+sc_argument	hafta	weeks	store clustering
+sc_argument	agirlik	weighting	store clustering
+sc_argument	lansman	launch	store clustering
+sc_argument	magaza_olay	store_events	store clustering
+sc_argument	satis	sales	store clustering
+sc_argument	yontem	method	store clustering
+sc_argument	tohum	seed	store clustering
+sc_argument	k_aralik	k_range	store clustering
+sc_argument	en_kucuk	smallest	store clustering
+sc_argument	ornek	samples	store clustering
+sc_argument	oran	fraction	store clustering
+sc_argument	ozellik	features	store clustering
+sc_argument	fn_kume	cluster_fn	store clustering
+sc_argument	donemler	periods	store clustering
+sc_argument	en_az_hafta	min_weeks	store clustering
+sc_argument	etiket	label	store clustering
+sc_argument	gercek	truth	store clustering
+sc_argument	statik_yeni	static_new	store clustering
+sc_argument	statik_kumelenmis	static_clustered	store clustering
+sc_argument	komsu	neighbours	store clustering
+sc_argument	en_az	min_count	store clustering
+sc_argument	hiyerarsi	hierarchy	store clustering
+sc_argument	mevsim	season_kind	store clustering
+sc_argument	optionlar	options	store clustering
+sc_argument	adaylar	candidates	store clustering
+sc_argument	olcek	scale	store clustering
+sc_argument	kural_etiketleri	rule_labels	store clustering
+sc_argument	ml_etiket	ml_label	store clustering
+sc_argument	gizli	hidden	store clustering
+sc_argument	zorla	force	store clustering
+sc_argument	olcum	measure	store clustering
+sc_argument	ilerleme	progress	store clustering
+sc_argument	taslak	draft	store clustering
+sc_argument	kod	code	store clustering
+sc_argument	veri_izi	fingerprint	store clustering
+sc_argument	w_ya_da_tablo	world_or_table	store clustering
+sc_cli	--gizlisiz	no_hidden	store clustering: story_run --no-hidden
+sc_cli	--zorla	force	store clustering: story_run --force
+sc_cli	--cikti	output	store clustering: story_run --output
+sc_cli	--taslak	draft	store clustering: report --draft
+sc_result	surum	version	store clustering
+sc_result	kod	code	store clustering
+sc_result	veri_izi	data_fingerprint	store clustering
+sc_result	veri	data	store clustering
+sc_result	kural	rule	store clustering
+sc_result	ozellik	features	store clustering
+sc_result	ml	ml	store clustering
+sc_result	hakem	referee	store clustering
+sc_result	kararlilik	stability	store clustering
+sc_result	yeni_magaza	new_store	store clustering
+sc_result	ablasyon	ablation	store clustering
+sc_result	hikaye	story	store clustering
+sc_result	demo	demo	store clustering
+sc_result	gizli_kapsam	hidden_scope	store clustering
+sc_result	karar_gunu	decision_day	store clustering
+sc_result	kapsam	scope	store clustering
+sc_result	olcum_gizli_segment	measured_hidden_segment	store clustering: clusters.json: the hidden field (GIZLI_ALAN / HIDDEN_FIELD)
+sc_key	lansman	launch	store clustering
+sc_key	tip_sayilari	type_counts	store clustering
+sc_key	fiziksel	physical	store clustering
+sc_key	disarida	excluded	store clustering
+sc_key	neden	reason	store clustering
+sc_key	acilis	opening	store clustering
+sc_key	kapanis	closing	store clustering
+sc_key	ozellik_penceresi	feature_window	store clustering
+sc_key	kal_ozellik_penceresi	calibration_feature_window	store clustering
+sc_key	bas	start	store clustering
+sc_key	bit	end	store clustering
+sc_key	ilk_satis	first_sale	store clustering
+sc_key	veri_hafta	data_weeks	store clustering
+sc_key	ciro_penceresi	revenue_window	store clustering
+sc_key	gecmis_hafta_esigi	history_weeks_threshold	store clustering
+sc_key	etiketler	labels	store clustering
+sc_key	net_ciro	net_revenue	store clustering
+sc_key	esikler	thresholds	store clustering
+sc_key	yillik_kisa	annualised_short	store clustering
+sc_key	oranlar	fractions	store clustering
+sc_key	k3_en_az	k3_min	store clustering
+sc_key	bloklar	blocks	store clustering
+sc_key	magaza	stores	store clustering
+sc_key	sutun	column_count	store clustering
+sc_key	standart_sutun	standard_columns	store clustering
+sc_key	blok_sutun	block_columns	store clustering
+sc_key	alt_blok	sub_blocks	store clustering
+sc_key	doldurulan	filled	store clustering
+sc_key	dusen_satis	dropped_sales	store clustering
+sc_key	kimlik	identity	store clustering
+sc_key	aday_tablosu	candidate_table	store clustering
+sc_key	bos_siluet	null_silhouette	store clustering
+sc_key	kararlilik_once	stability_first	store clustering
+sc_key	hakemle_en_iyi	best_by_referee	store clustering
+sc_key	oneri	recommendation	store clustering
+sc_key	boyutlar	sizes	store clustering
+sc_key	ozellik_kimligi	feature_identity	store clustering
+sc_key	yorum	profile	store clustering
+sc_key	kume_ort	cluster_mean	store clustering
+sc_key	genel_ort	overall_mean	store clustering
+sc_key	en_kucuk_kume	smallest_cluster	store clustering
+sc_key	silu_esitlik	silhouette_tie	store clustering
+sc_key	kararlilik_esitlik	stability_tie	store clustering
+sc_key	kararlilik_ornek	stability_samples	store clustering
+sc_key	kararlilik_oran	stability_fraction	store clustering
+sc_key	bos_ornek	null_samples	store clustering
+sc_key	aile	family	store clustering
+sc_key	yontem	method	store clustering
+sc_key	siluet	silhouette	store clustering
+sc_key	en_kucuk	smallest	store clustering
+sc_key	uygun	eligible	store clustering
+sc_key	secilen	chosen	store clustering
+sc_key	kararlilik	stability	store clustering
+sc_key	bolme_kararlilik	partition_stability	store clustering
+sc_key	esit	tied	store clustering
+sc_key	ari_k2	ari_k2	store clustering
+sc_key	etiket	label	store clustering
+sc_key	segment_sayilari	segment_counts	store clustering
+sc_key	gruplar	groupings	store clustering
+sc_key	toplam_saflik	total_purity	store clustering
+sc_key	grup	groups	store clustering
+sc_key	capraz	crosstab	store clustering
+sc_key	bolum	split	store clustering
+sc_key	saflik	purity	store clustering
+sc_key	satirlar	rows	store clustering
+sc_key	sutunlar	columns	store clustering
+sc_key	degerler	values	store clustering
+sc_key	metropol_disi	non_metro	store clustering
+sc_key	segment	segments	store clustering
+sc_key	kume	cluster	store clustering
+sc_key	pay	share	store clustering
+sc_key	kume_payi	share_in_cluster	store clustering
+sc_key	k4_ml	k4_ml	store clustering
+sc_key	sehir_iklim	city_climate	store clustering
+sc_key	sehir	cities	store clustering
+sc_key	ortusen	matching	store clustering
+sc_key	farkli	differing	store clustering
+sc_key	vaka	case	store clustering
+sc_key	simulator	simulator	store clustering
+sc_key	vaka_tablosu	case_table	store clustering
+sc_key	donem	periods	store clustering
+sc_key	satisli_hafta_disarida	selling_weeks_excluded	store clustering
+sc_key	donem_boyutlar	period_sizes	store clustering
+sc_key	donem_hakem_ari	period_referee_ari	store clustering
+sc_key	degisme	change	store clustering
+sc_key	gorulme	seen	store clustering
+sc_key	degisme_ort	change_mean	store clustering
+sc_key	onyukleme_ari	bootstrap_ari	store clustering
+sc_key	alt_orneklem	subsample	store clustering
+sc_key	kural_ari	rule_ari	store clustering
+sc_key	k2_degisen	k2_changed	store clustering
+sc_key	kural_magaza	rule_stores	store clustering
+sc_key	satisli_hafta	selling_weeks	store clustering
+sc_key	komsu	neighbours	store clustering
+sc_key	varsayilan	default	store clustering
+sc_key	yontemler	methods	store clustering
+sc_key	ayni_bolme	same_partition	store clustering
+sc_key	ozet	summary	store clustering
+sc_key	statik_kural	static_rules	store clustering
+sc_key	gercek	actual	store clustering
+sc_key	kume_cogunluk_segment	cluster_majority_segment	store clustering
+sc_key	knn_segment	knn_segment	store clustering
+sc_key	merkez_segment	centroid_segment	store clustering
+sc_key	gercek_kume	true_cluster	store clustering
+sc_key	atanan	assigned	store clustering
+sc_key	dogru_kume	correct_cluster	store clustering
+sc_key	dogru_segment	correct_segment	store clustering
+sc_key	kume_dogru_segment	cluster_correct_segment	store clustering
+sc_key	taban_kume	baseline_cluster	store clustering
+sc_key	taban_segment	baseline_segment	store clustering
+sc_key	atanan_segment	assigned_segment	store clustering
+sc_key	kume_segment	cluster_segment	store clustering
+sc_key	hepsi	all	store clustering
+sc_key	n	n	store clustering
+sc_key	uyum	agreement	store clustering
+sc_key	sabit_k	fixed_k	store clustering
+sc_key	sabit_yontem	fixed_method	store clustering
+sc_key	k2_ml_ari	k2_ml_ari	store clustering
+sc_key	cift1	pair1	store clustering
+sc_key	cift2	pair2	store clustering
+sc_key	kalemler	items	store clustering
+sc_key	kalemler2	items2	store clustering
+sc_key	mesafe	distance	store clustering
+sc_key	ust	upper	store clustering
+sc_key	alt	lower	store clustering
+sc_key	kuyruk	tails	store clustering
+sc_key	gevseyen	relaxed	store clustering
+sc_key	elenen	rejected	store clustering
+sc_key	dogrulama	verification	store clustering
+sc_key	cift1_farkli	pair1_differ	store clustering
+sc_key	cift2_ayni	pair2_same	store clustering
+sc_key	segmentler	segments_by_store	store clustering: story verification: store → segment (in code segments)
+sc_key	alternatif	alternative	store clustering
+sc_key	olcu	reading	store clustering
+sc_key	magazalar	stores_by_id	store clustering: story.json: store → particulars (in code stores)
+sc_key	ml_kume	ml_cluster	store clustering
+sc_key	gizli_segment	hidden_segment	store clustering
+sc_key	hakemsiz_ayni	same_without_referee	store clustering
+sc_key	kumelenen	clustered	store clustering
+sc_key	yeni	new	store clustering
+sc_key	ad	name	store clustering
+sc_key	yeni_magaza	new_store	store clustering
+sc_key	atama	assignment	store clustering
+sc_key	not	note	store clustering
+sc_key	parametreler	parameters	store clustering
+sc_key	sonuclar	results	store clustering
+sc_key	deger_etiketleri	value_labels	store clustering
+sc_key	hakem_ari	referee_ari	store clustering
+sc_key	ayirt_edici	distinctive	store clustering
+sc_key	tablolar	tables	store clustering
+sc_key	gunluk	daily	store clustering
+sc_key	ciro	revenue	store clustering
+sc_key	X	x	store clustering: in code X
+sc_column	magaza_id	store_id	store clustering
+sc_column	ad	name	store clustering
+sc_column	sehir	city	store clustering
+sc_column	bolge	region	store clustering
+sc_column	tip	type	store clustering
+sc_column	metrekare	area_sqm	store clustering
+sc_column	enlem	latitude	store clustering
+sc_column	istanbul	istanbul	store clustering
+sc_column	metropol	metro	store clustering
+sc_column	gecmis_hafta	history_weeks	store clustering
+sc_column	kumelenir	clusterable	store clustering
+sc_column	yeni	new	store clustering
+sc_column	iklim	climate	store clustering
+sc_column	log_m2	log_area	store clustering
+sc_column	kimlik	store	store clustering: rules.volume_grade's ranking frame
+sc_column	ciro	revenue	store clustering
+sc_column	grup	group	store clustering
+sc_column	egri	curve	store clustering
+sc_column	adet	units	store clustering
+sc_column	gun	days	store clustering
+sc_column	ay	month	store clustering
+sc_column	kurus	kurus	store clustering: integer hundredths of a lira (kuruş)
+sc_column	hayalet	ghost	store clustering
+sc_column	hucre	cell	store clustering
+sc_column	option	option	store clustering
+sc_column	talep	demand	store clustering
+sc_column	stoklu_gun	in_stock_days	store clustering
+sc_column	sezon_kodu	season_code	store clustering
+sc_column	kume	cluster	store clustering
+sc_column	donem	period	store clustering
+sc_value	alt_blok	sub_block	store clustering: weighting value / ablation key
+sc_value	sutun	column	store clustering: weighting value / ablation key
+sc_value	merkez	centroid	store clustering: new-store method
+sc_value	knn	knn	store clustering
+sc_value	kmeans	kmeans	store clustering
+sc_value	ward	ward	store clustering
+sc_value	S1+olcek	s1_plus_scale	store clustering: ablation family; in code S1+scale
+sc_value	S1_stoklu	s1_in_stock	store clustering: ablation family; in code S1_in_stock
+sc_value	bolge_sinif	region_grade	store clustering: story Rung.cell
+sc_value	lansmandan sonra açılıyor	opens_after_the_launch	store clustering: data block reason; in code 'opens after the launch'
+sc_value	kapanmış ya da kapanış kararı verilmiş	closed_or_closure_decided	store clustering: data block reason; in code 'closed or closure decided'
+sc_value	zorlandı	forced	store clustering: story relaxed record
+sc_value	yok	missing	store clustering: data_fingerprint of a missing file
+sc_location	metropol	metro	store clustering
+sc_location	soguk	cold	store clustering
+sc_location	sicak_sahil	warm_coast	store clustering
+sc_location	ılıman	temperate	store clustering
+sc_location	karasal	continental	store clustering
+sc_block	karisim	mix	store clustering
+sc_block	beden	size	store clustering
+sc_block	mevsim	season	store clustering
+sc_block	olcek	scale	store clustering
+sc_block	karisim_stoklu	mix_in_stock	store clustering
+sc_block	beden_stoklu	size_in_stock	store clustering
+sc_block	mevsim_stoklu	season_in_stock	store clustering
+sc_scale	log_gunluk_ciro	log_daily_revenue	store clustering
+sc_scale	log_kapasite	log_capacity	store clustering
+sc_scale	log_metrekare	log_area_sqm	store clustering
+sc_report	VERİ	data	store clustering: section DATA
+sc_report	KURAL	rule	store clustering: section RULE
+sc_report	ÖZELLİKLER	features	store clustering: section FEATURES
+sc_report	ML	ml	store clustering: section ML
+sc_report	HAKEM	referee	store clustering: section REFEREE
+sc_report	KARARLILIK	stability	store clustering: section STABILITY
+sc_report	YENİ MAĞAZA	new_store	store clustering: section NEW STORE
+sc_report	ABLASYON	ablation	store clustering: section ABLATION
+sc_report	HİKÂYE	story	store clustering: section STORY
+sc_report	DEMO	demo	store clustering: section DEMO
+sc_report	ANLATI VARSAYIMLARI	narrative_assumptions	store clustering: section NARRATIVE ASSUMPTIONS
+sc_report	KORUNUM	conservation	store clustering: section CONSERVATION
+sc_report	SORU	question	store clustering: the QUESTION n lines
+sc_report	ÖNERİ	recommendation	store clustering: the RECOMMENDATION line
+sc_report	TASLAK	draft	store clustering: the DRAFT line
+sc_report	SAHNE	scene	store clustering: story section
+sc_report	ALTERNATİF	alternative	store clustering: story section
+sc_toy	genc	young	store clustering: toy sales profile
+sc_toy	aile	family	store clustering: toy sales profile
+sc_toy	turistik	resort	store clustering: toy profile / hidden segment
+sc_toy	metropol_aile	metro_family	store clustering: toy hidden segment
+sc_toy	üst	upper	store clustering: toy price segment
+sc_toy	Şapka	hat	store clustering: toy subcategory Hat
+sc_toy	standart	standard	store clustering: toy fit
+sc_key	ozellik	feature	store clustering: an item's feature column (profile, demo, story items)
+sc_hidden	gizli_magaza	hidden_store	store clustering: the generator's hidden store table (read by store_clustering.referee only); not in hidden.tsv, whose names other cases' leak tests treat as hidden fields
+sc_hidden	segment	segment	store clustering: hidden_store column, the store's hidden segment
+sc_hidden	iklim	climate	store clustering: hidden_store column, the store's hidden climate axis
+sc_segment	anadolu_aile	anatolian_family	store clustering: hidden segment, Anatolian family stores
+sc_segment	metropol_genc	metro_young	store clustering: hidden segment, metro stores with a young customer profile
+sc_segment	metropol_premium	metro_premium	store clustering: hidden segment, metro stores with a premium customer profile
+sc_segment	sicak_sahil	warm_coast	store clustering: hidden segment, the warm coast (resorts included)
+sc_segment	soguk_iklim	cold_climate	store clustering: hidden segment, cold-climate stores
+sc_segment	outlet	outlet	store clustering: hidden segment, outlet stores
+sc_segment	online	online	store clustering: hidden segment, the online channel
+sc_climate	ilıman	temperate	store clustering: the generator's hidden climate value (spelled ilıman; the case's table ılıman, sc_location)
+sc_climate	karasal	continental	store clustering: the generator's hidden climate value
+sc_climate	sicak_sahil	warm_coast	store clustering: the generator's hidden climate value
+sc_climate	soguk	cold	store clustering: the generator's hidden climate value

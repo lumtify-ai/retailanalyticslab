@@ -115,6 +115,49 @@ Phase 0 (glossary):
 ## Next
 
 1. Phase 4: RPT next, then the Turkish publication order.
+   - **RPT series done** (`/rpt/repeat-order/`, 6 articles, published). Code in
+     `cases/rpt/` (package `repeat_order`; kinds `rpt_*`, 514 rows). The English full run
+     was finished (begun before rule B) and equals the Turkish run exactly: report 4,596
+     numbers line by line, `game.json` 748 values, `paths.json` 2,112 values, the daily
+     table 69,380,499 rows, path 0's learning (and path 1's by hand). Tests: 214 unit and
+     data, 7 parity, 10 article tests (every article number is in the Turkish
+     `vakalar/rpt/cikti/rapor.txt` and in the English `output/report.txt`; each English
+     article prints the same numbers, as many times, as its Turkish one). No stale
+     Turkish figure. Term pages switched on: minimum-order-quantity, sell-through-rate.
+     The site build test's foundations-only checks were retired and 14 skipped checks now
+     run (374 pass). Wording for the owner to review: the six titles; hit/miss for
+     tutan/tutmayan; "filled-in demand"; Mısır in prose as Egypt (the data value is
+     Nearshore; both reports say Nearshore = Egypt).
+   - `cases/block-transfer/` is ported (uncommitted, 178 unit tests pass); its
+     pipeline (prep, scenarios, profit, report, parity) waits until RPT's run is done.
+   - `cases/warehouse-to-store/` is ported (uncommitted; package `warehouse_to_store`, from
+     the Turkish `vakalar/replenishment`): 330 unit tests pass (~10 min, toy fixtures and
+     SMALL-world runs), 3 `data` tests and 22 parity tests wait for the full run. Its
+     pipeline (preparation, calibration, grid, equality, paths, story, scenarios, report,
+     parity; ~7.5 h, peak ~8–11 GB) waits until RPT's run is done; commands in its README.
+   - `cases/lost-sales/` is ported (uncommitted; package `stockout`, so it does not clash
+     with `retail_analytics.lost_sales`; from the Turkish `vakalar/yok-satma`; glossary
+     kinds `ls_*`, 235 rows): 81 unit tests pass, and a toy parity run already matches
+     the Turkish reports line by line (1,762 numbers). Breakdown, channel and line labels
+     the shared keys do not know sort by explicit Turkish-order tuples in
+     `stockout/ordering.py`. The full prep (~17 min, peak ~12 GB), report and parity
+     wait until RPT's run is done.
+   - `cases/initial-allocation/` is ported (uncommitted; package `initial_allocation`,
+     from `vakalar/allocation`; kinds `ia_*`, 890 rows): 333 unit tests pass; the
+     fake-report parity (5,338 numbers) and a SMALL-world parity (lumoda + 11 arms, 612
+     metrics bit-identical, allocation logs same SHA-256) pass. Two blockers for the full
+     run: (a) it needs the Store Clustering package (`store_clustering`, imported lazily,
+     ported next); (b) the Turkish case has no outputs on this machine (no `cikti/`, no
+     `rapor.txt`), so the Turkish full run (~3.4 h, ~8 GB, in
+     `vakalar/replenishment/.venv` with `PYTHONPATH=vakalar\allocation;vakalar\kumeleme`)
+     must run too, before parity and the stale-number check. Name choices to review:
+     benzer → lookalike, paylastir → apportion, run prefixes pay/tut/es/sabit →
+     share/hold/matched/fixed.
+   - Heavy runs go one at a time: RPT, then block transfer, lost sales, warehouse to
+     store.
+   - Open for the owner: Block Transfer's solve times. Provisionally the article prints
+     the Turkish run's measured times and says so (a rerun's times never repeat; the
+     English plans are proven identical solves).
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
@@ -233,3 +276,28 @@ Phase 0 (glossary):
   in `glossary/library.tsv`; hidden-truth names in `glossary/hidden.tsv`.
 - 2026-12-04: `number_check` checks English number format (comma thousands, point
   decimals); articles' frontmatter key is `order`.
+- 2026-12-04: warehouse to store: the engine is a copy of RPT's English engine (the
+  Turkish Ruling R1), plus `Recorder` and `Transfers` (the generator's `Transferler`
+  crosses the boundary field by field, the same arrays); the case's names are in
+  `glossary/library.tsv` kinds `wts_*` (472 rows, `measure` included for the demo
+  measures). `ordering` joins `RUN_MODULES`; `bilgi` (listed in the Turkish run list, no
+  file) is dropped. Report labels the shared keys do not know (diagnosis groups and slices,
+  size classes, size sets) sort by explicit tuples in the Turkish text order.
+- 2026-12-04: the demo measure `store_stock_end` is mapped to the site's existing
+  `closing_store_stock` in `scenarios.py`; renaming the run metric would remove the map.
+- 2026-12-04 (owner): **rule B for series numbers.** Full English runs cost hours per
+  series, so: the ported code is proven equal to the Turkish code by an exact parity
+  test on a toy or SMALL world; article numbers come from the Turkish full run's report
+  and a test checks each one against it. Full English runs are optional. CLAUDE.md and
+  PLAN step 4 say so. RPT's English full run, already near its end, is finished and
+  kept as extra evidence; block transfer, warehouse to store and lost sales get no
+  English full run.
+- 2026-12-04: Turkish full-run reports on this machine: rpt, replenishment
+  (warehouse to store), yok-satma (lost sales), blok-transfer, kiriklik (broken sizes),
+  yasam-egrisi (life-cycle curve). Missing (outputs gitignored, never kept): allocation,
+  kumeleme, beden-paket, markdown. For these four the Turkish full run is run once here,
+  in the Turkish repo's own venv, so the article numbers can still be checked against a
+  report and stale Turkish figures caught; that is one run per series, not two.
+- 2026-12-04: `number_check` gains a Turkish-report mode: article numbers in English
+  format are matched against a report printed in Turkish format (`.` thousands, `,`
+  decimals) by value as printed, digit for digit.

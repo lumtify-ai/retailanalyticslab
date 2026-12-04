@@ -5,9 +5,7 @@ aliases:
   - sell-through
   - STR
   - sell-thru
-# The page (written, 450+ words) is switched on when a published English article
-# cites the term: the term-page rule in src/lib/glossaryPage.ts. Turkish: page: true.
-page: false
+page: true
 searchTitle: What is sell-through rate? How to calculate STR
 ---
 

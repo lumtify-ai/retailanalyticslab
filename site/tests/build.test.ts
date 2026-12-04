@@ -2,12 +2,12 @@
 //
 // Builds the site and checks the output. Ported from the Turkish site's build
 // test. The first articles are the two Foundations articles, which sit off the
-// map: every stage is still inactive and every series a draft (noindex, out of
-// the sitemap). Every generic check runs now, and so does every check that
-// needs a published article; checks that only mean something once a series (or
-// a demo scenario, a story, an article with maths) is published are written but
-// skipped, each with its reason ("needs a published series; phase 4" and so
-// on). Un-skip them as the series are ported.
+// map, and the Repeat Order (RPT) series, the first published series (with a
+// story and an article with maths). Every generic check runs now, and so does
+// every check that needs a published article, series, story or maths; checks
+// that still need more (a demo scenario, the four series the "What is retail
+// analytics?" article names) are written but skipped, each with its reason.
+// Un-skip them as the series are ported.
 import { execSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
@@ -34,10 +34,6 @@ const SITE = 'https://retailanalyticslab.com'
 const NOINDEX = '<meta name="robots" content="noindex">'
 /** The skip reason for checks that need a series with a published article. */
 const NEEDS_SERIES = 'needs a published series; phase 4'
-/** The skip reason for checks that need a published story. */
-const NEEDS_STORY = 'needs a published story; phase 4'
-/** The skip reason for checks that need an article with maths. */
-const NEEDS_MATHS = 'needs a published article with maths; phase 4'
 /** The skip reason for checks that need a demo scenario file. */
 const NEEDS_DEMO = 'needs a demo scenario; phase 4'
 const REPO = 'https://github.com/lumtify-ai/retailanalyticslab'
@@ -538,8 +534,7 @@ describe('"What is retail analytics?" article', () => {
   })
 })
 
-// needs a published series; phase 4
-describe.skip(`article page in a series (${NEEDS_SERIES})`, () => {
+describe('article page in a series', () => {
   it('an article in a series is built, with badge and breadcrumbs', () => {
     const { area, series, order } = sampleSeries(1)
     const html = read(`${area}/${series}/${order[0]}/index.html`)
@@ -572,8 +567,7 @@ describe.skip(`article page in a series (${NEEDS_SERIES})`, () => {
 
 })
 
-// needs a published article with maths; phase 4
-describe.skip(`maths (${NEEDS_MATHS})`, () => {
+describe('maths', () => {
   it('KaTeX is compiled at build time, inline and display', () => {
     const pages = articleSources().map((s) => read(`${s.slice(0, -'.mdx'.length)}/index.html`))
     const maths = pages.find((html) => html.includes('katex-display'))
@@ -728,8 +722,7 @@ describe('Life-cycle curve series', () => {
   })
 })
 
-// needs a published series; phase 4
-describe.skip(`a published series on the map (${NEEDS_SERIES})`, () => {
+describe('a published series on the map', () => {
   // On the Turkish site these were written per series (block transfer, store
   // grouping, size and pack, markdown calendar, broken-size transfer, broken
   // sizes and slow-moving stock). Written once here, for every published
@@ -1146,9 +1139,8 @@ describe('site-wide promises', () => {
     // page not in this list is exactly the bug this test exists to catch — a
     // <Lumtify /> or a plain "lumtify-bridge" text leaking into a cast bio, a
     // glossary entry, a series summary or a shared layout piece. When a series
-    // is published with its bridge, add one line here. The skeleton has no
-    // articles, so the list is empty and no page may carry the bridge.
-    const EXPECTED_BRIDGE_PAGES: string[] = []
+    // is published with its bridge, add one line here.
+    const EXPECTED_BRIDGE_PAGES: string[] = ['rpt/repeat-order/the-rpt-has-arrived/index.html']
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))
     for (const { html } of carriers) {
@@ -1157,8 +1149,7 @@ describe('site-wide promises', () => {
     expect(carriers.map(({ path }) => path).sort()).toEqual([...EXPECTED_BRIDGE_PAGES].sort())
   })
 
-  // needs a published series; phase 4
-  it.skip(`a series' bridge prints its own paragraphs or the defaults, and the canonical sentence always (R29) (${NEEDS_SERIES})`, () => {
+  it("a series' bridge prints its own paragraphs or the defaults, and the canonical sentence always (R29)", () => {
     // The Lumtify component can take a first and a last paragraph per series;
     // with no content it prints the default (block transfer) paragraphs, so the
     // other series' pages do not change. On the Turkish site this was written
@@ -1240,23 +1231,6 @@ describe('publication state', () => {
     expect(bare).toEqual([])
   })
 
-  it('Foundations articles are off the map: every stage stays inactive and every series a draft', () => {
-    // Only the Foundations articles are published; Foundations is a shelf, not
-    // a stage, so publishing them activates nothing on the map. True until the
-    // first series article is published; then delete this test.
-    const published = articleSources().filter((s) => articleData(s).status !== 'draft')
-    expect(published.length).toBeGreaterThan(0)
-    for (const source of published) expect(source.split('/')[0], source).toBe('foundations')
-    expect(stages().some((s) => s.slug === 'foundations')).toBe(false)
-    expect(stages().filter((s) => s.active)).toEqual([])
-    expect(seriesList().filter((s) => s.published)).toEqual([])
-    for (const s of seriesList()) expect(read(`${s.area}/${s.series}/index.html`), s.url).toContain(NOINDEX)
-    for (const source of published) {
-      const path = `${source.slice(0, -'.mdx'.length)}/index.html`
-      expect(read(path), path).not.toContain('noindex')
-    }
-  })
-
   it('the sitemap lists every page without noindex and none with it', () => {
     // On the Turkish site the earlier version looked at a /^tr\/…/ pattern;
     // once the prefix was dropped it matched no page and passed for nothing.
@@ -1308,8 +1282,7 @@ describe('schema.org coverage', () => {
     expect(read('glossary/index.html')).toContain(`"@id":"${SITE}/glossary/`)
   })
 
-  // needs a published series; phase 4
-  it.skip(`a series overview lists its articles with configured-origin URLs (${NEEDS_SERIES})`, () => {
+  it('a series overview lists its articles with configured-origin URLs', () => {
     const { area, series } = sampleSeries(1)
     expect(read(`${area}/${series}/index.html`)).toContain(`"url":"${SITE}/${area}/${series}/`)
   })
@@ -1619,8 +1592,7 @@ describe('map', () => {
     expect(faded).toBeGreaterThan(0)
   })
 
-  // needs a published series; phase 4
-  it.skip(`an active stage lists its algorithms (${NEEDS_SERIES})`, () => {
+  it('an active stage lists its algorithms', () => {
     let active = 0
     for (const path of PHASE_PAGES) {
       for (const block of stageBlocks(read(path))) {
@@ -1635,8 +1607,7 @@ describe('map', () => {
     expect(active).toBeGreaterThan(0)
   })
 
-  // needs a published series; phase 4
-  it.skip(`the series label carries the article count; the algorithm name stays unlinked (${NEEDS_SERIES})`, () => {
+  it('the series label carries the article count; the algorithm name stays unlinked', () => {
     // The series label is the only thing clicked on the map, not the algorithm
     // name (spec §0.1 item 5). Its name and count come from the content: the
     // series title and its number of published articles.
@@ -1859,8 +1830,7 @@ describe('process line on the home page', () => {
     expect(countClass(html, (t) => t === 'line-segment--continues')).toBe(1)
   })
 
-  // needs a published series; phase 4
-  it.skip(`an active station links to its stage and its series (${NEEDS_SERIES})`, () => {
+  it('an active station links to its stage and its series', () => {
     const html = read('index.html')
     const active = new Set(stages().filter((s) => s.active).map((s) => s.slug))
     const published = seriesList().filter((s) => s.published)
@@ -1987,7 +1957,14 @@ describe('article page side navigation', () => {
       const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
       const menu = excerpt(html, '<nav class="in-this-article"', '</nav>')
       const targets = [...menu.matchAll(/<a href="#([^"]+)"/g)].map(([, id]) => id)
-      const body = excerpt(html, '<article', '</article>')
+      // The Lumtify bridge in a series' last article carries an h2 of its own
+      // (src/components/Lumtify.astro); it is not a heading of the article's
+      // text and is not in the menu. The Turkish test checked one article
+      // without a bridge, so it never met this.
+      const body = excerpt(html, '<article', '</article>').replace(
+        /<aside class="lumtify-bridge"[\s\S]*?<\/aside>/g,
+        '',
+      )
       const h2s = (body.match(/<h2[\s>]/g) ?? []).length
       expect(h2s, source).toBeGreaterThan(0)
       expect(targets.length, source).toBe(h2s)
@@ -1996,8 +1973,7 @@ describe('article page side navigation', () => {
     }
   })
 
-  // needs a published story; phase 4
-  it.skip(`a story has no "In this article" (${NEEDS_STORY})`, () => {
+  it('a story has no "In this article"', () => {
     const html = read(firstArticleOfType('story'))
     expect(html).toContain('badge-story')
     expect(countClass(html, (t) => t === 'in-this-article')).toBe(0)
@@ -2012,8 +1988,7 @@ describe('article page side navigation', () => {
     }
   })
 
-  // needs a published series; phase 4
-  it.skip(`the left menu carries every article of the series (${NEEDS_SERIES})`, () => {
+  it('the left menu carries every article of the series', () => {
     const { area, series, order } = sampleSeries(4)
     const current = order[2]
     const html = read(`${area}/${series}/${current}/index.html`)
@@ -2026,8 +2001,7 @@ describe('article page side navigation', () => {
     expect(menu).toContain(`href="/${area}/${series}/"`)
   })
 
-  // needs a published series; phase 4
-  it.skip(`draft articles are marked in the left menu (${NEEDS_SERIES})`, () => {
+  it('draft articles are marked in the left menu', () => {
     // When there is no draft in the content, this only checks that the series'
     // published articles carry no mark.
     let checked = 0
@@ -2042,8 +2016,7 @@ describe('article page side navigation', () => {
     expect(checked).toBeGreaterThan(0)
   })
 
-  // needs a published series; phase 4
-  it.skip(`the left menu comes after the title and the body in the DOM (${NEEDS_SERIES})`, () => {
+  it('the left menu comes after the title and the body in the DOM', () => {
     // Visually it is on the left through the grid; in the markup it sits after
     // the article so that screen readers and keyboards reach the breadcrumbs,
     // title and article first (no skip link needed).
@@ -2060,8 +2033,7 @@ describe('article page side navigation', () => {
     expect(linkedCss(read('glossary/index.html'))).toMatch(/\.series-side-menu\{[^}]*grid-column:1/)
   })
 
-  // needs a published series; phase 4
-  it.skip(`mobile series box (${NEEDS_SERIES})`, () => {
+  it('mobile series box', () => {
     const { area, series, order } = sampleSeries(3)
     const html = read(`${area}/${series}/${order[2]}/index.html`)
     const box = excerpt(html, '<details class="series-box"', '</details>')
@@ -2081,8 +2053,7 @@ describe('article page side navigation', () => {
     expect(html).toContain('<article')
   })
 
-  // needs a published series; phase 4
-  it.skip(`previous/next stay at the end of the article; the list moved to the left menu (${NEEDS_SERIES})`, () => {
+  it('previous/next stay at the end of the article; the list moved to the left menu', () => {
     const { area, series, order } = sampleSeries(4)
     const html = read(`${area}/${series}/${order[2]}/index.html`)
     const end = excerpt(html, '<nav class="series-nav"', '</nav>')

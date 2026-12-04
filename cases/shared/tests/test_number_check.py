@@ -91,3 +91,24 @@ def test_articles_and_report_are_required(capsys):
         number_check.main([])
     assert c.value.code == 2
     assert "--articles" in capsys.readouterr().err
+
+
+def test_turkish_report_is_read_in_turkish_format(tmp_path, capsys):
+    # Rule B (docs/STATUS.md, 2026-12-04): articles quote the Turkish full run's rapor.txt.
+    articles = tmp_path / "articles"
+    _write(articles, "one.mdx", "Lost 1,234,567 units, a rate of 38.1%, 12.30 days; "
+                                "1,234 options; 2,991 pairs.\n")
+    report = _write(tmp_path, "rapor.txt", "kayıp 1.234.567 adet, oran %38,1, 12,3 gün\n"
+                                           "seçenek 1.234\n2.99 kırık\n")
+    findings = number_check.find(articles, report, "tr")
+    assert [(b.number, b.reason) for b in findings] == [("2,991", "missing")]
+    assert number_check.main(_argv(articles, report, "--report-format", "tr")) == 1
+    assert "one.mdx:1: 2,991 (not in rapor.txt)" in capsys.readouterr().out
+
+
+def test_english_reading_of_a_turkish_report_misses_its_numbers(tmp_path):
+    articles = tmp_path / "articles"
+    _write(articles, "one.mdx", "Lost 1,234,567 units.\n")
+    report = _write(tmp_path, "rapor.txt", "kayıp 1.234.567 adet\n")
+    assert [b.number for b in number_check.find(articles, report)] == ["1,234,567"]
+    assert number_check.find(articles, report, "tr") == []

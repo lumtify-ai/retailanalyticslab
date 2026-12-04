@@ -30,9 +30,10 @@ kumeleme, markdown, blok-transfer, kiriklik, yasam-egrisi, yok-satma.
    Console property). Empty of articles at first.
 3. **Shared case library.** Port `vakalar/ortak` (source connection, clean views) to
    read the English dataset.
-4. **Series, one at a time.** For each: port the case code, run it, show with a test
-   that its key numbers equal the Turkish run's, then write the English articles from
-   those numbers. Adapt, do not transliterate: an English reader gets the same story
+4. **Series, one at a time.** For each: port the case code, show with a parity test on
+   a toy or SMALL world that it gives the Turkish code's numbers exactly, then write the
+   English articles from the Turkish full run's report, with a test that every article
+   number is in that report. A full English run is optional (owner, 2026-12-04). Adapt, do not transliterate: an English reader gets the same story
    and the same numbers in natural English.
 5. **Data packages.** Decide whether the Kaggle and Hugging Face packages switch to the
    English dataset (they already carry English descriptions over Turkish columns).

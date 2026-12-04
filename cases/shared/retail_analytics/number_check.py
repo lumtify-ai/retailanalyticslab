@@ -1,7 +1,7 @@
 """Checks that every number in the articles appears in the report file (`report.txt`)
 (the block-transfer and lost-sales series use the same check).
 
-    python -m retail_analytics.number_check --articles DIR --report FILE [--command "report command"]
+    python -m retail_analytics.number_check --articles DIR --report FILE [--report-format tr] [--command "report command"]
 
 Exit code: 0 clean; 1 a missing or badly formatted number; 2 no articles or no report.
 `--command` is printed when the report is missing (the command that builds it).
@@ -16,6 +16,12 @@ The longest run of digits, points and commas counts as one number (trailing
 punctuation excluded). A run that does not fit the English format (`1,5`, `12,34`,
 `38,1`, `1,234,56`, `1.234.567`) is not trimmed; it is listed as a "format" error
 (even below the threshold).
+
+`--report-format tr` reads a report printed by the Turkish edition (`rapor.txt`):
+thousands `.`, decimals `,` (`1.234,5`). Its numbers are put in the same comparison form,
+so an article's `1,234.5` matches the Turkish report's `1.234,5`, digit for digit. Under
+the owner's rule B (docs/STATUS.md, 2026-12-04) a series' article numbers come from the
+Turkish full run's report.
 
 Normalisation: thousands commas drop, trailing zeros go (`12.30` → 12.3; `1,000` and
 `1000` → 1000). The same rule applies to the report; a number of the articles whose
@@ -35,6 +41,8 @@ THRESHOLD = 10                     # integers not greater than this are not chec
 
 NUMBER = re.compile(r"(?<![\w.,])(\d[\d.,]*\d|\d)(?!\w)(?![.,]\d)")    # the longest run
 VALID = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")      # English format
+VALID_TR = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?")    # Turkish format
+REPORT_FORMATS = ("en", "tr")
 _FENCE = re.compile(r"^\s*(```|~~~)")
 
 
@@ -85,14 +93,23 @@ def valid(text: str) -> bool:
     return VALID.fullmatch(text) is not None
 
 
-def report_numbers(text: str) -> set[str]:
-    """The normal forms of the English-format numbers in the report (malformed runs skipped)."""
+def normalize_tr(text: str) -> str:
+    """Turkish number text -> comparison form (`1.234,50` -> `1234.5`)."""
+    return normalize(text.replace(".", "").replace(",", "."))
+
+
+def report_numbers(text: str, fmt: str = "en") -> set[str]:
+    """The normal forms of the numbers in the report, read in its format (malformed runs
+    skipped). In Turkish format `1.234` is one thousand two hundred and thirty-four."""
+    if fmt == "tr":
+        return {normalize_tr(m.group(1)) for m in NUMBER.finditer(text)
+                if VALID_TR.fullmatch(m.group(1))}
     return {normalize(m.group(1)) for m in NUMBER.finditer(text) if valid(m.group(1))}
 
 
-def find(articles: Path, report: Path) -> list[Finding]:
+def find(articles: Path, report: Path, fmt: str = "en") -> list[Finding]:
     """Malformed numbers and numbers missing from the report, in file and line order."""
-    known = report_numbers(Path(report).read_text(encoding="utf-8"))
+    known = report_numbers(Path(report).read_text(encoding="utf-8"), fmt)
     findings = []
     for file in sorted(Path(articles).glob("*.mdx")):
         for no, line in lines(file.read_text(encoding="utf-8")):
@@ -110,6 +127,9 @@ def main(argv: list[str] | None = None) -> int:
                                 description=__doc__.splitlines()[0])
     p.add_argument("--articles", type=Path, required=True, help="article directory (*.mdx)")
     p.add_argument("--report", type=Path, required=True, help="report file")
+    p.add_argument("--report-format", choices=REPORT_FORMATS, default="en",
+                   help="number format of the report: en (this repo's run) or tr "
+                        "(the Turkish edition's rapor.txt)")
     p.add_argument("--command", default=DEFAULT_COMMAND,
                    help="the command to name if the report is missing")
     a = p.parse_args(argv)
@@ -119,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     if not a.report.exists():
         print(f"{a.report} does not exist. Build the report first: {a.command}")
         return 2
-    findings = find(a.articles, a.report)
+    findings = find(a.articles, a.report, a.report_format)
     for b in findings:
         note = f"not in {a.report.name}" if b.reason == "missing" else "not in English format"
         print(f"{b.file.name}:{b.line}: {b.number} ({note})")

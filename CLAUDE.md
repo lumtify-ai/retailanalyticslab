@@ -22,10 +22,15 @@ open decisions.
   **not** fork the generator: `data/` installs it pinned to a commit and relabels its
   output through `glossary/`.
 - The case code (`vakalar/`) and the articles are ported here and then live here.
-- Every number in an English article must come from a run in this repo, and a test
-  must show it equals the Turkish run's number. Relabelling never changes a number.
-  If an English run disagrees with the Turkish one, stop and find out why before
-  writing a sentence.
+- Every number in an English article comes from the Turkish edition's full run of the
+  same case (its report, e.g. `rapor.txt`), and a test checks each article number
+  against that report. A Turkish article figure the report does not back is stale: the
+  report wins, and the difference is recorded in `docs/STATUS.md`.
+- The ported code is shown equal to the Turkish code by a parity test on a toy or SMALL
+  world: same numbers, exactly, after translating names through the glossary. A full
+  English run is optional (owner's decision, 2026-12-04: full runs cost hours per
+  series). Relabelling never changes a number. If a parity test disagrees, stop and
+  find out why before writing a sentence.
 
 ## Glossary
 

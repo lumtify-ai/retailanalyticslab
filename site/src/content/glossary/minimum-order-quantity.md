@@ -5,9 +5,7 @@ aliases:
   - minimum order quantity
   - minimum order
   - minimums
-# The page (written, 450+ words) is switched on when a published English article
-# cites the term: the term-page rule in src/lib/glossaryPage.ts. Turkish: page: true.
-page: false
+page: true
 searchTitle: What is MOQ? Minimum order quantity explained
 ---
 
