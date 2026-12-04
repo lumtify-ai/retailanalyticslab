@@ -1,0 +1,202 @@
+---
+title: The morning pick list
+type: story
+order: 1
+summary: >-
+  Putting back the same product that sold. When two people ask for stock from
+  the same warehouse line, a fight breaks out; what ends the fight is not
+  refereeing.
+author: Sabri Suyunu
+status: published
+---
+
+import Cast from '../../../../components/Cast.astro'
+import T from '../../../../components/T.astro'
+
+<Cast />
+
+Replenishment goes by a dozen names. Some call it AR, some ARES, some just
+"repl". The plain-English word would be restocking, but I have never heard
+anyone on the shop floor use it. Some people call it an RPT as well, and that
+is wrong. An RPT is a repeat order placed with
+the supplier: having the product made again. Our subject is not the factory
+but the warehouse. Stock in the warehouse going out to the stores.
+
+For a job with so many names, the definition is short:
+
+**Put back the same product that sold.**
+
+Let me underline two words. "Sold": we are not filling an empty rail, we are
+following the sale. "Same": we are not introducing a new product to the
+store, we are sending more of a product it already sells. Putting the first
+stock into a store at the start of the season is a different job, and it is
+not in this series. We are in the middle of the season. The stock is on the
+rail, customers are buying, the rail is emptying.
+
+The setting is Lumoda again. There are 84 physical stores: 18 in Istanbul, 66
+in Anatolia. In the first four months of the autumn-winter season, 370
+<T k="option">options</T> are on sale. Not every store carries every option.
+Count the store–option pairs on sale on Monday mornings and the average comes
+to **14,666**. On the first Monday it is 10,868; the number grows as new
+products arrive, and on the last Monday it is 16,259. Every pair is a separate
+decision. The four months last 122 days, and in that time the decision is
+made 18 times. Across the four months that is 263,981 decisions.
+
+## Monday, 08:40
+
+It is the fourth Monday of the four months. Ali has the Ruffle Blouse open on
+screen, in beige. A Collection product, on the rail for 35 days now. The
+warehouse holds 1,347 units of it across all sizes. Ali's worry is the XL.
+
+At Lumoda, store requests are entered on Monday morning. The sum is the same
+for everyone: whatever Pelin's season plan says that store will sell over the
+next four weeks, minus the stock on the rail and in transit. A store that
+has not sold the product at all in the last four weeks gets no request, so
+that stock does not pile up on top of dead stock.
+
+The stores are split between two people. The Istanbul stores are Ali's, the
+Anatolian stores are Veli's. Two people, one warehouse.
+
+Ali asks for XL for three stores: 5 for Istanbul 7, 8 for Istanbul 8, 7 for
+Istanbul 17. Saves it. A warning pops up on screen: in this size the requests
+exceed the warehouse stock, and the warehouse will cut them.
+
+"Veli, have you touched the XL on the Ruffle Blouse?"
+
+"I have. I put in 10 for Konya 2. Entered it at eight this morning."
+
+"So because you got in at eight, the stock's yours?"
+
+"It's nothing to do with the time," says Veli. "The warehouse cuts requests
+pro rata. A single unit can't be split, so it goes to whoever asked for the
+most. Konya 2 asked for ten; your biggest was eight."
+
+There is one XL in the warehouse. Six stores asked for 32 units. When the
+pick list comes out, this is the picture:
+
+| Store | Whose | Request | Sent | Sales in the last 28 days | Sales a day |
+|---|---|---:|---:|---:|---:|
+| Istanbul 7 | Ali | 5 | 0 | 29 | 1.04 |
+| Istanbul 8 | Ali | 8 | 0 | 33 | 1.18 |
+| Istanbul 17 | Ali | 7 | 0 | 32 | 1.14 |
+| Izmir 3 | Veli | 1 | 0 | 6 | 0.21 |
+| Bursa 4 | Veli | 1 | 0 | 13 | 0.46 |
+| Konya 2 | Veli | 10 | 1 | 19 | 0.68 |
+
+In every one of these stores the XL was on the rail on every one of the last
+28 days, so the daily rates can be compared. All three of Ali's stores sell
+more than one a day. Konya 2 sells 0.68 a day. The stock did not go to the
+fastest-selling store; it went to the store that wrote the biggest number.
+
+## They are both right
+
+You can guess how the conversation goes on.
+
+"Konya 2 sells 0.68 a day," says Ali. "All three of my stores are over one."
+
+"I didn't make the number up. It's what the plan says for Konya 2. What
+should I have done, asked for less?"
+
+Ali has a real point. Istanbul 8 sold 33 of this size in the last four weeks.
+A customer looking for an XL will not settle for an M. Veli has a real point
+too. Veli followed the rule and asked for what the plan said.
+
+Nobody is lying, nobody is favouring their own store. They are both looking
+at the same table and saying something true. And that is exactly the
+problem.
+
+Next week the same thing will happen on another option. This time Ali will
+think about padding the request a little. So will Veli. Every chain that
+works by hand has this fight. The fight is not caused by stock; it is caused
+by the **cut rule**. The rule looks at the quantity requested, not at the
+rate of sale.
+
+## Pars
+
+Pars is at the next desk, going through preview reports, and looks up.
+
+"You two are on the same team, you can't fight. Anyway, that's not the real issue."
+
+They both turn round.
+
+"You're arguing about 'whose stock is this'. There's no answer to that, so
+the argument never ends. The question you should be asking is: where will
+this stock sell fastest? Neither of you can know that on your own. Ali looks
+at Istanbul, Veli looks at Anatolia. You need someone who looks at all
+eighty-four stores at once."
+
+"Who's going to do that?" says Veli.
+
+"Nobody. The system will."
+
+## The system that runs at night
+
+Pars explains:
+
+"When the stores close, the day's sales and stock come through to head
+office. The system runs overnight. For every store and every option it looks
+at three things: what sold this week, what is left on the rail, and what it
+should sell next week. It asks for enough stock to close the gap. In the
+morning the warehouse gets a single pick list."
+
+"So getting in at eight or writing a big number won't mean anything any
+more," says Ali.
+
+"It won't. The list comes out by the rule, not by person. If you disagree
+with the rule, you argue with the rule. Not with Veli."
+
+Big chains run this sum every day, some of them twice a day, morning and
+evening. At Lumoda once a week is enough: 18 decisions in 122 days. The
+frequency is not set by the number of stores. It is set by how fast the stock
+turns and how many shipments the warehouse can prepare in a day.
+
+Once the pick list is out, the stock is in the store within one to three
+days; 52.9% of the units arrive on the second day.
+
+## The rule
+
+Veli asks:
+
+"So what does the system go by when it shares the stock out?"
+
+"One sentence," says Pars. "Send limited stock to the store that will sell
+it fastest."
+
+"That's it?"
+
+"That's it. But there's a trap inside it. How do we know which store will
+sell it fastest?"
+
+Pars points at the table.
+
+"This morning it's easy. In all six stores the XL was on the rail for four
+weeks; divide the sales by the days and you have the rate. But what if the
+rail had been empty for a week? That week's sales would read zero. The
+customer comes in, can't find their size and walks out. No report records
+that."
+
+We saw that trap on this blouse too. Looking back at the end of the four
+months, Istanbul 8's XL was on its rail on only 30 of the 119 calendar days we
+counted, and it sold 34. A system that divides sales by calendar days would
+take Istanbul 8 for a store that sells 0.29 a day. Divide by the days it was on
+the rail and the rate is 1.13. Same store, same product, a gap of 3.9 times.
+
+The trap is this: the system looks at last week's sales. A store that ran
+out of stock shows low sales. Because it shows low sales, it is taken to be
+slow. Because it is taken to be slow, it gets little stock. Because it gets
+little stock, it runs out again. The chain is chasing its own tail and does
+not notice, because on the report everything looks fine.
+
+The rest of the series turns on this problem. In the next article we build
+the decision itself. Should stock go before it sells or after? Does the type
+of product change the strategy? How much stock should be built up in a store
+before a special day, and what happens if it does not sell?
+
+Let us not forget one thing either. Lumoda's current method is a rule too:
+four weeks of the plan. Pars's rule is a candidate to replace it. In this
+series we will race the two in the same season, with the same warehouse.
+
+And let me say this up front: replenishment is not a hard problem. How
+complicated it gets is decided by your experience. In this series we will
+also try, once, making it more complicated than it needs to be, on purpose.
+And we will write up what came out, just as it came out. 🙂

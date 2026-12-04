@@ -6,7 +6,7 @@ summary: >-
   Which store does the warehouse's limited stock go to, and does it go as
   packs or as eaches? A rule-based method and LightGBM compete on the same
   demand.
-demo: false
+demo: true
 ---
 
 This series builds the weekly warehouse-to-store replenishment decision from

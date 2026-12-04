@@ -151,10 +151,18 @@ Phase 0 (glossary):
      series page's "sourcing" became "supply". Wording for the owner: the five titles;
      Naive/Simple/Machine learning; unmet demand, permanent loss, final stockout;
      "an address, not a culprit"; stockroom; continuity line.
-   - Warehouse to store: `cases/warehouse-to-store/` ported (uncommitted; package
-     `warehouse_to_store`, from `vakalar/replenishment`; 330 unit tests). A SMALL-world
-     parity against the Turkish code is being added; then its articles, from the Turkish
-     `vakalar/replenishment/rapor.txt`.
+   - **Warehouse to store series done** (`/replenishment/warehouse-to-store/`, 6
+     articles, published, with its demo). Code in `cases/warehouse-to-store/` (package
+     `warehouse_to_store`, from `vakalar/replenishment`; kinds `wts_*`). Rule B parity on
+     a SMALL world (21 stores, 1,553 SKUs, the AW25 game window): 3,429 JSON numbers,
+     both paths' LightGBM model text, 35 runs' logs (5,147,282 rows), path 0's daily
+     table and 4,394 report numbers equal the Turkish code's, no code fix needed; ~20 min
+     cold, 94 s warm. Demo JSON translated from the Turkish one (`site_demo.py`, 165
+     numbers tested). Every article number is in the Turkish
+     `vakalar/replenishment/cikti/rapor.txt`; no stale figure. Term pages switched on:
+     safety-stock, rate-of-sale. Wording for the owner: the six titles ("How the
+     replenishment decision is made", since titles must be unique); pack/eaches; pick
+     list; cut rule; rationing priority; core/edge sizes; rail; Bayram as Eid.
    - Initial allocation: `cases/initial-allocation/` ported (uncommitted; package
      `initial_allocation`, from `vakalar/allocation`; kinds `ia_*`, 890 rows): 342 unit
      tests pass with `store_clustering` installed; the fake-report parity (5,338 numbers)

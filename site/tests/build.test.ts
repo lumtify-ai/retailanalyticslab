@@ -896,9 +896,11 @@ describe('demo', () => {
   // The Turkish site's checks, on its block-transfer demo and its other demos.
   // English paths, keys and labels; the scenario keys are the ones in
   // src/lib/demoFormat.ts and Demo.astro. Block transfer's two scenarios
-  // (block-transfer, transfer-profit) are ported; the checks on the other
-  // series' demos stay skipped until their scenario files arrive.
+  // (block-transfer, transfer-profit) and warehouse to store's are ported; the
+  // checks on the other series' demos stay skipped until their scenario files
+  // arrive.
   const BLOCK = 'transfer/block-transfer/demo/index.html'
+  const WAREHOUSE = 'replenishment/warehouse-to-store/demo/index.html'
   const product = (data: ReturnType<typeof readScenario>) =>
     data.parameters.reduce((p, parameter) => p * parameter.values.length, 1)
 
@@ -917,7 +919,8 @@ describe('demo', () => {
     // ported (Turkish: blok-transfer, magaza-gruplama, beden-paket,
     // indirim-takvimi, transfer-getirisi).
     const present = readdirSync(join(ROOT, 'src/data/scenarios')).map((name) => name.replace(/\.json$/, ''))
-    expect(present).toEqual(expect.arrayContaining(['block-transfer', 'transfer-profit']))
+    expect(present).toEqual(expect.arrayContaining(['block-transfer', 'transfer-profit', 'warehouse-to-store']))
+    expect(statSync(join(ROOT, 'src/data/scenarios/warehouse-to-store.json')).size).toBeLessThan(500 * 1024)
     for (const series of present) {
       const data = readScenario(series)
       expect(Array.isArray(data.parameters), series).toBe(true)
@@ -967,6 +970,48 @@ describe('demo', () => {
         expect(source, `${name}: ${measure}`).toContain(`${measure}:`)
       }
     }
+  })
+
+  it('warehouse to store: every combination ready, labelled cards and dial, no raw key', () => {
+    // The dial: DC buy × need calculation × loose picking cap, 27 combinations
+    // (the Turkish depodan-magazaya scenario, names through glossary/library.tsv:
+    // wts_scenario, wts_value, measure). The card values are the report's DEMO
+    // section: 100|rule|loose prints 66.4% availability and TRY 9,726,090.
+    const data = readScenario('warehouse-to-store')
+    expect(product(data)).toBe(27)
+    const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
+    expect([...measures].sort()).toEqual([
+      'availability',
+      'broken_pair_share_pct',
+      'closing_store_stock',
+      'days_to_sale',
+      'lost_sales_rate',
+      'picking_cost_try',
+    ])
+    const html = read(WAREHOUSE)
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
+    for (const label of [
+      'Availability (%)',
+      'Lost sales (%)',
+      'Days to sale',
+      'Closing store stock',
+      'Picking cost (TRY)',
+      'Broken share of stocked pairs (%)',
+    ]) {
+      expect(html, label).toContain(`<dt>${label}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    for (const legend of ['DC buy (% of the demand forecast)', 'Need calculation', 'Loose picking cap']) {
+      expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    }
+    for (const value of ['rule-based', 'LightGBM + rule floor', 'LightGBM only', 'unconstrained', 'tight']) {
+      expect(html, value).toContain(`<span>${value}</span>`)
+    }
+    const card = excerpt(html, 'class="demo-result" data-key="100|rule|loose"', '</dl>')
+    for (const value of ['66.4', '37.2', '5.8', '320,962', '9,726,090', '78.1']) {
+      expect(card, value).toContain(`<dd>${value}</dd>`)
+    }
+    expect(read('replenishment/warehouse-to-store/index.html')).toContain('href="/replenishment/warehouse-to-store/demo/"')
   })
 
   // needs the store grouping scenario; phase 4
@@ -1043,11 +1088,13 @@ describe('demo', () => {
     // second view. The demo completes the pattern. Block transfer embeds its
     // series demo in its results article and the transfer-profit demo in the
     // article that measures a transfer's success (as the Turkish site does);
-    // not every results article has a demo (RPT's has none), so the pages are
-    // named.
+    // warehouse to store embeds its dial in its last article, which measures
+    // success; not every results article has a demo (RPT's has none), so the
+    // pages are named.
     for (const path of [
       'transfer/block-transfer/results/index.html',
       'transfer/block-transfer/how-success-is-measured/index.html',
+      'replenishment/warehouse-to-store/how-success-is-measured/index.html',
     ]) {
       const html = read(path)
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
@@ -1058,6 +1105,7 @@ describe('demo', () => {
     }
     expect(read('transfer/block-transfer/results/index.html')).toContain('data-key="6|0|greedy"')
     expect(read('transfer/block-transfer/how-success-is-measured/index.html')).toContain('data-key="15|10|low"')
+    expect(read('replenishment/warehouse-to-store/how-success-is-measured/index.html')).toContain('data-key="40|rule|unconstrained"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1163,6 +1211,7 @@ describe('site-wide promises', () => {
     const EXPECTED_BRIDGE_PAGES: string[] = [
       'rpt/repeat-order/the-rpt-has-arrived/index.html',
       'transfer/block-transfer/how-success-is-measured/index.html',
+      'replenishment/warehouse-to-store/how-success-is-measured/index.html',
       'business-intelligence/lost-sales/who-owns-the-loss/index.html',
     ]
 

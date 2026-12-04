@@ -1,0 +1,176 @@
+---
+title: How the replenishment decision is made
+type: explainer
+order: 2
+summary: >-
+  Send stock before it sells, or after? Does the strategy change with the type
+  of product? How much depth do you build before a special day?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+In the last article Pars boiled the rule down to one sentence: send limited
+stock to the store that will sell it fastest. The sentence is easy. Putting it
+into practice depends on the answers to four questions. In this article we
+open those four questions one by one. We are still not getting into the
+maths; that is in the fourth article.
+
+## One: after it sells, or before?
+
+There are two ways, and both have plenty of supporters.
+
+**Sending after it sells.** The store sold 10 units, so you send 10 units. It
+is safe, because behind every unit you send there is a sale that actually
+happened. The problem: you are always one round behind. By the time the stock
+is on the road the rail is already empty, and at Lumoda stock takes one to
+three days to get from the warehouse to the store. The customers who came in
+on those days are long gone.
+
+**Sending before it sells.** You look at next week's forecast and send stock.
+The rail stays full. The problem is just as plain: if you are wrong, the stock
+sits in the wrong store. Getting it out of there costs more than sending it
+there did.
+
+Ali and Veli cannot agree on this one either. Ali is for sending after the
+sale, Veli for going ahead of it. Pars agrees with neither:
+
+"You're holding opposite ends of the same stick. One of you is looking at the
+past, the other at the future. What you should be looking at is the rate. How
+many of this product does this store sell a day? How many days' stock does it
+have? When is the next shipment? Know those three and you know how much to
+send."
+
+Our model works the same way. On every decision day, for every store and
+every option, it sets a **target stock**. It takes the current stock off that
+target and asks for the difference. The target is built on next week's sales.
+And those sales we forecast from the past rate of sale.
+
+## Two: by availability, or by forecast?
+
+At first glance this looks like the same question as the first. It is not.
+
+An availability target says: *this product must never hit zero in this
+store.* A forecast target says: *this store will sell 14 units next week, so
+have 14 units on the rail.*
+
+The difference is where the safety margin comes from. Work to an
+availability target and you always keep a floor of stock on the rail. That
+floor is not set by the rate of sale; it is set by the worry that the rail
+might go empty. A forecast target has no floor. Whatever the forecast says,
+that much stock goes.
+
+Which is right? Probably somewhere between the two. But I am not going to
+decide here, because an answer given without measuring is no more than an
+opinion. In the fourth and fifth articles we build both and race them on the
+same data. For now, keep this at the back of your mind: **the most surprising
+finding of this series will come from how we define the safety margin.**
+
+## Three: does the strategy change with the type of product?
+
+The answer to this one is clear and measurable: it does, and by a lot.
+
+The 370 <T k="option">options</T> on sale in these four months of the season
+split into four lines: Collection 210, Basic 80, NOS 40, Outlet 40. The line
+describes the product's commercial role.
+
+What NOS stands for already gives the answer: *never out of stock*. By
+definition this product's stock should not run out. It arrives from the
+supplier continuously. Basic is similar: core product sold all year round,
+with little fashion risk. In our set-up the warehouse holds 778,221 units of
+NOS and Basic on an average Monday morning. The share of SKUs with zero stock
+is 1.6%.
+
+Collection, on the other hand, comes and goes with the season. It is bought
+once for the season, and when it is gone it is gone. In our set-up Outlet is
+the same: bought once for the season.
+
+Now let us apply the same replenishment rule to all four at once and change
+only the buying decision. What happens if the warehouse buys 40% of the
+season's demand forecast, and what happens if it buys all of it:
+
+| Line | Availability (40% buy) | Availability (100% buy) |
+|---|---:|---:|
+| NOS | 68.3% | 68.6% |
+| Basic | 68.4% | 68.6% |
+| Collection | 37.1% | 60.2% |
+| Outlet | 23.2% | 53.5% |
+
+The buy level is applied to the demand forecast. Set against the season plan,
+the initial buy that goes into the warehouse is 37.5% of the plan at the 40%
+level and 93.1% at the 100% level.
+
+Raising the buy from 40% to 100% changes **almost nothing** for NOS and Basic:
+0.3 points for one, 0.2 for the other. That is no surprise; it comes from the
+set-up itself. The buying decision changes only the seasonal buy; the
+warehouse stock of NOS and Basic is replenished continuously, and the buy level
+does not touch it directly.
+
+In Collection, on the other hand, availability goes up 23.1 points, and in
+Outlet 30.3 points. Collection has one chance: whatever was bought at the
+start of the season.
+
+The rule that comes out of this: **a product's replenishment strategy is set
+by where its stock comes from.** Working tightly on a continuously fed
+product does not gain much. On a one-off buy, the buying decision at the
+start of the season matters more than anything you do during it.
+
+This is also where the industry's most common mistake lies. One
+replenishment rule is written and applied to every product. The result: time
+is wasted on NOS while the Collection rail stands empty.
+
+## Four: how much depth before a special day?
+
+Eid, Black Friday, New Year. Sales are thought to rise on these days, and
+the rail is filled accordingly. But do they really rise, and by how much?
+
+We measure the answer by looking at the past. We compare a special day's
+sales with the normal days that fall on the same weekday in the two weeks
+before and after it. What comes out in Lumoda's stores is the opposite of what
+you would expect. On public holidays a store sells 0.59 to 0.62 of a normal
+day. It is the same in all five categories. Black Friday is another story:
+on that day a store sells 3.24 to 4.41 times a normal day. The highest factor
+is in accessories.
+
+Pars's summary is short:
+
+"Measure which way the special day goes. On a holiday the store sells below
+a normal day; on Black Friday it's packed out."
+
+The target stock is adjusted by this factor too. In a holiday week less stock
+goes to the store, in Black Friday week a great deal more. A chain that builds
+the same depth for every special day "so the rail is full" piles stock into
+its stores at holidays that they will not sell.
+
+In real life every special day also has a character of its own. Black Friday
+is not Republic Day. The eve of Eid is not its second day. And this
+year's Black Friday does not have to look like last year's.
+
+What do you do in practice? The factor is measured from the past. Then
+someone who knows the category looks at it and corrects it by hand if
+needed. That does not mean not trusting the model. It means knowing that you
+are loading more onto that number than a single number can carry.
+
+**And what if the stock does not sell?** You built depth, the stock went out,
+the special day passed and the product did not sell as you expected. Now you
+have stock sitting in the wrong store. Mark it down and you lose money. Leave
+it there and it takes up your rail. The third way is to move it to a store
+that can sell it. That is another problem: [transfers between
+stores](/transfer/).
+
+Replenishment and transfer are two ends of the same worry. One tries to send
+the stock to the right place; the other rescues stock that went to the wrong
+one.
+
+## Complexity is a choice
+
+You have read all four questions. You have probably noticed: none of the
+answers needs advanced maths. Rate of sale, days of stock, the line split,
+the special-day factor. All of it can be worked out in a spreadsheet.
+
+Replenishment is not a hard problem. How complex it gets is decided by your
+experience and your approach. In the next article we move on to the question
+the industry argues about most: you have 10 units, 10 stores want them, what
+do you do? That question is worth arguing about. But first we will check
+whether it is really your problem.

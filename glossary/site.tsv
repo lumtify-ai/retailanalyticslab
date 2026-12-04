@@ -98,3 +98,9 @@ article	transfer/blok-transfer/sql-ve-greedy	SQL ile Aday, Açgözlüyle Karar	t
 article	transfer/blok-transfer/mip-ve-pulp	MIP ile Çözüm — PuLP ve CBC	transfer/block-transfer/mip-and-pulp	Solving it as a MIP — PuLP and CBC	
 article	transfer/blok-transfer/sonuclar	Sonuçlar ve Bu Model Nerede Yetmez	transfer/block-transfer/results	Results, and where this model falls short	
 article	transfer/blok-transfer/basari-nasil-olculur	Bir Transferin Başarısı Nasıl Ölçülür	transfer/block-transfer/how-success-is-measured	How a transfer's success is measured	
+article	replenishment/depodan-magazaya/sabahki-toplama-emri	Sabahki Toplama Emri	replenishment/warehouse-to-store/the-morning-pick-list	The morning pick list	
+article	replenishment/depodan-magazaya/karar-nasil-verilir	Bu Karar Nasıl Verilir	replenishment/warehouse-to-store/how-the-replenishment-decision-is-made	How the replenishment decision is made	
+article	replenishment/depodan-magazaya/koli-mi-acik-mi	On Adet, On Mağaza	replenishment/warehouse-to-store/packs-or-eaches	Ten units, ten stores	
+article	replenishment/depodan-magazaya/kural-tabanli-yontem	Kural Tabanlı Yöntem	replenishment/warehouse-to-store/the-rule-based-method	The rule-based method	
+article	replenishment/depodan-magazaya/tahminle-yontem	Tahminle Yöntem ve Dürüst Karşılaştırma	replenishment/warehouse-to-store/the-forecast-based-method	The forecast-based method, and an honest comparison	
+article	replenishment/depodan-magazaya/basari-nasil-olculur	Başarılı Bir Replenishment Nasıl Ölçülür	replenishment/warehouse-to-store/how-success-is-measured	How successful replenishment is measured	

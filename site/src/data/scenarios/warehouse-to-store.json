@@ -1,0 +1,346 @@
+{
+ "version": "Turkish edition 754656f",
+ "parameters": [
+  {
+   "name": "buy_level",
+   "label": "DC buy (% of the demand forecast)",
+   "values": [
+    40,
+    70,
+    100
+   ],
+   "value_labels": {
+    "40": "40%",
+    "70": "70%",
+    "100": "100%"
+   }
+  },
+  {
+   "name": "method",
+   "label": "Need calculation",
+   "values": [
+    "rule",
+    "forecast_floor",
+    "forecast"
+   ],
+   "value_labels": {
+    "rule": "rule-based",
+    "forecast_floor": "LightGBM + rule floor",
+    "forecast": "LightGBM only"
+   }
+  },
+  {
+   "name": "cap",
+   "label": "Loose picking cap",
+   "values": [
+    "unconstrained",
+    "loose",
+    "tight"
+   ],
+   "value_labels": {
+    "unconstrained": "unconstrained",
+    "loose": "loose",
+    "tight": "tight"
+   }
+  }
+ ],
+ "results": {
+  "40|rule|unconstrained": {
+   "summary": {
+    "availability": 55.7,
+    "lost_sales_rate": 48.8,
+    "days_to_sale": 3.4,
+    "closing_store_stock": 44177,
+    "picking_cost_try": 14458920,
+    "broken_pair_share_pct": 80.6
+   },
+   "rows": []
+  },
+  "40|rule|loose": {
+   "summary": {
+    "availability": 56.9,
+    "lost_sales_rate": 47.2,
+    "days_to_sale": 5.9,
+    "closing_store_stock": 158695,
+    "picking_cost_try": 9789900,
+    "broken_pair_share_pct": 82.6
+   },
+   "rows": []
+  },
+  "40|rule|tight": {
+   "summary": {
+    "availability": 52.5,
+    "lost_sales_rate": 52.0,
+    "days_to_sale": 8.0,
+    "closing_store_stock": 112161,
+    "picking_cost_try": 6091720,
+    "broken_pair_share_pct": 86.4
+   },
+   "rows": []
+  },
+  "40|forecast_floor|unconstrained": {
+   "summary": {
+    "availability": 55.7,
+    "lost_sales_rate": 49.2,
+    "days_to_sale": 3.2,
+    "closing_store_stock": 46832,
+    "picking_cost_try": 14091530,
+    "broken_pair_share_pct": 78.6
+   },
+   "rows": []
+  },
+  "40|forecast_floor|loose": {
+   "summary": {
+    "availability": 56.6,
+    "lost_sales_rate": 47.7,
+    "days_to_sale": 5.8,
+    "closing_store_stock": 155261,
+    "picking_cost_try": 9723550,
+    "broken_pair_share_pct": 85.0
+   },
+   "rows": []
+  },
+  "40|forecast_floor|tight": {
+   "summary": {
+    "availability": 52.9,
+    "lost_sales_rate": 51.9,
+    "days_to_sale": 8.0,
+    "closing_store_stock": 114779,
+    "picking_cost_try": 6066790,
+    "broken_pair_share_pct": 86.7
+   },
+   "rows": []
+  },
+  "40|forecast|unconstrained": {
+   "summary": {
+    "availability": 55.2,
+    "lost_sales_rate": 49.5,
+    "days_to_sale": 3.2,
+    "closing_store_stock": 44797,
+    "picking_cost_try": 13977100,
+    "broken_pair_share_pct": 81.9
+   },
+   "rows": []
+  },
+  "40|forecast|loose": {
+   "summary": {
+    "availability": 55.8,
+    "lost_sales_rate": 48.1,
+    "days_to_sale": 5.8,
+    "closing_store_stock": 167616,
+    "picking_cost_try": 9647570,
+    "broken_pair_share_pct": 78.8
+   },
+   "rows": []
+  },
+  "40|forecast|tight": {
+   "summary": {
+    "availability": 51.8,
+    "lost_sales_rate": 52.7,
+    "days_to_sale": 8.0,
+    "closing_store_stock": 113000,
+    "picking_cost_try": 5958750,
+    "broken_pair_share_pct": 85.9
+   },
+   "rows": []
+  },
+  "70|rule|unconstrained": {
+   "summary": {
+    "availability": 62.2,
+    "lost_sales_rate": 42.3,
+    "days_to_sale": 3.4,
+    "closing_store_stock": 104191,
+    "picking_cost_try": 14688850,
+    "broken_pair_share_pct": 77.3
+   },
+   "rows": []
+  },
+  "70|rule|loose": {
+   "summary": {
+    "availability": 62.8,
+    "lost_sales_rate": 41.1,
+    "days_to_sale": 5.9,
+    "closing_store_stock": 218934,
+    "picking_cost_try": 9804320,
+    "broken_pair_share_pct": 81.1
+   },
+   "rows": []
+  },
+  "70|rule|tight": {
+   "summary": {
+    "availability": 58.1,
+    "lost_sales_rate": 46.3,
+    "days_to_sale": 8.1,
+    "closing_store_stock": 172387,
+    "picking_cost_try": 6087480,
+    "broken_pair_share_pct": 84.8
+   },
+   "rows": []
+  },
+  "70|forecast_floor|unconstrained": {
+   "summary": {
+    "availability": 62.0,
+    "lost_sales_rate": 43.0,
+    "days_to_sale": 3.3,
+    "closing_store_stock": 95301,
+    "picking_cost_try": 14252130,
+    "broken_pair_share_pct": 80.2
+   },
+   "rows": []
+  },
+  "70|forecast_floor|loose": {
+   "summary": {
+    "availability": 62.6,
+    "lost_sales_rate": 41.8,
+    "days_to_sale": 5.8,
+    "closing_store_stock": 210699,
+    "picking_cost_try": 9767140,
+    "broken_pair_share_pct": 83.8
+   },
+   "rows": []
+  },
+  "70|forecast_floor|tight": {
+   "summary": {
+    "availability": 58.4,
+    "lost_sales_rate": 46.4,
+    "days_to_sale": 8.4,
+    "closing_store_stock": 176973,
+    "picking_cost_try": 6062520,
+    "broken_pair_share_pct": 84.8
+   },
+   "rows": []
+  },
+  "70|forecast|unconstrained": {
+   "summary": {
+    "availability": 61.3,
+    "lost_sales_rate": 43.3,
+    "days_to_sale": 3.2,
+    "closing_store_stock": 91447,
+    "picking_cost_try": 14092370,
+    "broken_pair_share_pct": 85.5
+   },
+   "rows": []
+  },
+  "70|forecast|loose": {
+   "summary": {
+    "availability": 61.9,
+    "lost_sales_rate": 42.0,
+    "days_to_sale": 5.7,
+    "closing_store_stock": 245615,
+    "picking_cost_try": 9616360,
+    "broken_pair_share_pct": 71.9
+   },
+   "rows": []
+  },
+  "70|forecast|tight": {
+   "summary": {
+    "availability": 57.1,
+    "lost_sales_rate": 47.2,
+    "days_to_sale": 8.4,
+    "closing_store_stock": 176636,
+    "picking_cost_try": 5974760,
+    "broken_pair_share_pct": 85.1
+   },
+   "rows": []
+  },
+  "100|rule|unconstrained": {
+   "summary": {
+    "availability": 66.7,
+    "lost_sales_rate": 37.3,
+    "days_to_sale": 3.4,
+    "closing_store_stock": 211033,
+    "picking_cost_try": 14763840,
+    "broken_pair_share_pct": 72.5
+   },
+   "rows": []
+  },
+  "100|rule|loose": {
+   "summary": {
+    "availability": 66.4,
+    "lost_sales_rate": 37.2,
+    "days_to_sale": 5.8,
+    "closing_store_stock": 320962,
+    "picking_cost_try": 9726090,
+    "broken_pair_share_pct": 78.1
+   },
+   "rows": []
+  },
+  "100|rule|tight": {
+   "summary": {
+    "availability": 62.0,
+    "lost_sales_rate": 42.2,
+    "days_to_sale": 8.1,
+    "closing_store_stock": 280162,
+    "picking_cost_try": 6046020,
+    "broken_pair_share_pct": 80.8
+   },
+   "rows": []
+  },
+  "100|forecast_floor|unconstrained": {
+   "summary": {
+    "availability": 67.5,
+    "lost_sales_rate": 37.0,
+    "days_to_sale": 3.5,
+    "closing_store_stock": 203767,
+    "picking_cost_try": 14930540,
+    "broken_pair_share_pct": 75.4
+   },
+   "rows": []
+  },
+  "100|forecast_floor|loose": {
+   "summary": {
+    "availability": 65.2,
+    "lost_sales_rate": 39.0,
+    "days_to_sale": 5.5,
+    "closing_store_stock": 299458,
+    "picking_cost_try": 9578000,
+    "broken_pair_share_pct": 80.5
+   },
+   "rows": []
+  },
+  "100|forecast_floor|tight": {
+   "summary": {
+    "availability": 62.1,
+    "lost_sales_rate": 42.5,
+    "days_to_sale": 8.2,
+    "closing_store_stock": 281963,
+    "picking_cost_try": 5985500,
+    "broken_pair_share_pct": 80.6
+   },
+   "rows": []
+  },
+  "100|forecast|unconstrained": {
+   "summary": {
+    "availability": 65.3,
+    "lost_sales_rate": 39.1,
+    "days_to_sale": 3.0,
+    "closing_store_stock": 219994,
+    "picking_cost_try": 13995820,
+    "broken_pair_share_pct": 70.3
+   },
+   "rows": []
+  },
+  "100|forecast|loose": {
+   "summary": {
+    "availability": 63.9,
+    "lost_sales_rate": 39.9,
+    "days_to_sale": 5.1,
+    "closing_store_stock": 286424,
+    "picking_cost_try": 9461220,
+    "broken_pair_share_pct": 82.5
+   },
+   "rows": []
+  },
+  "100|forecast|tight": {
+   "summary": {
+    "availability": 60.8,
+    "lost_sales_rate": 43.4,
+    "days_to_sale": 8.1,
+    "closing_store_stock": 282054,
+    "picking_cost_try": 5905460,
+    "broken_pair_share_pct": 80.6
+   },
+   "rows": []
+  }
+ }
+}
