@@ -1140,7 +1140,10 @@ describe('site-wide promises', () => {
     // <Lumtify /> or a plain "lumtify-bridge" text leaking into a cast bio, a
     // glossary entry, a series summary or a shared layout piece. When a series
     // is published with its bridge, add one line here.
-    const EXPECTED_BRIDGE_PAGES: string[] = ['rpt/repeat-order/the-rpt-has-arrived/index.html']
+    const EXPECTED_BRIDGE_PAGES: string[] = [
+      'rpt/repeat-order/the-rpt-has-arrived/index.html',
+      'business-intelligence/lost-sales/who-owns-the-loss/index.html',
+    ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))
     for (const { html } of carriers) {

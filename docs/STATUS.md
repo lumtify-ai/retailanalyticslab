@@ -135,13 +135,17 @@ Phase 0 (glossary):
      SMALL-world runs), 3 `data` tests and 22 parity tests wait for the full run. Its
      pipeline (preparation, calibration, grid, equality, paths, story, scenarios, report,
      parity; ~7.5 h, peak ~8–11 GB) waits until RPT's run is done; commands in its README.
-   - `cases/lost-sales/` is ported (uncommitted; package `stockout`, so it does not clash
-     with `retail_analytics.lost_sales`; from the Turkish `vakalar/yok-satma`; glossary
-     kinds `ls_*`, 235 rows): 81 unit tests pass, and a toy parity run already matches
-     the Turkish reports line by line (1,762 numbers). Breakdown, channel and line labels
-     the shared keys do not know sort by explicit Turkish-order tuples in
-     `stockout/ordering.py`. The full prep (~17 min, peak ~12 GB), report and parity
-     wait until RPT's run is done.
+   - **Lost sales series done** (`/business-intelligence/lost-sales/`, 5 articles,
+     published). Code in `cases/lost-sales/` (package `stockout`, so it does not clash
+     with `retail_analytics.lost_sales`; kinds `ls_*`, 235 rows). Parity (rule B): the
+     toy-world reports equal the Turkish ones line by line (1,762 numbers). Every article
+     number is in the Turkish `vakalar/yok-satma/cikti/rapor.txt`; each English article
+     prints the same numbers as its Turkish one; no stale figure. `number_check.py`
+     defaults to the Turkish report (`--english` for this repo's run). Term page switched
+     on: cannibalisation. The cause tree's branch is "supply" (library.tsv), so the
+     series page's "sourcing" became "supply". Wording for the owner: the five titles;
+     Naive/Simple/Machine learning; unmet demand, permanent loss, final stockout;
+     "an address, not a culprit"; stockroom; continuity line.
    - `cases/initial-allocation/` is ported (uncommitted; package `initial_allocation`,
      from `vakalar/allocation`; kinds `ia_*`, 890 rows): 333 unit tests pass; the
      fake-report parity (5,338 numbers) and a SMALL-world parity (lumoda + 11 arms, 612
@@ -155,9 +159,12 @@ Phase 0 (glossary):
      share/hold/matched/fixed.
    - Heavy runs go one at a time: RPT, then block transfer, lost sales, warehouse to
      store.
-   - Open for the owner: Block Transfer's solve times. Provisionally the article prints
-     the Turkish run's measured times and says so (a rerun's times never repeat; the
-     English plans are proven identical solves).
+   - Block transfer under rule B: a SMALL-world parity (20 stores, 357 options, all 34
+     plans incl. 17 MIP models byte for byte, report 720 numbers, both demos 527
+     values) is equal on two cold runs; 187 unit tests pass. Demo JSONs are the Turkish
+     ones translated through the glossary (`site_demos.py`, tested number for number).
+     Solve times: rule B settles it, the article and demo print the Turkish run's
+     measured times and say they are the Turkish run's.
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.

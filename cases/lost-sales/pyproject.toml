@@ -1,0 +1,31 @@
+[project]
+name = "lost-sales"
+version = "0.1.0"
+description = "Lost-sales case of the Retail Analytics Lab: the lost sales of stock-out days, three estimators and the cause tree (v4 data)"
+requires-python = ">=3.11"
+# The estimators and their limits live in the shared library (cases/shared/pyproject.toml).
+# psutil: prep's peak-memory measurement per step. The report also needs the referee,
+# which needs the pinned generator `perakende-veri` and the glossary package
+# `retail-lab-data` (both come with data/). Setup: README.
+dependencies = ["retail-analytics", "psutil>=5.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["stockout*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+# the parity tests compare a full run's outputs with the Turkish run's; they skip
+# without outputs: `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = [
+    "data: needs the real English v4 data (slow)",
+    "parity: compares this case's outputs with the Turkish run's outputs",
+]
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning", "ignore:.*force_all_finite:FutureWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

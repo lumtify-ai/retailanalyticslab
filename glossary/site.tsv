@@ -86,3 +86,8 @@ article	rpt/tekrar-siparis/ne-kadar-daha-satardi	Ne Kadar Daha Satardı	rpt/repe
 article	rpt/tekrar-siparis/hangi-urun-rpt-adayi	Hangi Ürün RPT'ye Aday	rpt/repeat-order/which-product-is-an-rpt-candidate	Which product is an RPT candidate?	
 article	rpt/tekrar-siparis/ne-kadar-ne-zaman	Ne Kadar, Ne Zaman	rpt/repeat-order/how-much-and-when	How much, and when	
 article	rpt/tekrar-siparis/rpt-geldi	RPT Geldi, Mağazada Satış Sıfır	rpt/repeat-order/the-rpt-has-arrived	The RPT has arrived, and store sales are zero	
+article	is-zekasi/satis-kaybi/onceki-gece	Önceki Gece	business-intelligence/lost-sales/the-night-before	The night before	
+article	is-zekasi/satis-kaybi/satis-kaybi-nasil-hesaplanir	Satış Kaybı Nasıl Hesaplanır	business-intelligence/lost-sales/how-lost-sales-are-calculated	How lost sales are calculated	
+article	is-zekasi/satis-kaybi/uc-yontem-bir-hakem	Üç Yöntem, Bir Hakem	business-intelligence/lost-sales/three-methods-one-referee	Three methods, one referee	
+article	is-zekasi/satis-kaybi/ali-mi-veli-mi	Ali mi, Veli mi?	business-intelligence/lost-sales/ali-or-veli	Ali or Veli?	
+article	is-zekasi/satis-kaybi/kaybin-sahibi	Kaybın Sahibi	business-intelligence/lost-sales/who-owns-the-loss	Who owns the loss	

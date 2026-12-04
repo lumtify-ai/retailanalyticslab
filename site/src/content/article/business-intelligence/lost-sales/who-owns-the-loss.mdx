@@ -1,0 +1,251 @@
+---
+title: Who owns the loss
+type: explainer
+order: 5
+summary: >-
+  One address for every day of loss: logistics, store, allocation, supply,
+  planning. Across the chain, the address of Sunday's loss turns out to be
+  the smallest branch; and transfer is left off the tree on purpose.
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+In the first article Pelin said one sentence: "I planned the order." Ali was
+relieved. In that scene the same question was going through everyone's
+mind: whose loss is this?
+
+The last article in this series looks at that question. The definition from
+the previous article holds here too: "loss" is Simple's estimate, that is,
+unmet demand, <T k="substitution">substitution</T> included. But first, a
+warning from Pars.
+
+"The owner of a loss isn't a culprit," says Pars. "It's an address. It tells
+you who can fix the loss. Start looking for culprits and each team works at
+shrinking its own branch, and the number comes out wrong again."
+
+## Five questions, one address
+
+Pars writes five questions on the board. They are asked in order, for every
+day of loss. The first "yes" is the loss's address.
+
+1. **Logistics.** Had the stock set off but not arrived on the day it should
+   have?
+2. **Store.** Is the stock sitting in the store's stockroom but not out on
+   the rail?
+3. **Allocation.** At the last shipping opportunity from which stock could
+   have arrived in time for that day, did the central warehouse have that
+   size?
+4. **Supply.** The warehouse was empty, but was an order late that, had it
+   come on time, would have been in the warehouse at that opportunity?
+5. **Planning.** If none of these: not enough stock was bought, or no repeat
+   order was placed.
+
+"Why that order?" says Veli.
+
+"Because each question looks at the answer to the one before," says Pars.
+"If the stock is in the store's stockroom, it doesn't matter whether the
+central warehouse has it or not. We book the loss to whoever is closest to
+fixing it."
+
+Let us apply it to Sunday's two sizes. The stock was not on its way. It was
+not in the store's stockroom either; the assistant had looked. It was in the
+central warehouse, but not at the last shipping opportunity: it came in the
+night before. The order was due on Monday and came on Saturday. Address:
+supply.
+
+Look a little further back and the picture changes. At Ankara 4 these two
+sizes had been empty together for 23 days. The supplier's delay explains at
+most the last week of that. And in the sweatshirt's week after the warehouse
+ran empty, not all of the loss is supply's either: 64.6% is booked to
+supply, 17.3% to allocation and 18.1% to planning. The tree looks at every
+day and every size separately; on some days, at the last shipping
+opportunity for that day, the warehouse did have that size.
+
+"So part of it is allocation," says Ali. "On our desk."
+
+"Ankara's my region," says Veli. "I wasn't off sick for all of those
+twenty-three days."
+
+"The tree tells you which day falls on which branch," says Pars. "An
+address, not a culprit. And the address of Sunday's two sizes is supply."
+
+## The chain's tree
+
+Now the whole of Lumoda, the last year. How the lost units split across the
+branches:
+
+| Branch | Stores | Online |
+|---|---:|---:|
+| Logistics | not in this data | not in this data |
+| Store | not in this data | not in this data |
+| Allocation | 54.3% | no branch |
+| Supply | 4.6% | 17.8% |
+| Planning | 41.1% | 82.2% |
+
+Online has no allocation branch, because online's stock is the central
+warehouse itself. If the warehouse has stock, online has it too; online's
+loss comes from stock not arriving at the warehouse.
+
+The most interesting row in the table is supply. Sunday's loss had supply as
+its address; that branch is only 4.6% of the loss in stores. The event that
+sticks in the mind is not the typical one. A supplier delay is what everyone
+talks about, the thing that gets named in meetings. But more than half the
+loss in stores comes from days when the central warehouse had the stock and
+it could not be got to the store in time. In the last year the allocation
+branch's loss in stores was TRY 1,241,526,227 at ticket price, 56.7% of the
+store loss.
+
+Ali and Veli look at this row for a long time.
+
+"So the real loss is on our desk," says Ali.
+
+"What can be fixed is on your desk," says Pars. "That's the good news. You
+can't fix a supplier's delay. You can fix when, and how much of, the stock
+in the warehouse goes to the store."
+
+## Real or potential?
+
+In the previous article we split the loss in two: operational if the cell
+was restocked later, final stockout if the stock ran out and never came
+again. The tree is a different cut. The split asks whether the loss is real
+or potential; the tree asks who can fix it. Lay one over the other and each
+branch's character shows. The last year, the whole chain:
+
+| Branch | Operational units | Final stockout units | Branch's final stockout share |
+|---|---:|---:|---:|
+| Allocation | 452,677 | 909,056 | 66.8% |
+| Supply | 191,139 | 29,363 | 13.3% |
+| Planning | 438,755 | 1,076,941 | 71.1% |
+| Total | 1,082,570 | 2,015,360 | 65.1% |
+
+Over all three years the pattern is the same: the final stockout share is
+64.3% in allocation, 11.6% in supply and 70.3% in planning.
+
+Pelin reads the table before Pars does.
+
+"Supply is a passing headache. The delay ends, the stock comes, the cell
+fills. Planning, though, is mostly 'ran out and never came'. So my branch is
+mostly the question 'what if we'd bought more?'"
+
+"That's right," says Pars. "What's more interesting is that the final
+stockout share in allocation is 66.8%. The warehouse had stock, and that
+cell never got any again. Part of it is cells that will fill after the point
+where the data ends; we said so in the previous article. Over the three
+years it's 64.3% too; the end of the window only inflates the last year. So
+not all of it."
+
+## Two empty branches
+
+The logistics and store branches are on the tree, but empty in this data.
+At Lumoda the journey time from warehouse to store is fixed, and deliveries
+are never late. Nor are the rail and the store's stockroom recorded
+separately. The loss we called "stock that has reached the store but never
+made it onto the rail" at the end of the first article sits here, in the
+store branch; this data cannot measure it.
+
+In a real company these are the branches argued over most. You hear "the
+stock was on its way" and "the stock was in the back, it never made it out"
+in every meeting. To fill these two branches you need the real arrival time
+of each delivery and a separate record of the store's own stockroom.
+
+## Why transfer is not a branch
+
+Veli raises an objection.
+
+"On Sunday that sweatshirt's M must have been sitting in some other store.
+If it had been transferred from there, it would have sold. Isn't that a
+branch too?"
+
+"That day 68 of the 69 stores didn't have the M," says Pars. "But even if
+they had, it wouldn't be a branch. That stock could have sold where it was.
+Every store has its own chance of selling it. A transfer closes one store's
+loss and opens a new one in the other. Which is bigger is a separate sum.
+And nobody would accept a branch that takes a loss away from one store and
+books it to another."
+
+Transfer is a real tool, and it has its own stage on the map. But it is not
+the loss's address. The address is why the stock was not enough for that
+store in the first place.
+
+## The series behind each branch
+
+The **allocation** branch is stock in the warehouse not reaching the store
+in time. It is the subject of the <T k="replenishment">replenishment</T>
+decision; the [Warehouse to Store series](/replenishment/warehouse-to-store/)
+builds that decision from the ground up.
+
+The **planning** branch is products not bought in enough quantity and repeat
+orders not placed. It is the subject of the <T k="repeat-order">RPT</T>
+decision; the [Repeat Order series](/rpt/repeat-order/) asks whether a
+product selling faster than expected should be made again.
+
+The **supply** branch is the supplier's delay. It has its own stage on the
+map: measuring supplier performance and choosing suppliers.
+
+## What this data does not show
+
+**No time of day.** At Lumoda a day either opens empty or sells out during
+the day. The loss on a size that ran out in the afternoon is estimated from
+daily demand; we do not know at what time it ran out.
+
+**No customer who waits.** At Lumoda unmet demand does not wait: on the same
+day it moves to the next size or to another product, or it is lost. There
+is no customer who says "I'll come back next week". That is exactly what
+Pelin asked on Sunday: are you going to wait? In reality some customers wait
+or come back; part of the loss becomes a delayed sale.
+
+**The logistics and store branches are empty.** We explained this above. In
+a real company the shape of the tree comes out different because of it.
+
+**One chain, three years, one referee year.** We built the methods on the
+first two years and tested them on the third. Another chain's product mix,
+store network and suppliers will give other rates.
+
+## The question we started with
+
+Ali or Veli? On Sunday the two of them wanted the same sweatshirt, and
+neither found it. Veli's was a genuine <T k="lost-sales">lost sale</T>, with
+supply as its address. Ali's was substitution; the company did not miss the
+sale.
+
+At the end of five articles we can see how well that scene sums up a chain,
+and how far it misleads. Most unmet demand really is lost, like Veli's. But
+supply, the address of Veli's loss, is the smallest branch across the chain.
+The real loss lies in the days when stock sitting in the warehouse did not
+reach the store in time, and in the absence of stock that was never bought
+in enough quantity.
+
+Measuring lost sales is not about finding a number. It is about putting the
+number on the right desk.
+
+In your data, the hard part is this last step. Every branch of the tree
+needs a rule: which day is the last shipping opportunity, what the journey
+time is, whether the order's delivery date is recorded correctly in the
+system, whether the store's stockroom is recorded separately from the rail.
+Most of these rules are not technical questions. Every one of them needs the
+company to agree, together, on who is responsible for what. In our data we
+settled it in a code file. In yours it will be settled in a meeting room.
+Probably in more than one meeting. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be
+published. At Lumoda every movement is recorded, the daily stock is built in
+a few steps, and we have an exam paper in hand. In a real chain finding the
+stockout day is a job in itself, there is no referee to separate
+substitution from permanent loss, and the rules that set the loss's
+addresses mean nothing until they are accepted inside the company.
+
+<Fragment slot="end">
+
+It derives the stockout days from your movement records, estimates the loss
+from your sales history, and draws the cause tree around your processes and
+the owner of each branch. That way it tells you, by your company's own
+rules, which loss belongs on which desk.
+
+</Fragment>
+
+</Lumtify>
