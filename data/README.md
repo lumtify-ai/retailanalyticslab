@@ -8,5 +8,41 @@ package runs it, then renames tables, columns and category values using
 `../glossary/`. Numbers are not touched, and the tests prove it.
 
 ```powershell
-pip install -e ".[dev]"
+python -m venv ..\.venv
+..\.venv\Scripts\python -m pip install -e ".[dev]"
 ```
+
+| Module                        | What it does                                                     |
+|-------------------------------|------------------------------------------------------------------|
+| `retail_lab_data.build_tr`    | Runs the pinned generator and writes the Turkish tables, unchanged, to `output/tr/<layer>/*.parquet` |
+| `retail_lab_data.relabel`     | Turkish tables → `output/en/<layer>/*.parquet` and `output/en/lumoda-v4.duckdb`, `output/en/lumoda-v4-crm.duckdb` |
+| `retail_lab_data.glossary`    | Reads `../glossary/` and gives the English for a Turkish table, column or value |
+| `retail_lab_data.sources`     | Reads tables from a Parquet folder or a `.duckdb` file             |
+
+```powershell
+..\.venv\Scripts\python -m retail_lab_data.build_tr          # retail layer: ~8 min, ~5 GB RAM
+..\.venv\Scripts\python -m retail_lab_data.build_tr --crm    # both layers: ~30 min, ~22 GB RAM
+..\.venv\Scripts\python -m retail_lab_data.relabel           # retail: ~1 min
+..\.venv\Scripts\python -m retail_lab_data.relabel --layer crm
+..\.venv\Scripts\python -m pytest -q                         # ~6 min retail; ~1 h with CRM and reference
+```
+
+## Tests
+
+- `tests/test_glossary.py`: the glossary is one-to-one, matches the pinned
+  generator's schema and constants, and translates every string value found in the
+  Turkish output.
+- `tests/test_relabel.py`: for every table, the English output has the same rows, the
+  same columns under their glossary names and the same types; every non-string column
+  is identical row by row; every string column equals the glossary's English for the
+  Turkish value, row by row; the English DuckDB holds what the Parquet files hold.
+
+Environment variables (paths separated by `;` on Windows):
+
+| Variable              | Meaning                                                            |
+|-----------------------|--------------------------------------------------------------------|
+| `LUMODA_TR_SOURCES`   | Turkish sources `test_glossary.py` scans instead of `output/tr/`    |
+| `LUMODA_TR_RETAIL`, `LUMODA_TR_CRM` | Turkish source `test_relabel.py` compares a layer against instead of `output/tr/<layer>` |
+| `LUMODA_TR_REFERENCE` | The Turkish site's published dataset (`.duckdb` or Parquet folder); `test_relabel.py` then checks this repo's Turkish build equals it, row for row |
+
+Without output, the output tests are skipped and say so.
