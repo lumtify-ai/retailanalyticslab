@@ -38,6 +38,8 @@ HEADERS = {
     "names.tsv": ["kind", "name_tr", "role_tr", "name_en", "role_en", "note"],
     "terms.tsv": ["slug_tr", "term_tr", "term_en", "slug_en", "note"],
     "site.tsv": ["kind", "slug_tr", "name_tr", "slug_en", "name_en", "note"],
+    "hidden.tsv": ["name_tr", "name_en", "note"],
+    "library.tsv": ["kind", "name_tr", "name_en", "note"],
 }
 REQUIRED = {
     "columns.tsv": ["table_tr", "table_en"],
@@ -47,6 +49,8 @@ REQUIRED = {
     "names.tsv": ["kind", "name_tr", "name_en"],
     "terms.tsv": ["slug_tr", "term_tr", "term_en", "slug_en"],
     "site.tsv": ["kind", "slug_tr", "name_tr", "slug_en", "name_en"],
+    "hidden.tsv": ["name_tr", "name_en"],
+    "library.tsv": ["kind", "name_tr", "name_en"],
 }
 
 
@@ -114,12 +118,34 @@ def test_names_one_to_one_per_kind():
         one_to_one(mapping.items(), f"names.tsv {kind}")
 
 
+def test_hidden_names_one_to_one():
+    # The hidden truth the case library exposes (referee columns and files).
+    rows = G.rows("hidden.tsv")
+    one_to_one(((r["name_tr"], r["name_en"]) for r in rows), "hidden.tsv")
+    for r in rows:
+        assert re.fullmatch(r"[a-z][a-z0-9_]*", r["name_en"]), r["name_en"]
+
+
+def test_library_names_one_to_one_per_kind():
+    # Names the case library gives to its own columns, values, keys and modules.
+    kinds = defaultdict(list)
+    for r in G.rows("library.tsv"):
+        kinds[r["kind"]].append((r["name_tr"], r["name_en"]))
+        assert re.fullmatch(r"[a-z][a-z0-9_]*", r["name_en"]), r["name_en"]
+    for kind, pairs in kinds.items():
+        one_to_one(pairs, f"library.tsv {kind}")
+    # A library column never takes the English name of a hidden-truth column.
+    hidden_en = {r["name_en"] for r in G.rows("hidden.tsv")}
+    assert not hidden_en & {en for _, en in kinds["column"]}
+
+
 def test_terms_and_slugs():
     rows = G.rows("terms.tsv")
     one_to_one(((r["slug_tr"], r["term_en"].lower()) for r in rows), "term")
     one_to_one(((r["slug_tr"], r["slug_en"]) for r in rows), "slug")
     for r in rows:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r["slug_en"]), r["slug_en"]
+
 
 
 def test_site_names():
@@ -144,7 +170,6 @@ def test_site_names():
     # Stages, the off-map shelf, phases and pages share the site root.
     roots = [r["slug_en"] for k in ("stage", "shelf", "phase", "page") for r in kinds[k]]
     assert len(roots) == len(set(roots)), "site.tsv: two root paths share a slug"
-
 
 def test_value_rules_point_at_existing_entries():
     columns = set(G.columns)

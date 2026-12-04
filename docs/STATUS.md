@@ -31,6 +31,23 @@ Phase 1 (data):
   machine had ~10.7 GB. No article uses the CRM layer yet; the run from the pinned
   commit (`build_tr --crm`) and its reference check are owed before one does.
 
+Phase 3 (shared case library), `cases/shared/` (package `retail_analytics`):
+
+- Ported from the Turkish `vakalar/ortak` (`perakende_analitik`): source, stock,
+  features, multipliers, demand, lost_sales, cause_tree, referee, evaluate, prepare,
+  number_check, plus `order` (new, see the decisions log). Reads the English DuckDB
+  (`LUMODA_V4_DB`). Only `referee` imports the generator; `test_leak` enforces it.
+- Tests: 187 unit tests (~35 s); with real-data tests 199 (~9 min); `pytest -m parity`
+  26 tests (~25 min) run the Turkish library on Turkish data (Turkish venv) and the
+  English library on English data and compare after translating through the glossary.
+  Every number is bit-identical, no tolerance: the full 2023–2025 daily table
+  (69,380,499 rows), both referee reruns (3,899,351 unmet-demand rows, 1,668,471
+  substitute-sales rows) and, on a fixed subset of 7 stores plus online, features,
+  multipliers, Naive/Simple/ML lost sales with the cause tree, summaries, prepare and
+  evaluate. A planted 1-ulp change, a category reorder and a row swap were caught.
+- Glossary: `hidden.tsv` (8 hidden-truth names), `library.tsv` (122 names the library
+  gives its own columns, values, keys and modules), both tested one-to-one.
+
 Phase 4 (series), started with Foundations:
 
 - `site/src/content/article/foundations/`: "What is retail analytics?" and "Product
@@ -97,9 +114,7 @@ Phase 0 (glossary):
 
 ## Next
 
-1. Phase 3: the shared case library (`cases/shared`), with parity tests against the
-   Turkish library (in progress).
-2. Phase 4: RPT next (needs phase 3), then the Turkish publication order.
+1. Phase 4: RPT next, then the Turkish publication order.
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
@@ -207,3 +222,14 @@ Phase 0 (glossary):
 - 2026-12-04: when a Turkish article's number is stale (the Turkish run on v4 gives
   another), the English article prints the Turkish run's number and the test records
   both; the stale Turkish sentence is reported to the owner.
+- 2026-12-04: canonical order (`cases/shared/retail_analytics/order.py`). English ids
+  and labels sort differently from Turkish ones (SYH→BLK, M→S against ONL, IKI→SI
+  against KAT, Üst Giyim→Tops), and the library's numbers depend on sort order (row
+  position of the ML sample, categorical codes, float sums, LightGBM bins, tie-breaks).
+  Every sort goes through keys that rank the English codes and labels in the Turkish
+  order; they hold English codes only, and `test_order.py` proves against the glossary
+  that each reproduces the Turkish order. Every case port uses them.
+- 2026-12-04: names the case code gives its own outputs (columns, values, keys) live
+  in `glossary/library.tsv`; hidden-truth names in `glossary/hidden.tsv`.
+- 2026-12-04: `number_check` checks English number format (comma thousands, point
+  decimals); articles' frontmatter key is `order`.

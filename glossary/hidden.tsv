@@ -1,0 +1,9 @@
+name_tr	name_en	note
+gizli_gercek	hidden_truth	what the generator knows and does not publish (unmet demand, substitution, segments)
+talep	demand	raw daily demand of a cell-day (units), before stock limits sales
+kendi_satis	own_sales	units the cell sold of its own demand: positive sales minus substitute sales received
+karsilanmayan	unmet_demand	demand minus own sales; also the referee file unmet_demand.parquet
+ikameye_giden	substituted	unmet demand that a substitute in the same store took
+kalici_kayip	permanent_loss	unmet demand no substitute took (the generator's gizli_kayip)
+gizli_kayip	hidden_loss	generator-internal record behind permanent_loss
+ikame_alinan	substitute_sales	units a receiving cell sold as a substitute (already in sales); also the referee file substitute_sales.parquet

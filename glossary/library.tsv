@@ -1,0 +1,118 @@
+kind	name_tr	name_en	note
+module	kaynak	source	read-only connection and clean views
+module	stok	stock	daily stock and day state
+module	ozellikler	features	observable features of a cell-day
+module	carpanlar	multipliers	day-profile multipliers of the Simple estimator
+module	talep	demand	demand estimators
+module	kayip	lost_sales	lost-sales write-up and summary
+module	agac	cause_tree	which process caused each lost cell-day
+module	hakem	referee	the only door to the hidden truth
+module	degerlendir	evaluate	estimate against the referee
+module	hazirlik	prepare	preparation steps the cases call
+module	sayi_denetimi	number_check	every number in an article appears in the report
+view	temiz_satis	clean_sales	sales without the duplicated rows
+view	cesit	assortment	store × SKU cells of the assortment
+column	satis_oncesi	stock_before_sales	units on hand when the day's selling starts
+column	brut_satis	gross_sales	positive sales of the day
+column	net_satis	net_sales	sales including returns
+column	durum	day_state	in_stock / sold_out / out_of_stock
+column	hafta_gunu	weekday	0 = Monday ... 6 = Sunday
+column	tatil	holiday	calendar.is_holiday
+column	black_friday	black_friday	the day lies in a Black Friday promotion
+column	indirim_baslangici	markdown_start_week	the day lies in the 7 days from the season's markdown start
+column	markdown_orani	markdown_rate	price.markdown_rate of the day's week and price lane
+column	kampanya_orani	promotion_rate	largest promotion discount covering the cell that day
+column	oran	discount_rate	max(markdown_rate, promotion_rate): the ticket discount
+column	yas_gun	age_days	days since launch; -1 for continuity products
+column	magaza_tipi	store_type	store.type
+column	kanal	channel	store or online
+column	karakter	day_profile	weekday × special day × price × life cycle
+column	yas_hafta	age_week	age_days // 7
+column	indeks	life_cycle_index	life-cycle index of an age week
+column	pay	share	size share of a SKU within its option
+column	beden_payi	size_share	size share as an ML feature
+column	tahmini_talep	estimated_demand	expected daily demand λ̂
+column	komsu_hucre_satis	neighbour_cell_sales	in-stock sales of the same cell within ±k days
+column	komsu_hucre_gun	neighbour_cell_days	in-stock days of the same cell within ±k days
+column	komsu_opsiyon_satis	neighbour_option_sales	in-stock sales of the same store × option within ±k days
+column	komsu_opsiyon_gun	neighbour_option_days	in-stock SKU-days of the same store × option within ±k days
+column	hucre_hiz	cell_rate	neighbour cell sales ÷ days
+column	opsiyon_hiz	option_rate	neighbour option sales ÷ days
+column	opsiyon_pay	option_share	neighbour option sales × size share ÷ window days
+column	satis	sales	gross sales of a lost-sales row
+column	kayip	lost_sales	estimated lost units of a cell-day
+column	kayip_saf	lost_sales_plain	max(0, λ̂ − sales), for comparison
+column	kayip_adet	lost_units	summary: lost units
+column	kayip_tl	lost_value	summary: lost units at ticket price (TRY)
+column	kayip_marj	lost_margin	summary: lost units at ticket price minus cost (TRY)
+column	yil	year	year of the date
+column	hafta	week	Monday of the date's week
+column	kaynak	cause	cause-tree branch of a lost cell-day
+column	firsat	opportunity	last day the DC could have shipped in time
+column	kirilim	breakdown	evaluation breakdown
+column	deger	value	value of a breakdown
+column	wape	wape	Σ|estimate − truth| ÷ Σ truth
+column	yanlilik	bias	Σ(estimate − truth) ÷ Σ truth
+column	tahmin	estimate	estimated lost units (sum)
+column	grup	groups	number of groups
+column	lansman	launch	earliest launch of a season's waves
+column	cikis	exit	latest exit of a season's waves
+value	stoklu	in_stock	day state: stock lasted the day
+value	tukenen	sold_out	day state: stock ran out during the day
+value	bos	out_of_stock	day state: no stock when the day started
+value	magaza	store	channel; cause branch
+value	online	online	channel
+value	black_friday	black_friday	special day: the Friday of a Black Friday promotion
+value	black_friday_devami	black_friday_after	special day: the Black Friday days after the Friday
+value	tatil	holiday	special day
+value	indirim_baslangici	markdown_start_week	special day
+value	durum	day_state	breakdown
+value	line	line	breakdown
+value	kanal	channel	breakdown
+value	lojistik	logistics	cause branch
+value	allocation	allocation	cause branch
+value	tedarik	supply	cause branch
+value	planlama	planning	cause branch
+value	bilinmiyor	unknown	cause branch
+value	sure	duration	breakdown: length of the stock-out run
+value	kisa	short	run of at most 3 days
+value	uzun	long	run of more than 3 days
+value	hit	hit	breakdown and label: top tenth of sell-through in its season
+value	diger	other	label: not a hit
+value	naif	naive	estimator
+value	basit	simple	estimator
+value	ml	ml	estimator
+key	hafta_gunu	weekday	multipliers: (channel, weekday) → multiplier
+key	ozel_gun	special_day	multipliers: special-day kind → multiplier
+key	esneklik_kampanya	promotion_elasticity	multipliers: category → ε̂ ("*" all)
+key	esneklik_markdown	markdown_elasticity	multipliers: category → ε̂ ("*" all), report only
+key	yasam	life_cycle	multipliers: life-cycle table
+key	beden_payi	size_share	multipliers: size-share table
+key	kuyruk_satir	tail_rows	rows with P(D >= s) < 1e-12
+key	havuz_satir	pool_rows	prepare: rows of the observation pool
+key	hedef_satir	target_rows	prepare: rows estimated
+key	toplam_kayip	total_lost_sales	prepare: Σ lost_sales
+key	tahmin	estimate	evaluate: Σ estimate
+key	wape	wape	evaluate
+key	yanlilik	bias	evaluate
+key	grup	groups	evaluate
+key	kayip_saf	lost_sales_plain	evaluate
+key	toplam_adet	total_units	outside assortment: all unmet demand
+key	toplam_satir	total_rows	outside assortment
+key	disi_adet	outside_units	outside assortment: unmet demand on ineligible cell-days
+key	disi_satir	outside_rows	outside assortment
+key	disi_pay	outside_share	outside assortment: outside_units ÷ total_units
+key	disi_satir_pay	outside_row_share	outside assortment
+key	stoklu_adet	in_stock_units	outside assortment: unmet demand on in-stock days
+key	stoklu_satir	in_stock_rows	outside assortment
+key	stoklu_pay	in_stock_share	outside assortment
+key	tohum	seed	referee meta
+key	sure_sn	seconds	referee meta: run time
+key	dogrulama	checks	referee meta
+key	satis_satir	sales_rows	referee check
+key	satis_adet	sales_units	referee check
+key	stok_satir	stock_rows	referee check
+key	sevkiyat_satir	shipment_rows	referee check
+key	gunluk_satis	daily_sales	referee check: units sold per day
+key	satir_sayilari	row_counts	referee meta
+key	toplamlar	totals	referee meta
