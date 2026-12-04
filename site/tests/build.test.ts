@@ -1,13 +1,13 @@
 // site/tests/build.test.ts
 //
 // Builds the site and checks the output. Ported from the Turkish site's build
-// test. This edition starts with no articles: every stage is inactive, every
-// series is a draft (noindex, out of the sitemap) and term pages list no
-// articles. Every generic check runs now; checks that rewrite a Turkish
-// content-specific assertion hold for the skeleton; checks that only mean
-// something once articles (or demo scenarios) exist are written but skipped,
-// each with the reason "needs a published article; phase 4" (or "needs a demo
-// scenario; phase 4"). Un-skip them as the series are ported.
+// test. The first articles are the two Foundations articles, which sit off the
+// map: every stage is still inactive and every series a draft (noindex, out of
+// the sitemap). Every generic check runs now, and so does every check that
+// needs a published article; checks that only mean something once a series (or
+// a demo scenario, a story, an article with maths) is published are written but
+// skipped, each with its reason ("needs a published series; phase 4" and so
+// on). Un-skip them as the series are ported.
 import { execSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
@@ -32,11 +32,18 @@ const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const SITE = 'https://retailanalyticslab.com'
 /** The tag src/layouts/Base.astro prints for `noindex`. */
 const NOINDEX = '<meta name="robots" content="noindex">'
-/** The skip reason for checks that need real articles. */
-const NEEDS_ARTICLE = 'needs a published article; phase 4'
+/** The skip reason for checks that need a series with a published article. */
+const NEEDS_SERIES = 'needs a published series; phase 4'
+/** The skip reason for checks that need a published story. */
+const NEEDS_STORY = 'needs a published story; phase 4'
+/** The skip reason for checks that need an article with maths. */
+const NEEDS_MATHS = 'needs a published article with maths; phase 4'
 /** The skip reason for checks that need a demo scenario file. */
 const NEEDS_DEMO = 'needs a demo scenario; phase 4'
 const REPO = 'https://github.com/lumtify-ai/retailanalyticslab'
+/** The Foundations articles, by slug (glossary/site.tsv · article). */
+const WHAT_IS = 'what-is-retail-analytics'
+const PRODUCT_HIERARCHY = 'product-hierarchy'
 
 function read(path: string): string {
   return readFileSync(DIST + path, 'utf-8')
@@ -240,8 +247,7 @@ describe('content collections', () => {
     }
   })
 
-  // needs a published article; phase 4
-  it.skip(`the article collection is filled (${NEEDS_ARTICLE})`, () => {
+  it('the article collection is filled', () => {
     expect(entries('article').length).toBeGreaterThan(0)
   })
 })
@@ -273,21 +279,33 @@ describe('glossary term pages', () => {
   // from Search Console and search suggestions; RPT, replenishment and markdown
   // are deliberately not among them, as their stage pages answer the same
   // search.
-  it("the first wave's ten entries have their own page", () => {
-    expect(pagedEntries().map((e) => e.id).sort()).toEqual(
-      [
-        'broken-size-set',
-        'cannibalisation',
-        'minimum-order-quantity',
-        'option',
-        'rate-of-sale',
-        'safety-stock',
-        'sell-through-rate',
-        'size-ratio',
-        'slow-moving-stock',
-        'stock-keeping-unit',
-      ].sort(),
-    )
+  // The English edition switches each of the ten on as a published article
+  // cites it (the term-page rule); until then the entry is written and kept with
+  // `page: false` and a comment saying so.
+  const FIRST_WAVE = [
+    'broken-size-set',
+    'cannibalisation',
+    'minimum-order-quantity',
+    'option',
+    'rate-of-sale',
+    'safety-stock',
+    'sell-through-rate',
+    'size-ratio',
+    'slow-moving-stock',
+    'stock-keeping-unit',
+  ]
+
+  it("only the first wave's entries have their own page", () => {
+    for (const id of pagedEntries().map((e) => e.id)) expect(FIRST_WAVE).toContain(id)
+  })
+
+  it('a first-wave entry waiting for its article is written but switched off, and says so', () => {
+    const paged = new Set(pagedEntries().map((e) => e.id))
+    for (const id of FIRST_WAVE.filter((t) => !paged.has(t))) {
+      const text = readFileSync(join(ROOT, 'src/content/glossary', `${id}.md`), 'utf-8')
+      expect(text, id).toMatch(/^page: false$/m)
+      expect(text, id).toMatch(/switched on when a published English article/)
+    }
   })
 
   it('every term page carries the search title, the definition and the markup', () => {
@@ -304,8 +322,7 @@ describe('glossary term pages', () => {
     }
   })
 
-  // needs a published article; phase 4
-  it.skip(`every term page lists the published articles that use it (${NEEDS_ARTICLE})`, () => {
+  it('every term page lists the published articles that use it', () => {
     for (const { id } of pagedEntries()) {
       const html = read(`glossary/${id}/index.html`)
       const section = html.slice(html.indexOf('id="on-this-site"'))
@@ -338,8 +355,7 @@ describe('glossary term pages', () => {
     }
   })
 
-  // needs a published article; phase 4
-  it.skip(`a term link in an article goes to the term page when the term has one (${NEEDS_ARTICLE})`, () => {
+  it('a term link in an article goes to the term page when the term has one', () => {
     const paged = new Set(pagedEntries().map((e) => e.id))
     let checked = 0
     for (const source of articleSources()) {
@@ -352,6 +368,11 @@ describe('glossary term pages', () => {
       }
     }
     expect(checked).toBeGreaterThan(0)
+    // As on the Turkish site: the product hierarchy article links option and SKU
+    // to their pages.
+    const html = read(`foundations/${PRODUCT_HIERARCHY}/index.html`)
+    expect(html).toContain('href="/glossary/option/"')
+    expect(html).toContain('href="/glossary/stock-keeping-unit/"')
   })
 
   it('term pages are in the sitemap', () => {
@@ -414,8 +435,7 @@ describe('glossary', () => {
     expect(entry('censored-demand')).toContain('see product life cycle curve')
   })
 
-  // needs a published article; phase 4
-  it.skip(`a term's definition sits in the HTML, with no script (${NEEDS_ARTICLE})`, () => {
+  it("a term's definition sits in the HTML, with no script", () => {
     // AI crawlers do not run JS; the definition must be in the DOM.
     const pages = articleSources().map((s) => read(`${s.slice(0, -'.mdx'.length)}/index.html`))
     const withTerm = pages.filter((html) => html.includes('class="term"'))
@@ -438,8 +458,88 @@ describe('cast', () => {
   })
 })
 
-// needs a published article; phase 4
-describe.skip(`article page (${NEEDS_ARTICLE})`, () => {
+describe('article page', () => {
+  it('a standalone article is built, with badge and breadcrumbs', () => {
+    const source = articleSources().find((s) => s.split('/').length === 2)
+    expect(source).toBeDefined()
+    const html = read(`${source!.slice(0, -'.mdx'.length)}/index.html`)
+    expect(html).toContain(`class="badge badge-${articleData(source!).type}"`)
+    expect(html).toContain('BreadcrumbList')
+    expect(html).toContain(`href="/${source!.split('/')[0]}/"`)
+  })
+
+  it('an explainer is marked Article', () => {
+    expect(read(firstArticleOfType('explainer'))).toContain('"@type":"Article"')
+  })
+
+  it('a standalone article in Foundations has no series navigation and a two-step breadcrumb trail', () => {
+    const source = articleSources().find((s) => s.split('/').length === 2)
+    expect(source).toBeDefined()
+    const html = read(`${source!.slice(0, -'.mdx'.length)}/index.html`)
+    expect(html).not.toContain('series-nav')
+    expect(html).not.toContain('rel="prev"')
+    expect(html).not.toContain('rel="next"')
+    expect(html).toContain('href="/foundations/"')
+    expect(html).toContain('"position":2')
+    expect(html).not.toContain('"position":3')
+  })
+
+  it('every glossary link in an article resolves to an anchor in the glossary', () => {
+    const glossary = read('glossary/index.html')
+    for (const source of articleSources()) {
+      const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
+      for (const [, entry] of html.matchAll(/href="\/glossary\/#([^"]+)"/g)) {
+        expect(glossary, `${source} → ${entry}`).toContain(`id="${entry}"`)
+      }
+    }
+  })
+})
+
+describe('"What is retail analytics?" article', () => {
+  // Ported from the Turkish site's checks on its first article.
+  const PATH = `foundations/${WHAT_IS}/index.html`
+
+  it('carries the search query in its title and its address', () => {
+    const html = read(PATH)
+    expect(html).toContain('<title>What is retail analytics? · retailanalyticslab.com</title>')
+    expect(html).toMatch(/<h1>What is retail analytics\?<\/h1>/)
+    expect(html).toContain('"@type":"Article"')
+  })
+
+  it('opens with the definition right under the title', () => {
+    // The summary is printed under the title; it is the paragraph Google quotes.
+    expect(read(PATH)).toMatch(/<p class="summary">Retail analytics is the work of /)
+  })
+
+  it('is in the sitemap', () => {
+    expect(read('sitemap-0.xml')).toContain(`<loc>${SITE}/foundations/${WHAT_IS}/</loc>`)
+  })
+
+  it('is the first article on the Foundations shelf', () => {
+    const html = read('foundations/index.html')
+    const whatIs = html.indexOf(`href="/foundations/${WHAT_IS}/"`)
+    expect(whatIs).toBeGreaterThan(-1)
+    expect(whatIs).toBeLessThan(html.indexOf(`href="/foundations/${PRODUCT_HIERARCHY}/"`))
+  })
+
+  // needs a published series; phase 4
+  it.skip(`links to the four series it names (${NEEDS_SERIES})`, () => {
+    // The Turkish article links its four published series; until they are
+    // ported here, the English article names them in plain text.
+    const html = read(PATH)
+    for (const series of [
+      '/transfer/block-transfer/',
+      '/replenishment/warehouse-to-store/',
+      '/rpt/repeat-order/',
+      '/business-intelligence/lost-sales/',
+    ]) {
+      expect(html, series).toContain(`href="${series}"`)
+    }
+  })
+})
+
+// needs a published series; phase 4
+describe.skip(`article page in a series (${NEEDS_SERIES})`, () => {
   it('an article in a series is built, with badge and breadcrumbs', () => {
     const { area, series, order } = sampleSeries(1)
     const html = read(`${area}/${series}/${order[0]}/index.html`)
@@ -448,11 +548,11 @@ describe.skip(`article page (${NEEDS_ARTICLE})`, () => {
     expect(html).toContain(`href="/${area}/${series}/"`)
   })
 
-  it('technical and results articles are marked TechArticle, story and explainer Article', () => {
+  it('technical and results articles are marked TechArticle, a story Article', () => {
+    // The explainer half of this check runs above (article page).
     expect(read(firstArticleOfType('technical'))).toContain('"@type":"TechArticle"')
     expect(read(firstArticleOfType('results'))).toContain('"@type":"TechArticle"')
     expect(read(firstArticleOfType('story'))).toContain('"@type":"Article"')
-    expect(read(firstArticleOfType('explainer'))).toContain('"@type":"Article"')
   })
 
   it('series navigation gives the previous and the next article', () => {
@@ -470,18 +570,10 @@ describe.skip(`article page (${NEEDS_ARTICLE})`, () => {
     if (heading > -1) expect(html.indexOf('cast-box')).toBeLessThan(heading)
   })
 
-  it('a standalone article in Foundations has no series navigation and a two-step breadcrumb trail', () => {
-    const source = articleSources().find((s) => s.split('/').length === 2)
-    expect(source).toBeDefined()
-    const html = read(`${source!.slice(0, -'.mdx'.length)}/index.html`)
-    expect(html).not.toContain('series-nav')
-    expect(html).not.toContain('rel="prev"')
-    expect(html).not.toContain('rel="next"')
-    expect(html).toContain('href="/foundations/"')
-    expect(html).toContain('"position":2')
-    expect(html).not.toContain('"position":3')
-  })
+})
 
+// needs a published article with maths; phase 4
+describe.skip(`maths (${NEEDS_MATHS})`, () => {
   it('KaTeX is compiled at build time, inline and display', () => {
     const pages = articleSources().map((s) => read(`${s.slice(0, -'.mdx'.length)}/index.html`))
     const maths = pages.find((html) => html.includes('katex-display'))
@@ -636,8 +728,8 @@ describe('Life-cycle curve series', () => {
   })
 })
 
-// needs a published article; phase 4
-describe.skip(`a published series on the map (${NEEDS_ARTICLE})`, () => {
+// needs a published series; phase 4
+describe.skip(`a published series on the map (${NEEDS_SERIES})`, () => {
   // On the Turkish site these were written per series (block transfer, store
   // grouping, size and pack, markdown calendar, broken-size transfer, broken
   // sizes and slow-moving stock). Written once here, for every published
@@ -657,16 +749,6 @@ describe.skip(`a published series on the map (${NEEDS_ARTICLE})`, () => {
         const data = articleData(`${s.area}/${s.series}/${slug}.mdx`)
         if (data.status === 'draft') continue
         expect(sitemap, slug).toContain(`${s.url}${slug}/`)
-      }
-    }
-  })
-
-  it('every glossary link in a series resolves to an anchor in the glossary', () => {
-    const glossary = read('glossary/index.html')
-    for (const source of articleSources()) {
-      const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
-      for (const [, entry] of html.matchAll(/href="\/glossary\/#([^"]+)"/g)) {
-        expect(glossary, `${source} → ${entry}`).toContain(`id="${entry}"`)
       }
     }
   })
@@ -699,11 +781,13 @@ describe('area page', () => {
     }
   })
 
-  // needs a published article; phase 4
-  it.skip(`a standalone area lists its articles (${NEEDS_ARTICLE})`, () => {
-    const source = articleSources().find((s) => s.split('/').length === 2)!
-    const [area, file] = source.split('/')
-    expect(read(`${area}/index.html`)).toContain(`href="/${area}/${file.slice(0, -'.mdx'.length)}/"`)
+  it('a standalone area lists its articles', () => {
+    const standalone = articleSources().filter((s) => s.split('/').length === 2)
+    expect(standalone.length).toBeGreaterThan(0)
+    for (const source of standalone) {
+      const [area, file] = source.split('/')
+      expect(read(`${area}/index.html`), source).toContain(`href="/${area}/${file.slice(0, -'.mdx'.length)}/"`)
+    }
   })
 })
 
@@ -747,13 +831,10 @@ describe('home page', () => {
     expect(read('index.html')).not.toMatch(/latest articles|recent posts|newest|recently published/i)
   })
 
-  // needs a published article; phase 4
-  it.skip(`links to the "What is retail analytics?" article under the definition (${NEEDS_ARTICLE})`, () => {
+  it('links to the "What is retail analytics?" article under the definition', () => {
     // Besides the shelf list there is a link right under the definition: a
     // searcher landing on the home page finds the full definition on the first
-    // screen. The article's English slug is decided when it is ported (glossary
-    // first); fill WHAT_IS then.
-    const WHAT_IS = ''
+    // screen.
     const html = read('index.html')
     const intro = html.slice(html.indexOf('<main'), html.indexOf('id="map"'))
     expect(intro).toContain(`href="/foundations/${WHAT_IS}/"`)
@@ -1076,8 +1157,8 @@ describe('site-wide promises', () => {
     expect(carriers.map(({ path }) => path).sort()).toEqual([...EXPECTED_BRIDGE_PAGES].sort())
   })
 
-  // needs a published article; phase 4
-  it.skip(`a series' bridge prints its own paragraphs or the defaults, and the canonical sentence always (R29) (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`a series' bridge prints its own paragraphs or the defaults, and the canonical sentence always (R29) (${NEEDS_SERIES})`, () => {
     // The Lumtify component can take a first and a last paragraph per series;
     // with no content it prints the default (block transfer) paragraphs, so the
     // other series' pages do not change. On the Turkish site this was written
@@ -1159,11 +1240,21 @@ describe('publication state', () => {
     expect(bare).toEqual([])
   })
 
-  it('in the skeleton every stage is inactive and every series is a draft', () => {
-    // True until the first article is published; then delete this test.
+  it('Foundations articles are off the map: every stage stays inactive and every series a draft', () => {
+    // Only the Foundations articles are published; Foundations is a shelf, not
+    // a stage, so publishing them activates nothing on the map. True until the
+    // first series article is published; then delete this test.
+    const published = articleSources().filter((s) => articleData(s).status !== 'draft')
+    expect(published.length).toBeGreaterThan(0)
+    for (const source of published) expect(source.split('/')[0], source).toBe('foundations')
+    expect(stages().some((s) => s.slug === 'foundations')).toBe(false)
     expect(stages().filter((s) => s.active)).toEqual([])
     expect(seriesList().filter((s) => s.published)).toEqual([])
     for (const s of seriesList()) expect(read(`${s.area}/${s.series}/index.html`), s.url).toContain(NOINDEX)
+    for (const source of published) {
+      const path = `${source.slice(0, -'.mdx'.length)}/index.html`
+      expect(read(path), path).not.toContain('noindex')
+    }
   })
 
   it('the sitemap lists every page without noindex and none with it', () => {
@@ -1217,8 +1308,8 @@ describe('schema.org coverage', () => {
     expect(read('glossary/index.html')).toContain(`"@id":"${SITE}/glossary/`)
   })
 
-  // needs a published article; phase 4
-  it.skip(`a series overview lists its articles with configured-origin URLs (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`a series overview lists its articles with configured-origin URLs (${NEEDS_SERIES})`, () => {
     const { area, series } = sampleSeries(1)
     expect(read(`${area}/${series}/index.html`)).toContain(`"url":"${SITE}/${area}/${series}/`)
   })
@@ -1234,12 +1325,11 @@ describe('URLs', () => {
     }
   })
 
-  // needs a published article; phase 4
-  it.skip(`published article URLs never change (${NEEDS_ARTICLE})`, () => {
+  it('published article URLs never change', () => {
     // Every link shared outside depends on this list; if one slips it becomes a
     // 404 with no redirect. Add each article as it is published, and when an
     // address has to move, add its 301 to public/_redirects.
-    const PUBLISHED: string[] = []
+    const PUBLISHED: string[] = [`foundations/${WHAT_IS}`, `foundations/${PRODUCT_HIERARCHY}`]
     expect(PUBLISHED.length).toBeGreaterThan(0)
     const missing = PUBLISHED.filter((path) => !existsSync(DIST + path + '/index.html'))
     expect(missing).toEqual([])
@@ -1267,11 +1357,13 @@ describe('page frame', () => {
     expect(read('glossary/index.html')).toContain('<main class="layout-reading"')
   })
 
-  // needs a published article; phase 4
-  it.skip(`an article page uses its own frame (${NEEDS_ARTICLE})`, () => {
+  it('an article page uses its own frame', () => {
     // 72rem with side menus and the 40rem reading column (spec §6; Base.astro ·
-    // layout="article").
-    expect(read(firstArticleOfType('results'))).toContain('<main class="layout-article"')
+    // layout="article"). On the Turkish site checked on a results article; the
+    // frame is the same for every type.
+    const pages = articlePages()
+    expect(pages.length).toBeGreaterThan(0)
+    for (const { path, html } of pages) expect(html, path).toContain('<main class="layout-article"')
   })
 
   it('the measurements are in the CSS', () => {
@@ -1527,8 +1619,8 @@ describe('map', () => {
     expect(faded).toBeGreaterThan(0)
   })
 
-  // needs a published article; phase 4
-  it.skip(`an active stage lists its algorithms (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`an active stage lists its algorithms (${NEEDS_SERIES})`, () => {
     let active = 0
     for (const path of PHASE_PAGES) {
       for (const block of stageBlocks(read(path))) {
@@ -1543,8 +1635,8 @@ describe('map', () => {
     expect(active).toBeGreaterThan(0)
   })
 
-  // needs a published article; phase 4
-  it.skip(`the series label carries the article count; the algorithm name stays unlinked (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`the series label carries the article count; the algorithm name stays unlinked (${NEEDS_SERIES})`, () => {
     // The series label is the only thing clicked on the map, not the algorithm
     // name (spec §0.1 item 5). Its name and count come from the content: the
     // series title and its number of published articles.
@@ -1767,8 +1859,8 @@ describe('process line on the home page', () => {
     expect(countClass(html, (t) => t === 'line-segment--continues')).toBe(1)
   })
 
-  // needs a published article; phase 4
-  it.skip(`an active station links to its stage and its series (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`an active station links to its stage and its series (${NEEDS_SERIES})`, () => {
     const html = read('index.html')
     const active = new Set(stages().filter((s) => s.active).map((s) => s.slug))
     const published = seriesList().filter((s) => s.published)
@@ -1886,28 +1978,32 @@ describe('article page side navigation', () => {
   // is a <details> box under the title. Counts come from the content
   // (tests/helpers/contentState.ts).
 
-  // needs a published article; phase 4
-  it.skip(`a technical article has as many "In this article" links as h2s (${NEEDS_ARTICLE})`, () => {
-    const html = read(firstArticleOfType('technical'))
-    const menu = excerpt(html, '<nav class="in-this-article"', '</nav>')
-    const targets = [...menu.matchAll(/<a href="#([^"]+)"/g)].map(([, id]) => id)
-    const body = excerpt(html, '<article', '</article>')
-    const h2s = (body.match(/<h2[\s>]/g) ?? []).length
-    expect(h2s).toBeGreaterThan(0)
-    expect(targets.length).toBe(h2s)
-    for (const id of targets) expect(html, id).toContain(`id="${id}"`)
-    expect(menu).toContain('aria-label="In this article"')
+  it('an article other than a story has as many "In this article" links as h2s', () => {
+    // On the Turkish site checked on a technical article; an explainer gets the
+    // same right-hand menu (src/layouts/Article.astro).
+    const sources = articleSources().filter((s) => articleData(s).type !== 'story')
+    expect(sources.length).toBeGreaterThan(0)
+    for (const source of sources) {
+      const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
+      const menu = excerpt(html, '<nav class="in-this-article"', '</nav>')
+      const targets = [...menu.matchAll(/<a href="#([^"]+)"/g)].map(([, id]) => id)
+      const body = excerpt(html, '<article', '</article>')
+      const h2s = (body.match(/<h2[\s>]/g) ?? []).length
+      expect(h2s, source).toBeGreaterThan(0)
+      expect(targets.length, source).toBe(h2s)
+      for (const id of targets) expect(html, id).toContain(`id="${id}"`)
+      expect(menu, source).toContain('aria-label="In this article"')
+    }
   })
 
-  // needs a published article; phase 4
-  it.skip(`a story has no "In this article" (${NEEDS_ARTICLE})`, () => {
+  // needs a published story; phase 4
+  it.skip(`a story has no "In this article" (${NEEDS_STORY})`, () => {
     const html = read(firstArticleOfType('story'))
     expect(html).toContain('badge-story')
     expect(countClass(html, (t) => t === 'in-this-article')).toBe(0)
   })
 
-  // needs a published article; phase 4
-  it.skip(`an article without h2s has no empty box (${NEEDS_ARTICLE})`, () => {
+  it('an article without h2s has no empty box', () => {
     const pages = articlePages()
     expect(pages.length).toBeGreaterThan(0)
     for (const { path, html } of pages) {
@@ -1916,8 +2012,8 @@ describe('article page side navigation', () => {
     }
   })
 
-  // needs a published article; phase 4
-  it.skip(`the left menu carries every article of the series (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`the left menu carries every article of the series (${NEEDS_SERIES})`, () => {
     const { area, series, order } = sampleSeries(4)
     const current = order[2]
     const html = read(`${area}/${series}/${current}/index.html`)
@@ -1930,8 +2026,8 @@ describe('article page side navigation', () => {
     expect(menu).toContain(`href="/${area}/${series}/"`)
   })
 
-  // needs a published article; phase 4
-  it.skip(`draft articles are marked in the left menu (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`draft articles are marked in the left menu (${NEEDS_SERIES})`, () => {
     // When there is no draft in the content, this only checks that the series'
     // published articles carry no mark.
     let checked = 0
@@ -1946,8 +2042,8 @@ describe('article page side navigation', () => {
     expect(checked).toBeGreaterThan(0)
   })
 
-  // needs a published article; phase 4
-  it.skip(`the left menu comes after the title and the body in the DOM (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`the left menu comes after the title and the body in the DOM (${NEEDS_SERIES})`, () => {
     // Visually it is on the left through the grid; in the markup it sits after
     // the article so that screen readers and keyboards reach the breadcrumbs,
     // title and article first (no skip link needed).
@@ -1964,8 +2060,8 @@ describe('article page side navigation', () => {
     expect(linkedCss(read('glossary/index.html'))).toMatch(/\.series-side-menu\{[^}]*grid-column:1/)
   })
 
-  // needs a published article; phase 4
-  it.skip(`mobile series box (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`mobile series box (${NEEDS_SERIES})`, () => {
     const { area, series, order } = sampleSeries(3)
     const html = read(`${area}/${series}/${order[2]}/index.html`)
     const box = excerpt(html, '<details class="series-box"', '</details>')
@@ -1977,8 +2073,7 @@ describe('article page side navigation', () => {
     expect(html.indexOf('<details class="series-box"')).toBeGreaterThan(html.indexOf('<h1'))
   })
 
-  // needs a published article; phase 4
-  it.skip(`a standalone article has no left menu (${NEEDS_ARTICLE})`, () => {
+  it('a standalone article has no left menu', () => {
     const source = articleSources().find((s) => s.split('/').length === 2)!
     const html = read(`${source.slice(0, -'.mdx'.length)}/index.html`)
     expect(countClass(html, (t) => t === 'series-side-menu')).toBe(0)
@@ -1986,8 +2081,8 @@ describe('article page side navigation', () => {
     expect(html).toContain('<article')
   })
 
-  // needs a published article; phase 4
-  it.skip(`previous/next stay at the end of the article; the list moved to the left menu (${NEEDS_ARTICLE})`, () => {
+  // needs a published series; phase 4
+  it.skip(`previous/next stay at the end of the article; the list moved to the left menu (${NEEDS_SERIES})`, () => {
     const { area, series, order } = sampleSeries(4)
     const html = read(`${area}/${series}/${order[2]}/index.html`)
     const end = excerpt(html, '<nav class="series-nav"', '</nav>')
@@ -1997,8 +2092,7 @@ describe('article page side navigation', () => {
     expect(end).not.toContain('<ol')
   })
 
-  // needs a published article; phase 4
-  it.skip(`an article page is marked no-right exactly when it has no right menu (${NEEDS_ARTICLE})`, () => {
+  it('an article page is marked no-right exactly when it has no right menu', () => {
     // Spec §0.6 (option b): when the right column is empty only the cap (52rem)
     // differs; the markup is then `article-layout--no-right`.
     const pages = articlePages()

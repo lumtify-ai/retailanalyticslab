@@ -31,6 +31,19 @@ Phase 1 (data):
   machine had ~10.7 GB. No article uses the CRM layer yet; the run from the pinned
   commit (`build_tr --crm`) and its reference check are owed before one does.
 
+Phase 4 (series), started with Foundations:
+
+- `site/src/content/article/foundations/`: "What is retail analytics?" and "Product
+  hierarchy — model, option, SKU", adapted from the two Turkish Foundations articles.
+- `cases/foundations/report.py` computes every figure in them from the English
+  dataset; `tests/test_report.py` (48 tests) checks each equals the Turkish article's
+  number and the same query on the Turkish dataset, and that every number in the two
+  English articles is a report figure.
+- The Turkish product hierarchy article's 528 broken (store, option) pairs is stale:
+  it came from the v2 dataset. The same query on v4 gives 2,991 on both datasets; the
+  English article prints 2,991. The Turkish article still says 528.
+- Site: 34 pages, 358 tests pass, 32 skipped (series, stories, demos).
+
 Phase 2 (site), `site/`:
 
 - Astro 7 site ported from the Turkish `site/` with its design, build-time checks
@@ -85,8 +98,8 @@ Phase 0 (glossary):
 ## Next
 
 1. Phase 3: the shared case library (`cases/shared`), with parity tests against the
-   Turkish library.
-2. Phase 4: the series, foundations and RPT first.
+   Turkish library (in progress).
+2. Phase 4: RPT next (needs phase 3), then the Turkish publication order.
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
@@ -184,3 +197,13 @@ Phase 0 (glossary):
   rate of sale (ROS), repeat order (RPT), season to date (STD) with the acronym as an
   alias; kırıklık as a measure → "broken-size rate"; koli as an outer box → "carton".
   Coşkun Abi added to `glossary/names.tsv`.
+- 2026-12-04: phases 3 and 4 share the branch `phases-3-4` (from `phase-2-site`):
+  Foundations does not need the shared library and was finished first.
+- 2026-12-04: a first-wave glossary page (ten terms with their own page on the
+  Turkish site) is switched on when a published English article cites the term; until
+  then its entry is written in full with `page: false` and a comment. On with
+  Foundations: option, SKU, broken size set. Waiting: cannibalisation, MOQ, rate of
+  sale, safety stock, sell-through rate, size ratio, slow-moving stock.
+- 2026-12-04: when a Turkish article's number is stale (the Turkish run on v4 gives
+  another), the English article prints the Turkish run's number and the test records
+  both; the stale Turkish sentence is reported to the owner.

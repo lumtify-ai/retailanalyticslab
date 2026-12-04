@@ -4,7 +4,9 @@ short: Stock that has been on the shelf for at least 28 days and has sold very l
 aliases:
   - slow movers
   - slow sellers
-page: true
+# The page (written, 450+ words) is switched on when a published English article
+# cites the term: the term-page rule in src/lib/glossaryPage.ts. Turkish: page: true.
+page: false
 searchTitle: What is slow-moving stock? How it differs from non-selling and dead stock
 ---
 

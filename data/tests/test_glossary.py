@@ -133,12 +133,13 @@ def test_site_names():
         one_to_one(((r["slug_tr"], r["name_en"].lower()) for r in rs), f"site.tsv {kind} name")
     slug = r"[a-z0-9]+(-[a-z0-9]+)*"
     for r in rows:
-        pattern = {"series": f"{slug}/{slug}", "page": rf"{slug}(\.gif)?"}.get(r["kind"], slug)
+        pattern = {"series": f"{slug}/{slug}", "article": f"{slug}(/{slug}){{1,2}}",
+                   "page": rf"{slug}(\.gif)?"}.get(r["kind"], slug)
         assert re.fullmatch(pattern, r["slug_en"]), f"site.tsv {r['kind']}: {r['slug_en']}"
     # A series sits under the English slug of its Turkish stage.
     area_en = {r["slug_tr"]: r["slug_en"] for r in kinds["stage"] + kinds["shelf"]}
-    for r in kinds["series"]:
-        area_tr, _ = r["slug_tr"].split("/")
+    for r in kinds["series"] + kinds["article"]:
+        area_tr = r["slug_tr"].split("/")[0]
         assert r["slug_en"].split("/")[0] == area_en[area_tr], r["slug_en"]
     # Stages, the off-map shelf, phases and pages share the site root.
     roots = [r["slug_en"] for k in ("stage", "shelf", "phase", "page") for r in kinds[k]]

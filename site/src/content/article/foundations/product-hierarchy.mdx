@@ -1,0 +1,187 @@
+---
+title: Product hierarchy — model, option, SKU
+type: explainer
+order: 2
+summary: >-
+  In fashion retail the product hierarchy is not a classification; it is the
+  decision itself. The difference between model, option and SKU, and why size
+  is not a single scale.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../components/T.astro'
+
+In the article on [what retail analytics is](/foundations/what-is-retail-analytics/)
+I said that the hard part isn't finding the data; it's getting the tables to
+speak the same language. This article is about that language.
+
+Product hierarchy is a dry subject, like the opening credits of a film. Nobody
+buys a ticket for the credits, I know. But every algorithm on this site will,
+at some point, say things like "the decision is made at option level", "the
+size curve shifts from store to store", "this option is broken in this store".
+Every word in those sentences stands on something. I want to explain what it
+stands on once, so that I never have to explain it again — that is what this
+article is for.
+
+And I won't open like a textbook, with "there are three levels of identity".
+I'll tell it the way it is learned on the job: by someone reading a report
+wrong.
+
+## Which of these three is the product?
+
+Pelin has just joined the planning team and is looking at a first stock report.
+One of the lines reads `MDL0012-BLK-M`, with a unit count and a value next to
+it. Pelin looks at it for a while, then turns to Ali:
+
+"Is this a product, then?"
+
+Ali laughs, because everyone asks this, and the answer surprises everyone.
+
+"Depends who you ask. Ask a customer and the product is the **model**:
+MDL0012, the Roll Neck Jumper. The customer sees it in the window and says
+'that jumper'. Ask me and the product is the **option**: MDL0012-BLK, the
+jumper in black. I send colours to stores, not jumpers. Ask the warehouse and
+the product is the <T k="stock-keeping-unit">SKU</T>: MDL0012-BLK-M, the black
+jumper in size M. That's what sits on the shelf, gets counted and gets moved."
+
+Three levels, three different jobs:
+
+```
+model    MDL0012        the design: price is set at this level
+option   MDL0012-BLK    model × colour: the unit of planning and transfer decisions
+SKU      MDL0012-BLK-M  option × size: the lowest unit of stock
+```
+
+Note that the id is readable: SKU = model code – colour code – size. Anyone
+looking at a line in a report can see the model, the colour and the size from
+the id itself. In systems that aren't built this way everyone lives with a
+lookup table at their elbow; in the ones that are, the report explains itself.
+
+So why is the decision made at <T k="option">option</T> level? Why not the
+model, why not the SKU? The model is too coarse: the black jumper may be
+flying while the beige one sits still, and "send jumpers" doesn't say what you
+are sending. The SKU is too fine: move a lone size M and you leave a set with
+missing sizes where it lands, and break the set where it came from. A colour
+is the smallest meaningful unit that can be moved on its own. That is why
+planning and transfers both talk in options; size comes inside the option, as
+a **distribution**.
+
+## How big the numbers sound, and how big they are
+
+Every case on this site uses Lumoda, a fictional mid-sized fashion chain: 84
+stores and an online channel. In the current season, 148 models are on sale.
+That doesn't sound like much, does it? Something you could run comfortably on
+one Excel sheet.
+
+Let's multiply. Each model comes in two and a half colours on average: 370
+options. Most options have five sizes and accessories come in one: 1,678
+SKUs. Stock sits in stores, so the real table is stores times products:
+1,678 × 84 = **140,952 cells**. Each cell is its own question: is there stock,
+is it selling, is it standing still? Even if you lift the transfer decision to
+option level, you are looking at 370 × 84 = **31,080 cells** — every week,
+from scratch.
+
+That is how 148 models become 140,952 cells. That real chains carry not 148
+models but 4,000, and not 84 stores but 400, I'll leave as a footnote for now;
+we'll do that multiplication in its own article.
+
+## Further up the tree: hierarchy and line
+
+The model isn't the bottom level, but it isn't the top either; there is more
+above it:
+
+```
+gender               Women · Men · Unisex
+  category           Tops · Bottoms · Outerwear
+    subcategory      T-shirt · Shirt · Trousers · Coat · …
+      line           Basic · Collection · NOS · Outlet
+        model        MDL0012 "Roll Neck Jumper"
+          option     MDL0012-BLK
+            SKU      MDL0012-BLK-M
+```
+
+Gender and category are familiar; the layer worth explaining is the **line**.
+The line says what commercial role a product plays. **Basic** is the core
+product sold all year round, with low risk. **Collection** is the seasonal
+collection, and that is where the fashion risk really sits: if it lands, it
+lands; if it doesn't, it is still on your hands at the end of the season.
+**NOS** is "never out of stock": the white shirt, the product whose stock must
+never run out. **Outlet** is stock bought each season for the outlet stores
+and the online outlet; it never goes to a full-price store. Collection stock
+left over in the full-price stores at the end of the season also flows to the
+outlet stores, but its line stays Collection.
+
+Notice that there is no separate "seasonal or continuity" field; the line
+already carries it. And the line is more than a label: the algorithms'
+constraints come from it. Sending an outlet product to a full-price store is
+possible in the maths, not in the trade. If an NOS line has run out, that is
+not a transfer problem but a replenishment alarm. This is why the hierarchy is
+not a classification: **the tree itself** tells the algorithm where it may
+work and what it is forbidden to do.
+
+## Trousers don't come in M
+
+A few days later Pelin is back, this time with a query Pelin has written:
+
+"I wrote a stock report by size. It works for jumpers, but when I get to
+trousers I can't find size M. Is data missing?"
+
+"The data's fine," says Ali. "Trousers don't have an M. Trousers go by waist
+size: 30, 32, 34, 36, 38."
+
+Size is not a single scale. Even at Lumoda — a small chain that sells only
+clothing and has never gone near shoes or suits — there are six size sets:
+
+| Size set | Sizes |
+|---|---|
+| Women's Alpha | XS · S · M · L · XL |
+| Women's Numeric | 34 · 36 · 38 · 40 · 42 |
+| Men's Alpha | S · M · L · XL · XXL |
+| Men's Numeric | 30 · 32 · 34 · 36 · 38 |
+| Unisex Alpha / Numeric | The same as the men's sets |
+
+Now read the table with a suspicious eye: the label **34** sits in two sets.
+In women's trousers, 34 is the smallest size, out at the edge. In men's
+trousers, 34 is right in the middle — the set's best-selling position. Same
+label, two opposite meanings. Anyone who analyses by size **label** hits this
+wall one day.
+
+The cure is to drop the label and look at the **position**: in every set the
+sizes are numbered 1 to 5, and the analysis uses that order. The shape of
+demand follows the position, not the label: whatever the set, the middle sizes
+sell well and the ends sell less. This is called the **size curve**, and the
+curve you draw for the chain as a whole doesn't come out the same in every
+store — the neighbourhood changes, the customer changes, the curve shifts.
+
+And when the curve shifts, this happens: the middle sizes sell out and the
+ends stay on the rail. S, M and L have sold; what's left is XS and XL. This is
+a <T k="broken-size-set">broken size set</T>, and the remaining stock is dead
+weight that looks like stock: customers can't find their size, and the
+product takes up the rail. If you want a figure: in Lumoda's latest stock
+snapshot, **2,991** (store, option) pairs are broken. Of the many thousands of
+store-option pairs a report shows as "in stock", nearly three thousand are
+stock you cannot sell.
+
+## Tuning the instrument
+
+The table that holds this whole tree in one place — which SKU belongs to
+which option, which option to which model, which line the model is in, which
+size set it uses — is called the **product master**. It looks like the most
+boring table in the company. Nobody wants to discuss the product master in a
+meeting; everybody wants to discuss algorithms.
+
+But here is what I learned on the job: if allocation is where the tune goes
+wrong, the product master is the instrument itself. Play whatever tune you
+like on a badly made instrument and it will still go wrong. Define the size
+sets wrongly and you can't measure broken sizes; leave the line empty and you
+send outlet stock to the full-price window; confuse the option with the SKU
+and you break sets with single-size transfers. There is no algorithm that
+works correctly on a wrong product master — only ones whose mistakes haven't
+been noticed yet.
+
+From now on, when you see "the decision is made at option level" on this
+site, you'll know the three levels behind it; when "size curve" comes up,
+you'll know it is the position talking, not the label; and when you read
+"broken size", you'll know it means a set with its middle sold out. Credits
+over; on to the film. In the next article, a store manager's phone rings 🙂

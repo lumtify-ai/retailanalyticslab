@@ -3,7 +3,9 @@ term: Safety stock
 short: Extra stock held so the shelf is not left empty when sales speed up or stock arrives late. It is added to the forecast as a buffer, or set as a floor for the target.
 aliases:
   - buffer stock
-page: true
+# The page (written, 450+ words) is switched on when a published English article
+# cites the term: the term-page rule in src/lib/glossaryPage.ts. Turkish: page: true.
+page: false
 searchTitle: What is safety stock, and how is it calculated?
 ---
 

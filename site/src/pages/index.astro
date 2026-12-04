@@ -7,9 +7,9 @@
 // Algorithms are not listed one by one here; they are on the phase pages.
 // The order of the stages comes from src/data/map.ts; this file keeps no order.
 //
-// The Turkish home page links to its "What is retail analytics?" article under
-// the definition. That link returns when the article is ported (phase 4); until
-// then it would be a dead link.
+// Under the definition, as on the Turkish home page, a link to the "What is
+// retail analytics?" article: a searcher landing here finds the full definition
+// on the first screen.
 import { getCollection, getEntry } from 'astro:content'
 import Base from '../layouts/Base.astro'
 import ProcessLine from '../components/ProcessLine.astro'
@@ -53,6 +53,10 @@ const structuredData = {
   <div class="measure">
     <h1>Retail Analytics Lab</h1>
     <p class="definition">{DEFINITION}</p>
+    <p>
+      Which decisions it covers, and how it differs from business intelligence, I explain
+      in <a href="/foundations/what-is-retail-analytics/">What is retail analytics?</a>
+    </p>
     <p>
       Every solution runs on one open dataset: <a href="/dataset/">Lumoda</a>, a fictional Turkish fashion chain with 84
       stores and an online channel. The data, the code and the models are open;

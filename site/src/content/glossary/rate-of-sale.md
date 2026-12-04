@@ -4,7 +4,9 @@ short: A product's average speed of sale over a period, usually in units per day
 aliases:
   - ROS
   - sales rate
-page: true
+# The page (written, 450+ words) is switched on when a published English article
+# cites the term: the term-page rule in src/lib/glossaryPage.ts. Turkish: page: true.
+page: false
 searchTitle: What is ROS? How to calculate rate of sale in retail
 ---
 
