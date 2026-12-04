@@ -1,0 +1,104 @@
+table_tr	column_tr	form	domain	note
+magaza	magaza_id	id	store_id
+magaza	ad	store_name	city	"<city> <n>" or Online
+magaza	sehir	value	city
+magaza	bolge	value	region
+magaza	tip	value	store_type
+magaza_olay	magaza_id	id	store_id
+magaza_olay	olay	value	store_event
+urun	urun_id	id	product_id
+urun	option_id	id	option_id
+urun	model_kodu	id	model_code
+urun	model_adi	value	model_name
+urun	ad	product_name	model_name	"<gender> <line> <model_name> <colour> <size>"
+urun	marka	name	brand	names.tsv
+urun	cinsiyet	value	product_gender
+urun	ust_kategori	value	category
+urun	alt_kategori	value	subcategory
+urun	line	value	line
+urun	sezon_kodu	value	season_code
+urun	renk	value	colour
+urun	renk_kodu	value	colour_code
+urun	beden_seti	value	size_set
+urun	beden	value	size
+urun	kumas	value	fabric
+urun	kalip	value	fit
+urun	desen	value	pattern
+urun	detay	value	detail	empty for accessories
+urun	detay_alani	value	detail_area	empty for accessories
+urun	fiyat_segmenti	value	price_segment
+urun	tedarikci_id	id	supplier_id
+paket	paket_id	id	pack_id
+paket	beden_seti	value	size_set
+tedarikci	tedarikci_id	id	supplier_id
+tedarikci	ad	name	supplier	names.tsv
+tedarikci	ulke	value	country
+tedarikci	mense	value	origin
+tedarikci	uzmanlik	value	specialism
+sezon	sezon_kodu	value	season_code
+takvim	sezon	value	season
+takvim	sezon_kodu	value	season_code
+kampanya	kampanya_id	id	promotion_id
+kampanya	tip	value	promotion_type
+kampanya	kapsam_ust_kategori	list	category	comma separated; empty = all
+kampanya	kapsam_line	list	line	comma separated; empty = all
+kampanya	kapsam_bolge	list	region	comma separated; empty = all
+mfp_plan	sezon_kodu	value	season_code
+mfp_plan	ay	verbatim		YYYY-MM
+mfp_plan	kanal	value	plan_channel
+mfp_plan	ust_kategori	value	category
+range_plan	sezon_kodu	value	season_code
+range_plan	alt_kategori	value	subcategory
+range_plan	fiyat_segmenti	value	price_segment
+range_plan	line	value	line
+magaza_plan	sezon_kodu	value	season_code
+magaza_plan	magaza_id	id	store_id
+magaza_plan	ust_kategori	value	category
+siparis	siparis_id	id	order_id
+siparis	tip	value	order_type
+siparis	option_id	id	option_id
+siparis	urun_id	id	product_id
+siparis	tedarikci_id	id	supplier_id
+kalite_kontrol	siparis_id	id	order_id
+satis	magaza_id	id	store_id
+satis	urun_id	id	product_id
+satis	kampanya_id	id	promotion_id
+fiyat	option_id	id	option_id
+fiyat	hat	value	price_lane
+stok	magaza_id	id	store_id
+stok	urun_id	id	product_id
+depo_stok	urun_id	id	product_id
+sevkiyat	kaynak	id	location
+sevkiyat	hedef	id	location
+sevkiyat	urun_id	id	product_id
+sevkiyat	tip	value	shipment_type
+sevkiyat	paket_id	id	pack_id
+musteri	musteri_id	id	customer_id
+musteri	kayit_kanali	value	channel
+musteri	ev_magaza_id	id	store_id
+musteri	il	value	city
+musteri	yas_grubu	value	age_group
+musteri	cinsiyet	value	customer_gender
+fis	fis_id	id	receipt_id
+fis	saat	verbatim		HH:MM
+fis	magaza_id	id	store_id
+fis	musteri_id	id	customer_id
+fis	kanal	value	channel
+fis	fis_tipi	value	receipt_type
+fis_satir	fis_satir_id	id	receipt_line_id
+fis_satir	fis_id	id	receipt_id
+fis_satir	urun_id	id	product_id
+fis_satir	kampanya_id	id	promotion_id
+fis_satir	orijinal_fis_satir_id	id	receipt_line_id
+online_liste_gunluk	liste	online_list		see online_list and online_list_prefix in values.tsv
+online_liste_gunluk	option_id	id	option_id
+online_olay	musteri_id	id	customer_id
+online_olay	olay_tipi	value	event_type
+online_olay	liste	online_list
+online_olay	option_id	id	option_id
+online_olay	fis_id	id	receipt_id
+yorum	yorum_id	id	review_id
+yorum	fis_satir_id	id	receipt_line_id
+yorum	musteri_id	id	customer_id
+yorum	urun_id	id	product_id
+yorum	metin	free_text		not translated now, owner 2026-12-04 (see docs/STATUS.md)

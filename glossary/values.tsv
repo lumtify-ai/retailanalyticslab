@@ -1,0 +1,285 @@
+domain	value_tr	value_en	note
+store_type	AVM	Mall	owner 2026-12-04
+store_type	Cadde	High Street
+store_type	Outlet	Outlet
+store_type	Online	Online
+store_event	acilis	opening
+store_event	kapanis	closure
+store_event	tadilat	refurbishment
+region	Marmara	Marmara
+region	Ege	Aegean
+region	Akdeniz	Mediterranean
+region	Karadeniz	Black Sea
+region	İç Anadolu	Central Anatolia
+region	Doğu Anadolu	Eastern Anatolia
+region	Güneydoğu Anadolu	Southeastern Anatolia
+city	İstanbul	Istanbul	cities in ASCII, owner 2026-12-04
+city	Ankara	Ankara
+city	İzmir	Izmir
+city	Bursa	Bursa
+city	Antalya	Antalya
+city	Kocaeli	Kocaeli
+city	Adana	Adana
+city	Konya	Konya
+city	Mersin	Mersin
+city	Eskişehir	Eskisehir
+city	Samsun	Samsun
+city	Trabzon	Trabzon
+city	Kayseri	Kayseri
+city	Gaziantep	Gaziantep
+city	Diyarbakır	Diyarbakir
+city	Erzurum	Erzurum
+city	Malatya	Malatya
+city	Van	Van
+city	Sivas	Sivas
+city	Kars	Kars
+city	Denizli	Denizli
+city	Bodrum	Bodrum
+city	Fethiye	Fethiye
+city	Alanya	Alanya
+city	Kemer	Kemer
+city	Gebze	Gebze	the central warehouse; city of the online row
+store_name	Online	Online	other store names are "<city> <n>", city through the city domain
+product_gender	Kadın	Women
+product_gender	Erkek	Men
+product_gender	Unisex	Unisex
+product_name_gender	Kadın	Women's	first word of product.name
+product_name_gender	Erkek	Men's
+product_name_gender	Unisex	Unisex
+customer_gender	Kadın	Female
+customer_gender	Erkek	Male
+category	Üst Giyim	Tops
+category	Alt Giyim	Bottoms
+category	Elbise & Tulum	Dresses & Jumpsuits
+category	Dış Giyim	Outerwear
+category	Aksesuar	Accessories
+subcategory	Tişört	T-shirt
+subcategory	Gömlek	Shirt
+subcategory	Bluz	Blouse
+subcategory	Kazak	Jumper
+subcategory	Sweatshirt	Sweatshirt
+subcategory	Pantolon	Trousers
+subcategory	Jean	Jeans
+subcategory	Etek	Skirt
+subcategory	Şort	Shorts
+subcategory	Elbise	Dress
+subcategory	Tulum	Jumpsuit
+subcategory	Mont	Coat
+subcategory	Ceket	Jacket
+subcategory	Trençkot	Trench Coat
+subcategory	Çanta	Bag
+subcategory	Şal	Scarf
+subcategory	Kemer	Belt
+line	Collection	Collection
+line	Outlet	Outlet
+line	Basic	Basic
+line	NOS	NOS	never out of stock
+season_code	AW22	AW22
+season_code	SS23	SS23
+season_code	AW23	AW23
+season_code	SS24	SS24
+season_code	AW24	AW24
+season_code	SS25	SS25
+season_code	AW25	AW25
+season_code	DEVAMLI	CONTINUITY	continuous items (Basic, NOS), owner 2026-12-04
+season	İlkbahar/Yaz	Spring/Summer
+season	Sonbahar/Kış	Autumn/Winter
+colour	Siyah	Black
+colour	Beyaz	White
+colour	Bej	Beige
+colour	Lacivert	Navy
+colour	Haki	Khaki
+colour	Bordo	Burgundy
+colour	Ekru	Ecru
+colour	İndigo	Indigo
+colour	Gri Melanj	Grey Marl
+colour	Kiremit	Terracotta	owner 2026-12-04
+colour	Pudra	Blush	owner 2026-12-04
+colour	Yeşil	Green
+colour_code	SYH	BLK	Black; also inside product_id and option_id
+colour_code	BYZ	WHT	White
+colour_code	BEJ	BGE	Beige
+colour_code	LCV	NVY	Navy
+colour_code	HAK	KHK	Khaki
+colour_code	BRD	BUR	Burgundy
+colour_code	EKR	ECR	Ecru
+colour_code	IND	IND	Indigo
+colour_code	GRM	GRM	Grey Marl
+colour_code	KRM	TER	Terracotta
+colour_code	PDR	BLS	Blush
+colour_code	YSL	GRN	Green
+size_set	Kadın Harf	Women's Alpha
+size_set	Kadın Numara	Women's Numeric
+size_set	Erkek Harf	Men's Alpha
+size_set	Erkek Numara	Men's Numeric
+size_set	Unisex Harf	Unisex Alpha
+size_set	Unisex Numara	Unisex Numeric
+size_set	Standart	One Size	accessories
+size	XS	XS
+size	S	S
+size	M	M
+size	L	L
+size	XL	XL
+size	XXL	XXL
+size	30	30
+size	32	32
+size	34	34
+size	36	36
+size	38	38
+size	40	40
+size	42	42
+size	STD	OS	one size; also the last part of accessory product_id
+fabric	pamuk	cotton
+fabric	keten	linen
+fabric	denim	denim
+fabric	yün	wool
+fabric	viskon	viscose
+fabric	karışım	blend
+fit	slim	slim
+fit	regular	regular
+fit	relaxed	relaxed
+fit	oversize	oversized
+pattern	düz	plain
+pattern	çizgili	striped
+pattern	kareli	checked
+pattern	baskılı	printed
+pattern	çiçekli	floral
+detail	bisiklet yaka	crew neck
+detail	V yaka	V-neck
+detail	polo yaka	polo collar
+detail	balıkçı yaka	roll neck
+detail	hakim yaka	grandad collar	owner 2026-12-04
+detail	klasik yaka	classic collar
+detail	yuvarlak yaka	round neck
+detail	yakasız	collarless
+detail	hırka yaka	cardigan	open-front knit (jumpers only)
+detail	kapüşonlu	hooded
+detail	crop	cropped
+detail	normal	regular
+detail	uzun	long
+detail_area	boy	length
+detail_area	yaka	neckline
+price_segment	giris	entry
+price_segment	orta	mid
+price_segment	premium	premium
+model_name	Bisiklet Yaka Tişört	Crew Neck T-shirt
+model_name	V Yaka Tişört	V-Neck T-shirt
+model_name	Oversize Tişört	Oversized T-shirt
+model_name	Slim Fit Tişört	Slim Fit T-shirt
+model_name	Polo Yaka Tişört	Polo Shirt
+model_name	Slim Fit Gömlek	Slim Fit Shirt
+model_name	Regular Fit Gömlek	Regular Fit Shirt
+model_name	Oduncu Gömlek	Lumberjack Shirt
+model_name	Keten Gömlek	Linen Shirt
+model_name	Oxford Gömlek	Oxford Shirt
+model_name	Fırfırlı Bluz	Ruffle Blouse
+model_name	Saten Bluz	Satin Blouse
+model_name	Yakasız Bluz	Collarless Blouse
+model_name	Bağlamalı Bluz	Tie Front Blouse
+model_name	Basic Bluz	Basic Blouse
+model_name	Balıkçı Yaka Kazak	Roll Neck Jumper
+model_name	Bisiklet Yaka Kazak	Crew Neck Jumper
+model_name	Hırka Kazak	Cardigan
+model_name	Örgü Desenli Kazak	Cable Knit Jumper
+model_name	Kapüşonlu Sweatshirt	Hoodie
+model_name	Bisiklet Yaka Sweatshirt	Crew Neck Sweatshirt
+model_name	Oversize Sweatshirt	Oversized Sweatshirt
+model_name	Fermuarlı Sweatshirt	Zip Through Sweatshirt
+model_name	Chino Pantolon	Chinos
+model_name	Kumaş Pantolon	Tailored Trousers
+model_name	Jogger Pantolon	Joggers
+model_name	Yüksek Bel Pantolon	High Waist Trousers
+model_name	Wide Leg Pantolon	Wide Leg Trousers
+model_name	Slim Fit Jean	Slim Fit Jeans
+model_name	Mom Fit Jean	Mom Jeans
+model_name	Straight Jean	Straight Jeans
+model_name	Skinny Jean	Skinny Jeans
+model_name	Baggy Jean	Baggy Jeans
+model_name	Midi Etek	Midi Skirt
+model_name	Mini Etek	Mini Skirt
+model_name	Pileli Etek	Pleated Skirt
+model_name	Kalem Etek	Pencil Skirt
+model_name	Bermuda Şort	Bermuda Shorts
+model_name	Klasik Şort	Classic Shorts
+model_name	Paperbag Şort	Paperbag Shorts
+model_name	Midi Elbise	Midi Dress
+model_name	Maxi Elbise	Maxi Dress
+model_name	Gömlek Elbise	Shirt Dress
+model_name	Askılı Elbise	Strappy Dress
+model_name	Bodycon Elbise	Bodycon Dress
+model_name	Salopet Tulum	Dungarees
+model_name	Geniş Paça Tulum	Wide Leg Jumpsuit
+model_name	Dar Paça Tulum	Tapered Jumpsuit
+model_name	Şişme Mont	Padded Coat	owner 2026-12-04
+model_name	Parka Mont	Parka
+model_name	Puffer Mont	Puffer Coat
+model_name	Bomber Mont	Bomber Jacket
+model_name	Blazer Ceket	Blazer
+model_name	Deri Ceket	Leather Jacket
+model_name	Kot Ceket	Denim Jacket
+model_name	Süet Ceket	Suede Jacket
+model_name	Klasik Trençkot	Classic Trench Coat
+model_name	Uzun Trençkot	Long Trench Coat
+model_name	Kemerli Trençkot	Belted Trench Coat
+model_name	Omuz Çantası Çanta	Shoulder Bag	TR repeats the sub-category
+model_name	El Çantası Çanta	Handbag
+model_name	Sırt Çantası Çanta	Backpack
+model_name	Crossbody Çanta	Crossbody Bag
+model_name	Yün Şal Şal	Wool Scarf
+model_name	İpek Şal Şal	Silk Scarf
+model_name	Fularlı Şal Şal	Foulard Scarf
+model_name	Kareli Şal Şal	Check Scarf
+model_name	İnce Kemer Kemer	Skinny Belt
+model_name	Geniş Kemer Kemer	Wide Belt
+model_name	Örgü Kemer Kemer	Woven Belt
+country	Türkiye	Türkiye	owner 2026-12-04
+country	Mısır	Egypt
+country	Çin	China
+country	Bangladeş	Bangladesh
+country	Vietnam	Vietnam
+country	Hindistan	India
+origin	Yerli	Domestic
+origin	Yakın	Nearshore
+origin	Uzak Doğu	Far East
+specialism	örgü	knits
+specialism	dokuma	wovens
+specialism	denim	denim
+specialism	dış giyim	outerwear
+specialism	aksesuar	accessories
+promotion_type	kategori	category
+promotion_type	ikinci_urun	second_item	owner 2026-12-04
+promotion_type	black_friday	black_friday
+plan_channel	Mağaza	Store	mfp_plan.kanal
+plan_channel	Online	Online
+channel	magaza	store	CRM channels
+channel	online	online
+price_lane	normal	mainline	owner 2026-12-04
+price_lane	outlet	outlet
+price_lane	online	online
+order_type	ilk	initial
+order_type	rpt	repeat
+order_type	surekli	continuous
+shipment_type	ilk_dagitim	initial_allocation
+shipment_type	replenishment	replenishment
+shipment_type	outlet_akisi	outlet_transfer	owner 2026-12-04
+shipment_type	stok_devri	recall	owner 2026-12-04
+shipment_type	elle_transfer	manual_transfer
+shipment_type	acilis_transferi	opening_transfer
+shipment_type	kapanis_transferi	closure_transfer
+shipment_type	geri_yonlendirme	reroute	0 rows in the published run
+shipment_type	iade_depoya	customer_return_to_dc
+receipt_type	satis	sale
+receipt_type	iade	return
+event_type	liste_goruntuleme	list_view
+event_type	tiklama	click
+event_type	sepete_ekleme	basket_add
+event_type	siparis	order
+age_group	18-24	18-24
+age_group	25-34	25-34
+age_group	35-44	35-44
+age_group	45-54	45-54
+age_group	55+	55+
+online_list	indirim	sale
+online_list	yeni_gelenler	new_in
+online_list_prefix	kategori	category	kategori:<category>:<gender> → category:<category>:<gender>
+online_list_prefix	arama	search	arama:<subcategory> → search:<subcategory>

@@ -1,7 +1,25 @@
-kind	name_tr	role_tr	name_en	note
-cast	Ali	Allocator		
-cast	Banu	Buyer		
-cast	Pars	Perakende analitiği uzmanı		
-cast	Pelin	Planner		
-cast	Veli	Allocator		
-brand	Lumoda		Lumoda	kept: already language-neutral
+kind	name_tr	role_tr	name_en	role_en	note
+cast	Ali	Allocator	Ali	Allocator	Turkish names kept, owner 2026-12-04
+cast	Banu	Buyer	Banu	Buyer
+cast	Pars	Perakende analitiği uzmanı	Pars	Retail analyst
+cast	Pelin	Planner	Pelin	Planner
+cast	Veli	Allocator	Veli	Allocator
+brand	Lumoda		Lumoda		kept: already language-neutral; product.brand
+supplier	Ege Tekstil		Ege Tekstil		Turkish trade names kept in ASCII, owner 2026-12-04
+supplier	Marmara Konfeksiyon		Marmara Konfeksiyon
+supplier	Denizli Örme		Denizli Orme
+supplier	Bursa Dokuma		Bursa Dokuma
+supplier	Çorlu Giyim		Corlu Giyim
+supplier	Kayseri İplik		Kayseri Iplik
+supplier	Gaziantep Tekstil		Gaziantep Tekstil
+supplier	Adana Pamuklu		Adana Pamuklu
+supplier	Malatya Konfeksiyon		Malatya Konfeksiyon
+supplier	Kahramanmaraş Örme		Kahramanmaras Orme
+supplier	Kahire Nil Tekstil		Cairo Nile Textiles		Turkish exonym, English name
+supplier	İskenderiye Delta Giyim		Alexandria Delta Apparel		Turkish exonym, English name
+supplier	Ningbo Hengtai Garment		Ningbo Hengtai Garment
+supplier	Guangzhou Feng Apparel		Guangzhou Feng Apparel
+supplier	Dhaka Meghna Apparels		Dhaka Meghna Apparels
+supplier	Chittagong Padma Garments		Chittagong Padma Garments
+supplier	Saigon Lotus Garment		Saigon Lotus Garment
+supplier	Tiruppur Ganga Textiles		Tiruppur Ganga Textiles

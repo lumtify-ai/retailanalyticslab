@@ -1,0 +1,15 @@
+id_kind	part	code_tr	code_en	note
+store_id	prefix	M	S	M001 → S001
+store_id	word	ONL	ONL	the online channel
+location	word	DEPO	DC	shipment source/destination: the central warehouse (distribution centre); otherwise a store_id
+supplier_id	prefix	T	SUP	T01 → SUP01
+order_id	prefix	SP	PO	SP00026 → PO00026 (purchase order)
+pack_id	prefix	PKT	PK	PKT01 → PK01
+promotion_id	prefix	KAT	CAT	KAT2023_01 → CAT2023_01 (category promotion)
+promotion_id	prefix	IKI	SI	IKI2024_01 → SI2024_01 (second item)
+promotion_id	prefix	BF	BF	BF2024 (Black Friday)
+model_code	prefix	MDL	MDL	MDL0012; option_id adds -<colour_code>, product_id adds -<size> (values.tsv)
+customer_id	prefix	K	C	K0000001 → C0000001
+receipt_id	prefix	F	R	F00000001 → R00000001
+receipt_line_id	prefix	FS	RL	FS000000001 → RL000000001
+review_id	prefix	Y	RV	Y0000001 → RV0000001
