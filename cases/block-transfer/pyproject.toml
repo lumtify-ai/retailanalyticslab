@@ -1,0 +1,31 @@
+[project]
+name = "block-transfer"
+version = "0.1.0"
+description = "Block transfer case of the Retail Analytics Lab: shared core + greedy and MIP solvers"
+requires-python = ">=3.11"
+# The source connection and the clean views live in the shared library
+# (cases/shared/pyproject.toml). PuLP is pinned: the CBC binary ships with PuLP (2.10.3),
+# a MIP plan that stops at the node limit depends on that version, and the Turkish
+# edition's published plans were solved with it.
+dependencies = ["retail-analytics", "duckdb>=1.0", "pandas>=2.0", "pulp==3.3.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["block_transfer*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+# the parity tests run both cases on the SMALL world (minutes) and, optionally, compare a
+# full run with the Turkish one: `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = [
+    "data: needs the real English v4 data (slow)",
+    "parity: equal to the Turkish case: SMALL-world runs of both (required), full runs (optional)",
+]
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

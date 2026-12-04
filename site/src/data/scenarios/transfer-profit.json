@@ -1,0 +1,646 @@
+{
+ "version": "Turkish edition c0facea 2026-10-09",
+ "parameters": [
+  {
+   "name": "receiver_probability",
+   "label": "Chance it sells at the receiving store (%)",
+   "values": [
+    15,
+    50,
+    60,
+    70,
+    80
+   ]
+  },
+  {
+   "name": "donor_probability",
+   "label": "Chance it would have sold had it stayed (%)",
+   "values": [
+    0,
+    5,
+    10,
+    20
+   ]
+  },
+  {
+   "name": "cost_package",
+   "label": "Picking + carriage + wear",
+   "values": [
+    "low",
+    "medium",
+    "high"
+   ],
+   "value_labels": {
+    "low": "low",
+    "medium": "medium",
+    "high": "high"
+   }
+  }
+ ],
+ "measured": {
+  "receiver_probability": 15,
+  "donor_probability": 10
+ },
+ "results": {
+  "15|0|low": {
+   "summary": {
+    "net_profit_try": 6425303.66,
+    "revenue_effect_try": 13231175.96,
+    "profit_per_move_try": 10964.68,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 3.0
+   },
+   "rows": []
+  },
+  "15|0|medium": {
+   "summary": {
+    "net_profit_try": 5172300.08,
+    "revenue_effect_try": 13231175.96,
+    "profit_per_move_try": 8826.45,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 5.4
+   },
+   "rows": []
+  },
+  "15|0|high": {
+   "summary": {
+    "net_profit_try": 3011222.19,
+    "revenue_effect_try": 13231175.96,
+    "profit_per_move_try": 5138.6,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 9.4
+   },
+   "rows": []
+  },
+  "15|5|low": {
+   "summary": {
+    "net_profit_try": 3739558.15,
+    "revenue_effect_try": 8820783.97,
+    "profit_per_move_try": 6381.5,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 8.0
+   },
+   "rows": []
+  },
+  "15|5|medium": {
+   "summary": {
+    "net_profit_try": 2486554.56,
+    "revenue_effect_try": 8820783.97,
+    "profit_per_move_try": 4243.27,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 10.4
+   },
+   "rows": []
+  },
+  "15|5|high": {
+   "summary": {
+    "net_profit_try": 325476.68,
+    "revenue_effect_try": 8820783.97,
+    "profit_per_move_try": 555.42,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 14.4
+   },
+   "rows": []
+  },
+  "15|10|low": {
+   "summary": {
+    "net_profit_try": 1053812.63,
+    "revenue_effect_try": 4410391.99,
+    "profit_per_move_try": 1798.32,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 13.0
+   },
+   "rows": []
+  },
+  "15|10|medium": {
+   "summary": {
+    "net_profit_try": -199190.95,
+    "revenue_effect_try": 4410391.99,
+    "profit_per_move_try": -339.92,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 15.4
+   },
+   "rows": []
+  },
+  "15|10|high": {
+   "summary": {
+    "net_profit_try": -2360268.84,
+    "revenue_effect_try": 4410391.99,
+    "profit_per_move_try": -4027.76,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 19.4
+   },
+   "rows": []
+  },
+  "15|20|low": {
+   "summary": {
+    "net_profit_try": -4317678.4,
+    "revenue_effect_try": -4410391.99,
+    "profit_per_move_try": -7368.05,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 23.0
+   },
+   "rows": []
+  },
+  "15|20|medium": {
+   "summary": {
+    "net_profit_try": -5570681.99,
+    "revenue_effect_try": -4410391.99,
+    "profit_per_move_try": -9506.28,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 25.4
+   },
+   "rows": []
+  },
+  "15|20|high": {
+   "summary": {
+    "net_profit_try": -7731759.87,
+    "revenue_effect_try": -4410391.99,
+    "profit_per_move_try": -13194.13,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 29.4
+   },
+   "rows": []
+  },
+  "50|0|low": {
+   "summary": {
+    "net_profit_try": 25225522.27,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 43046.97,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 3.0
+   },
+   "rows": []
+  },
+  "50|0|medium": {
+   "summary": {
+    "net_profit_try": 23972518.68,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 40908.73,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 5.4
+   },
+   "rows": []
+  },
+  "50|0|high": {
+   "summary": {
+    "net_profit_try": 21811440.8,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 37220.89,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 9.4
+   },
+   "rows": []
+  },
+  "50|5|low": {
+   "summary": {
+    "net_profit_try": 22539776.76,
+    "revenue_effect_try": 39693527.87,
+    "profit_per_move_try": 38463.78,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 8.0
+   },
+   "rows": []
+  },
+  "50|5|medium": {
+   "summary": {
+    "net_profit_try": 21286773.17,
+    "revenue_effect_try": 39693527.87,
+    "profit_per_move_try": 36325.55,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 10.4
+   },
+   "rows": []
+  },
+  "50|5|high": {
+   "summary": {
+    "net_profit_try": 19125695.29,
+    "revenue_effect_try": 39693527.87,
+    "profit_per_move_try": 32637.71,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 14.4
+   },
+   "rows": []
+  },
+  "50|10|low": {
+   "summary": {
+    "net_profit_try": 19854031.24,
+    "revenue_effect_try": 35283135.88,
+    "profit_per_move_try": 33880.6,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 13.0
+   },
+   "rows": []
+  },
+  "50|10|medium": {
+   "summary": {
+    "net_profit_try": 18601027.65,
+    "revenue_effect_try": 35283135.88,
+    "profit_per_move_try": 31742.37,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 15.4
+   },
+   "rows": []
+  },
+  "50|10|high": {
+   "summary": {
+    "net_profit_try": 16439949.77,
+    "revenue_effect_try": 35283135.88,
+    "profit_per_move_try": 28054.52,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 19.4
+   },
+   "rows": []
+  },
+  "50|20|low": {
+   "summary": {
+    "net_profit_try": 14482540.21,
+    "revenue_effect_try": 26462351.91,
+    "profit_per_move_try": 24714.23,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 23.0
+   },
+   "rows": []
+  },
+  "50|20|medium": {
+   "summary": {
+    "net_profit_try": 13229536.62,
+    "revenue_effect_try": 26462351.91,
+    "profit_per_move_try": 22576.0,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 25.4
+   },
+   "rows": []
+  },
+  "50|20|high": {
+   "summary": {
+    "net_profit_try": 11068458.74,
+    "revenue_effect_try": 26462351.91,
+    "profit_per_move_try": 18888.15,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 29.4
+   },
+   "rows": []
+  },
+  "60|0|low": {
+   "summary": {
+    "net_profit_try": 30597013.3,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 52213.33,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 3.0
+   },
+   "rows": []
+  },
+  "60|0|medium": {
+   "summary": {
+    "net_profit_try": 29344009.72,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 50075.1,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 5.4
+   },
+   "rows": []
+  },
+  "60|0|high": {
+   "summary": {
+    "net_profit_try": 27182931.83,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 46387.26,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 9.4
+   },
+   "rows": []
+  },
+  "60|5|low": {
+   "summary": {
+    "net_profit_try": 27911267.79,
+    "revenue_effect_try": 48514311.84,
+    "profit_per_move_try": 47630.15,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 8.0
+   },
+   "rows": []
+  },
+  "60|5|medium": {
+   "summary": {
+    "net_profit_try": 26658264.2,
+    "revenue_effect_try": 48514311.84,
+    "profit_per_move_try": 45491.92,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 10.4
+   },
+   "rows": []
+  },
+  "60|5|high": {
+   "summary": {
+    "net_profit_try": 24497186.32,
+    "revenue_effect_try": 48514311.84,
+    "profit_per_move_try": 41804.07,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 14.4
+   },
+   "rows": []
+  },
+  "60|10|low": {
+   "summary": {
+    "net_profit_try": 25225522.27,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 43046.97,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 13.0
+   },
+   "rows": []
+  },
+  "60|10|medium": {
+   "summary": {
+    "net_profit_try": 23972518.68,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 40908.73,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 15.4
+   },
+   "rows": []
+  },
+  "60|10|high": {
+   "summary": {
+    "net_profit_try": 21811440.8,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 37220.89,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 19.4
+   },
+   "rows": []
+  },
+  "60|20|low": {
+   "summary": {
+    "net_profit_try": 19854031.24,
+    "revenue_effect_try": 35283135.88,
+    "profit_per_move_try": 33880.6,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 23.0
+   },
+   "rows": []
+  },
+  "60|20|medium": {
+   "summary": {
+    "net_profit_try": 18601027.65,
+    "revenue_effect_try": 35283135.88,
+    "profit_per_move_try": 31742.37,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 25.4
+   },
+   "rows": []
+  },
+  "60|20|high": {
+   "summary": {
+    "net_profit_try": 16439949.77,
+    "revenue_effect_try": 35283135.88,
+    "profit_per_move_try": 28054.52,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 29.4
+   },
+   "rows": []
+  },
+  "70|0|low": {
+   "summary": {
+    "net_profit_try": 35968504.33,
+    "revenue_effect_try": 61745487.8,
+    "profit_per_move_try": 61379.7,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 3.0
+   },
+   "rows": []
+  },
+  "70|0|medium": {
+   "summary": {
+    "net_profit_try": 34715500.75,
+    "revenue_effect_try": 61745487.8,
+    "profit_per_move_try": 59241.47,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 5.4
+   },
+   "rows": []
+  },
+  "70|0|high": {
+   "summary": {
+    "net_profit_try": 32554422.86,
+    "revenue_effect_try": 61745487.8,
+    "profit_per_move_try": 55553.62,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 9.4
+   },
+   "rows": []
+  },
+  "70|5|low": {
+   "summary": {
+    "net_profit_try": 33282758.82,
+    "revenue_effect_try": 57335095.81,
+    "profit_per_move_try": 56796.52,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 8.0
+   },
+   "rows": []
+  },
+  "70|5|medium": {
+   "summary": {
+    "net_profit_try": 32029755.23,
+    "revenue_effect_try": 57335095.81,
+    "profit_per_move_try": 54658.29,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 10.4
+   },
+   "rows": []
+  },
+  "70|5|high": {
+   "summary": {
+    "net_profit_try": 29868677.35,
+    "revenue_effect_try": 57335095.81,
+    "profit_per_move_try": 50970.44,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 14.4
+   },
+   "rows": []
+  },
+  "70|10|low": {
+   "summary": {
+    "net_profit_try": 30597013.3,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 52213.33,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 13.0
+   },
+   "rows": []
+  },
+  "70|10|medium": {
+   "summary": {
+    "net_profit_try": 29344009.72,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 50075.1,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 15.4
+   },
+   "rows": []
+  },
+  "70|10|high": {
+   "summary": {
+    "net_profit_try": 27182931.83,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 46387.26,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 19.4
+   },
+   "rows": []
+  },
+  "70|20|low": {
+   "summary": {
+    "net_profit_try": 25225522.27,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 43046.97,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 23.0
+   },
+   "rows": []
+  },
+  "70|20|medium": {
+   "summary": {
+    "net_profit_try": 23972518.68,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 40908.73,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 25.4
+   },
+   "rows": []
+  },
+  "70|20|high": {
+   "summary": {
+    "net_profit_try": 21811440.8,
+    "revenue_effect_try": 44103919.86,
+    "profit_per_move_try": 37220.89,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 29.4
+   },
+   "rows": []
+  },
+  "80|0|low": {
+   "summary": {
+    "net_profit_try": 41339995.37,
+    "revenue_effect_try": 70566271.77,
+    "profit_per_move_try": 70546.07,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 3.0
+   },
+   "rows": []
+  },
+  "80|0|medium": {
+   "summary": {
+    "net_profit_try": 40086991.78,
+    "revenue_effect_try": 70566271.77,
+    "profit_per_move_try": 68407.84,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 5.4
+   },
+   "rows": []
+  },
+  "80|0|high": {
+   "summary": {
+    "net_profit_try": 37925913.9,
+    "revenue_effect_try": 70566271.77,
+    "profit_per_move_try": 64719.99,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 9.4
+   },
+   "rows": []
+  },
+  "80|5|low": {
+   "summary": {
+    "net_profit_try": 38654249.85,
+    "revenue_effect_try": 66155879.78,
+    "profit_per_move_try": 65962.88,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 8.0
+   },
+   "rows": []
+  },
+  "80|5|medium": {
+   "summary": {
+    "net_profit_try": 37401246.26,
+    "revenue_effect_try": 66155879.78,
+    "profit_per_move_try": 63824.65,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 10.4
+   },
+   "rows": []
+  },
+  "80|5|high": {
+   "summary": {
+    "net_profit_try": 35240168.38,
+    "revenue_effect_try": 66155879.78,
+    "profit_per_move_try": 60136.81,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 14.4
+   },
+   "rows": []
+  },
+  "80|10|low": {
+   "summary": {
+    "net_profit_try": 35968504.33,
+    "revenue_effect_try": 61745487.8,
+    "profit_per_move_try": 61379.7,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 13.0
+   },
+   "rows": []
+  },
+  "80|10|medium": {
+   "summary": {
+    "net_profit_try": 34715500.75,
+    "revenue_effect_try": 61745487.8,
+    "profit_per_move_try": 59241.47,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 15.4
+   },
+   "rows": []
+  },
+  "80|10|high": {
+   "summary": {
+    "net_profit_try": 32554422.86,
+    "revenue_effect_try": 61745487.8,
+    "profit_per_move_try": 55553.62,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 19.4
+   },
+   "rows": []
+  },
+  "80|20|low": {
+   "summary": {
+    "net_profit_try": 30597013.3,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 52213.33,
+    "breakeven_gap_pts": 3.0,
+    "breakeven_probability_pct": 23.0
+   },
+   "rows": []
+  },
+  "80|20|medium": {
+   "summary": {
+    "net_profit_try": 29344009.72,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 50075.1,
+    "breakeven_gap_pts": 5.4,
+    "breakeven_probability_pct": 25.4
+   },
+   "rows": []
+  },
+  "80|20|high": {
+   "summary": {
+    "net_profit_try": 27182931.83,
+    "revenue_effect_try": 52924703.83,
+    "profit_per_move_try": 46387.26,
+    "breakeven_gap_pts": 9.4,
+    "breakeven_probability_pct": 29.4
+   },
+   "rows": []
+  }
+ }
+}

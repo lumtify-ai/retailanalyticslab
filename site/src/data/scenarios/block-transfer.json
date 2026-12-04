@@ -1,0 +1,470 @@
+{
+ "version": "Turkish edition b7b47bc 2026-10-09",
+ "parameters": [
+  {
+   "name": "donor_cover_floor",
+   "label": "Minimum cover at the sending store (weeks)",
+   "values": [
+    6,
+    14,
+    18,
+    26
+   ]
+  },
+  {
+   "name": "receiver_cover_cap",
+   "label": "Maximum cover at the receiving store (weeks)",
+   "values": [
+    0,
+    3,
+    6,
+    14
+   ],
+   "value_labels": {
+    "0": "off"
+   }
+  },
+  {
+   "name": "method",
+   "label": "Solution method",
+   "values": [
+    "greedy",
+    "mip"
+   ]
+  }
+ ],
+ "results": {
+  "6|0|greedy": {
+   "summary": {
+    "option_count": 586,
+    "units_moved": 99029,
+    "route_count": 340,
+    "stores_emptied": 73,
+    "net_gain_try": 32680687.71,
+    "lost_sales_captured_pct": 3.4,
+    "solve_time_s": 0.04
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "6|0|mip": {
+   "summary": {
+    "option_count": 661,
+    "units_moved": 109100,
+    "route_count": 318,
+    "stores_emptied": 77,
+    "net_gain_try": 35934123.1,
+    "lost_sales_captured_pct": 3.6,
+    "solve_time_s": 54.702
+   },
+   "status": "optimal",
+   "rows": [],
+   "gap_pct": 0.18
+  },
+  "6|3|greedy": {
+   "summary": {
+    "option_count": 804,
+    "units_moved": 126098,
+    "route_count": 456,
+    "stores_emptied": 79,
+    "net_gain_try": 45822639.86,
+    "lost_sales_captured_pct": 4.4,
+    "solve_time_s": 0.03
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "6|3|mip": {
+   "summary": {
+    "option_count": 851,
+    "units_moved": 133150,
+    "route_count": 456,
+    "stores_emptied": 80,
+    "net_gain_try": 49627967.91,
+    "lost_sales_captured_pct": 4.2,
+    "solve_time_s": 675.439
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 1.33
+  },
+  "6|6|greedy": {
+   "summary": {
+    "option_count": 717,
+    "units_moved": 132856,
+    "route_count": 398,
+    "stores_emptied": 80,
+    "net_gain_try": 57133383.18,
+    "lost_sales_captured_pct": 3.9,
+    "solve_time_s": 0.038
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "6|6|mip": {
+   "summary": {
+    "option_count": 895,
+    "units_moved": 137163,
+    "route_count": 479,
+    "stores_emptied": 80,
+    "net_gain_try": 59884561.22,
+    "lost_sales_captured_pct": 3.8,
+    "solve_time_s": 866.735
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 5.24
+  },
+  "6|14|greedy": {
+   "summary": {
+    "option_count": 753,
+    "units_moved": 141414,
+    "route_count": 412,
+    "stores_emptied": 77,
+    "net_gain_try": 64528094.14,
+    "lost_sales_captured_pct": 3.6,
+    "solve_time_s": 0.045
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "6|14|mip": {
+   "summary": {
+    "option_count": 917,
+    "units_moved": 145006,
+    "route_count": 438,
+    "stores_emptied": 80,
+    "net_gain_try": 67450089.07,
+    "lost_sales_captured_pct": 3.6,
+    "solve_time_s": 1064.824
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 4.0
+  },
+  "14|0|greedy": {
+   "summary": {
+    "option_count": 443,
+    "units_moved": 84588,
+    "route_count": 257,
+    "stores_emptied": 71,
+    "net_gain_try": 29467476.73,
+    "lost_sales_captured_pct": 2.7,
+    "solve_time_s": 0.016
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "14|0|mip": {
+   "summary": {
+    "option_count": 508,
+    "units_moved": 92830,
+    "route_count": 245,
+    "stores_emptied": 75,
+    "net_gain_try": 32008028.78,
+    "lost_sales_captured_pct": 2.8,
+    "solve_time_s": 2.942
+   },
+   "status": "optimal",
+   "rows": [],
+   "gap_pct": 0.35
+  },
+  "14|3|greedy": {
+   "summary": {
+    "option_count": 599,
+    "units_moved": 105187,
+    "route_count": 360,
+    "stores_emptied": 78,
+    "net_gain_try": 40828440.59,
+    "lost_sales_captured_pct": 3.4,
+    "solve_time_s": 0.022
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "14|3|mip": {
+   "summary": {
+    "option_count": 700,
+    "units_moved": 116312,
+    "route_count": 344,
+    "stores_emptied": 79,
+    "net_gain_try": 44160598.48,
+    "lost_sales_captured_pct": 3.4,
+    "solve_time_s": 147.118
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 0.56
+  },
+  "14|6|greedy": {
+   "summary": {
+    "option_count": 675,
+    "units_moved": 122371,
+    "route_count": 405,
+    "stores_emptied": 79,
+    "net_gain_try": 52914637.9,
+    "lost_sales_captured_pct": 3.3,
+    "solve_time_s": 0.026
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "14|6|mip": {
+   "summary": {
+    "option_count": 782,
+    "units_moved": 127905,
+    "route_count": 439,
+    "stores_emptied": 79,
+    "net_gain_try": 57529812.95,
+    "lost_sales_captured_pct": 3.1,
+    "solve_time_s": 469.994
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 1.96
+  },
+  "14|14|greedy": {
+   "summary": {
+    "option_count": 730,
+    "units_moved": 135093,
+    "route_count": 433,
+    "stores_emptied": 79,
+    "net_gain_try": 60783553.47,
+    "lost_sales_captured_pct": 3.0,
+    "solve_time_s": 0.028
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "14|14|mip": {
+   "summary": {
+    "option_count": 832,
+    "units_moved": 137327,
+    "route_count": 438,
+    "stores_emptied": 79,
+    "net_gain_try": 63980996.48,
+    "lost_sales_captured_pct": 2.9,
+    "solve_time_s": 814.686
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 2.84
+  },
+  "18|0|greedy": {
+   "summary": {
+    "option_count": 369,
+    "units_moved": 77519,
+    "route_count": 207,
+    "stores_emptied": 65,
+    "net_gain_try": 26488700.64,
+    "lost_sales_captured_pct": 2.3,
+    "solve_time_s": 0.012
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "18|0|mip": {
+   "summary": {
+    "option_count": 419,
+    "units_moved": 84292,
+    "route_count": 203,
+    "stores_emptied": 70,
+    "net_gain_try": 28717507.48,
+    "lost_sales_captured_pct": 2.4,
+    "solve_time_s": 1.926
+   },
+   "status": "optimal",
+   "rows": [],
+   "gap_pct": 0.04
+  },
+  "18|3|greedy": {
+   "summary": {
+    "option_count": 497,
+    "units_moved": 93334,
+    "route_count": 302,
+    "stores_emptied": 76,
+    "net_gain_try": 35994095.33,
+    "lost_sales_captured_pct": 2.8,
+    "solve_time_s": 0.015
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "18|3|mip": {
+   "summary": {
+    "option_count": 553,
+    "units_moved": 101625,
+    "route_count": 271,
+    "stores_emptied": 76,
+    "net_gain_try": 38533599.34,
+    "lost_sales_captured_pct": 2.9,
+    "solve_time_s": 3.49
+   },
+   "status": "optimal",
+   "rows": [],
+   "gap_pct": 0.25
+  },
+  "18|6|greedy": {
+   "summary": {
+    "option_count": 596,
+    "units_moved": 111516,
+    "route_count": 361,
+    "stores_emptied": 78,
+    "net_gain_try": 47705615.61,
+    "lost_sales_captured_pct": 2.9,
+    "solve_time_s": 0.021
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "18|6|mip": {
+   "summary": {
+    "option_count": 714,
+    "units_moved": 122400,
+    "route_count": 432,
+    "stores_emptied": 79,
+    "net_gain_try": 51535516.73,
+    "lost_sales_captured_pct": 2.8,
+    "solve_time_s": 231.892
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 1.31
+  },
+  "18|14|greedy": {
+   "summary": {
+    "option_count": 690,
+    "units_moved": 127297,
+    "route_count": 416,
+    "stores_emptied": 79,
+    "net_gain_try": 55748623.26,
+    "lost_sales_captured_pct": 2.6,
+    "solve_time_s": 0.033
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "18|14|mip": {
+   "summary": {
+    "option_count": 787,
+    "units_moved": 136683,
+    "route_count": 444,
+    "stores_emptied": 79,
+    "net_gain_try": 58829810.93,
+    "lost_sales_captured_pct": 2.6,
+    "solve_time_s": 344.37
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 1.71
+  },
+  "26|0|greedy": {
+   "summary": {
+    "option_count": 292,
+    "units_moved": 67342,
+    "route_count": 155,
+    "stores_emptied": 55,
+    "net_gain_try": 22621061.19,
+    "lost_sales_captured_pct": 1.9,
+    "solve_time_s": 0.012
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "26|0|mip": {
+   "summary": {
+    "option_count": 323,
+    "units_moved": 72576,
+    "route_count": 153,
+    "stores_emptied": 60,
+    "net_gain_try": 24124686.66,
+    "lost_sales_captured_pct": 1.9,
+    "solve_time_s": 0.917
+   },
+   "status": "optimal",
+   "rows": [],
+   "gap_pct": 0.17
+  },
+  "26|3|greedy": {
+   "summary": {
+    "option_count": 368,
+    "units_moved": 77582,
+    "route_count": 219,
+    "stores_emptied": 66,
+    "net_gain_try": 29273284.54,
+    "lost_sales_captured_pct": 2.1,
+    "solve_time_s": 0.015
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "26|3|mip": {
+   "summary": {
+    "option_count": 403,
+    "units_moved": 84063,
+    "route_count": 208,
+    "stores_emptied": 69,
+    "net_gain_try": 31201406.42,
+    "lost_sales_captured_pct": 2.0,
+    "solve_time_s": 1.618
+   },
+   "status": "optimal",
+   "rows": [],
+   "gap_pct": 0.42
+  },
+  "26|6|greedy": {
+   "summary": {
+    "option_count": 464,
+    "units_moved": 92572,
+    "route_count": 284,
+    "stores_emptied": 73,
+    "net_gain_try": 39534836.48,
+    "lost_sales_captured_pct": 2.0,
+    "solve_time_s": 0.014
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "26|6|mip": {
+   "summary": {
+    "option_count": 527,
+    "units_moved": 101831,
+    "route_count": 287,
+    "stores_emptied": 76,
+    "net_gain_try": 41922719.33,
+    "lost_sales_captured_pct": 2.2,
+    "solve_time_s": 12.655
+   },
+   "status": "optimal",
+   "rows": [],
+   "gap_pct": 0.36
+  },
+  "26|14|greedy": {
+   "summary": {
+    "option_count": 558,
+    "units_moved": 111401,
+    "route_count": 348,
+    "stores_emptied": 76,
+    "net_gain_try": 46495715.05,
+    "lost_sales_captured_pct": 1.9,
+    "solve_time_s": 0.023
+   },
+   "status": "heuristic",
+   "rows": []
+  },
+  "26|14|mip": {
+   "summary": {
+    "option_count": 607,
+    "units_moved": 118759,
+    "route_count": 347,
+    "stores_emptied": 77,
+    "net_gain_try": 48815904.57,
+    "lost_sales_captured_pct": 2.1,
+    "solve_time_s": 254.991
+   },
+   "status": "limit",
+   "rows": [],
+   "gap_pct": 0.54
+  }
+ }
+}

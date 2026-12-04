@@ -1,0 +1,435 @@
+---
+title: How a transfer's success is measured
+type: technical
+order: 7
+summary: >-
+  A transfer is a bet: the same stock, two rails, two different chances of
+  selling. Measuring the benefit also shows how much the model overstates its
+  own.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+import Demo from '../../../../components/Demo.astro'
+import Lumtify from '../../../../components/Lumtify.astro'
+
+One item on the closing article's list of honesty notes was different from
+the others: **gain is not profit but the revenue effect.** The scales were set
+up at list price, and the cost price was never taken off. So the honest name
+for the TRY 32,680,688 in the greedy plan's report is "revenue moved around";
+it is not money going into the company's till.
+
+Six articles solved the question "which stock should go where". This article
+has a single question: **what is that move worth in money?** The model does
+not change; we do not touch a single line of it. We lay a separate layer of
+sums over the plan it produces. The reason: "which stock where" and "what is
+it worth" are two separate questions, and mixing them in the same code muddies
+both.
+
+For this sum we have a stroke of luck: the data does not end at the moment of
+the decision; we can see the eight weeks that follow it as well. So we can put
+what the model assumed side by side with what the data said. That side by
+side is the real story of this article.
+
+## The same stock, two rails
+
+On the day the plan comes out, Pelin gets stuck on the line at the bottom of
+the report.
+
+"There's something I don't get. We didn't make any new product, we didn't
+find any new customers, not one carton left the warehouse. Where's this
+money coming from?"
+
+"No new money is coming in," says Ali. "A transfer doesn't make money; it
+changes a bet. You've got a jumper. If it stays on Malatya's rail, its chance
+of selling is this much; if it's on Istanbul 18's rail, it's that much. What
+you gain is the difference between the two chances, not the stock itself."
+
+Ali writes on the board:
+
+$$
+\text{net} = (p_{\text{receiver}} - p_{\text{donor}}) \times \text{gross profit} - \text{cost}
+$$
+
+One of the three parts is certain: gross profit. The list price and cost
+price of every unit moved are written in the product table, and the
+difference between the two comes to **TRY 53,714,910.31** in this plan. The
+cost will be broken down line by line shortly. The real issue is the bracket
+at the front: two chances. For six articles the model filled that bracket
+with its own sums; in this article we fill it with data.
+
+A note first. At Lumoda the margin varies by product: the cost price is
+between 0.316 and 0.455 times the list price, so the gross margin moves
+between 54.5% and 68.4%; across all the stock moved it is 60.9%. That is why
+turning it into profit changes not just the scale but the ranking too. Set
+up the scales with profit and 33 new moves come into the greedy plan and 59
+go out; 112 come into the solver's plan and 137 go out. Profit, though, goes
+up very little: TRY 126,471 for greedy (0.68%), TRY 36,047 for the solver
+(0.18%). The plan changes; the money hardly does. In this data the really new
+thing the profit layer has to say will come not from the margin but from the
+chances.
+
+"So who's holding this bet?" asks Pelin.
+
+"You are," says Ali. "Whoever gives the order puts up the money: picking,
+carriage, stock that wears in transit. Win the bet and you get the stock's
+profit; lose it and that cost comes out of your pocket, and the stock sits in
+its new home not selling, just as before. And since nobody goes back to check
+whether the transfer worked, you never find out you lost."
+
+This article goes back and checks exactly that. In code it is short; the
+whole layer of sums is reading the plan's list of moves and writing three
+lines:
+
+```python
+cost = (
+    package.picking_unit_try * int(units.sum())
+    + package.carriage_route_try * route_count
+    + package.wear_rate * cost_value
+)
+gap = (receiver_probability - donor_probability) / 100.0
+net = gap * gross_profit - cost
+```
+
+## The backward-looking side of the bet
+
+Before we get to the chances, let's look at the number that says why the bet
+looks sensible. For each of the 586 blocks the plan moves, the
+<T k="sell-through-rate">STR</T> of the same option at the two stores:
+
+| | Mean STR |
+|---|---:|
+| At the store the stock leaves | 29.1% |
+| At the store the stock goes to | **84.8%** |
+
+The same product. The same week. On one rail less than a third of what was
+sent has sold, on the other more than five-sixths.
+
+But do not read more into this table than is there: part of the gap is the
+selection rule itself. We choose donors for their high
+<T k="cover">cover</T>, that is, those with stock left over and therefore, by
+definition, a low STR; and receivers because their rail is broken or empty,
+that is, by definition, a high STR. So part of the table is not new
+information but the selection rule repeated in units of STR.
+
+There is a second warning too. STR is a backward-looking measure; it is the
+number Ali called cover's "sibling that looks backwards" in the second
+article. So this table does not prove that the receiver will keep selling at
+the same pace over the next eight weeks; it only shows that the bet is not
+blind. The dice have been thrown many times in the past and have always
+shown the same face. We can see what they showed in the next eight weeks
+too; but first let's look at what the model expected.
+
+## What the model assumed
+
+In the objective function the model wrote down a gain for every move. From
+that gain we can work back to its assumption about how many units of the
+block will sell at the receiver: we have the units moved, the receiver's
+weekly rate of sale and the eight-week horizon. We can do the same for the
+donor. The resulting table:
+
+| | Mean | Median |
+|---|---:|---:|
+| Sell ratio the model assumed at the receiver | **84.2%** | 100.0% |
+| Sell ratio at the donor had it stayed | 38.9% | 34.0% |
+
+In **370** of the 586 moves, the model assumes the block will sell
+**completely** at the receiver.
+
+This is not a mistake but a result of the definition: the gain term in the
+third article is worked out with the `min(stock, rate × horizon)` cap, and at
+a fast-selling receiver most blocks hit the cap. Istanbul 18 was selling 33.60
+a week of this jumper; over eight weeks that is 268.80, and in that sum 103
+jumpers clear easily.
+
+Ali laughs at this table:
+
+"I've been doing this a long time; I've never seen every last unit I sent sell,
+at any store, in any season. Even at the best store, on the best product,
+that rate barely gets past seventy per cent. The model is telling me every
+move will sell perfectly."
+
+In most chains these two statements stand facing each other and stay there:
+on one side Ali's instinct, on the other the model's assumption. In this data
+there is a third voice.
+
+## What the data said
+
+What would the stock moved really have done in the eight weeks after the
+decision? We measure it with two questions.
+
+On the receiver side the question is: does the jumper moved meet a customer
+who would otherwise walk out of the receiver without finding their size? If
+it does, that sale is the transfer's doing. If it does not, the transfer adds
+nothing: either that customer was finding their size anyway, or there was no
+such customer at all. Let's call this the **realised receiver ratio**: the
+share of the stock moved that covers the loss in the window, size by size.
+The loss is again estimated with the Simple method of the
+[Lost Sales series](/business-intelligence/lost-sales/) and again tested
+against the true loss inside the data. This ratio counts only the eight-week
+window; stock that sells after the window, in markdown for instance, does not
+show up here.
+
+On the donor side the question is: had the stock moved stayed at the donor,
+would it have sold there too in those eight weeks? Let's call this the
+**realised donor ratio**. It is an upper bound: it counts what the donor sold
+in the window, whereas some of those sales may have been made possible by
+replenishment that arrived later.
+
+| | Model assumed (mean) | Data said |
+|---|---:|---:|
+| Sell ratio at the receiver | 84.2% | **15.4%** *(13.7% by the true loss)* |
+| Sell ratio at the donor had it stayed | 38.9% | at most 10.5% |
+
+The model expected 84.2% at the receiver; the data gives 15.4%. In the
+model's eyes the gap between the two rails is over forty points; in the data
+it is 4.9 points.
+
+We can test Ali's sentence too. Looking move by move, the median realised
+receiver ratio is 25.6%. In 113 of the 586 moves (19.3%) the ratio is 70% or
+more; counted against the true loss, in 98 moves (16.7%). By the Simple
+estimate it is 100% in 35 moves and zero in 10 (38 and 10 by the true loss);
+in those at zero, not a single unit of the stock moved meets a customer who
+would walk out empty-handed. Ali's line holds: fewer than one move in five
+gets past seventy per cent. The model was saying 100% in 370 moves.
+
+The series' opening scene is inside that fifth. Of the 103 jumpers going to
+Istanbul 18, 87 meet a customer who would walk out empty-handed. The request
+that came by phone was a good bet; the plan's average is not.
+
+Pelin looks at the table for a long while:
+
+"If the model got it this wrong, do we bin the plan as well?"
+
+"Let's work out what it's worth first," says Ali. "The model overstated its
+own gain when it counted it up; that doesn't say the plan is bad, it says the
+model's score isn't money. If we work out what the plan is worth in money with
+the measured ratios, we'll find out."
+
+## What I measured, what I assumed, what I don't know
+
+A transfer's benefit is not a single line. It shows up in five places at
+once, and those five lines are not equally solid. Mix them together and the
+number you get is presented as a "measurement" when half of it is a guess.
+So I keep them apart:
+
+| Benefit line | Class | In this sum |
+|---|---|---|
+| Gross profit effect | **measured** | prices from the product table |
+| <T k="broken-size-set">Broken sizes</T> addressed | **measured** | 219 of the 2,687 broken pairs |
+| Lost sales captured | **measured** (estimate, tested) | 3.4% (3.2% by the true loss) |
+| Cost of holding stock | **assumed** | the formula exists, the rate is company-specific |
+| Avoiding carry-over | **partly measured** | eight weeks visible, end of season not |
+
+The first three come out of the data. Broken sizes have a second line, and
+that line does not fit in the table: **no move in the plan makes a broken set
+a donor**. So we are not taking broken sizes from one store and carrying them
+to another; those 219 pairs are a net gain, not a gross one. Lost sales
+captured sits in the measured class with a caveat: the loss is estimated, and
+here the estimate can be tested against the truth; in the field it cannot.
+
+The fourth line is honestly an assumption. Stock sitting unsold has a cost of
+capital, and its formula is well known; but the rate that goes into it is
+different in every chain, and our dataset does not have it. Had I put it into
+the sum with a made-up rate, the result would have been a guess that looks
+like a measurement. I left it out.
+
+The fifth is half measured. Because the data does not end at the moment of
+the decision, we see the eight weeks after it; the two ratios above and the
+capture come from there. But the part that would tell us what happened to
+the broken sets not moved by the end of the season (did they clear in
+markdown, go to the outlet, carry over to the next season?) is outside the
+window: the measurement window closes before markdown starts. This line is
+probably the biggest of all, and I cannot measure its end-of-season part. I
+do not count what I cannot measure in my favour as "being prudent"; I leave
+it blank.
+
+Keeping these classes apart is the most solid part of this article. A benefit
+sum is worth something not for how many lines it adds up but for being able
+to say which line sits in which class.
+
+## Everyone talks about carriage
+
+For the cost side I built three packages: low, medium and high. Each package
+holds picking per unit, carriage per shipment and a wear rate. The picking
+and carriage amounts are assumptions; the wear rate comes from the field. With
+the medium package the plan's bill comes out like this:
+
+| Line | Sum | Amount |
+|---|---|---:|
+| Wear | 5% of the cost value of the stock moved | **TRY 1,724,646** |
+| Picking | 99,029 units × TRY 10 | TRY 990,290 |
+| Carriage | 340 shipments × TRY 500 | TRY 170,000 |
+| **Total** | | **TRY 2,884,936** |
+
+The result I did not expect is here: **the biggest line is not carriage but
+wear.** Carriage is the only line anyone talks about in the meeting room,
+because an invoice arrives for it; no invoice ever arrives for wear.
+
+The wear rate is the one number that comes from the field: a product loses
+about **5%** of its cost value with every transfer. It comes out of its bag
+into a box, out of the box onto a hanger, its label gets bent, its collar
+creased, and some of it is damaged on the way. In this plan it comes to
+**TRY 17.42** a unit; more than one and a half times the picking cost. And
+it shows up in no accounting line.
+
+Pelin has an objection to this:
+
+"I can see the carriage invoice; I can't see wear. How am I meant to defend
+a cost I can't see?"
+
+"Ignoring it because you can't see it is the most expensive option," says
+Ali. "The customer can tell stock that's been handled twice on the rail; if
+you can't tell, the difference shows up on the markdown ticket. The carriage
+invoice is visible because it comes as one line; wear is invisible because
+it's spread a few kuruş at a time over thousands of units. Both are paid out
+of the same till."
+
+## Turn the dial yourself
+
+The chances are measured now, but the measurement is not a single number
+either: the receiver ratio is 15.4% by the estimate and 13.7% by the true
+loss; the donor ratio is an upper bound. So instead of giving you a single
+result, I give you the dial. The dial values the published greedy plan itself,
+those 586 moves and 99,029 units, with the chances you choose:
+
+<Demo series="transfer-profit" />
+
+The receiver side of the dial runs from 15% to 80%. Its left end is the world
+we measured; from 50% up it is close to the model's world. Its right end, 80%,
+is above even the seventy per cent Ali gave as the ceiling in the field; on
+purpose. The model's 84.2% does not fit even there. The dial opens at 15% at
+the receiver, zero at the donor and the low cost package: the receiver side at
+the step closest to what was measured, the donor side at its most optimistic.
+For the cell closest to the measured point, turn the donor to 10%.
+
+Of the dial's 60 cells, 55 are profitable and 5 make a loss. The most
+optimistic corner (80% at the receiver, zero at the donor, low package) leaves
+TRY 41,339,995; the worst corner (15% at the receiver, 20% at the donor, high
+package) loses TRY 7,731,760. All five loss-making cells are in the 15%
+receiver column: the column closest to where we measured.
+
+At the measured point the table looks like this:
+
+| Cost package | Total cost | Break-even gap | Net profit at the measured point |
+|---|---:|---:|---:|
+| low | TRY 1,631,933 | 3.0 points | **TRY 974,205** |
+| medium | TRY 2,884,936 | 5.4 points | TRY −278,799 |
+| high | TRY 5,046,014 | 9.4 points | TRY −2,439,877 |
+
+The transfer leaves a profit only with the low cost package. Take the
+receiver ratio by the true loss (13.7%) and even the low package's profit
+falls to TRY 78,847: just above break-even.
+
+The nearest cell on the dial, 15/10, is not the measured point. The 15.4% at
+the receiver is rounded to 15% there, and the 10.5% at the donor to 10%. The
+two roundings work in opposite directions; with the low package the cell shows
+TRY 1,053,813, a little above the measured point. In this plan even a
+half-point rounding moves the amount noticeably. The signs stay the same
+(profit with the low package, a loss with medium and high), but keep this
+difference in mind when reading the amounts.
+
+**"Is it worth it?" is a hard question in this data.** Look at it with the
+model's own score and every move shines. Look at it with the measured chances
+and the profit depends on what the cost comes to, and even at best it is
+thin.
+
+The dial also has a **Revenue effect (TRY)** line: the same difference in
+chances multiplied by the list price instead of gross profit, that is, in the
+same units as the TRY 32,680,688 at the start. At the measured point it is
+TRY 4,279,664; not even a seventh of the figure the model printed. That figure
+came from the difference the model assumed (84.2% at the receiver against
+38.9% at the donor); this line comes from the measured difference.
+
+The weight of the distinction is carried by the dial's two break-even lines.
+The first is **Break-even gap (points)**: how many points of difference in
+chances the cost amounts to. It depends only on the cost package; turn the
+two chance dials and it does not move (the third column of the table above).
+
+The second is **Break-even receiver probability (%)**: the same threshold,
+sitting on top of the donor you choose. Keep the donor at the measured 10.5%
+and the bar is 13.5% with the low package, 15.9% with medium, 19.9% with high.
+Because the dial shows the bars with the donor at 10%, they sit about half a
+point below these. Ali tells the two apart like this:
+
+"The gap is the rule I keep in my head: the receiver has to be so many points
+better than the donor, and the rest is profit. The probability is whether
+the guess you put on the table that day clears the bar. You learn the rule
+once; you work the bar out again at every meeting."
+
+Under the most pessimistic cost assumption the rule is 9.4 points. Let's turn
+it into a sentence for management: **the receiver should be about ten points
+better than the donor; the rest is profit.**
+
+Now let's put those ten points next to two measures. There are 55.7 points
+between the two rows of the STR table above; anyone looking at that table
+would think the decision is not even close. But STR looks backwards, and part
+of its gap is the selection rule itself. The forward-looking, measured gap is
+4.9 points: it clears the low package's break-even (3.0) and falls short of
+the medium one's (5.4). Put the same thing in the language of bars: the
+receiver ratio is 15.4%, above the low package's 13.5% bar and below
+medium's 15.9%. Measured by the true loss the gap is 3.2 points (receiver
+ratio 13.7%); it only just clears the low package's. What looks like a wide
+margin looking back is a thin line looking forward, and this plan stands
+right on that line.
+
+Pelin stops at this line:
+
+"So the transfer makes a loss?"
+
+"On average, depending on its cost," says Ali. "But I think the average hides
+a lot here. Nearly a fifth of the moves are at seventy per cent or more, and
+some never meet a lost sale at all. My instinct is that what's bad isn't the
+transfer itself but the plan's tail. The model can't tell a good move from a
+bad one, because it never sees the customer who walks out without finding
+their size; it only sees the rate of sale."
+
+The next step comes from here: give the model, in the next decision, the
+ratio you measured in the previous window; that is, rein in the model's
+optimism at its source rather than on the dial. This is not feeding the data
+after a decision into that decision's solution; it is making the last
+period's measurement this period's input. The model in this series does not
+do that; I leave it here as the next step.
+
+In your data the hard part will most likely be this measurement itself. To
+measure the receiver ratio you have to estimate the customers who walk out
+empty-handed. At Lumoda there is a referee to test the estimate against: the
+true loss hidden inside the synthetic data. In the field there is no such
+referee; all you have left is the estimate, and showing how good it is
+becomes your job.
+
+## This sum's own honesty note
+
+This sum has a footnote as well, and I will not hide it: **it is one-shot.**
+
+I count wear once, because I evaluate the plan once. Yet in a real chain the
+same product can go from one store to another during the season, and from
+there to a third. For a product moved five times, the medium package's
+TRY 17.42 a unit rises to TRY 87.10; on top of that come five lots of picking
+and five shares of carriage. At that point the table above falls apart, and
+the profit, thin as it already is, melts away.
+
+Its counterpart in the model is repeat transfer cooling. Lumoda's data has
+past store-to-store transfers too (3,049 rows, 29,016 units), and the cooling
+rule sees every arrival: at the moment of the decision 11,250 rails are
+cooling, and 21 of them got their stock from another store. But cooling looks
+back only two weeks; it does not count how many times an item has been moved
+over the season. There is no rule in the model putting a ceiling on that
+number. Since the data is in hand, that is not missing data but the next
+step.
+
+So the weakest point of this sum stands in the same place as one of the
+model's weak points. That is no coincidence: what a sum does not count is
+usually what the model does not see either.
+
+That is also why the closing sentence will be a modest one. This article did
+not prove that the transfer is profitable; it showed **how much the
+profitability rests on which assumption**: at the measured point, profit
+depends on what the cost comes to. The difference is the difference, at the
+next meeting, between "I think it's profitable" and "below this difference in
+chances it makes a loss, above it a profit; we measured it, and this is where
+we are". If you can say the second, you are no longer the one holding the
+bet; you are the one pricing it 🙂
+
+<Lumtify />

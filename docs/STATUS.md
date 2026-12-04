@@ -128,13 +128,18 @@ Phase 0 (glossary):
      run (374 pass). Wording for the owner to review: the six titles; hit/miss for
      tutan/tutmayan; "filled-in demand"; Mısır in prose as Egypt (the data value is
      Nearshore; both reports say Nearshore = Egypt).
-   - `cases/block-transfer/` is ported (uncommitted, 178 unit tests pass); its
-     pipeline (prep, scenarios, profit, report, parity) waits until RPT's run is done.
-   - `cases/warehouse-to-store/` is ported (uncommitted; package `warehouse_to_store`, from
-     the Turkish `vakalar/replenishment`): 330 unit tests pass (~10 min, toy fixtures and
-     SMALL-world runs), 3 `data` tests and 22 parity tests wait for the full run. Its
-     pipeline (preparation, calibration, grid, equality, paths, story, scenarios, report,
-     parity; ~7.5 h, peak ~8–11 GB) waits until RPT's run is done; commands in its README.
+   - **Block transfer series done** (`/transfer/block-transfer/`, 7 articles, published,
+     with the block-transfer and transfer-profit demos). Code in `cases/block-transfer/`
+     (package `block_transfer`). Rule B parity: a SMALL world (20 stores, 357 options)
+     where all 34 plans, the 17 MIP models (byte for byte), the report's 720 numbers and
+     both demos' 527 values equal the Turkish run's, on two cold runs. Demo JSONs are the
+     Turkish ones translated through the glossary (`site_demos.py`, tested number for
+     number). Every article number is in the Turkish `vakalar/blok-transfer/cikti/rapor.txt`;
+     no stale figure. Solve times are the Turkish run's, said once in `sql-and-greedy`.
+     The site's demo tests now use the glossary names (`transfer-profit`, `off`). Wording
+     for the owner: the seven titles; donor/receiver; "minimum shipment"; "cooling";
+     "the scales"; "dial"; "lost sales capture"; code snippets show plain sorts, not the
+     package's canonical `ordering.sort`.
    - **Lost sales series done** (`/business-intelligence/lost-sales/`, 5 articles,
      published). Code in `cases/lost-sales/` (package `stockout`, so it does not clash
      with `retail_analytics.lost_sales`; kinds `ls_*`, 235 rows). Parity (rule B): the
@@ -146,25 +151,29 @@ Phase 0 (glossary):
      series page's "sourcing" became "supply". Wording for the owner: the five titles;
      Naive/Simple/Machine learning; unmet demand, permanent loss, final stockout;
      "an address, not a culprit"; stockroom; continuity line.
-   - `cases/initial-allocation/` is ported (uncommitted; package `initial_allocation`,
-     from `vakalar/allocation`; kinds `ia_*`, 890 rows): 333 unit tests pass; the
-     fake-report parity (5,338 numbers) and a SMALL-world parity (lumoda + 11 arms, 612
-     metrics bit-identical, allocation logs same SHA-256) pass. Two blockers for the full
-     run: (a) it needs the Store Clustering package (`store_clustering`, imported lazily,
-     ported next); (b) the Turkish case has no outputs on this machine (no `cikti/`, no
-     `rapor.txt`), so the Turkish full run (~3.4 h, ~8 GB, in
-     `vakalar/replenishment/.venv` with `PYTHONPATH=vakalar\allocation;vakalar\kumeleme`)
-     must run too, before parity and the stale-number check. Name choices to review:
-     benzer → lookalike, paylastir → apportion, run prefixes pay/tut/es/sabit →
-     share/hold/matched/fixed.
-   - Heavy runs go one at a time: RPT, then block transfer, lost sales, warehouse to
-     store.
-   - Block transfer under rule B: a SMALL-world parity (20 stores, 357 options, all 34
-     plans incl. 17 MIP models byte for byte, report 720 numbers, both demos 527
-     values) is equal on two cold runs; 187 unit tests pass. Demo JSONs are the Turkish
-     ones translated through the glossary (`site_demos.py`, tested number for number).
-     Solve times: rule B settles it, the article and demo print the Turkish run's
-     measured times and say they are the Turkish run's.
+   - Warehouse to store: `cases/warehouse-to-store/` ported (uncommitted; package
+     `warehouse_to_store`, from `vakalar/replenishment`; 330 unit tests). A SMALL-world
+     parity against the Turkish code is being added; then its articles, from the Turkish
+     `vakalar/replenishment/rapor.txt`.
+   - Initial allocation: `cases/initial-allocation/` ported (uncommitted; package
+     `initial_allocation`, from `vakalar/allocation`; kinds `ia_*`, 890 rows): 342 unit
+     tests pass with `store_clustering` installed; the fake-report parity (5,338 numbers)
+     and a SMALL-world parity (lumoda + 11 arms, 612 metrics bit-identical, allocation
+     logs same SHA-256) pass. The Turkish case had no outputs on this machine, so its
+     full run is running in the Turkish repo (`vakalar/replenishment/.venv`,
+     `PYTHONPATH=vakalar\allocation;vakalar\kumeleme`, ~3.4 h, ~8 GB; its
+     `senaryolar.py` step is skipped so the Turkish site's tracked demo file is not
+     rewritten). Name choices to review: benzer → lookalike, paylastir → apportion, run
+     prefixes pay/tut/es/sabit → share/hold/matched/fixed.
+   - Store clustering: `cases/store-clustering/` ported (uncommitted; package
+     `store_clustering`; kinds `sc_*`, 542 rows; hidden-store names in library.tsv, not
+     hidden.tsv, because the leak tests treat every hidden.tsv name as hidden and
+     `outlet` is a plain flag elsewhere): 267 unit tests pass; SMALL-world parity is
+     bit-identical block by block; the fake report matches line by line (272 lines). The
+     Turkish full run was made here (2.5 min; the tracked `kumeler.json` came out
+     unchanged). Its report covers all but 62 numbers of two Turkish articles
+     (basari-nasil-olculur, kumeyi-kullanmak); those come from the allocation report's
+     KÜME section, so the articles wait for the Turkish allocation run.
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.

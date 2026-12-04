@@ -1,0 +1,388 @@
+---
+title: Results, and where this model falls short
+type: results
+order: 6
+summary: How much better it got, which assumptions did not hold, and what changes in production.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+import Demo from '../../../../components/Demo.astro'
+
+This series opened with a promise: **more sales with zero new product.** Not
+one carton out of the warehouse, not one penny to the factory; just moving
+what is in the wrong place to the right place. Now it is time to settle up.
+
+In the reference scenario the donor's <T k="cover">cover</T> is at least 6
+weeks; the receiver ceiling is off, meaning a receiver can only be a store
+whose rail is broken or empty; and the minimum weekly rate of sale at the
+receiver is 1 unit. At this setting the greedy plan is: **586 options,
+99,029 units, TRY 32.68 million** of net effect. From the same snapshot the
+solver gets 661 options, 109,100 units and TRY 35.93 million.
+
+In the demo below you can turn the dials and see for yourself how these
+numbers change with the thresholds. The two numbers Ali wrote on the board in
+the second article are two separate dials here: the minimum cover at the
+donor (6, 14, 18 or 26 weeks) and the maximum cover at the receiver (off, 3,
+6 or 14 weeks). The third dial chooses the method: greedy or the solver. The
+demo opens on the greedy plan of the reference scenario. The number on the
+lost sales captured line is an estimate; I will explain what it means in a
+moment.
+
+<Demo series="block-transfer" />
+
+## Back to Istanbul 18's phone call
+
+The first article of the series opened with a phone call: at Istanbul 18 the
+khaki cable knit jumper had sold out in S and M, leaving only L, XL and XXL
+on the rail. Malatya 1 had a full set of the same jumper, 103 units.
+
+Both plans do the same thing: they send Malatya 1's block, all 103 jumpers,
+to Istanbul 18. Veli's question that evening, "why did Malatya's jumper go to
+Istanbul 18 and not to Ankara 3?", no longer goes unanswered; but the answer
+is not very impressive either. On the scales, three stores weigh exactly the
+same for this block: Istanbul 18, Ankara 3 and Izmir 6, all three at
+TRY 8,428.74. Greedy breaks the tie with the ranking rule from the fourth
+article, and the solver picks the same place. So the reason is not "Istanbul
+18 deserved it more" but "the scales said it was a tie, and a written rule
+broke the tie". A small answer, but a defensible one; and that is exactly
+what Veli did not have that evening.
+
+What did the eight weeks after the decision say about this block? By the
+estimate, 105 customers at Istanbul 18 would walk out of that jumper without
+finding their size; by the true loss, 150. Malatya's block rescues 87 of them,
+93 by the true loss. What is left over comes from the shape of the block: 13
+jumpers go in S, but 30 customers looking for an S will walk out empty-handed;
+16 go in XXL, where three people will walk out. The block is not split, its
+sizes are not chosen to fit the need; whatever is on Malatya's rail goes.
+
+The Malatya manager had a point too: 52 of these 103 jumpers would have sold
+at Malatya as well over those eight weeks. That figure is an upper bound; I
+will explain why in the next article. But the direction is clear: even a good
+transfer has a price, and the donor pays it.
+
+That is one jumper. In that Monday's snapshot there were **2,687**
+<T k="broken-size-set">broken</T> (store, option) pairs like it, and the
+honest answer is this: the algorithm does not solve all of them.
+
+| | Greedy | Solver |
+|---|---:|---:|
+| Broken pairs addressed as receivers | 219 | **233** |
+| Moves that make a broken set a donor | 0 | 0 |
+
+Two hundred and thirty-three out of two thousand six hundred and
+eighty-seven, 8.7 per cent. Why not the rest? There are four reasons, and all
+four are limits of reality, not of the maths: the option has no spare stock
+to give in any store, the receiver's rate of sale is under the threshold, the
+cost of moving eats up the gain, or the receiver has run out of room. The
+last one does not stay on paper in this data: of the blocks with a positive
+score the solver does not move, 194 do not fit in their receiver's remaining
+room. The most honest thing an algorithm can do is to separate where it
+cannot solve from where it can.
+
+The second line may matter more: **no move makes a broken set a donor.** In
+other words, the model does not just pick the problem up in one store and put
+it down in another. We did not write this into the solver as a separate
+constraint; candidate generation does not count a broken rail as a donor.
+That is exactly the `and not d.broken` line in the fourth article's query.
+The rule sits not in the list of constraints but in the definition of the
+candidate set; the third article's thesis holds here too. It is the code
+version of Ali's sentence in the second article: "read cover without the
+broken set and the scales work backwards."
+
+## The two methods side by side
+
+The fourth and fifth articles of the series solved the same problem two
+different ways. Side by side, on every measure:
+
+| Measure | Greedy (SQL + loop) | Solver (MIP + PuLP) |
+|---|---:|---:|
+| Options moved | 586 | **661** |
+| Units moved | 99,029 | **109,100** |
+| Shipments opened | 340 *(268 with a single option)* | **318** *(194 with a single option)* |
+| Net gain | TRY 32,680,688 | **TRY 35,934,123** |
+| Solve time | **39.7 ms** | 54.7 s |
+| Distance from the best plan | cannot measure it on its own | at most 0.18% |
+| Lost sales captured (estimate · true loss) | 3.4% · 3.2% | **3.6% · 3.4%** |
+| Broken pairs addressed | 219 | **233** |
+| Set-up | none | PuLP + CBC |
+| Answer to "why this move?" | one line | none |
+
+If you look at the money, the solver wins: TRY 3,253,435, or 9.1 per cent. We
+saw in the fourth article where that difference comes from: not from the
+lorries, but from the choice of stock. The solver opens 22 fewer routes,
+worth TRY 11,000; the remaining TRY 3,242,435 comes from which carton goes to
+which rail.
+
+One line of the table deserves its own explanation: **lost sales captured.**
+We defined it in the second article: how many of the customers who will
+really walk out empty-handed in the weeks after the decision would this plan
+have rescued? A customer who walks out never reaches the till and is
+recorded nowhere; this loss is not measured but estimated. The estimate is
+made by the Simple method of the
+[Lost Sales series](/business-intelligence/lost-sales/). Because Lumoda is a
+synthetic chain, the true loss is hidden inside the data too, and we test the
+estimate against it. That is why there are two numbers in the table: on the
+left the estimate, on the right the true loss. They are close to each other
+and put the two methods in the same order.
+
+Neither of them ever goes into the solver. The model sees neither the
+estimate nor the truth; no row after the moment of the decision is given to
+it. These numbers are used only afterwards, to weigh the plan.
+
+The rates are small, and there is a reason. The denominator is the chain's
+whole loss over those eight weeks, by the estimate 443,961 units. A transfer
+only helps options that have a surplus somewhere; no lorry can reach the
+empty-handed customer of a jumper that has no surplus in any store. The greedy
+plan moves 99,029 units and rescues 15,244 units of that loss. The rate is
+small, but every unit rescued is a customer who would otherwise have walked
+away from the rail with nothing.
+
+## The result I did not expect
+
+This result came out not in the table but on the dial. In the second article
+Ali wrote two numbers on the board instead of a single line: one the
+threshold for plenty at the donor, the other the ceiling for scarcity at the
+receiver. Running the same stock snapshot with six sets of thresholds, the
+solver's plan changes like this:
+
+| Thresholds | Options moved | Net gain | Lost sales captured (estimate · true loss) | Solver status |
+|---|---:|---:|---:|---|
+| donor ≥ 6 weeks · receiver ceiling off | 661 | TRY 35,934,123 | 3.6% · 3.4% | within tolerance, 0.18% |
+| donor ≥ 6 weeks · receiver ≤ 3 weeks | 851 | TRY 49,627,968 | **4.2% · 3.7%** | `limit`, 1.33% |
+| donor ≥ 6 weeks · receiver ≤ 6 weeks | 895 | **TRY 59,884,561** | 3.8% · 3.4% | `limit`, 5.24% |
+| donor ≥ 14 weeks · receiver ≤ 6 weeks | 782 | TRY 57,529,813 | 3.1% · 2.7% | `limit`, 1.96% |
+| donor ≥ 18 weeks · receiver ≤ 14 weeks | 787 | TRY 58,829,811 | 2.6% · 2.3% | `limit`, 1.71% |
+| donor ≥ 26 weeks · receiver ≤ 6 weeks | 527 | TRY 41,922,719 | 2.2% · 1.9% | within tolerance, 0.36% |
+
+The last column is the solver's honesty column: the percentage is how far, at
+most, the plan is from the best possible plan. In four of the six rows the
+solver hit the node limit we set as a safety net and came back with the
+`limit` flag. Those plans are good but unproven; I call none of them "the
+best plan".
+
+Now look at the first and third rows: only one dial turns between them, and
+the donor threshold stays where it is. Opening the receiver ceiling from off
+to six weeks adds 234 moves to the plan and grows net gain by
+TRY 23,950,438: 66.7 per cent, roughly two-thirds. In the same move, lost
+sales captured (to two decimals) goes up from 3.62% to 3.83% by the
+estimate, and down from 3.40% to 3.36% by the true loss. In other words, it
+stays put. The greedy plan tells the same story: the money grows by 74.8%,
+and capture moves by less than half a point on both measures.
+
+Seeing the table, Pelin goes back to the question from the second article:
+
+"Open the ceiling and more than two hundred moves are added, the money grows
+by two-thirds. With that much stock on the move, how come the empty-handed
+customer doesn't notice?"
+
+Ali's answer is short:
+
+"Because when the ceiling opens, the stores that join the receiver list
+don't have broken sets. Their rails aren't full, but they aren't empty
+either; today the customer finds their size. The carton you send there sells
+well and grows the revenue too; that's why the scales give it a high score.
+But there are few customers in front of that rail who will walk out without
+finding their size. The money is on those rails; the empty-handed customers
+are on other rails."
+
+"So whoever cares about the customer should keep the ceiling off?" says
+Pelin.
+
+"I can't say that either," says Ali. "Look at the second row. Open the
+ceiling to just three weeks and both the money and the capture go up; a rail
+that is about to run out is the rail of the customer who will walk out
+empty-handed in a few weeks' time. Open it to six weeks and that gain goes
+backwards. Money and customers sit on the same dial, but they don't turn
+together."
+
+The solver did nothing wrong. It did what we told it: *grow net gain.* It
+never even heard of the empty-handed customer; **we never gave it that
+measure.** That is why capture goes up and down with the dial: the model is
+not chasing it. The part captured is what the plan chasing money happened to
+come across on the way.
+
+This may be the most expensive sentence of the series: **what you do not
+write into the objective function does not exist for you.** The danger of
+optimisation is not that it gives a wrong answer, but that while it answers
+the question you asked with great care, it quietly sets aside the question you
+did not ask. If your priority is customers finding what they came for, you
+have to write that into the objective function; otherwise your model does not
+care about it. What it does not care about sometimes goes up and sometimes
+goes down; both are chance.
+
+The fourth and fifth rows of the table are the comparison we saw in the
+second article, and another face of the same lesson. Raising the donor
+threshold and loosening the receiver ceiling looks cautious on paper. In the
+end the lorry still fills up: the 18/14 plan has five more moves than the 14/6
+plan, moves more units and earns 2.3% more. But lost sales captured falls from
+3.10% to 2.65% by the estimate, and from 2.72% to 2.31% by the true loss.
+These are what Ali called "cartons that solve nothing": the money goes up a
+little, and fewer customers are rescued.
+
+## So which one should you build?
+
+There is no definite answer, but the decision can be boiled down to a few
+questions.
+
+**The greedy method is enough** if fixed costs (lorry, carton, goods-in) are
+small next to the total; if decisions constrain one another little; if
+nobody in the team can look after optimisation; and if being able to defend a
+decision in one line is worth more to you than "the best".
+
+**You need a solver** if route or batch costs are heavy; if capacities really
+lock up; if decisions depend on one another; and if you want to *know* how big
+your loss is.
+
+The last point is the most important, and it was how the fourth article
+closed: *we* know it is 90.9%, because we built both and measured them. A
+chain that runs only one of them cannot know whether its result is 90.9% or
+70%. That is why there is a third option, and it is often the smartest:
+**build both, measure the difference, then decide which one to keep.** If the
+difference is small you keep the simple one in production; but now you keep
+it knowingly. In this week at Lumoda the difference is not small: more than
+three million lira.
+
+Measuring has its limit too. In four rows of the table above the solver
+stopped without a proof. Measure its difference from greedy there and you
+under-measure how far greedy is from the best plan; the real gap may be a
+little bigger. How much bigger is known, too: by as much as the gap the solver
+left, at most 5.24%.
+
+## Assumptions, and where this model falls short
+
+Let me gather in one place the honesty notes I scattered through the series.
+None of them is hidden; all are deliberate simplifications.
+
+**Gain is not profit but the revenue effect.** The scales were set up at list
+price, and the cost price was not taken off. The TRY figures in the table are
+"revenue moved around". At Lumoda the margin varies by product; we measured it
+in the third article: set the scales up with profit and the plan changes, but
+profit goes up by only a few tenths of a per cent.
+
+**A block is not split; it goes to one destination.** Stock taken from a
+store is not divided in two. We saw the price of this with Istanbul 18's
+jumper: more XXL went than was needed, and less S. Divisible allocation is a
+different problem and deserves an article of its own.
+
+**The horizon is fixed at eight weeks.** The data has the season calendar;
+the decision point is in the middle of the season, before markdown, and the
+eight-week horizon closes before markdown starts. But the "shelf life dial"
+of the second article, the scales tipping towards moving as the end of the
+season approaches, is not in the model. In a real set-up the horizon varies by
+option and is tied to the markdown calendar. Since the calendar is in the
+data, that is not missing data but the next step.
+
+**Cooling looks back only two weeks.** The rule sees every arrival, from the
+warehouse and from stores alike; at the moment of the decision 11,250 rails
+are cooling, and 21 of them got their stock from another store. But it does
+not count how many times an item has been moved over the season. We will
+talk about the price of that in the next article.
+
+**Demand is measured censored.** A store with a broken set has higher real
+demand than we measure. The store most in need of help looks dimmer to the
+model than it really is. We did not correct this in this series; we did not
+want what the model rests on to get blurred. The next step is clear, though:
+take the rate of sale not from censored sales but from an estimator that also
+estimates the loss up to the moment of the decision.
+
+**Capacity is in units.** Floor space, department and hanging are not
+modelled separately; capacity is measured from the load the store actually
+held in the past. In this data capacity really binds, so its definition is
+the assumption that will be argued over most.
+
+**Determinism does not come free.** Two runs on the same data giving the same
+plan does not happen by itself: it had to be secured separately in the greedy
+ranking, in the solver's variable names, and in the row order of the
+candidate table. Miss one of the three and it comes back to you not as an
+error but as "last week it said something else".
+
+## What changes in production
+
+In a real chain the shape of this model stays the same and the detail
+changes. The product hierarchy is deeper; stores carry groups and regions;
+there are company-specific rules like "no transfers between these two
+stores"; the shipping calendar is tied to certain days of the week. All of
+these go either into the definition of the candidate set or into the list of
+constraints. The third article's sentence holds here too: **the most
+important part of a model is often the constraints you do not write.**
+
+Then there is scale. Lumoda is a chain with 80 stores and 1,870 options,
+and the troubles of building a model that usually get put off with "you'll
+meet that in a real chain" are already happening in this data. At the
+reference setting the solver stops within the tolerance in 54.7 seconds; at
+most settings of the dial it runs for minutes and comes back with the `limit`
+flag. The time limit, the `limit` flag and working with an "unproven but
+good" solution are not a footnote here; they are the job itself. In a real
+chain the number of stores and products is above even this.
+
+## Constraints added in a real set-up
+
+The model above has four constraints. In a real chain this list always gets
+longer, and the additions usually come from the same places. I have gathered
+the ones often asked for, together with whether our model has them:
+
+| Constraint | What it is for | In ours |
+|---|---|---|
+| **Receiver capacity** | A store's stockroom and rails are not endless | yes |
+| **Minimum shipment** | You don't send a lorry for two units | yes |
+| **Donor floor** | Don't strip the donor: leave it at least so many weeks | no |
+| **Stock bloat ceiling** | After the move, the receiver's cover should not pass so many weeks | no |
+| **Number of shipments/routes** | How many stores a store sends to at most, and receives from | no |
+| **Maximum carton / vehicle volume** | The units, weight and volume one shipment will hold | no |
+| **Shipping calendar** | Transfers only on certain days, along certain lanes | no |
+| **Region and group rules** | "No transfers between these two stores", franchise boundaries | partly (line rule) |
+| **Repeat transfer cooling** | Not moving the same stock back and forth two weeks running | yes (every arrival) |
+| **Ceiling on the number of moves** | How many times at most an item is moved in a season | no |
+
+Three of these are skipped especially often, and when they are the plan
+cannot be carried out in the field.
+
+**Donor floor.** In our model the block is *all* of the donor's stock; the
+donor goes to zero on that option. At Lumoda this seems acceptable, because
+the donor has already cleared the cover threshold, so it is a slow-selling
+rail. But we saw it with Istanbul 18's jumper: Malatya could itself have sold
+half the block in those eight weeks. In a real chain the store manager says
+"I've got customers too", and is right: in practice a certain number of
+weeks' worth is left at the donor. That means splitting the block, and it
+brings the model closer to a continuous quantity decision.
+
+**Stock bloat ceiling.** The model likes moving stock to the receiver,
+because that is where the gain shows. But the receiver has a saturation point
+too: sending sixteen weeks of stock to a store that will meet eight weeks of
+demand makes next week's dead stock. The capacity constraint only stops this
+roughly; the real protection is an upper limit on the receiver's cover after
+the transfer.
+
+**Number of shipments/routes.** We counted the routes in the fifth article:
+the solver opens 318 shipments, greedy 340, and 268 of greedy's shipments are
+opened to move a single option. In real logistics this number has a ceiling
+("a store sends to at most three places a week"). Write the ceiling into the
+model and the solver has to combine routes even more and the gap between the
+two methods grows, because the greedy method can only apply this constraint
+by striking out afterwards, while the solver takes it into account as it
+builds the plan.
+
+One last warning: every new constraint narrows the solution space, so it
+**lowers the expected gain.** That is not a loss, it is honesty; the money
+the unconstrained model promises is the money of a plan that could not be
+carried out anyway. The real question is not "what do I lose if I add a
+constraint" but "is this constraint real, or is it habit?"
+
+## Where the opening question closes
+
+Six articles ago we started with a store manager's phone call, and carried on
+with a spreadsheet and that confession at nine in the evening: "why did we
+pick these forty? I don't know." Then we set up the scales, turned them into
+symbols, solved them two different ways and finally weighed the two.
+
+There is one sentence left: the hard part of this job was not the algorithm.
+The hard part was being able to watch how the decision is made in slow motion
+and write it down. Once you can write that down, which method you choose is
+almost a detail; and you can now defend your choice 🙂
+
+The next article takes over the first item on this list: the figures here are
+still in revenue, and turning them into money is that article's job. There we
+will also learn something about the model itself: what it assumed, and what
+the data said.

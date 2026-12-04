@@ -628,8 +628,7 @@ describe('series pages', () => {
     }
   })
 
-  // needs a demo scenario; phase 4
-  it.skip(`a series with a demo links to it below its article list (${NEEDS_DEMO})`, () => {
+  it('a series with a demo links to it below its article list', () => {
     const s = seriesList().find((x) => x.demo)!
     const html = read(`${s.area}/${s.series}/index.html`)
     const listEnd = html.indexOf('</ol>', html.indexOf('<ol class="series-article-list">'))
@@ -893,11 +892,12 @@ describe('name of stage 13', () => {
   })
 })
 
-// needs a demo scenario; phase 4
-describe.skip(`demo (${NEEDS_DEMO})`, () => {
+describe('demo', () => {
   // The Turkish site's checks, on its block-transfer demo and its other demos.
   // English paths, keys and labels; the scenario keys are the ones in
-  // src/lib/demoFormat.ts and Demo.astro.
+  // src/lib/demoFormat.ts and Demo.astro. Block transfer's two scenarios
+  // (block-transfer, transfer-profit) are ported; the checks on the other
+  // series' demos stay skipped until their scenario files arrive.
   const BLOCK = 'transfer/block-transfer/demo/index.html'
   const product = (data: ReturnType<typeof readScenario>) =>
     data.parameters.reduce((p, parameter) => p * parameter.values.length, 1)
@@ -913,7 +913,12 @@ describe.skip(`demo (${NEEDS_DEMO})`, () => {
   it('the scenario file stays within budget and keeps the contract', () => {
     // The number of combinations grows multiplicatively; the limit is file size.
     expect(statSync(join(ROOT, 'src/data/scenarios/block-transfer.json')).size).toBeLessThan(500 * 1024)
-    for (const series of ['block-transfer', 'store-grouping', 'size-and-pack', 'markdown-calendar', 'transfer-return']) {
+    // Every scenario file present, so each series' file is checked as it is
+    // ported (Turkish: blok-transfer, magaza-gruplama, beden-paket,
+    // indirim-takvimi, transfer-getirisi).
+    const present = readdirSync(join(ROOT, 'src/data/scenarios')).map((name) => name.replace(/\.json$/, ''))
+    expect(present).toEqual(expect.arrayContaining(['block-transfer', 'transfer-profit']))
+    for (const series of present) {
       const data = readScenario(series)
       expect(Array.isArray(data.parameters), series).toBe(true)
       expect(Object.keys(data.results).length, series).toBe(product(data))
@@ -941,12 +946,13 @@ describe.skip(`demo (${NEEDS_DEMO})`, () => {
     expect(rules).toBe(product(data))
   })
 
-  it('the closed cap shows with its label, and lost sales captured is on screen', () => {
+  it('the receiver cap shows "off" with its label, and lost sales captured is on screen', () => {
     // A raw "0" tells the reader nothing; the first notch of the dial is the
-    // published reference scenario and has a name. Why a bad combination is bad
-    // does not show in net gain; it shows only in this measure.
+    // published reference scenario and has a name (glossary/library.tsv:
+    // kapalı → off). Why a bad combination is bad does not show in net gain; it
+    // shows only in this measure.
     const html = read(BLOCK)
-    expect(html).toContain('closed')
+    expect(html).toContain('<span>off</span>')
     expect(html).toContain('Lost sales captured')
     expect(html).not.toContain('lost_sales_captured_pct')
   })
@@ -963,7 +969,8 @@ describe.skip(`demo (${NEEDS_DEMO})`, () => {
     }
   })
 
-  it('store grouping: labelled cards, no raw key', () => {
+  // needs the store grouping scenario; phase 4
+  it.skip(`store grouping: labelled cards, no raw key (${NEEDS_DEMO})`, () => {
     const data = readScenario('store-grouping')
     const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
     expect([...measures].sort()).toEqual(['referee_ari', 'silhouette', 'smallest_cluster', 'stability'])
@@ -974,7 +981,8 @@ describe.skip(`demo (${NEEDS_DEMO})`, () => {
     for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
   })
 
-  it("size and pack: labelled cards, values with the report's decimals", () => {
+  // needs the size and pack scenario; phase 4
+  it.skip(`size and pack: labelled cards, values with the report's decimals (${NEEDS_DEMO})`, () => {
     // The report prints these as 96.5% and 535,940,376.
     const data = readScenario('size-and-pack')
     const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
@@ -1000,7 +1008,8 @@ describe.skip(`demo (${NEEDS_DEMO})`, () => {
     }
   })
 
-  it('markdown calendar: labelled cards, one decimal for money and units, no minus zero', () => {
+  // needs the markdown calendar scenario; phase 4
+  it.skip(`markdown calendar: labelled cards, one decimal for money and units, no minus zero (${NEEDS_DEMO})`, () => {
     const data = readScenario('markdown-calendar')
     const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
     expect([...measures].sort()).toEqual(['contribution_gap_mtry', 'dead_stock_k', 'end_str', 'fp_str', 'markdown_mtry'])
@@ -1031,13 +1040,24 @@ describe.skip(`demo (${NEEDS_DEMO})`, () => {
 
   it('the demo is embedded in its results article, its style compiled inside the article', () => {
     // Design doc §5: term, cast and demo use the same pattern — one source, a
-    // second view. The demo completes the pattern.
-    const html = read(firstArticleOfType('results'))
-    const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
-    expect(article).toContain('<style')
-    expect(article).toContain(':has(')
-    expect(article).toContain('demo-results')
-    expect(html).not.toMatch(SCRIPT_PATTERN)
+    // second view. The demo completes the pattern. Block transfer embeds its
+    // series demo in its results article and the transfer-profit demo in the
+    // article that measures a transfer's success (as the Turkish site does);
+    // not every results article has a demo (RPT's has none), so the pages are
+    // named.
+    for (const path of [
+      'transfer/block-transfer/results/index.html',
+      'transfer/block-transfer/how-success-is-measured/index.html',
+    ]) {
+      const html = read(path)
+      const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
+      expect(article, path).toContain('<style')
+      expect(article, path).toContain(':has(')
+      expect(article, path).toContain('demo-results')
+      expect(html, path).not.toMatch(SCRIPT_PATTERN)
+    }
+    expect(read('transfer/block-transfer/results/index.html')).toContain('data-key="6|0|greedy"')
+    expect(read('transfer/block-transfer/how-success-is-measured/index.html')).toContain('data-key="15|10|low"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1142,6 +1162,7 @@ describe('site-wide promises', () => {
     // is published with its bridge, add one line here.
     const EXPECTED_BRIDGE_PAGES: string[] = [
       'rpt/repeat-order/the-rpt-has-arrived/index.html',
+      'transfer/block-transfer/how-success-is-measured/index.html',
       'business-intelligence/lost-sales/who-owns-the-loss/index.html',
     ]
 

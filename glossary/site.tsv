@@ -91,3 +91,10 @@ article	is-zekasi/satis-kaybi/satis-kaybi-nasil-hesaplanir	Satış Kaybı Nasıl
 article	is-zekasi/satis-kaybi/uc-yontem-bir-hakem	Üç Yöntem, Bir Hakem	business-intelligence/lost-sales/three-methods-one-referee	Three methods, one referee	
 article	is-zekasi/satis-kaybi/ali-mi-veli-mi	Ali mi, Veli mi?	business-intelligence/lost-sales/ali-or-veli	Ali or Veli?	
 article	is-zekasi/satis-kaybi/kaybin-sahibi	Kaybın Sahibi	business-intelligence/lost-sales/who-owns-the-loss	Who owns the loss	
+article	transfer/blok-transfer/magazanin-sorunu	Mağazanın Sorunu	transfer/block-transfer/the-stores-problem	The store's problem	
+article	transfer/blok-transfer/karar-nasil-verilir	Bu Karar Nasıl Verilir	transfer/block-transfer/how-the-decision-is-made	How the decision is made	
+article	transfer/blok-transfer/matematiksel-model	Matematiksel Model	transfer/block-transfer/the-mathematical-model	The mathematical model	
+article	transfer/blok-transfer/sql-ve-greedy	SQL ile Aday, Açgözlüyle Karar	transfer/block-transfer/sql-and-greedy	SQL for the candidates, greedy for the decision	
+article	transfer/blok-transfer/mip-ve-pulp	MIP ile Çözüm — PuLP ve CBC	transfer/block-transfer/mip-and-pulp	Solving it as a MIP — PuLP and CBC	
+article	transfer/blok-transfer/sonuclar	Sonuçlar ve Bu Model Nerede Yetmez	transfer/block-transfer/results	Results, and where this model falls short	
+article	transfer/blok-transfer/basari-nasil-olculur	Bir Transferin Başarısı Nasıl Ölçülür	transfer/block-transfer/how-success-is-measured	How a transfer's success is measured	

@@ -6,7 +6,7 @@ summary: >-
   Should all of an option's stock in a store be taken out, or none of it? The
   most basic algorithm in the transfer family; the decision is binary and the
   input is sales performance.
-demo: false
+demo: true
 ---
 
 Block Transfer is a binary decision problem whose decision unit is the
