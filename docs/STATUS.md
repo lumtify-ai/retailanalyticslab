@@ -183,14 +183,19 @@ Phase 0 (glossary):
      content digest, as the case's schema test requires). Wording for the owner: the six
      titles; answer key; referee; the hidden profiles (Anatolian family, metro young,
      metro premium, warm coast, cold climate); "You two are siblings".
-   - Size and pack: `cases/size-and-pack/` ported (uncommitted; package `size_and_pack`,
-     from `vakalar/beden-paket`; kinds `sp_*`, 959 rows). Rule B parity: SMALL grid
-     51,135 values, `analysis.json` 863, the fake report (3,246 numbers) and the SMALL
-     report (3,227 numbers) equal the Turkish code's line by line; no code fix needed.
-     Demo JSON translated (67 numbers). The Turkish case had no outputs here; its full
-     run (~3.5 h, ~8 GB) needs the Turkish allocation run's cache, so it runs right
-     after it. Its `senaryolar.py` is not run (it would rewrite the Turkish site's
-     tracked file); the script checks `senaryolar.uret()` equals that file instead.
+   - **Size and pack series done** (`/assortment/size-and-pack/`, 6 articles, with its
+     demo and bridge). Code in `cases/size-and-pack/` (package `size_and_pack`, from
+     `vakalar/beden-paket`; kinds `sp_*`, 959 rows). Rule B parity: SMALL grid 51,135
+     values, `analysis.json` 863, the fake report (3,246 numbers) and the SMALL report
+     (3,227 numbers) equal the Turkish code's line by line; no code fix needed. The
+     Turkish full run was made here on 2026-12-05/06 (5.5 h; see the decisions log);
+     its `senaryolar.uret()` equals the Turkish site's tracked demo file. Every number
+     of the English and of the Turkish articles is in its `cikti/rapor.txt` (485
+     lines); no stale figure. Demo JSON translated (67 numbers). Wording for the owner:
+     the six titles; "size-loss share" for beden kaybı payı; "the rail" for raf; arm
+     names P1, P2, P1-12, P2-12, P3-12, P1-14; "With / Without the referee"; Pars's
+     "You're on the same side; there's nothing to fight about" (the Turkish "Siz
+     kardeşsiniz" would be gendered or imply a relationship the cast pages don't state).
    - Markdown calendar: `cases/markdown-calendar/` ported (uncommitted; package
      `markdown_calendar`, from `vakalar/markdown`; kinds `md_*`, 818 rows). Rule B
      parity: the fake report (3,703 numbers) is equal; the SMALL world's 91 runs (273
@@ -235,7 +240,7 @@ Phase 0 (glossary):
      (raw sales, today's method, stratified link, regression cleaning, oracle); hidden
      truth; phase 1 / phase 2; window; tail; excess; exposure; median across paths;
      matched chain; fallback levels; "dividing out the week's character"; season
-     contribution; markdown spend; level with.
+     contribution; markdown cost (as in markdown calendar); level with.
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
@@ -400,3 +405,8 @@ Phase 0 (glossary):
   store-clustering articles in the clustering and allocation reports together. Turkish
   side note for the owner: the pinned keys make the published report unreproducible on
   another machine without that step.
+- 2026-12-06: the Turkish size-and-pack full run made here hit the same pinned key: its
+  report checks that path 0's allocation run key equals `allocation.oyun.MEVCUT_ANAHTARLAR`,
+  through `analiz.py`'s `anahtar_ayni`. `analiz.py` and `rapor.py` were rerun with that
+  constant set, in memory only, to this machine's allocation keys (nothing in the Turkish
+  repo edited); the grid and story outputs are the run's own.

@@ -1,0 +1,212 @@
+---
+title: How the size and pack decision is made
+type: explainer
+order: 2
+summary: >-
+  Why do packs exist, how many pack types are built, and when does it make
+  sense to send stock without packing it? How does the size of the pack limit
+  a size's share, and does replenishment put the pack's mistake right? Plus
+  the five most common mistakes in the trade.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+We ended the last article with two definitions: a size curve is how a
+store's sales are spread across sizes; a pack is a mixed pack, made up by
+the supplier, with a fixed number of units in each size. In this article we
+take the decision apart. There is no formula; we read the curve in the third
+article, design the pack in the fourth and test it in Initial Allocation in
+the fifth. The job of this article is to make clear which questions those
+methods will answer.
+
+## Why packs exist
+
+It is possible to send stock by counting out the sizes one by one. Most
+chains still send <T k="pack">packs</T> (prepacks, or ratio packs). There
+are three reasons.
+
+**The warehouse.** For a warehouse picking stock for every store at once in
+a wave, a pack is a single piece: it is taken from its location and put into
+the store's shipment. Picking sizes one by one makes each size a separate
+job. In the [Warehouse to Store](/replenishment/warehouse-to-store/packs-or-eaches/)
+series we measured what the difference between packs and eaches costs over
+a season.
+
+**The supplier.** It is the supplier who packs the stock. For the supplier
+every pack type means a separate filling instruction, a separate label, a
+separate set-up. Asking for a single pack type for a model is easy; asking
+for five different pack types is a subject of both negotiation and mistakes.
+
+**The store.** The store receives the pack, opens it and puts the sizes on
+the rail. If every pack is the same, the receiving check is the same too:
+seven units, 1-2-2-1-1 in size order.
+
+This is also where the pack's cost comes from. The pack's content is chosen
+once, and every store that gets that pack gets its sizes in the same ratio.
+Konya 3 as well as Istanbul 18.
+
+## How many pack types
+
+At one end stands Lumoda: a single pack for each of its six size sets. At
+the other end every store has its own pack. In between, the stores are
+grouped by their size curves and each group gets one pack.
+
+"How many groups?" says Pelin. "Three, five, sixty-nine?"
+
+"Every pack type is a cost," says Pars. "For the supplier, the warehouse,
+the system. You can't choose the number without measuring what one more
+type is worth. In this series we'll try one, two, three and four pack types
+and a store-specific pack, all with the same stock."
+
+Let me say one thing now, because it runs against intuition. In a
+seven-unit pack, even if you give every store its own best pack, at Lumoda
+no more than two different contents come out. Seven units are so coarse that
+the fine differences across five sizes do not fit inside the pack. I show
+why in the fourth article.
+
+Grouping stores brings to mind the clusters in the
+[Store Grouping](/store-clustering/store-grouping/) series. Those clusters
+were built on the sales mix, that is, on what the store sells. Size is a
+different question: what the customer wears. How far the two groupings
+overlap we also measure in the fourth article.
+
+## Eaches instead of packs
+
+Sending the sizes one by one instead of in a pack is called
+<T k="eaches">eaches</T>; some also say loose units. The store gets exactly
+what it wants; there is no ratio forced on it by the pack.
+
+Eaches make the most sense in three cases. When a store takes very little
+of a product: in a store that gets a single pack, the pack's seven units are
+the store's whole share, and one size too many or too few is a large
+proportion. When the stock is expensive: every unit waiting in the wrong
+size costs a lot. And at the end of the season, when gathering up what is
+left.
+
+The cost is in the warehouse and with the supplier. In this series we do not
+measure sending eaches. At Lumoda the initial allocation goes in packs and
+the pack is not opened; the question here is only the pack's content and how
+many pack types there will be.
+
+## The size of the pack
+
+The question Ali asks most often is this:
+
+"Why did we make the pack seven units? Would it be better if we made it
+bigger?"
+
+The size of the pack sets the smallest share a size can be given. In a
+seven-unit pack a size is either absent or at least one in seven: 14.3%. In
+Lumoda's chain the first size's share of sales is 10.2%. In a twelve-unit
+pack the smallest share falls to one in twelve, 8.3%; the content gets
+finer.
+
+"But won't twelve units be too many for a small store?" says Ali.
+
+"We'll see whether we can make the pack bigger without changing the total,"
+says Pars. "A big pack changes two things at once: how fine the content is
+and how coarse the units going to the store are. We need to separate which
+of them changes the result."
+
+We make that separation in the fifth article.
+
+## Won't replenishment fix it?
+
+Pelin's objection is fair:
+
+"Say the pack is wrong. There's replenishment during the season. The size
+that sells out gets topped up from the warehouse."
+
+It does get topped up, but on two conditions. First, there must be stock of
+that size left in the warehouse. In the new season's five-size options the
+warehouse holds 116,147 units of the first size; the first allocation takes
+116,147 units. The pack asks for exactly as much of the first size as the
+warehouse holds, and no stock of the first size is left in the warehouse. At
+the other end, 58.3% of the fourth size waits in the warehouse after the
+first allocation.
+
+Second, the rail is empty until replenishment arrives. In Lumoda's
+replenishment the size shares are, in size order, 3.3% / 10.8% / 36.2% /
+41.6% / 8.1%. 41.6% of the stock that leaves the warehouse as replenishment
+during the season is the fourth size; the size to which the initial
+allocation gives one in seven, that is, a 14.3% share. Replenishment tries
+to close the pack's gap after the event; but, like Konya 3's 36, the rail
+can stay empty for weeks in between.
+
+"So at the end of the season everything may look fixed," says Pars. "The
+first weeks are gone."
+
+With that expectation we will measure success first over the first four
+weeks. There are three measures: whether the customer finds the size they
+are looking for on the rail (availability); how much of the demand that
+could not be met was lost while other sizes of the product were on the rail
+(the size-loss share); and the share of days on which, while the product was
+on the rail, one of its three middle sizes was missing (broken size sets).
+We will print the whole season too, but the headline is the first weeks. In
+the fifth article we will see that this expectation does not hold: the gap
+does not close as the season goes on, it grows.
+
+## The trade's five mistakes
+
+**Taking sales for demand.** In Konya 3 the 36 was off the rail on 37 days
+of the eight weeks. On those days it could not sell; its share of sales
+shows the 36's demand as smaller than it was. A curve read without taking
+into account the days a size was off the rail always understates the sizes
+that are most often missing from the rail. Because I know the true demand in
+the data's design, I can measure this: the raw share of sales is on average
+0.0530 from the true share of demand, and 0.0337 once the days off the rail
+are corrected. But to be honest: at Lumoda the correction moves a size's
+share by only 0.53 points on average, and it does not change the design of
+the seven-unit packs. The two-type design built with the raw curve is the
+same as the one built with the corrected curve. The curve is more accurate;
+the pack is the same. If your rails are empty more often, the result may be
+different.
+
+**A single chain curve.** Adding up the sales of all the stores and drawing a
+single curve is easy, and it sounds reasonable. But the average of Konya 3
+and Istanbul 18 fits neither. In truth the chain curve is on average 0.1634
+from a store's true demand; the final curve read from the store's own sales,
+0.0333.
+
+**A separate pack for every store.** The other extreme. There are as many
+types as stores, and every store becomes a separate job for the supplier and
+the warehouse. The curve of a store with few sales is noisy, too; a pack
+built on it carries the noise into the pack. I said it above: with seven
+units a store-specific pack adds nothing beyond two pack types.
+
+**Building the pack once and forgetting it.** Lumoda's pack has been the
+same for years, and it is not even the pack nearest to the chain's own
+curve. If a single pack type is to stay, 1-1-2-2-1 is better: in every one of
+Lumoda's packs on average 0.9487 units sit in the wrong size against the
+store's curve, in 1-1-2-2-1 0.8533. At Lumoda two curves built a year apart
+come out almost the same (mean L1 0.0061). The two share one year of the
+past, so this figure makes the curve look a little more durable than it is;
+still, a well-built pack lasts a long time here. Lumoda's problem is not that
+the pack has gone stale but that it was never built by looking at the
+stores. In your chain, new stores, new categories and a changing customer can
+shift the curve; then the cost of forgetting the pack grows.
+
+**Taking your own replenishment for demand.** This is the most insidious.
+Someone looking at the size spread of the stock going from the warehouse to
+the stores would think the fourth size is in great demand: 41.6% of
+replenishment is the fourth size. In the chain's sales the fourth size's
+share is 24.5%. Most of the gap between them most likely comes not from
+demand but from topping up the size the pack under-sent, and from which size
+was left in the warehouse. Put shipments into the curve and you read the
+pack's own mistake back as demand. That is why we will read the curve only
+from sales and from the stock on the rail; the shipment table does not go
+into the curve.
+
+## Three questions
+
+In the end the size decision comes down to three questions: how is a
+store's size curve read, how many pack types are built, and which pack goes
+to which store? None of the answers is written in the pack table. They are
+written in the sizes that go through the store's till and in the days the
+rail stood empty.
+
+In the next article we read the curve: the raw share of sales, the
+correction for days off the rail, the curve of a store with few sales, and
+the new store with no sales at all.

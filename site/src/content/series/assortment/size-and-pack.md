@@ -7,7 +7,7 @@ summary: >-
   But do all its stores' customers wear the same sizes? Each store's size
   curve is read from its sales, a few pack types are built, and the same stock
   is allocated again in Initial Allocation.
-demo: false
+demo: true
 ---
 
 This series works out from the ground up how a chain should split sizes

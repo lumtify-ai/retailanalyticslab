@@ -116,6 +116,12 @@ article	magaza-kumeleme/magaza-gruplama/kural-tabanli-yontem	Kural Tabanlı Yön
 article	magaza-kumeleme/magaza-gruplama/makine-ogrenmesiyle-gruplama	Makine Öğrenmesiyle Gruplama	store-clustering/store-grouping/grouping-with-machine-learning	Grouping with machine learning	
 article	magaza-kumeleme/magaza-gruplama/kumeyi-kullanmak	Kümeyi Kullanmak	store-clustering/store-grouping/putting-the-clusters-to-use	Putting the clusters to use	
 article	magaza-kumeleme/magaza-gruplama/basari-nasil-olculur	Başarı Nasıl Ölçülür	store-clustering/store-grouping/how-success-is-measured	How a clustering's success is measured	
+article	assortment/beden-koli/l-bedeni-yine-bitti	L Bedeni Yine Bitti	assortment/size-and-pack/sold-out-of-l-again	Sold out of L again	
+article	assortment/beden-koli/karar-nasil-verilir	Bu Karar Nasıl Verilir	assortment/size-and-pack/how-the-decision-is-made	How the size and pack decision is made	
+article	assortment/beden-koli/beden-egrisini-okumak	Beden Eğrisini Okumak	assortment/size-and-pack/reading-the-size-curve	Reading the size curve	
+article	assortment/beden-koli/koliyi-tasarlamak	Koliyi Tasarlamak	assortment/size-and-pack/designing-the-pack	Designing the pack	
+article	assortment/beden-koli/ilk-sevkiyatta-sinamak	İlk Sevkiyatta Sınamak	assortment/size-and-pack/testing-in-the-initial-allocation	Testing the packs in the initial allocation	
+article	assortment/beden-koli/basari-nasil-olculur	Başarı Nasıl Ölçülür	assortment/size-and-pack/how-success-is-measured	How size and pack success is measured	
 article	transfer/kiriklik-transferi/tek-kalan-bedenler	Tek Kalan Bedenler	transfer/broken-size-transfer/the-sizes-left-behind	The sizes left behind	
 article	transfer/kiriklik-transferi/karar-nasil-verilir	Bu Karar Nasıl Verilir	transfer/broken-size-transfer/how-the-decision-is-made	How the broken-size transfer decision is made	
 article	transfer/kiriklik-transferi/kural-tabanli-yontem	Kural Tabanlı Yöntem	transfer/broken-size-transfer/the-experts-rule	The expert's rule	

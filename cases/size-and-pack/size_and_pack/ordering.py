@@ -1,0 +1,125 @@
+"""Canonical order for the case: sorting frames, indexes and keys like the Turkish edition.
+
+The Turkish case sorts ids and labels as text (`sort_values`, `groupby`, `sorted`,
+`value_counts().sort_index()`, `pd.crosstab`, pivot tables). Some of its numbers and every
+table the report prints depend on that order: floating-point sums over options in their
+sorted order (a store's size share sums the cells option by option), the story's scene
+order and its tie-breaks by option and store id, the rows of the profile × pattern and
+profile × shift crosstabs, the profile and curve-source counts written to `game.json` and
+`analysis.json` (the report prints them in that order). English ids and labels sort
+differently (colour codes inside option ids, `small / medium / large` against
+`kucuk / orta / buyuk`, `store / profile / chain` against `magaza / profil / zincir`), so
+every such sort here goes through the shared canonical keys (`retail_analytics.order`,
+extended by the Initial allocation case's `initial_allocation.ordering`: size sets, the
+store-name and location keys) and the tuples below, which list the English labels in the
+order of their Turkish labels:
+
+    profile        the size profiles: large, small, medium (buyuk, kucuk, orta). Profiles
+                   of another k (`P1` … `Pk`) sort the same way in both editions
+    curve_source   where a store's curve comes from: store, profile, chain (magaza,
+                   profil, zincir)
+    line_group     the line groups of the curve diagnosis: Basic+NOS, Collection, pool
+                   (Basic+NOS, Collection, havuz)
+
+A value without a kind is sorted as text: its values sort the same way in both editions
+(pattern names such as `1-2-2-1-1`, season codes, numbers, purchase-order ids whose prefix
+alone changes). `tests/test_ordering.py` proves every tuple against the glossary
+(`glossary/library.tsv` kind `sp_value`, `values.tsv`).
+"""
+
+from collections.abc import Iterable
+
+import numpy as np
+import pandas as pd
+from initial_allocation import ordering as _ia
+
+# Labels this case adds, each tuple in the order of its Turkish labels (module note)
+LABELS: dict[str, tuple[str, ...]] = {
+    "profile": ("large", "small", "medium"),                 # buyuk, kucuk, orta
+    "curve_source": ("store", "profile", "chain"),           # magaza, profil, zincir
+    "line_group": ("Basic+NOS", "Collection", "pool"),       # Basic+NOS, Collection, havuz
+}
+KINDS = (*_ia.KINDS, *LABELS)
+
+
+def key(kind: str, value) -> tuple:
+    """Sort key of one value of `kind` (a `LABELS` kind or an `initial_allocation.ordering`
+    kind). A label a tuple does not know sorts after the known ones, by its text."""
+    v = str(value)
+    if kind in LABELS:
+        known = LABELS[kind]
+        return (known.index(v), v) if v in known else (len(known), v)
+    return _ia.key(kind, v)
+
+
+def ranks(kind: str, values: Iterable) -> dict:
+    """value → its rank in canonical order (distinct values; None and NaN dropped)."""
+    distinct = {v for v in values if v is not None and v == v}
+    return {v: i for i, v in enumerate(sorted(distinct, key=lambda v: key(kind, v)))}
+
+
+def rank(kind: str, values) -> np.ndarray:
+    """Canonical rank of each value (int64; missing values rank last)."""
+    s = pd.Series(values) if not isinstance(values, pd.Series) else values
+    arr = s.astype(object).to_numpy() if isinstance(s.dtype, pd.CategoricalDtype) else s.to_numpy(object)
+    r = ranks(kind, pd.unique(arr))
+    last = len(r)
+    return np.fromiter((r.get(v, last) for v in arr), dtype=np.int64, count=len(arr))
+
+
+def sort_values(values: Iterable, kind: str) -> list:
+    """Distinct values in canonical order (`sorted(set(values))` of the Turkish code)."""
+    return sorted({v for v in values if v is not None and v == v}, key=lambda v: key(kind, v))
+
+
+def sort_frame(df: pd.DataFrame, by: list, ascending=True) -> pd.DataFrame:
+    """`df.sort_values(columns, ascending, kind="stable")` with canonical keys.
+
+    `by`: column names, or (column, kind) pairs for the columns whose values need a
+    canonical key; the other columns sort by their values."""
+    cols, keys = [], {}
+    for b in by:
+        c, kind = (b, None) if isinstance(b, str) else b
+        cols.append(c)
+        if kind is not None:
+            keys[c] = kind
+    if not keys:
+        return df.sort_values(cols, ascending=ascending, kind="stable")
+
+    def k(s: pd.Series) -> pd.Series:
+        if s.name in keys:
+            return pd.Series(rank(keys[s.name], s), index=s.index)
+        return s
+
+    return df.sort_values(cols, ascending=ascending, kind="stable", key=k)
+
+
+def sort_index(obj, kinds: dict):
+    """A Series or DataFrame with its index (or MultiIndex levels) in canonical order.
+
+    `kinds`: level name (or position) → kind; levels not listed sort by value."""
+    idx = obj.index
+    names = list(idx.names) if isinstance(idx, pd.MultiIndex) else [idx.name]
+    arrays = []
+    for i, n in enumerate(names):
+        level = idx.get_level_values(i)
+        kind = kinds.get(n, kinds.get(i))
+        arrays.append(rank(kind, level) if kind is not None else np.asarray(level))
+    pos = np.lexsort(arrays[::-1]) if arrays else np.arange(len(idx))
+    return obj.iloc[pos]
+
+
+def counts(values, kind: str) -> pd.Series:
+    """`values.value_counts().sort_index()` of the Turkish code: the counts with the labels in
+    canonical order."""
+    c = pd.Series(values).value_counts()
+    return c.loc[sort_values(c.index, kind)]
+
+
+def categorical(kind: str | None, values) -> pd.Categorical:
+    """`values` (as text) as a categorical whose categories are the distinct values in
+    canonical order (`pd.Categorical(values)` of the Turkish code)."""
+    v = np.asarray(values).astype(str)
+    if kind is None:
+        return pd.Categorical(v)
+    return pd.Categorical(v, categories=sort_values(pd.unique(v), kind))

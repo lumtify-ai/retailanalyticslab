@@ -806,6 +806,91 @@ describe('Life-cycle curve series', () => {
   })
 })
 
+describe('Size and Pack series', () => {
+  // The Turkish site's checks for beden-koli, beyond what every published
+  // series gets elsewhere in this file.
+  const ROOT_PATH = 'assortment/size-and-pack/'
+  const ARTICLES = [
+    'sold-out-of-l-again',
+    'how-the-decision-is-made',
+    'reading-the-size-curve',
+    'designing-the-pack',
+    'testing-in-the-initial-allocation',
+    'how-success-is-measured',
+  ]
+
+  it('the story opens with the cast box, before its first heading', () => {
+    const html = read(ROOT_PATH + 'sold-out-of-l-again/index.html')
+    expect(html).toContain('cast-box')
+    expect(html.indexOf('cast-box')).toBeLessThan(html.indexOf('<h2'))
+  })
+
+  it('the overview lists its six articles in order and links to the demo', () => {
+    const overview = read(ROOT_PATH + 'index.html')
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((p) => p > -1), 'the overview links to all six').toBe(true)
+    expect([...places].sort((a, b) => a - b), 'in reading order').toEqual(places)
+    expect(overview).toContain(`href="/${ROOT_PATH}demo/"`)
+  })
+
+  it('the first two articles cite size curve, pack and eaches', () => {
+    // A term with its own page links there, the others to their glossary entry.
+    const two = read(ROOT_PATH + 'sold-out-of-l-again/index.html') + read(ROOT_PATH + 'how-the-decision-is-made/index.html')
+    for (const term of ['size-curve', 'pack', 'eaches']) {
+      const linked = two.includes(`href="/glossary/#${term}"`) || two.includes(`href="/glossary/${term}/"`)
+      expect(linked, term).toBe(true)
+    }
+  })
+
+  it('the assortment stage links to the series on the pre-season map', () => {
+    const html = read('pre-season/index.html')
+    expect(html).toContain('href="/assortment/"')
+    expect(html).toContain(`href="/${ROOT_PATH}"`)
+  })
+
+  it("the demo is in the last article only, and the bridge prints the series' own paragraphs once", () => {
+    // As on the Turkish site: basari-nasil-olculur embeds the series demo and
+    // the Lumtify bridge with the series' own opening and closing paragraphs;
+    // the canonical sentence stays, the block-transfer defaults do not appear.
+    const last = read(ROOT_PATH + 'how-success-is-measured/index.html')
+    expect(last).toContain('data-key="2|7"')
+    expect(last.split('lumtify-bridge').length - 1, 'the bridge exactly once').toBe(1)
+    const start = last.indexOf('lumtify-bridge')
+    const bridge = last.slice(start, last.indexOf('</aside>', start))
+    expect(bridge).toContain('In a real chain the record of')
+    expect(bridge).toContain('the supplier will accept is settled by')
+    expect(bridge).toContain('there is no referee to say whether the pack was right')
+    expect(bridge).toContain('business intelligence and optimisation')
+    expect(bridge).toContain('Let Us Make Trade Intelligent For You')
+    expect(bridge).toContain('the same stock as your current pack')
+    expect(bridge).toContain('how many pack types are worth paying for, by measurement')
+    expect(bridge).not.toContain("carrier's tariff")
+    expect(bridge).not.toContain('break-even threshold')
+    for (const slug of ARTICLES.slice(0, -1)) {
+      const html = read(`${ROOT_PATH}${slug}/index.html`)
+      expect(html, slug).not.toContain('lumtify-bridge')
+      expect(html, slug).not.toContain('demo-results')
+    }
+  })
+
+  it('the articles link to the series they build on, and cite their terms', () => {
+    const all = ARTICLES.map((slug) => read(`${ROOT_PATH}${slug}/index.html`)).join('')
+    for (const href of [
+      '/allocation/initial-allocation/',
+      '/foundations/product-hierarchy/',
+      '/replenishment/warehouse-to-store/packs-or-eaches/',
+      '/store-clustering/store-grouping/',
+      '/store-clustering/store-grouping/grouping-with-machine-learning/',
+    ]) {
+      expect(all, href).toContain(`href="${href}"`)
+    }
+    for (const term of ['size-curve', 'pack', 'eaches', 'censored-demand', 'stockout-day', 'broken-size-set']) {
+      const linked = all.includes(`href="/glossary/#${term}"`) || all.includes(`href="/glossary/${term}/"`)
+      expect(linked, term).toBe(true)
+    }
+  })
+})
+
 describe('a published series on the map', () => {
   // On the Turkish site these were written per series (block transfer, store
   // grouping, size and pack, markdown calendar, broken-size transfer, broken
@@ -1066,6 +1151,7 @@ describe('demo', () => {
         'initial-allocation',
         'broken-size-transfer',
         'life-cycle-curve',
+        'size-and-pack',
       ]),
     )
     expect(statSync(join(ROOT, 'src/data/scenarios/warehouse-to-store.json')).size).toBeLessThan(500 * 1024)
@@ -1284,10 +1370,17 @@ describe('demo', () => {
     expect(read('transfer/broken-size-transfer/index.html')).toContain('href="/transfer/broken-size-transfer/demo/"')
   })
 
-  // needs the size and pack scenario; phase 4
-  it.skip(`size and pack: labelled cards, values with the report's decimals (${NEEDS_DEMO})`, () => {
-    // The report prints these as 96.5% and 535,940,376.
+  it("size and pack: labelled cards, values with the report's decimals, every combination ready", () => {
+    // The dial: number of pack types × pack size, 10 combinations (the Turkish
+    // beden-koli scenario, names through glossary/library.tsv: sp_scenario,
+    // sp_value, measure). The cards (first-four-week availability, size-loss
+    // share and broken size sets, and the season's gross profit) get their
+    // labels from LABELS in Demo.astro and their decimals from demoFormat.ts;
+    // the report prints these as 96.5% and 535,940,376 (one type, 7 units).
+    expect(statSync(join(ROOT, 'src/data/scenarios/size-and-pack.json')).size).toBeLessThan(500 * 1024)
     const data = readScenario('size-and-pack')
+    expect(product(data)).toBe(10)
+    expect(Object.keys(data.results).length).toBe(10)
     const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
     expect([...measures].sort()).toEqual([
       'availability_first4',
@@ -1296,6 +1389,7 @@ describe('demo', () => {
       'size_loss_share_first4',
     ])
     const html = read('assortment/size-and-pack/demo/index.html')
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
     for (const label of [
       'Availability, first 4 weeks (%)',
       'Lost sales from missing sizes, first 4 weeks (%)',
@@ -1305,10 +1399,23 @@ describe('demo', () => {
       expect(html, label).toContain(`<dt>${label}</dt>`)
     }
     for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    for (const legend of ['Number of pack types', 'Pack size']) {
+      expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    }
+    for (const value of ['1 pack type', '4 pack types', 'Store-specific pack', '7-unit pack', '12-unit pack']) {
+      expect(html, value).toContain(`<span>${escapeHtml(value)}</span>`)
+    }
     const card = excerpt(html, 'data-key="1|7"', '</dl>')
     for (const value of ['96.5', '58.4', '2.2', '535,940,376']) {
       expect(card, value).toContain(`<dd>${value}</dd>`)
     }
+    // Two types with 7 units, the series' headline arm: 96.64%, 56.48%, 1.89%
+    // and TRY 540,277,650 in the report, one decimal on the card.
+    const two = excerpt(html, 'class="demo-result" data-key="2|7"', '</dl>')
+    for (const value of ['96.6', '56.5', '1.9', '540,277,650']) {
+      expect(two, value).toContain(`<dd>${value}</dd>`)
+    }
+    expect(read('assortment/size-and-pack/index.html')).toContain('href="/assortment/size-and-pack/demo/"')
   })
 
   // needs the markdown calendar scenario; phase 4
@@ -1356,6 +1463,7 @@ describe('demo', () => {
       'allocation/initial-allocation/how-success-is-measured/index.html',
       'transfer/broken-size-transfer/building-the-transfer/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
+      'assortment/size-and-pack/how-success-is-measured/index.html',
     ]) {
       const html = read(path)
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
@@ -1375,6 +1483,9 @@ describe('demo', () => {
     // Life-cycle curve embeds its dial in its last article, which measures
     // success, as the Turkish site does (basari-nasil-olculur).
     expect(read('range-plan/life-cycle-curve/how-success-is-measured/index.html')).toContain('data-key="E1|winter"')
+    // Size and pack embeds its dial in its last article, which measures
+    // success, as the Turkish site does (basari-nasil-olculur).
+    expect(read('assortment/size-and-pack/how-success-is-measured/index.html')).toContain('data-key="2|7"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1486,6 +1597,7 @@ describe('site-wide promises', () => {
       'allocation/initial-allocation/how-success-is-measured/index.html',
       'transfer/broken-size-transfer/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
+      'assortment/size-and-pack/how-success-is-measured/index.html',
     ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))

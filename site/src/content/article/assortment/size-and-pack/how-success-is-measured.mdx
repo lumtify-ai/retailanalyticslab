@@ -1,0 +1,386 @@
+---
+title: How size and pack success is measured
+type: results
+order: 6
+summary: >-
+  With the referee, without it, and by decision quality: how do we tell that
+  a size curve and a pack design are good? The curve is close to the answer
+  key, two pack types beat Lumoda's pack narrowly, and the real gain comes
+  from the twelve-unit pack's finer content. What is a pack type worth?
+author: Sabri Suyunu
+status: published
+---
+
+import Demo from '../../../../components/Demo.astro'
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+For five articles we have followed Konya 3's 36. We read the stores'
+<T k="size-curve">size curves</T> from their sales, corrected the days the
+rail stood empty, and split the stores into three size profiles. Then we
+designed the <T k="pack">packs</T> and tested them with the same stock in the
+world of Initial Allocation. Now we add up the account.
+
+There are three ways to measure whether a size curve or a pack design is
+good. In this series we used all three. In a real chain you will have only
+two of them.
+
+## With the referee: against the answer key
+
+Lumoda is a synthetic chain and I generated its data. I gave every store a
+size shift that does not show in the published data: towards small, the
+middle or towards large. With this answer key we know every store's true
+size demand and can measure the curve against it. The measure is the L1
+distance from the first article: 0 the same distribution, 2 two distributions
+that do not overlap at all.
+
+| Curve | Mean L1 to true demand |
+|---|---:|
+| Raw share of sales | 0.0530 |
+| Final curve (days off the rail corrected, shrunk) | 0.0333 |
+| Chain | 0.1634 |
+
+Almost all of the gain comes from two steps: looking at the store's own sales
+instead of the chain's, and correcting the days the rail stood empty. The
+three size profiles also match the answer key exactly; ARI 1.000. In the first
+article I said we would ask how much of that match comes from the method. I
+answered in the third article, and I repeat it here: most of it comes from the
+simplicity of the data.
+
+We can measure the pack with the same key. The distance from the size share
+of the stock going to the stores to true demand, weighted by the number of
+packs the store gets:
+
+| Pack | To true demand |
+|---|---:|
+| Lumoda 1-2-2-1-1 | 0.2544 |
+| One type, 7 units | 0.2372 |
+| Two types, 7 units | 0.1634 |
+| One type, 12 units | 0.2210 |
+| Two types, 12 units | 0.1217 |
+| Three types, 12 units | 0.1085 |
+
+And the assignment. If we kept the design's patterns and reassigned every
+store by its true demand, only Izmir 2 would change place. The units in the
+wrong size fall from 66,440.6 to 64,833.8, −2.4%. Izmir 2 gets 2.1% of the
+packs.
+
+In two places the refereed measure would have made a different choice from
+ours. It would have read the curve not from the pool of Collection, Basic and
+NOS but from Collection alone. And it would have given Izmir 2 the chain's
+curve rather than the profile's. I wrote both up where they came.
+
+## Without the referee: no answer key
+
+In a real chain there is no answer key. In this series we used three measures
+without the key.
+
+The first is going back. We went to the decision day a year earlier, built
+the curve with the data up to that day, and measured its distance to the
+share realised in that season's Collection products in their first eight
+weeks. The curve read from the pool, 0.0279; read from Collection alone,
+0.0302. We chose both κ and the pool with this.
+
+The second is stability. Two curves built a year apart are on average 0.0061
+from each other. Since the two curves share one year of the past, this figure
+is a little optimistic.
+
+The third is the design measure: the units the pack leaves in the wrong size
+against the curve we estimated. The distance from the share going to the
+stores to the estimated curve says the same thing:
+
+| Pack | To the estimated curve | To true demand |
+|---|---:|---:|
+| Lumoda 1-2-2-1-1 | 0.2711 | 0.2544 |
+| One type, 7 units | 0.2438 | 0.2372 |
+| Two types, 7 units | 0.1667 | 0.1634 |
+| One type, 12 units | 0.2191 | 0.2210 |
+| Two types, 12 units | 0.1138 | 0.1217 |
+| Three types, 12 units | 0.0914 | 0.1085 |
+
+The two columns rank the packs in the same order. Their sizes part: for the
+twelve-unit packs the measure without the referee is optimistic, most likely
+because those packs were built finely against the estimated curve. The
+three-type pack is 0.0914 from the estimated curve, 0.1085 from true demand.
+For the seven-unit packs the measure without the referee is, the other way
+round, slightly pessimistic. But the order does not change.
+
+That is the good news. The bad news is that neither column gives the rail's
+ranking. By the table, two seven-unit types fit much better than a single
+twelve-unit type. On the rail the reverse happens.
+
+"So is looking at units in the wrong size wrong?" says Pelin.
+
+"Not wrong, incomplete," says Pars. "That measure looks at what the pack takes
+to the store. It doesn't see what it leaves in the warehouse, or what
+replenishment can do later. You only see that when you play the season."
+
+## Decision quality: in Initial Allocation
+
+The third way is the most laborious: does the rail change when the pack
+changes? We measured it in the last article, in the game season of the
+[Initial Allocation](/allocation/initial-allocation/) series. The seven-unit
+arms send every store the same number of packs as Lumoda, that is, exactly
+the same stock. In the twelve- and fourteen-unit arms the same stock is
+approximate; the difference in units per option stays limited. The twelve-unit
+arms send 103 units more in total, but in 4,577 of the 5,351 store–option
+pairs the units shipped differ from Lumoda's. The fourteen-unit control sends
+721 units fewer in total. We put the first four weeks in the headline. In the
+data's design Lumoda's replenishment knows the store's size curve; our
+expectation was that it would correct the pack's mistake during the season and
+the gap between the arms would stay in the first weeks.
+
+| Pack | Availability | Size-loss share | Broken size sets | Gross profit (season) |
+|---|---:|---:|---:|---:|
+| Lumoda 1-2-2-1-1 | 96.47% | 58.06% | 2.37% | TRY 534,433,105 |
+| One type, 7 units | 96.51% | 58.38% | 2.20% | TRY 535,940,376 |
+| Two types, 7 units | 96.64% | 56.48% | 1.89% | TRY 540,277,650 |
+| One type, 12 units | 97.09% | 48.46% | 1.79% | TRY 541,634,844 |
+| Three types, 12 units | 97.06% | 49.37% | 1.70% | TRY 545,511,071 |
+
+The first three columns are the first four weeks.
+
+The expectation did not hold. The gap between the arms does not close over the
+season, it grows. Against Lumoda:
+
+| Difference | Size loss, first 4 weeks | Size loss, season | Broken size sets, first 4 weeks | Broken size sets, season |
+|---|---:|---:|---:|---:|
+| Two types, 7 units | −1.6 pts | −2.3 pts | −0.5 pts | −3.5 pts |
+| Three types, 12 units | −8.7 pts | −14.6 pts | −0.7 pts | −8.0 pts |
+
+So the four-week headline makes the pack's effect look smaller than it is.
+Let us read the table with four questions.
+
+**Are two pack types better than Lumoda's pack?** Yes, but by a small margin.
+0.2 points ahead on availability, 1.6 points lower on size loss, 0.5 points
+lower on <T k="broken-size-set">broken size sets</T>; gross profit TRY 5,844,545
+higher. Ahead on all four measures on all five customer streams.
+
+**Is fixing the single pack enough?** No. 1-1-2-2-1, the best of the seventy
+candidates, cuts broken size sets by 0.2 points and raises gross profit by
+TRY 1,507,271. But it raises the size loss of the first four weeks by 0.3
+points, and keeps it below Lumoda's on only one of the five streams. Good on
+broken size sets in the first four weeks, bad on size loss; over the whole
+season, though, size loss is 0.7 points lower too.
+
+**What does the twelve-unit pack change?** The series' biggest difference.
+Against Lumoda the three-type twelve-unit pack is 0.6 points ahead on
+availability, 8.7 points lower on size loss, 0.7 points lower on broken size
+sets; gross profit TRY 11,077,966 higher. But the difference does not come
+from the size. The fourteen-unit control, which doubles the single seven-unit
+pack, changes almost nothing: −0.1 points in size loss. Building the single
+pack type with twelve units, that is, with finer content, cuts the size loss
+of the first four weeks by 9.9 points against the single seven-unit type. In
+a seven-unit pack a size gets at least 14.3%; in a twelve-unit pack it can
+get 8.3%. With the twelve-unit pack stock of the first size is also left in
+the warehouse; that it tops up the size that sells out during the season is
+our reading, which we did not measure with a separate arm.
+
+**What does a store-specific pack add?** Nothing. Even if you give every store
+its own best pack, two different packs come out with seven units and three
+with twelve; the designs are the same as the two- and three-type ones.
+
+## What a number of pack types is worth
+
+In the fourth article we did not put the cost of a pack type into the design;
+the supplier's filling instruction and the warehouse's location vary from
+chain to chain. Instead we leave the curve to the reader. Rows whose design
+came out the same with fewer types were not run separately:
+
+| Pack | Types | Availability | Size-loss share | Broken size sets | Gross profit (season) |
+|---|---|---:|---:|---:|---:|
+| 7 units | Lumoda | 96.47% | 58.06% | 2.37% | TRY 534,433,105 |
+| 7 units | 1 | 96.51% | 58.38% | 2.20% | TRY 535,940,376 |
+| 7 units | 2 | 96.64% | 56.48% | 1.89% | TRY 540,277,650 |
+| 7 units | 3, 4, store-specific | same as 2 types | | | |
+| 12 units | 1 | 97.09% | 48.46% | 1.79% | TRY 541,634,844 |
+| 12 units | 2 | 97.08% | 48.83% | 1.66% | TRY 545,457,931 |
+| 12 units | 3 | 97.06% | 49.37% | 1.70% | TRY 545,511,071 |
+| 12 units | 4, store-specific | same as 3 types | | | |
+
+With the seven-unit pack the curve is short. Replacing Lumoda's pack with the
+best single pack adds TRY 1,507,271 to the season, the second type
+TRY 4,337,274 more. There is no third type; seven units do not allow so fine a
+distinction.
+
+With the twelve-unit pack the second type raises gross profit clearly, the
+third hardly at all: from TRY 545,457,931 to TRY 545,511,071. On the size loss
+of the first four weeks, though, a single type is best; it rises slightly as
+types are added.
+
+"So in the end how many types do we build?" says Pelin.
+
+"This table doesn't say," says Pars. "It says what each row brings. With seven
+units the second type adds TRY 4,337,274 to the season. If your supplier and
+your warehouse want less than that for a second type, build it."
+
+One more thing. In this data the twelve-unit pack, through the fineness of its
+content rather than its size, does more work than the number of types: a
+single twelve-unit type is ahead of two seven-unit types on all four measures.
+But we did not measure the cost of the twelve-unit pack either: will the
+supplier agree to twelve units, and should a small store take twelve units in
+a single pack?
+
+## Where do these measurements fall short?
+
+The honesty list, all in one place.
+
+**The answer key is not real.** I gave every store its size shift. In real
+life there is no such referee. All the refereed figures can be built only at
+Lumoda; in your chain you will have the measures without a referee and
+decision quality.
+
+**The shift is simple in the data.** In the data's design the shift is at
+store level, takes three values and does not depend on the category. A
+store's shift is the same in every size set; that is why we could read a
+single curve and give every set the same pattern. What is more, the code that
+generates the data draws the shift from four values, while demand clips it at
+one step; the demand of the 13 stores drawn two steps is the same as that of
+the stores drawn one step. Most of the profiles' exact match with the key
+comes from this simplicity.
+
+**Censoring is small.** Correcting the days the rail stood empty moves a
+size's share by 0.53 points on average and does not change the design of the
+seven-unit packs. Had the curve been read from Collection's sales alone, the
+correction would have been bigger, 1.30 points on average. In a chain whose
+rails stand empty more often the result may be different.
+
+**The buy is fixed.** The quantity and size spread of the buy stayed as in the
+published world; only the inside of the pack changed. We did not measure
+re-splitting the buy to suit the pack. That no stock of the first size is left
+in the warehouse with the seven-unit pack is the result of the buy and the pack
+together; we changed only the pack.
+
+**The shares are Lumoda's.** How many packs go to each store is the number
+Lumoda actually sent. In the twelve-unit arms the same stock is approximate:
+103 units more in total, a bigger difference at store level. The fourteen-unit
+control sends 721 units fewer.
+
+**Replenishment knows the curve, and the headline's rationale did not hold.**
+In the data's design Lumoda's replenishment plan knows the store's hidden size
+shift. That is why the curve module never reads the shipment table. It is also
+why we put the headline measures on the first four weeks: we expected
+replenishment to correct the pack's mistake afterwards and the gap to stay in
+the first weeks. In this data that did not hold; the gap grew over the season,
+and the four-week headline makes the effect look smaller. Nor did we measure an
+arm with replenishment working from the chain curve. What would happen if your
+replenishment does not know the store's size, this series does not say.
+
+**We did not break down the cause.** Our reading of why the gap grows over the
+season is the stock left in the warehouse: with the seven-unit packs no stock
+of the first size is left in the warehouse, with the twelve-unit pack some is.
+That is an interpretation, not a measured breakdown. There is a sign against
+it, too: at Lumoda, while 58.3% of the fourth size waits in the warehouse, the
+size that most often sells out first in a store is still the fourth. We did
+not run an arm that separates the effect of the pack's content from that of
+the stock left in the warehouse.
+
+**The scene was loosened.** I chose Konya 3 and Istanbul 18 in the first
+article from the published data, but no scene came out that met the conditions
+I wanted all at once. I loosened them in four places. The condition was that
+the two stores got the same product; I loosened it to two products of the same
+season with the same size set. In the scene that came out, the two are two
+colours of the same model. For the target sizes to sell out, I widened the
+window from the first two weeks to three, then to four weeks. I looked for the
+scene not only in the season a year earlier but in every Collection season
+before the decision. And I added the condition "the target sizes sell out
+before the other sizes" after seeing a weak scene, when it was not in the first
+design; without that condition Istanbul 18 would have stayed in the scene with
+another product, and another store would have come in place of Konya 3. I used
+the answer key in choosing the scene only for confirmation; the choice made
+without the key gives the same scene too.
+
+**Some choices were made while exploring.** For the number of profiles I saw
+that the stores' mean size position had three peaks and said three. κ came out
+at the end of the grid and I did not widen the grid. The new store's fallback
+curve was chosen by a hair's breadth and turned out wrong by the key for
+Izmir 2.
+
+**We did not measure eaches.** Sending sizes one by one instead of in a pack
+stayed outside this series. At Lumoda the initial allocation goes in packs and
+the pack is not opened.
+
+**A pack type has no cost.** We priced neither what the supplier asks for each
+type nor the warehouse's handling cost. Half of the question of how many pack
+types lies there.
+
+**The warehouse limit is on the total.** We applied the limit to the total of
+all the options; in this data it bound in no design, and it was not exceeded in
+the option-by-option check either. In a chain whose buy changes option by
+option the design should be built per option.
+
+**One chain, one decision day.** We built the curve, the profiles and the packs
+with a single chain's data, on one season's decision day. As in Initial
+Allocation, the paths change only the customer stream; we did not measure how
+the curve and the packs hold up across seasons.
+
+## Turn the dial yourself
+
+The dial below brings two things together: the number of pack types (one,
+two, three, four and store-specific) and the size of the pack (seven or
+twelve units). The cards show the first four weeks' availability, size-loss
+share and broken size sets, plus the season's gross profit. Every figure comes
+from the runs in the last article; they are all ready when the page opens, and
+nothing is calculated in the browser.
+
+<Demo series="size-and-pack" />
+
+As you play with the dial, look out for these. With seven units the cards do
+not change at all after the second type; three, four and the store-specific
+pack are the same as two types. Turn the size to twelve and the size-loss card
+falls clearly at every number of types. With twelve units, though, adding types
+does not cut size loss, it raises it slightly; it raises gross profit at the
+second type.
+
+## The question we started with
+
+Konya 3's 36 sold out in the first week and was off the rail on 37 days of the
+eight weeks. The pack set aside one in seven for the fourth size; Konya 3's
+curve wanted 30.8%. Veli got the same phone call every season.
+
+Six articles later, this is what we have. Reading the size from the store
+rather than the chain works: the store's own curve is much closer to true
+demand than the chain's. Splitting the stores into size profiles works too, and
+those profiles are independent of the sales clusters of the
+[Store Grouping](/store-clustering/store-grouping/) series; size is a separate
+axis. Building a few packs works, but with seven units only a little: two types
+raise first-four-week availability by 0.2 points against Lumoda's pack. The real
+difference is made by how fine the pack's content is; in a twelve-unit pack a
+size can get 8.3%. Stock left in the warehouse to top up the size that sells out
+may be part of it too; we did not measure that separately.
+
+In the first article Pars said: "Read the size from the store, not from the
+chain; and build not one pack but a few." The first half of the sentence held.
+The second half held, but not as much as I expected: with seven units "a few"
+comes down to two, and two types cut first-four-week size loss by only 1.6
+points against Lumoda's pack.
+
+The series' opening question was how many pack types it takes. Playing the
+season showed that the real difference comes not from the number of types but
+from the fineness of the content: not because the pack got bigger, but because
+its shares got finer. The design measure did not show it; it showed only when
+we looked at the rail. Nor can you know that a pack is good without measuring
+the rail it fills. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published.
+At Lumoda a store's size shift is the same in every category, there is an
+answer key showing every store's true size demand, and we could test the packs
+in the initial allocation with the same stock. In a real chain the record of
+stockout days is incomplete, a store's size in jeans can differ from its size
+in T-shirts, how many pack types the supplier will accept is settled by
+negotiation, and there is no referee to say whether the pack was right.
+
+<Fragment slot="end">
+
+It reads the size curve from your own sales and stock records, correcting for
+the days the rail stood empty, splits your stores into size profiles, designs
+pack types that respect the warehouse limit, and compares every option with
+the same stock as your current pack. So it tells you which pack should go to
+which store, and how many pack types are worth paying for, by measurement
+rather than by intuition.
+
+</Fragment>
+
+</Lumtify>
