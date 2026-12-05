@@ -200,6 +200,23 @@ Phase 0 (glossary):
      order. The values were equal; the dicts are now keyed canonically. Demo JSON
      translated. The Turkish case had no outputs here; its full run is ~6 h with a
      ~13 GB peak and runs after size and pack.
+   - **Broken sizes series done**: broken-size transfer (`/transfer/broken-size-transfer/`,
+     6 articles, with its demo and bridge) and broken sizes and slow-moving stock
+     (`/business-intelligence/broken-sizes-and-slow-moving-stock/`, 2 concept articles).
+     Code in `cases/broken-sizes/` (package `broken_sizes`, from `vakalar/kiriklik`;
+     kinds `bs_*`, 649 rows). Rule B parity on SMALL: 13.46 M cells, 42 plans, the
+     report (6,992 numbers) and the game outputs (26,147 numbers) equal the Turkish
+     code's; the DuckDB tolerance holds only for money sums (largest gap 3e-8). Every
+     article number is in the Turkish `vakalar/kiriklik/cikti/rapor.txt` (the README's
+     report; `rapor_taslak.txt` beside it is a draft printed with 31 inputs missing and
+     is not a source); no stale figure. Term pages switched on: size ratio, slow-moving
+     stock. The block-transfer article's narrow-definition note now links to "What is a
+     broken size?", as the Turkish article does. FULL real-data decision tests are
+     written but need more than 7 GB and were not run here. "Kaşe Kaban"/"Kaban" have no
+     glossary row; they appear only in the fake story fixture. Wording for the owner:
+     the eight titles; net and gross broken-size rate; core and edge sizes; field
+     measure against true effect; days in stock; non-selling against slow-moving stock;
+     phantom stock; funnel; exit; "blush bomber jacket".
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.

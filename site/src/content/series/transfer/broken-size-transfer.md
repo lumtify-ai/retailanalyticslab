@@ -7,7 +7,7 @@ summary: >-
   warehouse can be filled with sizes left over in other stores. An expert's
   rule and optimisation compete with the same stock; what each one gains is
   seen side by side.
-demo: false
+demo: true
 ---
 
 This series builds the end-of-season decision to complete size sets that

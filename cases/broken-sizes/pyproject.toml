@@ -1,0 +1,44 @@
+[project]
+name = "broken-sizes"
+version = "0.1.0"
+description = "Broken-size transfer case of the Retail Analytics Lab (v4): gathering the remaining sizes of broken size runs before the season ends, an arm comparison on the same goods in the v4 engine"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/kiriklik, the Initial allocation band): lightgbm
+# < 4.6 (only Initial allocation's import needs lightgbm here; its 4.7.0 Windows wheel crashes),
+# scikit-learn < 1.8 (`force_all_finite`); pulp pinned for the optimisation arms (CBC 2.10.3, the
+# same version as the Block transfer case: the CBC solution depends on it). The shared library
+# (cases/shared) brings the source connection and the clean views; the simulation runs on the
+# Initial allocation case's English engine (cases/initial-allocation, package `initial_allocation`,
+# which needs the pinned generator `perakende-veri` and the glossary package `retail-lab-data`, both
+# from data/); the forecast learns with the Markdown calendar case (cases/markdown-calendar, package
+# `markdown_calendar`); `store_clustering` comes with Initial allocation's import.
+# Setup: pip install -e ../shared, -e ../../data, --no-deps -e ../initial-allocation,
+# --no-deps -e ../store-clustering, --no-deps -e ../markdown-calendar, then -e ".[dev]" (README).
+dependencies = ["retail-analytics", "initial-allocation", "store-clustering", "markdown-calendar", "duckdb>=1.0",
+                "pandas>=2.0,<3", "numpy>=1.26,<3", "scikit-learn>=1.3,<1.8", "lightgbm>=4.3,<4.6",
+                "threadpoolctl>=3.1",   # store_clustering (profile clusters): a scikit-learn dependency
+                "scipy>=1.10",          # a scikit-learn dependency; the case code does not import scipy
+                "pulp==3.3.2"]          # model.py (one integer program per season, K19; CBC 2.10.3)
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["broken_sizes*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+# the parity tests compare this case with the Turkish code; they skip without the parity outputs:
+# `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = [
+    "data: needs the real English v4 data (slow)",
+    "slow: a FULL run (~4 min, ~8 GB); skipped by default, run with -m \"data and slow\"",
+    "parity: compares this case's outputs with the Turkish code's outputs (rule B)",
+]
+# numpy 2.5 + pandas 2.3: a "generic unit" warning inside Timedelta (not ours)
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning", "ignore:.*force_all_finite:FutureWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

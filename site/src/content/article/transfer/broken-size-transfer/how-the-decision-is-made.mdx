@@ -1,0 +1,203 @@
+---
+title: How the broken-size transfer decision is made
+type: explainer
+order: 2
+summary: >-
+  Which store do you move a broken size from, which store to, and when; and
+  when should the decision not be made at all? To whom, from whom, how many;
+  transfer or markdown; why no transfer if the warehouse has it, and why a
+  one-unit route is expensive.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+The question in this article is this: towards the end of the season, which
+store do you move a broken size from, which store do you move it to, and
+when? And when should the decision not be made at all? For the blush jacket
+the answer looked easy: five units came in and all five sold. But Veli's
+question is still on the table. First let us take the decision apart, then
+look at which stores should never enter it.
+
+## Three decisions
+
+Pars writes three phrases on the whiteboard: to whom, from whom, how many.
+
+**To whom.** Not every store with a broken size is a candidate. You need a
+store that will sell the size once it arrives. Istanbul 17 was one of the
+best stores for that jacket. The hard part is that the broken size's sales
+in that store cannot be seen, because it was not on the rail. Working out how
+much of a size a store would sell when it does not have that size is the
+subject of the fourth article.
+
+**From whom.** Let us call the store that gets the size the receiver and the
+store that gives it the donor. The size has to come from somewhere. While the
+receiver gains, the donor can lose. At Lumoda a typical
+<T k="option">option</T> is in stock in 23 stores, and 10 of them have at
+least one broken size. There are plenty of candidates, but they are not all
+the same. Taking the last unit of one size from a full set opens a new broken
+size there. Taking it from a store whose set is already broken is less
+noticeable, but that store may be selling its remaining sizes.
+
+**How many.** In Istanbul 17 the L was broken; bringing in one L would have
+closed the broken size. Ali asked for two, because the
+<T k="size-ratio">size ratio</T> says two. The M was not broken, there was
+one; it was topped up to the ratio as well. In this series the target is the
+ratio quantity, and the measure of success is the number of broken sizes. Is
+a half-finished set an option too, or should a set either be completed or
+left alone? At first sight the question looks like a detail; in the fifth
+article we run it separately and measure it.
+
+## When
+
+The easiest way to close a broken size is to send it from the warehouse. For
+most of the season <T k="replenishment">replenishment</T> does that. A
+transfer only comes up once the warehouse can no longer close the size, and
+that happens towards the end of the season.
+
+Decide too early and the warehouse is still feeding the stores, and the
+donor's sales are still alive. Decide too late and the stock that arrives has
+no selling days left. In this series we make one decision per season, on the
+first Monday morning within the last four weeks before the markdown: 24 days
+before the markdown in winter, 28 days in summer.
+
+"I said it was going on markdown anyway," says Pelin. "I still think so."
+
+"That's a fair objection," says Pars. "There are two ways to go with that
+jacket. The markdown clears the S's that are left through price, but it
+doesn't bring in an L. The transfer brings in the L, but it also brings the
+carriage and the donor store's loss."
+
+For a product whose set has broken, the two are alternatives to each other.
+In this series the order is fixed: transfer first, then markdown. Once the
+markdown has come, there is no full-price sale left for the transfer to win.
+In every comparison the markdown decisions and the stock are the same; only
+the transfer changes. The markdown decision itself is the subject of the
+[Markdown Calendar](/markdown/markdown-calendar/) series.
+
+## Who stays out
+
+We call an option's stock in one store a pair, for short; the details are in
+the [What is a broken size?](/business-intelligence/broken-sizes-and-slow-moving-stock/what-is-a-broken-size/)
+article. Looking at the chain on the morning of the decision, the funnel
+narrows like this:
+
+| Pairs | Winter | Summer |
+|---|---:|---:|
+| Pairs with stock | 4,051 | 4,258 |
+| At least one size broken | 1,873 | 1,985 |
+| None of the broken sizes in the warehouse | 1,126 | 931 |
+| No open order due before the markdown either | 819 | 651 |
+
+Almost half of the sets are missing at least one size. But in winter, 747 of
+the 1,873 broken pairs have at least one broken size sitting in the
+warehouse; in summer, 1,054 of the 1,985.
+
+"If the warehouse has it, why don't we use that?" says Ali.
+
+"Because replenishment will send that stock anyway," says Pars. "It runs
+every Monday. Pulling from another store a size the warehouse is holding just
+empties a store for nothing."
+
+The next step is less obvious. In 307 pairs in winter and 280 in summer the
+broken size is not in the warehouse, but there is an open order from the
+supplier due before the markdown. When the stock arrives, replenishment will
+send it to that store too. If you have made a transfer, you have moved the
+same size twice.
+
+That leaves 819 pairs in winter, across 115 options, and 651 pairs in summer,
+across 90 options. These are what the decision is really about. And here is
+the first half of the answer: if the warehouse or the supplier is going to
+close the size, the transfer decision should not be made at all.
+
+## The scales
+
+For the pairs that are left, every unit has three pans on the scales: the
+sale won at the receiver, the sale lost at the donor, and the carriage. In
+this article we put no money on the pans. We only look at how to read them.
+
+The L that came from Bursa 2 sold in Istanbul 17. The first pan is full, and
+it is the only one the field sees. The question of the second pan is Veli's
+question: if that L had stayed in Bursa 2, would it have sold?
+
+"We take it from a store that isn't selling, end of story," says Ali.
+
+"At this point in the season few stores aren't selling," says Pars. "On the
+winter decision morning, 3,510 of the 4,051 pairs sold more than one unit a
+week over the last 28 days; in summer, 3,938 of the 4,258."
+
+So these products are selling almost everywhere (86.7% in winter, 92.5% in
+summer). Taking stock from
+<T k="slow-moving-stock">slow-moving stock</T> and moving it to a store that
+sells is a nice picture, but in this window you rarely see it: on the
+decision morning only 5.5% of the broken pairs in winter, and 2.0% in summer,
+are slow-moving or not selling at all. Most of the time you are moving stock
+from a store that sells to a store that will sell more. The gain is the
+difference between two sales.
+
+There is one more detail. Stock that does not sell does not vanish: it goes
+in the markdown or in the outlet. If that L had not gone to Istanbul 17,
+perhaps it would have sold in Bursa 2 on markdown day. In that case the
+transfer creates no new sale; it changes whether the same unit sells at full
+price or at a discount. What a unit is worth depends as much on when it
+sells as on where.
+
+## One route, one unit
+
+The third pan looks the easiest. Think of carriage per route, not per unit: a
+route is the line from one donor store to one receiver store, and the lorry
+either goes or it does not.
+
+In the [Block Transfer](/transfer/block-transfer/) series the field had an
+instinct: the minimum shipment, "you do not send a lorry for two units". On
+the blush jacket each of the five routes carries a single unit. Apply that
+instinct to the letter and Ali's plan never gets built.
+
+That does not mean a one-unit route is wrong. A route runs between two
+stores; it does not belong to a product. If other options are also going from
+Bursa 2 to Istanbul 17, the lorry is going anyway and the jacket rides along.
+The real lesson is this: when the decision is made product by product, every
+option opens its own one-unit route and nobody combines the lorries. A
+decision that looks at cost tries to gather the stock onto the same routes.
+The rule in the third article does not look at this; the model in the fifth
+article does, and that is where we will see the difference.
+
+Let us pull the answer together. A transfer is worth discussing only under
+four conditions: the warehouse and the supplier cannot close the size, the
+receiver will sell it, the donor will not sell the same size as well, and the
+lorry's bill does not eat the difference.
+
+## What is hard in your own data
+
+**Open orders.** One step of the funnel depends on them. At Lumoda the
+planned delivery date is a published column. In real life that date is often
+on paper only, and the supplier and planning keep it in separate files. Stock
+that arrives late proves the transfer right; stock that arrives early makes it
+a waste. You cannot know which on the morning of the decision.
+
+**Warehouse reservations.** "The warehouse has it" does not always mean "it
+can be sent". Stock set aside for online orders, for an initial allocation or
+for another plan shows up as stock. If you cannot see that distinction, the
+funnel throws out pairs that are really candidates.
+
+**Store closures.** At Lumoda 69 of the 74 physical stores are open with no
+closure decided; the rest are out from the start. In a real chain a closure
+decision does not always reach the allocator in time. The store whose set you
+completed may close two months later.
+
+**Time in transit.** At Lumoda stock arrives in one to four days; from Van to
+Istanbul it takes four. Real journeys are often longer, and stock does not
+sell while it is on the road. Then it has to be received in the store and put
+out on the rail. How much of the remaining three weeks goes on that has to be
+in the sum too.
+
+**The lock on the markdown list.** Who locks Pelin's list, and when? A
+transfer decision made after the list is locked cannot change the markdown; it
+can only be added on top of it. In most chains this timetable is not written
+in any system; it is talked about in a meeting. That is where you first learn
+whether the transfer decision came too late.
+
+In the next article we turn what Ali did by hand on the blush jacket into a
+rule and apply it to the whole chain. How does the rule work, and where does
+it stop?

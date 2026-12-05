@@ -1,0 +1,197 @@
+---
+title: What is a broken size?
+type: explainer
+order: 1
+summary: >-
+  When does an option's size set count as broken, and how do we say so in a
+  single number? Broken sizes, the net and gross broken-size rates, missing
+  units. How broken sizes grow over the season at Lumoda, and why the rate on
+  its own can mislead.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+When a product's sizes start to run down in a store, when do we say its set
+has broken? Is a jumper with three sizes still on the rail ready to sell, or
+is it already incomplete? That is the question of this article: how do we
+measure that an <T k="option">option</T>'s size set has broken, and what
+should we see when we look at that measure?
+
+Customers do not look for the product on the rail; they look for their size.
+If a jumper comes in five sizes and the M has sold out, the jumper is on the
+rail, but for the customer who wears an M it does not exist. The jumper's
+sales drop. The drop comes not from the jumper being unpopular but from the
+size not being there. We call this a
+<T k="broken-size-set">broken size set</T>: an option's size set breaking up.
+
+To measure it, you first need to know what the set should look like. An
+option arrives in a store split across its sizes in a fixed proportion. That
+proportion is called the <T k="size-ratio">size ratio</T>. At Lumoda every
+five-size set has the ratio 1-2-2-1-1: one of the first size, two each of the
+second and third, and one each of the fourth and fifth. Broken sizes tell you
+how far the store's stock has drifted from that ratio.
+
+## Broken size
+
+The simplest question is this: which of the sizes in the ratio has zero stock
+in the store? A size with zero stock is called a **broken size**. If a size
+has run down but not out, it is not broken; the set has only thinned.
+
+Let us call an option's stock in one store a pair. We keep the word "broken"
+for a size that has run out, and a pair with a broken size is a **broken
+pair**. A pair whose stock is at zero altogether does not enter the sum. The
+store no longer has the product; it is not a product whose set has broken but
+a product that has sold out.
+
+## Net and gross
+
+Broken sizes are measured with two separate rates. Let us look at the same
+option in two stores. The columns are the size order.
+
+| | 1 | 2 | 3 | 4 | 5 | Broken sizes | Net | Missing units | Gross |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Size ratio | 1 | 2 | 2 | 1 | 1 | | | | |
+| First store | 1 | 0 | 0 | 1 | 1 | 2 | 40% | 4 | 4/7 |
+| Second store | 1 | 1 | 2 | 1 | 1 | 0 | 0% | 1 | 1/7 |
+
+**The net broken-size rate** is the number of broken sizes divided by the
+number of sizes. In the first store two sizes out of five are broken, so the
+net rate is 40%. In the second store no size is at zero, so the net rate is
+zero. The net rate measures what the customer sees: for a customer who cannot
+find their size, the product does not exist. It is the main measure in this
+article.
+
+**The gross broken-size rate** is the units missing against the size ratio
+divided by the ratio's total. The ratio's total is seven units. In the first
+store two units each are missing in the second and third sizes: four missing
+units, gross 4/7. In the second store one unit is missing in the second size:
+gross 1/7.
+
+"Is the second store's set broken too?" says Pelin.
+
+"It isn't," says Pars. "Every size is on the rail; it's just one unit short in
+the second size. The gross rate calls that a missing unit. We don't call that
+size broken."
+
+The gross rate tells you how many units the rail needs to get back to its
+ratio. The net rate tells you which sizes will turn customers away until that
+stock arrives. Most of the time the two come out close. Where they part is in
+sets that have thinned but not broken, like the second store's.
+
+The same two rates are used for the chain as a whole. The broken sizes of all
+pairs are added up and divided by the number of sizes across all pairs.
+Missing units go the same way, divided by the ratio total of all pairs.
+
+## A Monday at Lumoda
+
+At Lumoda we take this measure every Monday morning, from the snapshot of
+store stock at that moment. In the winter season, three weeks before the
+markdown, the physical stores have 4,051 pairs with stock. Of these, 1,873 are
+broken pairs, that is 46.2%. There are 4,090 broken sizes in all, a net
+broken-size rate of 20.2%. The gross rate is 21.1%: 5,969 units missing
+against the size ratio.
+
+So nearly half of the sets are missing at least one size, but only a fifth of
+the sizes are missing. A broken pair is missing two sizes on average.
+
+In the summer season, four weeks before the markdown, the table is almost the
+same: 46.6% of pairs are broken. The winter before, three weeks before the
+markdown, the share of broken pairs was 50.2%; this winter it is 46.2%, a
+little better.
+
+By store type the gap is bigger: on the high street 55.8% of pairs are broken,
+in malls 43.1%.
+
+## Which size goes first
+
+"The core sizes run out and the edge sizes are left" is an instinct you often
+hear. At Lumoda that instinct does not hold. On the same Monday the first
+size is at zero in 23.1% of pairs and the fifth in 22.2%. The third size, in
+the middle, only in 16.5%.
+
+One reason is the size ratio. The edge sizes arrive in the store with half as
+many units as the second and third sizes; if they sell at the same pace, they
+hit zero first. Look at missing units and the order turns round: the most
+units are missing in the second size (1,706 units) and the third size (1,601
+units). When the second or third size drops to zero, two units go down as
+missing; an edge size, one.
+
+This also shows what a narrow definition of broken sizes misses. When the
+[Block Transfer](/transfer/block-transfer/) series looks for a receiving
+store, it counts a pair as broken only if one of its core sizes, that is the
+second, third or fourth size, is at zero. With that definition, 1,407 pairs
+are broken on the same Monday, 75.1% of this article's definition. All of the
+466 pairs in between are pairs where only an edge size is broken. Because edge
+sizes run out more often at Lumoda, the difference is not small.
+
+## Over the season
+
+Broken sizes are not one Monday's number; they grow over the whole season. In
+the winter season, fourteen weeks before the markdown, the share of broken
+pairs is 16.0%. Nine weeks before it rises to 31.8%, and three weeks before to
+46.2%. In markdown week it is 48.8%, and seven weeks after the markdown 62.1%.
+By then more than three fifths of the pairs are broken, the net broken-size
+rate is 29.1%, and there are 4,633 broken sizes. That is the highest count of
+the whole season.
+
+But the curve does not always go up. Thirteen weeks before the markdown the
+share of broken pairs drops to 12.8%, while in the same week the number of
+broken sizes goes up from 356 to 631. The sets did not complete themselves; a
+new wave of products reached the stores. The number of pairs with stock
+doubled in one week, and the full sets that came in made the denominator
+bigger. Eight weeks before the markdown the same thing happens once more: a
+new wave arrives, the rate falls, and the number of broken sizes keeps going
+up.
+
+"So we shouldn't be pleased just because the rate went down," says Ali.
+
+"We shouldn't look at the rate on its own," says Pars. "When the denominator
+changes, the rate changes. New full sets bring the rate down, but they don't
+complete a single size. That's why we look at the number of broken sizes
+next to the rate."
+
+## How much of it the warehouse closes
+
+The easiest way to close a broken size is to send it from the warehouse. That
+is <T k="replenishment">replenishment</T>'s job. In the winter season, three
+weeks before the markdown, 747 of the broken pairs have at least one of their
+broken sizes in the warehouse. In the other 1,126 pairs none of the broken
+sizes is in the warehouse. In 307 of these there is an open order for one of
+those sizes due before the markdown.
+
+That leaves 819 pairs. Before the markdown, their broken sizes will be closed
+neither by the warehouse nor by the supplier. Only stock sitting in another
+store can close them. Which size should be taken from which store is the
+subject of the [Broken-Size Transfer](/transfer/broken-size-transfer/) series.
+
+## What is hard in your own data
+
+At Lumoda there is one size ratio: every five-size set is 1-2-2-1-1. In a
+real chain the ratio changes by product, by category, and sometimes by store.
+Some of it comes from the supplier's pack, some from a store-specific plan.
+Without knowing what the set should be, you can work out neither broken sizes
+nor missing units. More often than not the size ratio lives not in a system
+but in a planner's spreadsheet.
+
+The size order is not the same thing as the label either. A jumper has S, M
+and L; trousers have waist sizes, shoes have shoe sizes. Trousers have no "M",
+but they do have a third position. To read broken sizes with the same measure
+across every category, every size range has to be put in order. That mapping
+is usually done by hand and goes wrong over time.
+
+When you take the snapshot of stock changes the result too. At Lumoda the
+snapshot is taken every Monday morning. In a real chain broken sizes in the
+morning and in the evening are not the same. Stock in transit is a separate
+question: is a size that has left the warehouse but not reached the store
+broken?
+
+The hardest is phantom stock: stock the system sees on the rail that is not
+on the rail. A size that has gone missing or been put in the wrong place
+shows up as one unit in the system. It does not count as broken, but the
+customer cannot find it. Phantom stock makes broken sizes look smaller than
+they are. Negative stock does the opposite: the system sees the size at zero
+or below, while there may be stock on the rail; broken sizes look bigger than
+they are. No report tells you this by itself; it only comes out in a stock
+count.

@@ -4734,3 +4734,656 @@ measure	olu_stok_bin	dead_stock_k	markdown calendar: demo measure (the site's na
 measure	markdown_mtl	markdown_mtry	markdown calendar: demo measure (the site's name)
 measure	tf_str	fp_str	markdown calendar: demo measure (the site's name)
 measure	son_str	end_str	markdown calendar: demo measure (the site's name)
+bs_module	kiriklik	broken_sizes	broken sizes: module (the package; Turkish vakalar/kiriklik/kiriklik)
+bs_module	kaynak	source	broken sizes: module
+bs_module	uygunluk	eligibility	broken sizes: module
+bs_module	olcu	measures	broken sizes: module
+bs_module	sabitler	constants	broken sizes: module
+bs_module	tahmin	forecast	broken sizes: module
+bs_module	kural	rule	broken sizes: module
+bs_module	model	model	broken sizes: module
+bs_module	plan	plan	broken sizes: module
+bs_module	hakem	referee	broken sizes: module
+bs_module	simulasyon	simulation	broken sizes: module
+bs_module	olcutler	metrics	broken sizes: module
+bs_module	oyun	game	broken sizes: module
+bs_module	hikaye	story	broken sizes: module
+bs_module	politika	policy	broken sizes: module
+bs_module	analiz	analysis	broken sizes: module
+bs_module	rapor	report	broken sizes: module
+bs_module	senaryolar	scenarios	broken sizes: module
+bs_module	sahte_rapor	fake_report	broken sizes: module
+bs_module	conftest	conftest	broken sizes: module
+bs_module	test_kaynak	test_source	broken sizes: module
+bs_module	test_uygunluk	test_eligibility	broken sizes: module
+bs_module	test_olcu	test_measures	broken sizes: module
+bs_module	test_sabitler	test_constants	broken sizes: module
+bs_module	test_sizinti	test_leak	broken sizes: module
+bs_module	test_kural	test_rule	broken sizes: module
+bs_module	test_model	test_model	broken sizes: module
+bs_module	test_tahmin	test_forecast	broken sizes: module
+bs_module	test_hakem	test_referee	broken sizes: module
+bs_module	test_analiz	test_analysis	broken sizes: module
+bs_module	test_olcutler	test_metrics	broken sizes: module
+bs_module	test_hikaye	test_story	broken sizes: module
+bs_module	test_simulasyon	test_simulation	broken sizes: module
+bs_module	test_oyun	test_game	broken sizes: module
+bs_module	test_rapor	test_report	broken sizes: module
+bs_scenario	kol	arm	broken sizes: demo dial parameter
+bs_scenario	paket	cost_package	broken sizes: demo dial parameter
+bs_scenario	sezon	season	broken sizes: demo dial parameter
+bs_value	kural	rule	broken sizes: arm
+bs_value	kural_28	rule_28	broken sizes: arm
+bs_value	opt	opt	broken sizes: arm
+bs_value	opt_set	opt_set	broken sizes: arm
+bs_value	kahin	oracle	broken sizes: arm
+bs_value	lumoda	lumoda	broken sizes: arm
+bs_value	dusuk	low	broken sizes: cost package
+bs_value	orta	medium	broken sizes: cost package
+bs_value	yuksek	high	broken sizes: cost package
+bs_value	kis	winter	broken sizes: demo season
+bs_value	yaz	summer	broken sizes: demo season
+bs_value	toplam	total	broken sizes: demo season; both seasons
+bs_value	iki_verici	two_donors	broken sizes: story level
+bs_value	sehir_disi	out_of_city	broken sizes: story level
+bs_value	kucuk_yedek	small_fallback	broken sizes: story level
+bs_value	tam	full	broken sizes: story level
+bs_value	depoda_var	in_dc	broken sizes: eligibility reason
+bs_value	acik_siparis	open_order	broken sizes: eligibility reason
+bs_value	magaza	store	broken sizes: eligibility reason
+bs_value	uygun	eligible	broken sizes: eligibility reason
+bs_value	satmayan	non_selling	broken sizes: slow-stock class
+bs_value	atil	slow	broken sizes: slow-stock class
+bs_value	satan	selling	broken sizes: slow-stock class
+bs_value	yeni	new	broken sizes: slow-stock class
+bs_value	stoklu	stocked	broken sizes: funnel step
+bs_value	kirik	broken	broken sizes: funnel step
+bs_value	depoda_yok	not_in_dc	broken sizes: funnel step
+bs_value	acik_siparis_yok	no_open_order	broken sizes: funnel step
+bs_value	magaza_uygun	store_eligible	broken sizes: funnel step
+bs_value	daraltilmis	narrowed	broken sizes: solver source
+bs_value	kok	root	broken sizes: solver source
+bs_value	dugum_siniri	node_limit	broken sizes: solver status
+bs_value	cozumsuz	infeasible	broken sizes: solver status
+bs_value	yol0	path0	broken sizes: grid block
+bs_value	ablasyon	ablation	broken sizes: grid block
+bs_value	yollar	paths	broken sizes: grid block
+bs_value	hepsi	all	broken sizes: grid block
+bs_window	tam	full_price	broken sizes: sales window (metrics.WINDOWS)
+bs_window	indirim	markdown	broken sizes: sales window (metrics.WINDOWS)
+bs_window	outlet	outlet	broken sizes: sales window (metrics.WINDOWS)
+bs_window	toplam	total	broken sizes: sales window (metrics.WINDOWS)
+measure	net_fark_mtl	net_gap_mtry	broken size transfer: demo measure
+measure	kirik_beden_farki	broken_size_gap	broken size transfer: demo measure
+measure	saha_donus_yuzde	received_sold_pct	broken size transfer: demo measure
+measure	etki_donus_yuzde	incremental_sales_pct	broken size transfer: demo measure
+bs_function	baglan	connect	broken sizes: kaynak (in code connect)
+bs_function	sezon_dates	season_dates	broken sizes: kaynak (in code season_dates)
+bs_private	_on_ek	prefix	broken sizes: kaynak (in code _prefix)
+bs_private	_tablo_kontrol	check_tables	broken sizes: kaynak (in code _check_tables)
+bs_function	karar_girdisi	decision_input	broken sizes: kaynak (in code decision_input)
+bs_class	KararGirdisi	decision_input	broken sizes: kaynak (in code DecisionInput)
+bs_constant	VERITABANI	database	broken sizes: kaynak (in code DATABASE)
+bs_constant	_SKU	sku	broken sizes: kaynak (in code _SKU)
+bs_constant	_MAG	store	broken sizes: kaynak (in code _STORE)
+bs_function	doldurulamaz	unfillable	broken sizes: uygunluk (in code unfillable)
+bs_private	_sku_durumu	sku_state	broken sizes: uygunluk (in code _sku_state)
+bs_function	adaylar	candidates	broken sizes: uygunluk (in code candidates)
+bs_private	_ihtiyac_matrisi	need_matrix	broken sizes: uygunluk (in code _need_matrix)
+bs_function	ihtiyac	need	broken sizes: uygunluk (in code need)
+bs_function	ihtiyac_tablosu	need_table	broken sizes: uygunluk (in code need_table)
+bs_constant	_SIRALAR	orders	broken sizes: uygunluk (in code _ORDERS)
+bs_constant	NEDENLER	reasons	broken sizes: uygunluk (in code REASONS)
+bs_function	cift_tablosu	pair_table	broken sizes: olcu (in code pair_table)
+bs_function	ozet	summary	broken sizes: olcu (in code summary)
+bs_function	atil_sinifi	slow_class	broken sizes: olcu (in code slow_class)
+bs_constant	_BEDEN_SIRALARI	size_orders	broken sizes: olcu (in code _SIZE_ORDERS)
+bs_constant	_ARA_SIRALAR	middle_orders	broken sizes: olcu (in code _MIDDLE_ORDERS)
+bs_class	Paket	cost_package	broken sizes: sabitler (in code CostPackage)
+bs_constant	TEST_SEZONLARI	test_seasons	broken sizes: sabitler (in code TEST_SEASONS)
+bs_constant	KARAR	decision	broken sizes: sabitler (in code DECISION)
+bs_constant	LINE	line	broken sizes: sabitler (in code LINE)
+bs_constant	ASORTI	size_ratio	broken sizes: sabitler (in code SIZE_RATIO)
+bs_constant	STANDART_BEDEN_SETI	standard_size_set	broken sizes: sabitler (in code STANDARD_SIZE_SET)
+bs_constant	FIZIKSEL_TIPLER	physical_types	broken sizes: sabitler (in code PHYSICAL_TYPES)
+bs_constant	ATIL_PENCERE_GUN	slow_window_days	broken sizes: sabitler (in code SLOW_WINDOW_DAYS)
+bs_constant	ATIL_ESIK_OPTION	slow_threshold_option	broken sizes: sabitler (in code SLOW_THRESHOLD_OPTION)
+bs_constant	ATIL_ESIK_SKU	slow_threshold_sku	broken sizes: sabitler (in code SLOW_THRESHOLD_SKU)
+bs_constant	ATIL_DUYARLILIK	slow_sensitivity	broken sizes: sabitler (in code SLOW_SENSITIVITY)
+bs_constant	MALIYET_PAKETLERI	cost_packages	broken sizes: sabitler (in code COST_PACKAGES)
+bs_constant	KARAR_PAKETI	decision_package	broken sizes: sabitler (in code DECISION_PACKAGE)
+bs_constant	VARIS_GUN	arrival_days	broken sizes: sabitler (in code ARRIVAL_DAYS)
+bs_constant	GAP_REL	gap_rel	broken sizes: sabitler (in code GAP_REL)
+bs_constant	DUGUM_SINIRI	node_limit	broken sizes: sabitler (in code NODE_LIMIT)
+bs_constant	CBC_SECENEKLERI	cbc_options	broken sizes: sabitler (in code CBC_OPTIONS)
+bs_function	ogrenilen	learnt	broken sizes: tahmin (in code learnt)
+bs_private	_bos	empty	broken sizes: tahmin (in code _empty)
+bs_private	_gunler	days	broken sizes: tahmin (in code _days)
+bs_private	_hafta_gunu	weekday	broken sizes: tahmin (in code _weekday)
+bs_private	_beden_payi	size_share	broken sizes: tahmin (in code _size_share)
+bs_private	_kanit	evidence	broken sizes: tahmin (in code _evidence)
+bs_private	_hizlar	rates	broken sizes: tahmin (in code _rates)
+bs_private	_gun_tablolari	day_tables	broken sizes: tahmin (in code _day_tables)
+bs_private	_dolu	filled	broken sizes: tahmin (in code _filled)
+bs_private	_kapsam	scope	broken sizes: tahmin (in code _scope)
+bs_function	kampanya_oranlari	promotion_rates	broken sizes: tahmin (in code promotion_rates)
+bs_private	_agirlikli	weighted	broken sizes: tahmin (in code _weighted)
+bs_private	_cift_carpanlari	pair_multipliers	broken sizes: tahmin (in code _pair_multipliers)
+bs_function	ufuk_talebi	horizon_demand	broken sizes: tahmin (in code horizon_demand)
+bs_constant	HIZ_PENCERE_GUN	rate_window_days	broken sizes: tahmin (in code RATE_WINDOW_DAYS)
+bs_constant	HIZ_ESIGI	rate_threshold	broken sizes: tahmin (in code RATE_THRESHOLD)
+bs_constant	INDIRIM_ORANI	markdown_rate	broken sizes: tahmin (in code MARKDOWN_RATE)
+bs_constant	_CUMA	friday	broken sizes: tahmin (in code _FRIDAY)
+bs_constant	KANAL	channel	broken sizes: tahmin (in code CHANNEL)
+bs_constant	KOLONLAR	columns	broken sizes: tahmin (in code COLUMNS)
+bs_private	_pencereler_dogrula	check_windows	broken sizes: kural (in code _check_windows)
+bs_function	puanlar	scores	broken sizes: kural (in code scores)
+bs_function	kural_plani	rule_plan	broken sizes: kural (in code rule_plan)
+bs_constant	PENCERELER	windows	broken sizes: kural (in code WINDOWS)
+bs_private	_kuyruk	tail	broken sizes: model (in code _tail)
+bs_function	marjinal_degerler	marginal_values	broken sizes: model (in code marginal_values)
+bs_function	son_sinir	last_bound	broken sizes: model (in code last_bound)
+bs_private	_bilgi_bos	empty_info	broken sizes: model (in code _empty_info)
+bs_function	coz	solve	broken sizes: model (in code solve)
+bs_private	_bosluk	gap	broken sizes: model (in code _gap)
+bs_private	_hareketler	moves	broken sizes: model (in code _moves)
+bs_private	_cbc	cbc	broken sizes: model (in code _cbc)
+bs_private	_tamamlanabilir	completable	broken sizes: model (in code _completable)
+bs_private	_kur	build	broken sizes: model (in code _build)
+bs_private	_plan_amaci	plan_objective	broken sizes: model (in code _plan_objective)
+bs_class	_Degerler	values	broken sizes: model (in code _Values)
+bs_constant	_TALEP_KOLONLARI	demand_columns	broken sizes: model (in code _DEMAND_COLUMNS)
+bs_constant	_DURUMLAR	statuses	broken sizes: model (in code _STATUSES)
+bs_constant	_LP_ESIGI	lp_threshold	broken sizes: model (in code _LP_THRESHOLD)
+bs_constant	_CBC	cbc	broken sizes: model (in code _CBC)
+bs_private	_bos_hareket	empty_moves	broken sizes: plan (in code _empty_moves)
+bs_function	kimlik	identity	broken sizes: plan (in code identity)
+bs_function	bos	empty	broken sizes: plan (in code empty)
+bs_function	rotalar	routes	broken sizes: plan (in code routes)
+bs_class	Plan	plan	broken sizes: plan (in code Plan)
+bs_constant	SIRA	order	broken sizes: plan (in code ORDER)
+bs_private	_hucre_bul	find_cell	broken sizes: hakem (in code _find_cell)
+bs_private	_cagri_gunu	call_day	broken sizes: hakem (in code _call_day)
+bs_function	kahin_girdisi	oracle_input	broken sizes: hakem (in code oracle_input)
+bs_constant	HAT_NORMAL	mainline	broken sizes: hakem (in code MAINLINE)
+bs_function	vaka_kod_dosyalari	case_code_files	broken sizes: simulasyon (in code case_code_files)
+bs_function	vaka_kod_ozeti	case_code_digest	broken sizes: simulasyon (in code case_code_digest)
+bs_private	_sezon_kontrol	check_season	broken sizes: simulasyon (in code _check_season)
+bs_function	karar_gun	decision_day	broken sizes: simulasyon (in code decision_day)
+bs_function	transfer_plani	transfer_plan	broken sizes: simulasyon (in code transfer_plan)
+bs_function	lumoda_adi	lumoda_name	broken sizes: simulasyon (in code lumoda_name)
+bs_private	_plan_kontrol	check_plan	broken sizes: simulasyon (in code _check_plan)
+bs_function	hazirla	prepare	broken sizes: simulasyon (in code prepare)
+bs_private	_yazilabilir	writable	broken sizes: simulasyon (in code _writable)
+bs_function	kos	run	broken sizes: simulasyon (in code run)
+bs_function	onbellekte_mi	in_cache	broken sizes: simulasyon (in code in_cache)
+bs_private	_lumoda_mi	is_lumoda	broken sizes: simulasyon (in code _is_lumoda)
+bs_function	takvim	schedule	broken sizes: simulasyon (in code schedule)
+bs_function	yayimlanan	published	broken sizes: simulasyon (in code published)
+bs_function	karar_veritabani	decision_database	broken sizes: simulasyon (in code decision_database)
+bs_class	Hazirlik	prepared	broken sizes: simulasyon (in code Prepared)
+bs_constant	PAKET_KOKU	package_root	broken sizes: simulasyon (in code PACKAGE_ROOT)
+bs_constant	KOSU_DIZINI	run_dir	broken sizes: simulasyon (in code RUN_DIR)
+bs_constant	SIMULASYON_MODULLERI	simulation_modules	broken sizes: simulasyon (in code SIMULATION_MODULES)
+bs_constant	KOSU_DISI	run_excluded	broken sizes: simulasyon (in code RUN_EXCLUDED)
+bs_private	_ts	ts	broken sizes: olcutler (in code _ts)
+bs_private	_iso	iso	broken sizes: olcutler (in code _iso)
+bs_private	_sayi	number	broken sizes: olcutler (in code _number)
+bs_private	_jsonla	jsonable	broken sizes: olcutler (in code _jsonable)
+bs_private	_fark	difference	broken sizes: olcutler (in code _difference)
+bs_private	_sondaki_pazartesi	monday_on_or_before	broken sizes: olcutler (in code _monday_on_or_before)
+bs_private	_sonraki_pazartesi	monday_on_or_after	broken sizes: olcutler (in code _monday_on_or_after)
+bs_private	_son_gun	last_day	broken sizes: olcutler (in code _last_day)
+bs_private	_metin	text	broken sizes: olcutler (in code _text)
+bs_function	t	t	broken sizes: olcutler (in code t)
+bs_function	kaydet	register	broken sizes: olcutler (in code register)
+bs_function	df	df	broken sizes: olcutler (in code df)
+bs_function	deger	value	broken sizes: olcutler (in code value)
+bs_function	kapat	close	broken sizes: olcutler (in code close)
+bs_private	_sql	sql	broken sizes: olcutler (in code _sql)
+bs_private	_ayni_sirada	same_order	broken sizes: olcutler (in code _same_order)
+bs_private	_birebir	identical	broken sizes: olcutler (in code _identical)
+bs_private	_kayit_esit	log_equal	broken sizes: olcutler (in code _log_equal)
+bs_private	_dogrula	validate	broken sizes: olcutler (in code _validate)
+bs_function	kapsar_gun	covers_day	broken sizes: olcutler (in code covers_day)
+bs_function	kapsar	covers	broken sizes: olcutler (in code covers)
+bs_function	tarihler	dates	broken sizes: olcutler (in code dates)
+bs_private	_pencereli	windowed	broken sizes: olcutler (in code _windowed)
+bs_private	_karar_gunu_elle	decision_day_manual	broken sizes: olcutler (in code _decision_day_manual)
+bs_private	_satirlar	rows	broken sizes: olcutler (in code _rows)
+bs_private	_plan_kesilmedi	plan_not_cut	broken sizes: olcutler (in code _plan_not_cut)
+bs_private	_siparisler	orders	broken sizes: olcutler (in code _orders)
+bs_private	_kaliteler	quality	broken sizes: olcutler (in code _quality)
+bs_private	_coklu_esit	multiset_equal	broken sizes: olcutler (in code _multiset_equal)
+bs_private	_arz_birebir	supply_identical	broken sizes: olcutler (in code _supply_identical)
+bs_function	korunum	conservation	broken sizes: olcutler (in code conservation)
+bs_private	_satis_option	option_sales	broken sizes: olcutler (in code _option_sales)
+bs_private	_toplam_ciro	total_revenue	broken sizes: olcutler (in code _total_revenue)
+bs_private	_hucre_satis	cell_sales	broken sizes: olcutler (in code _cell_sales)
+bs_private	_fotograflar	snapshots	broken sizes: olcutler (in code _snapshots)
+bs_private	_depo	dc	broken sizes: olcutler (in code _dc)
+bs_private	_sevk_tip	shipments_by_type	broken sizes: olcutler (in code _shipments_by_type)
+bs_private	_surekli_adet	continuous_units	broken sizes: olcutler (in code _continuous_units)
+bs_private	_gizli_kayip	unmet_demand	broken sizes: olcutler (in code _unmet_demand)
+bs_private	_ciftler	pairs	broken sizes: olcutler (in code _pairs)
+bs_private	_foto_ciftleri	snapshot_pairs	broken sizes: olcutler (in code _snapshot_pairs)
+bs_function	kiriklik_ayrisimi	broken_size_decomposition	broken sizes: olcutler (in code broken_size_decomposition)
+bs_private	_kiriklik	broken_sizes	broken sizes: olcutler (in code _broken_sizes)
+bs_private	_varislar	arrivals	broken sizes: olcutler (in code _arrivals)
+bs_private	_hucre_net	cell_net	broken sizes: olcutler (in code _cell_net)
+bs_private	_satisa_donus	sell_through	broken sizes: olcutler (in code _sell_through)
+bs_private	_ciro	revenue	broken sizes: olcutler (in code _revenue)
+bs_private	_para	money	broken sizes: olcutler (in code _money)
+bs_private	_stok	stock	broken sizes: olcutler (in code _stock)
+bs_private	_sevk_edilen_plan_adedi	plan_units_shipped	broken sizes: olcutler (in code _plan_units_shipped)
+bs_private	_yan_etki	side_effects	broken sizes: olcutler (in code _side_effects)
+bs_function	plan_kaynagi	plan_source	broken sizes: olcutler (in code plan_source)
+bs_private	_plan_ozeti	plan_summary	broken sizes: olcutler (in code _plan_summary)
+bs_function	olc	measure	broken sizes: olcutler (in code measure)
+bs_class	_Sql	sql	broken sizes: olcutler (in code _Sql)
+bs_class	_Kapsam	scope	broken sizes: olcutler (in code _Scope)
+bs_class	_Toplamlar	totals	broken sizes: olcutler (in code _Totals)
+bs_constant	OUTLET_GUN	outlet_days	broken sizes: olcutler (in code OUTLET_DAYS)
+bs_constant	OLU_STOK_GUN	dead_stock_days	broken sizes: olcutler (in code DEAD_STOCK_DAYS)
+bs_constant	CIKIS_FOTO_GUN	exit_snapshot_days	broken sizes: olcutler (in code EXIT_SNAPSHOT_DAYS)
+bs_constant	KESITLER	snapshots	broken sizes: olcutler (in code SNAPSHOTS)
+bs_constant	KAPSAMLAR	scopes	broken sizes: olcutler (in code SCOPES)
+bs_constant	MUTLAK	absolute	broken sizes: olcutler (in code ABSOLUTE)
+bs_constant	COZUCU_ALANLARI	solver_fields	broken sizes: olcutler (in code SOLVER_FIELDS)
+bs_constant	KORUNUM_KOSULLARI	conservation_conditions	broken sizes: olcutler (in code CONSERVATION_CONDITIONS)
+bs_constant	_SUREKLI	continuous	broken sizes: olcutler (in code _CONTINUOUS)
+bs_function	ad	name	broken sizes: oyun (in code name)
+bs_function	kosu_adi	run_name	broken sizes: oyun (in code run_name)
+bs_private	_yol_isleri	path_specs	broken sizes: oyun (in code _path_specs)
+bs_function	blok_listesi	block_list	broken sizes: oyun (in code block_list)
+bs_function	izgara_listesi	grid_list	broken sizes: oyun (in code grid_list)
+bs_private	_yollara	by_path	broken sizes: oyun (in code _by_path)
+bs_function	planlar	plans	broken sizes: oyun (in code plans)
+bs_function	ogrenme	learning	broken sizes: oyun (in code learning)
+bs_function	oyun_yolu	game_path	broken sizes: oyun (in code game_path)
+bs_function	ilerleme_yolu	progress_path	broken sizes: oyun (in code progress_path)
+bs_function	varsayilan_ortam	default_setup	broken sizes: oyun (in code default_setup)
+bs_private	_ortam_al	setup	broken sizes: oyun (in code _setup)
+bs_private	_ilerleme	progress	broken sizes: oyun (in code _progress)
+bs_function	karar_kod_dosyalari	decision_code_files	broken sizes: oyun (in code decision_code_files)
+bs_function	kod_ozeti	code_digest	broken sizes: oyun (in code code_digest)
+bs_private	_kaynak	source	broken sizes: oyun (in code _source)
+bs_function	karar_metinleri	decision_texts	broken sizes: oyun (in code decision_texts)
+bs_function	karar_kod_ozeti	decision_code_digest	broken sizes: oyun (in code decision_code_digest)
+bs_private	_surum	version	broken sizes: oyun (in code _version)
+bs_function	plan_icerigi	plan_content	broken sizes: oyun (in code plan_content)
+bs_function	plan_anahtari	plan_key	broken sizes: oyun (in code plan_key)
+bs_private	_plan_koku	plan_stem	broken sizes: oyun (in code _plan_stem)
+bs_private	_girdi	input	broken sizes: oyun (in code _input)
+bs_function	plan_yaz	write_plan	broken sizes: oyun (in code write_plan)
+bs_private	_plan_oku	read_plan	broken sizes: oyun (in code _read_plan)
+bs_private	_lumoda_dogrula	check_lumoda	broken sizes: oyun (in code _check_lumoda)
+bs_function	kahin_fiyat_denetimi	oracle_price_check	broken sizes: oyun (in code oracle_price_check)
+bs_private	_plan_hesapla	compute_plan	broken sizes: oyun (in code _compute_plan)
+bs_function	plan_kur	build_plan	broken sizes: oyun (in code build_plan)
+bs_function	w	w	broken sizes: oyun (in code w)
+bs_function	lumoda_hazirligi	lumoda_prepared	broken sizes: oyun (in code lumoda_prepared)
+bs_function	lumoda_var	has_lumoda	broken sizes: oyun (in code has_lumoda)
+bs_function	lumoda	lumoda	broken sizes: oyun (in code lumoda)
+bs_private	_baglanti	connection	broken sizes: oyun (in code _connection)
+bs_function	talep	demand	broken sizes: oyun (in code demand)
+bs_function	girdileri_birak	release_inputs	broken sizes: oyun (in code release_inputs)
+bs_function	plan	plan	broken sizes: oyun (in code plan)
+bs_private	_kos_argumanlari	run_arguments	broken sizes: oyun (in code _run_arguments)
+bs_function	kol_hazirligi	arm_prepared	broken sizes: oyun (in code arm_prepared)
+bs_function	izgara	grid	broken sizes: oyun (in code grid)
+bs_function	olcum_kaydi	measure_record	broken sizes: oyun (in code measure_record)
+bs_function	isabet_olcutleri	accuracy_metrics	broken sizes: oyun (in code accuracy_metrics)
+bs_function	tahmin_isabeti	forecast_accuracy	broken sizes: oyun (in code forecast_accuracy)
+bs_private	_tahmin_olc	measure_forecast	broken sizes: oyun (in code _measure_forecast)
+bs_function	olcum_metinleri	measure_texts	broken sizes: oyun (in code measure_texts)
+bs_function	olcum_ozeti	measure_digest	broken sizes: oyun (in code measure_digest)
+bs_function	olcum_kodu	measure_code	broken sizes: oyun (in code measure_code)
+bs_private	_guncel	current	broken sizes: oyun (in code _current)
+bs_private	_atla	skip	broken sizes: oyun (in code _skip)
+bs_private	_json_degeri	json_value	broken sizes: oyun (in code _json_value)
+bs_function	main	main	broken sizes: oyun (in code main)
+bs_class	Is	run_spec	broken sizes: oyun (in code RunSpec)
+bs_class	Ortam	setup	broken sizes: oyun (in code Setup)
+bs_class	Yol	path_inputs	broken sizes: oyun (in code PathInputs)
+bs_constant	CIKTI	output	broken sizes: oyun (in code OUTPUT)
+bs_constant	LUMODA	lumoda	broken sizes: oyun (in code LUMODA)
+bs_constant	KOLLAR	arms	broken sizes: oyun (in code ARMS)
+bs_constant	ANA_KOLLAR	main_arms	broken sizes: oyun (in code MAIN_ARMS)
+bs_constant	ABLASYON_KOLLARI	ablation_arms	broken sizes: oyun (in code ABLATION_ARMS)
+bs_constant	YOLLAR	paths	broken sizes: oyun (in code PATHS)
+bs_constant	BLOKLAR	blocks	broken sizes: oyun (in code BLOCKS)
+bs_constant	KARAR_MODULLERI	decision_modules	broken sizes: oyun (in code DECISION_MODULES)
+bs_constant	MARKDOWN_MODULLERI	markdown_modules	broken sizes: oyun (in code MARKDOWN_MODULES)
+bs_constant	KARAR_FONKSIYONLARI	decision_functions	broken sizes: oyun (in code DECISION_FUNCTIONS)
+bs_constant	OLCUM_MODULLERI	measure_modules	broken sizes: oyun (in code MEASURE_MODULES)
+bs_constant	OLCUM_FONKSIYONLARI	measure_functions	broken sizes: oyun (in code MEASURE_FUNCTIONS)
+bs_constant	OLCUM_SURUMU	measure_version	broken sizes: oyun (in code MEASURE_VERSION)
+bs_constant	ISABET_ALANLARI	accuracy_fields	broken sizes: oyun (in code ACCURACY_FIELDS)
+bs_constant	OLCUM_OZETI	measure_digest	broken sizes: oyun (in code MEASURE_DIGEST)
+bs_function	hedef	target	broken sizes: hikaye (in code target)
+bs_function	kosu_oku	read_run	broken sizes: hikaye (in code read_run)
+bs_function	girdiler	inputs	broken sizes: hikaye (in code inputs)
+bs_private	_foto	snapshot	broken sizes: hikaye (in code _snapshot)
+bs_private	_satis	sales	broken sizes: hikaye (in code _sales)
+bs_private	_satis_gunlu	sales_from_arrival	broken sizes: hikaye (in code _sales_from_arrival)
+bs_private	_satis_satirlari	sales_rows	broken sizes: hikaye (in code _sales_rows)
+bs_function	varis_gunleri	arrival_days	broken sizes: hikaye (in code arrival_days)
+bs_function	lumoda_ilk_satis	lumoda_first_sale	broken sizes: hikaye (in code lumoda_first_sale)
+bs_function	sahne_butcesi	scene_budget	broken sizes: hikaye (in code scene_budget)
+bs_function	rota_kargosu	route_carriage	broken sizes: hikaye (in code route_carriage)
+bs_private	_bedenler	sizes	broken sizes: hikaye (in code _sizes)
+bs_private	_kirik	broken	broken sizes: hikaye (in code _broken)
+bs_function	suz	apply_filter	broken sizes: hikaye (in code apply_filter)
+bs_function	seviyeler	levels	broken sizes: hikaye (in code levels)
+bs_function	sec	choose	broken sizes: hikaye (in code choose)
+bs_private	_beden_adi	size_names	broken sizes: hikaye (in code _size_names)
+bs_function	sahne	scene	broken sizes: hikaye (in code scene)
+bs_function	kur	build	broken sizes: hikaye (in code build)
+bs_function	yaz	write	broken sizes: hikaye (in code write)
+bs_class	Eksik	missing	broken sizes: hikaye (in code Missing)
+bs_constant	SEZON	season	broken sizes: hikaye (in code SEASON)
+bs_constant	KOL	arm	broken sizes: hikaye (in code ARM)
+bs_constant	YOL	path	broken sizes: hikaye (in code PATH)
+bs_constant	KAYIT_SURUMU	record_version	broken sizes: hikaye (in code RECORD_VERSION)
+bs_constant	ISTANBUL	istanbul	broken sizes: hikaye (in code ISTANBUL)
+bs_constant	SEVIYELER	levels	broken sizes: hikaye (in code LEVELS)
+bs_constant	KUCUK_SEVIYESI	small_level	broken sizes: hikaye (in code SMALL_LEVEL)
+bs_constant	LISTE	list	broken sizes: hikaye (in code LIST)
+bs_private	_salt_okunur	read_only	broken sizes: politika (in code _read_only)
+bs_function	transferler	transfers	broken sizes: politika (in code transfers)
+bs_function	parametreler	parameters	broken sizes: politika (in code parameters)
+bs_class	TransferPlani	transfer_plan	broken sizes: politika (in code TransferPlan)
+bs_class	KirikTransfer	broken_transfer	broken sizes: politika (in code BrokenTransfer)
+bs_private	_pazartesi	monday	broken sizes: analiz (in code _monday)
+bs_function	sezon_gunleri	season_days	broken sizes: analiz (in code season_days)
+bs_function	pazartesiler	mondays	broken sizes: analiz (in code mondays)
+bs_function	hafta_no	week_number	broken sizes: analiz (in code week_number)
+bs_function	fotograflar	snapshots	broken sizes: analiz (in code snapshots)
+bs_function	haftalik_satis	weekly_sales	broken sizes: analiz (in code weekly_sales)
+bs_private	_tip_ozetleri	type_summaries	broken sizes: analiz (in code _type_summaries)
+bs_private	_hucre	cells	broken sizes: analiz (in code _cells)
+bs_function	beden_sirasi	size_orders	broken sizes: analiz (in code size_orders)
+bs_private	_atil_satiri	slow_row	broken sizes: analiz (in code _slow_row)
+bs_function	atil_haftasi	slow_week	broken sizes: analiz (in code slow_week)
+bs_function	sezon_blogu	season_block	broken sizes: analiz (in code season_block)
+bs_private	_medyan	median	broken sizes: analiz (in code _median)
+bs_function	huni	funnel	broken sizes: analiz (in code funnel)
+bs_constant	KOK	root	broken sizes: analiz (in code ROOT)
+bs_constant	HEDEF	target	broken sizes: analiz (in code TARGET)
+bs_constant	SURUM	version	broken sizes: analiz (in code VERSION)
+bs_constant	SEZONLAR	seasons	broken sizes: analiz (in code SEASONS)
+bs_constant	ONCEKI	previous	broken sizes: analiz (in code PREVIOUS)
+bs_constant	REFERANS_GUN	reference_days	broken sizes: analiz (in code REFERENCE_DAYS)
+bs_constant	SATIS_ESIGI	sales_threshold	broken sizes: analiz (in code SALES_THRESHOLD)
+bs_constant	KOD_MODULLERI	code_modules	broken sizes: analiz (in code CODE_MODULES)
+bs_constant	OZET_ALANLARI	summary_fields	broken sizes: analiz (in code SUMMARY_FIELDS)
+bs_private	_yok	none	broken sizes: rapor (in code _none)
+bs_private	_sifir_mi	is_zero	broken sizes: rapor (in code _is_zero)
+bs_function	yuv	rnd	broken sizes: rapor (in code rnd)
+bs_function	s	s	broken sizes: rapor (in code s)
+bs_function	yd	pct	broken sizes: rapor (in code pct)
+bs_function	y	pct_of	broken sizes: rapor (in code pct_of)
+bs_function	isaretli	signed	broken sizes: rapor (in code signed)
+bs_function	fark	diff	broken sizes: rapor (in code diff)
+bs_function	tek_ondalik	one_decimal	broken sizes: rapor (in code one_decimal)
+bs_function	fark1	diff1	broken sizes: rapor (in code diff1)
+bs_function	mtl	mtry	broken sizes: rapor (in code mtry)
+bs_private	_m2	m2	broken sizes: rapor (in code _m2)
+bs_function	para	money	broken sizes: rapor (in code money)
+bs_function	fark_para	money_gap	broken sizes: rapor (in code money_gap)
+bs_function	yuzde	percent	broken sizes: rapor (in code percent)
+bs_function	puan_farki	point_gap	broken sizes: rapor (in code point_gap)
+bs_function	bin_tl	thousand_try	broken sizes: rapor (in code thousand_try)
+bs_function	hk	wk	broken sizes: rapor (in code wk)
+bs_function	yon	direction	broken sizes: rapor (in code direction)
+bs_function	tutuyor	holds	broken sizes: rapor (in code holds)
+bs_function	baslik	heading	broken sizes: rapor (in code heading)
+bs_function	alt	sub	broken sizes: rapor (in code sub)
+bs_function	soru	question	broken sizes: rapor (in code question)
+bs_private	_tablo	table	broken sizes: rapor (in code _table)
+bs_function	tamponla	buffered	broken sizes: rapor (in code buffered)
+bs_function	yillar	years	broken sizes: rapor (in code years)
+bs_private	_json	json	broken sizes: rapor (in code _json)
+bs_function	kosu_kimligi	run_identity	broken sizes: rapor (in code run_identity)
+bs_private	_meta_sorunu	meta_problem	broken sizes: rapor (in code _meta_problem)
+bs_private	_plan_bul	find_plan	broken sizes: rapor (in code _find_plan)
+bs_private	_plan_sorunu	plan_problem	broken sizes: rapor (in code _plan_problem)
+bs_private	_hareket_oku	read_moves	broken sizes: rapor (in code _read_moves)
+bs_function	kosular_denetimi	check_runs	broken sizes: rapor (in code check_runs)
+bs_function	tahmin_denetimi	check_forecast	broken sizes: rapor (in code check_forecast)
+bs_function	K	r	broken sizes: rapor (in code R)
+bs_function	O	m	broken sizes: rapor (in code M)
+bs_function	OO	mm	broken sizes: rapor (in code MM)
+bs_function	A	a	broken sizes: rapor (in code A)
+bs_function	H	h	broken sizes: rapor (in code H)
+bs_function	T	f	broken sizes: rapor (in code F)
+bs_function	P	p	broken sizes: rapor (in code P)
+bs_function	kirik_farki	broken_gap	broken sizes: rapor (in code broken_gap)
+bs_function	net	net	broken sizes: rapor (in code net)
+bs_function	topla	total	broken sizes: rapor (in code total)
+bs_function	oran	ratio	broken sizes: rapor (in code ratio)
+bs_function	veri_bolumu	data_section	broken sizes: rapor (in code data_section)
+bs_private	_kirik_satiri	broken_row	broken sizes: rapor (in code _broken_row)
+bs_function	kiriklik_bolumu	broken_sizes_section	broken sizes: rapor (in code broken_sizes_section)
+bs_private	_atil_hucre	slow_cell	broken sizes: rapor (in code _slow_cell)
+bs_function	atil_bolumu	slow_stock_section	broken sizes: rapor (in code slow_stock_section)
+bs_private	_atil_payi	slow_share	broken sizes: rapor (in code _slow_share)
+bs_function	uygunluk_bolumu	eligibility_section	broken sizes: rapor (in code eligibility_section)
+bs_private	_cozucu	solver	broken sizes: rapor (in code _solver)
+bs_function	plan_bolumu	plan_section	broken sizes: rapor (in code plan_section)
+bs_private	_kesit_tablosu	snapshot_table	broken sizes: rapor (in code _snapshot_table)
+bs_private	_kirik_ayrisimi	broken_decomposition	broken sizes: rapor (in code _broken_decomposition)
+bs_private	_ortak_toplami	common_total	broken sizes: rapor (in code _common_total)
+bs_private	_yol0_ozet	path0_summary	broken sizes: rapor (in code _path0_summary)
+bs_function	yol0_bolumu	path0_section	broken sizes: rapor (in code path0_section)
+bs_function	yollar_bolumu	paths_section	broken sizes: rapor (in code paths_section)
+bs_private	_ayrisim	decomposition	broken sizes: rapor (in code _decomposition)
+bs_function	plan_ortusmesi	plan_overlap	broken sizes: rapor (in code plan_overlap)
+bs_function	ayrisim_bolumu	decomposition_section	broken sizes: rapor (in code decomposition_section)
+bs_private	_sd_toplam	st_total	broken sizes: rapor (in code _st_total)
+bs_function	satisa_donus_bolumu	sell_through_section	broken sizes: rapor (in code sell_through_section)
+bs_function	para_bolumu	money_section	broken sizes: rapor (in code money_section)
+bs_private	_deger_sozu	worth_words	broken sizes: rapor (in code _worth_words)
+bs_function	tahmin_bolumu	forecast_section	broken sizes: rapor (in code forecast_section)
+bs_function	yan_etki_bolumu	side_effects_section	broken sizes: rapor (in code side_effects_section)
+bs_private	_verici_satisi	donor_sales	broken sizes: rapor (in code _donor_sales)
+bs_function	hikaye_bolumu	story_section	broken sizes: rapor (in code story_section)
+bs_function	demo_bolumu	demo_section	broken sizes: rapor (in code demo_section)
+bs_private	_ayni	same	broken sizes: rapor (in code _same)
+bs_function	korunum_bolumu	conservation_section	broken sizes: rapor (in code conservation_section)
+bs_function	govde	body	broken sizes: rapor (in code body)
+bs_class	Veri	report_data	broken sizes: rapor (in code ReportData)
+bs_constant	TOPLAM	total	broken sizes: rapor (in code TOTAL)
+bs_constant	SEZON_ADLARI	season_labels	broken sizes: rapor (in code SEASON_LABELS)
+bs_constant	YOL0_KOLLARI	path0_arms	broken sizes: rapor (in code PATH0_ARMS)
+bs_constant	PAKETLER	packages	broken sizes: rapor (in code PACKAGES)
+bs_constant	PAKET_ADLARI	package_labels	broken sizes: rapor (in code PACKAGE_LABELS)
+bs_constant	KESIT_ADLARI	snapshot_labels	broken sizes: rapor (in code SNAPSHOT_LABELS)
+bs_constant	KAPSAM_ADLARI	scope_labels	broken sizes: rapor (in code SCOPE_LABELS)
+bs_constant	PENCERE_ADLARI	window_labels	broken sizes: rapor (in code WINDOW_LABELS)
+bs_constant	KIMLIK_ALANLARI	identity_fields	broken sizes: rapor (in code IDENTITY_FIELDS)
+bs_constant	HUNI_ADLARI	funnel_labels	broken sizes: rapor (in code FUNNEL_LABELS)
+bs_constant	AYRISIM_KESITLERI	decomposition_snapshots	broken sizes: rapor (in code DECOMPOSITION_SNAPSHOTS)
+bs_constant	AYRISIM_KAPSAMLARI	decomposition_scopes	broken sizes: rapor (in code DECOMPOSITION_SCOPES)
+bs_constant	ORTUSME_KOLLARI	overlap_arms	broken sizes: rapor (in code OVERLAP_ARMS)
+bs_constant	ORTUSME_ANAHTARLARI	overlap_keys	broken sizes: rapor (in code OVERLAP_KEYS)
+bs_constant	AYRISIMLAR	decompositions	broken sizes: rapor (in code DECOMPOSITIONS)
+bs_constant	YIL	year	broken sizes: rapor (in code YEAR)
+bs_constant	KIRIK_BASLIK	broken_headers	broken sizes: rapor (in code BROKEN_HEADERS)
+bs_constant	BOLUMLER	sections	broken sizes: rapor (in code SECTIONS)
+bs_scenarios_function	anahtar	key	broken sizes: senaryolar (in code key)
+bs_scenarios_function	_yuv	round	broken sizes: senaryolar (in code _round)
+bs_scenarios_function	yuvarla	round1	broken sizes: senaryolar (in code round1)
+bs_scenarios_function	_oku	read	broken sizes: senaryolar (in code _read)
+bs_scenarios_function	kosu_adi	run_name	broken sizes: senaryolar (in code run_name)
+bs_scenarios_function	olcumler	measurements	broken sizes: senaryolar (in code measurements)
+bs_scenarios_function	ham	raw	broken sizes: senaryolar (in code raw)
+bs_scenarios_function	ozet	summary	broken sizes: senaryolar (in code summary)
+bs_scenarios_function	sonuclar	results	broken sizes: senaryolar (in code results)
+bs_scenarios_function	_surum	version	broken sizes: senaryolar (in code _version)
+bs_scenarios_function	uret	build	broken sizes: senaryolar (in code build)
+bs_scenarios_function	metin	text	broken sizes: senaryolar (in code text)
+bs_scenarios_function	yaz	write	broken sizes: senaryolar (in code write)
+bs_scenarios_function	main	main	broken sizes: senaryolar (in code main)
+bs_scenarios_constant	KOK	root	broken sizes: senaryolar (in code ROOT)
+bs_scenarios_constant	CIKTI	output	broken sizes: senaryolar (in code OUTPUT)
+bs_scenarios_constant	DIZI	series	broken sizes: senaryolar (in code SERIES)
+bs_scenarios_constant	HEDEF	target	broken sizes: senaryolar (in code TARGET)
+bs_scenarios_constant	KUCUK_HEDEF	small_target	broken sizes: senaryolar (in code SMALL_TARGET)
+bs_scenarios_constant	BUTCE	budget	broken sizes: senaryolar (in code BUDGET)
+bs_scenarios_constant	KOLLAR	arms	broken sizes: senaryolar (in code ARMS)
+bs_scenarios_constant	PAKETLER	packages	broken sizes: senaryolar (in code PACKAGES)
+bs_scenarios_constant	SEZONLAR	seasons	broken sizes: senaryolar (in code SEASONS)
+bs_scenarios_constant	KARTLAR	cards	broken sizes: senaryolar (in code CARDS)
+bs_scenarios_constant	PARAMETRELER	parameters	broken sizes: senaryolar (in code PARAMETERS)
+bs_analysis_key	veri_gunleri	data_days	broken sizes: analysis key
+bs_analysis_key	indirime_gun	days_to_markdown	broken sizes: analysis key
+bs_analysis_key	hafta_lansman	week_from_launch	broken sizes: analysis key
+bs_analysis_key	butun	all	broken sizes: analysis key
+bs_summary_key	stoklu_cift	stocked_pairs	broken sizes: analysis key
+bs_summary_key	dar_kirik_cift	narrow_broken_pairs	broken sizes: analysis key
+bs_summary_key	kirik_beden	broken_sizes	broken sizes: analysis key
+bs_summary_key	eksik_adet	missing_units	broken sizes: analysis key
+bs_summary_key	asorti	ratio_units	broken sizes: analysis key
+bs_summary_key	net_oran	net_rate	broken sizes: analysis key
+bs_summary_key	brut_oran	gross_rate	broken sizes: analysis key
+bs_summary_key	kirik_cift_oran	broken_pair_rate	broken sizes: analysis key
+bs_analysis_key	atil	slow	broken sizes: analysis key
+bs_analysis_key	cift	pair	broken sizes: analysis key
+bs_analysis_key	satmayan	non_selling	broken sizes: analysis key
+bs_analysis_key	alis	cost_value	broken sizes: analysis key
+bs_analysis_key	satan	selling	broken sizes: analysis key
+bs_analysis_key	kirik_atil	broken_slow	broken sizes: analysis key
+bs_analysis_key	kirik_atil_kalan	broken_slow_remaining	broken sizes: analysis key
+bs_analysis_key	beden_sirasi	size_orders	broken sizes: analysis key
+bs_analysis_key	asorti	ratio	broken sizes: analysis key
+bs_analysis_key	karar	decision	broken sizes: analysis key
+bs_analysis_key	depoda_var	in_dc	broken sizes: analysis key
+bs_analysis_key	acik_siparis	open_order	broken sizes: analysis key
+bs_analysis_key	kesif	discovery	broken sizes: analysis key
+bs_analysis_key	sku_depolu	skus_in_dc	broken sizes: analysis key
+bs_analysis_key	option_deposuz	options_without_dc	broken sizes: analysis key
+bs_analysis_key	option_toplam	options_total	broken sizes: analysis key
+bs_analysis_key	option_basina_stoklu_medyan	stocked_per_option_median	broken sizes: analysis key
+bs_analysis_key	option_basina_kirik_medyan	broken_per_option_median	broken sizes: analysis key
+bs_analysis_key	magaza_fiziksel	physical_stores	broken sizes: analysis key
+bs_analysis_key	magaza_uygun	eligible_stores	broken sizes: analysis key
+bs_game_key	oncesi_birebir	before_identical	broken sizes: game key
+bs_game_key	fiyat_birebir	price_identical	broken sizes: game key
+bs_game_key	siparis_birebir	orders_identical	broken sizes: game key
+bs_game_key	plan_kesilmedi	plan_not_cut	broken sizes: game key
+bs_game_key	outlet_sonu	outlet_end	broken sizes: game key
+bs_game_key	kapsamlar	scopes	broken sizes: game key
+bs_game_key	transfer_edilen_alici	transferred_receiver	broken sizes: game key
+bs_game_key	fark	difference	broken sizes: game key
+bs_game_key	ortak	common	broken sizes: game key
+bs_game_key	kolda_biten	sold_out_in_arm	broken sizes: game key
+bs_game_key	lumodada_biten	sold_out_in_lumoda	broken sizes: game key
+bs_game_key	kolda_biten_cift	sold_out_in_arm_pairs	broken sizes: game key
+bs_game_key	lumodada_biten_cift	sold_out_in_lumoda_pairs	broken sizes: game key
+bs_game_key	transfer_edilen_verici	transferred_donor	broken sizes: game key
+bs_game_key	transfer_edilen	transferred	broken sizes: game key
+bs_game_key	varis_sonrasi	after_arrival	broken sizes: game key
+bs_game_key	indirim_oncesi	before_markdown	broken sizes: game key
+bs_game_key	cikis_oncesi	before_exit	broken sizes: game key
+bs_game_key	satisa_donus	sell_through	broken sizes: game key
+bs_game_key	alinan_adet	received_units	broken sizes: game key
+bs_game_key	indirime_satilan	sold_to_markdown	broken sizes: game key
+bs_game_key	cikisa_satilan	sold_to_exit	broken sizes: game key
+bs_game_key	saha_indirime	field_to_markdown	broken sizes: game key
+bs_game_key	saha_cikisa	field_to_exit	broken sizes: game key
+bs_game_key	etki_adet	effect_units	broken sizes: game key
+bs_game_key	etki_adet_fiziksel	effect_units_physical	broken sizes: game key
+bs_game_key	etki_oran	effect_rate	broken sizes: game key
+bs_game_key	vericide_kayip_adet	donor_loss_units	broken sizes: game key
+bs_game_key	alicida_kazanc_adet	receiver_gain_units	broken sizes: game key
+bs_game_key	brut_kar_farki	gross_profit_difference	broken sizes: game key
+bs_game_key	tasinan_alis	moved_cost_value	broken sizes: game key
+bs_game_key	toplama	picking	broken sizes: game key
+bs_game_key	kargo	carriage	broken sizes: game key
+bs_game_key	yipranma	wear	broken sizes: game key
+bs_game_key	cikista_kalan	left_at_exit	broken sizes: game key
+bs_game_key	magaza_adet	store_units	broken sizes: game key
+bs_game_key	depo_adet	dc_units	broken sizes: game key
+bs_game_key	liste	list_value	broken sizes: game key
+bs_game_key	outlete_giden	to_outlet	broken sizes: game key
+bs_game_key	cikis_fotografi	exit_snapshot	broken sizes: game key
+bs_game_key	replenishment_adet_farki	replenishment_units_difference	broken sizes: game key
+bs_game_key	elle_transfer_adet_farki	manual_transfer_units_difference	broken sizes: game key
+bs_game_key	gizli_kayip_farki	unmet_demand_difference	broken sizes: game key
+bs_game_key	gizli_kayip_lumoda	unmet_demand_lumoda	broken sizes: game key
+bs_game_key	test_disi_ciro_farki	off_test_revenue_difference	broken sizes: game key
+bs_game_key	test_disi_ciro_lumoda	off_test_revenue_lumoda	broken sizes: game key
+bs_game_key	surekli_siparis_adet_farki	continuous_order_units_difference	broken sizes: game key
+bs_game_key	hareket	moves	broken sizes: game key
+bs_game_key	rota	routes	broken sizes: game key
+bs_game_key	alici_cift	receiver_pairs	broken sizes: game key
+bs_game_key	alici_magaza	receiver_stores	broken sizes: game key
+bs_game_key	verici_cift	donor_pairs	broken sizes: game key
+bs_game_key	verici_magaza	donor_stores	broken sizes: game key
+bs_game_key	tamamlanan_set	completed_sets	broken sizes: game key
+bs_game_key	alici_basina_verici_medyan	donors_per_receiver_median	broken sizes: game key
+bs_game_key	rota_basina_adet_medyan	units_per_route_median	broken sizes: game key
+bs_game_key	cozucu	solver	broken sizes: game key
+bs_game_key	tam_setten_adet	from_full_set_units	broken sizes: game key
+bs_game_key	tam_setten_pay	from_full_set_share	broken sizes: game key
+bs_game_key	tam_set_verici_cift	full_set_donor_pairs	broken sizes: game key
+bs_game_key	verici_hucre	donor_cells	broken sizes: game key
+bs_game_key	sifirlanan_hucre	emptied_cells	broken sizes: game key
+bs_game_key	tam_set_verici_hucre	full_set_donor_cells	broken sizes: game key
+bs_game_key	tam_sette_sifirlanan_hucre	full_set_emptied_cells	broken sizes: game key
+bs_game_key	rota_tek_adet	single_unit_routes	broken sizes: game key
+bs_game_key	mu_tam	mu_full	broken sizes: game key
+bs_game_key	mu_ind	mu_markdown	broken sizes: game key
+bs_game_key	alici_hucre	receiver_cells	broken sizes: game key
+bs_plan_key	cozum	solution	broken sizes: plan key
+bs_plan_key	tamamlanan_alicilar	completed_receivers	broken sizes: plan key
+bs_plan_key	atlanan_alicilar	skipped_receivers	broken sizes: plan key
+bs_plan_key	puan_sayisi	score_count	broken sizes: plan key
+bs_plan_key	girdi	input	broken sizes: plan key
+bs_plan_key	lp_siniri	lp_bound	broken sizes: plan key
+bs_plan_key	kok_siniri	root_bound	broken sizes: plan key
+bs_plan_key	kok_siniri_yok	root_bound_missing	broken sizes: plan key
+bs_plan_key	kok_amaci	root_objective	broken sizes: plan key
+bs_plan_key	cbc_sinir	cbc_bound	broken sizes: plan key
+bs_plan_key	daraltilmis_durum	narrowed_status	broken sizes: plan key
+bs_plan_key	degisken_sayisi	variable_count	broken sizes: plan key
+bs_plan_key	ikili_sayisi	binary_count	broken sizes: plan key
+bs_plan_key	kisit_sayisi	constraint_count	broken sizes: plan key
+bs_plan_key	lp_degisken_sayisi	lp_variable_count	broken sizes: plan key
+bs_plan_key	lp_kisit_sayisi	lp_constraint_count	broken sizes: plan key
+bs_plan_key	yay_sayisi	arc_count	broken sizes: plan key
+bs_plan_key	yay_daraltilmis	arcs_narrowed	broken sizes: plan key
+bs_plan_key	rota_aday	candidate_routes	broken sizes: plan key
+bs_plan_key	rota_lp_acik	lp_open_routes	broken sizes: plan key
+bs_plan_key	rota_daraltilmis	narrowed_routes	broken sizes: plan key
+bs_plan_key	alici_sayisi	receiver_count	broken sizes: plan key
+bs_plan_key	set_kosulu	set_condition	broken sizes: plan key
+bs_plan_key	verici_yalniz_kirik	donor_broken_only	broken sizes: plan key
+bs_plan_key	kalinti_orani	salvage_rate	broken sizes: plan key
+bs_plan_key	paket	package	broken sizes: plan key
+bs_story_key	alici_cift	receiver_pairs	broken sizes: story key
+bs_story_key	seviye	level	broken sizes: story key
+bs_story_key	alinan	received	broken sizes: story key
+bs_candidate_key	verici	donors	broken sizes: story key
+bs_story_key	verici_istanbul_disi	donors_outside_istanbul	broken sizes: story key
+bs_story_key	verici_sehir_disi	donors_outside_city	broken sizes: story key
+bs_story_key	depo_bos	dc_empty	broken sizes: story key
+bs_story_key	lumoda_kirik	lumoda_broken	broken sizes: story key
+bs_story_key	vericiler	donors	broken sizes: story key
+bs_story_key	varis_gun	arrival_day	broken sizes: story key
+bs_story_key	ilk_fiyat	first_price	broken sizes: story key
+bs_story_key	asorti	size_ratio	broken sizes: story key
+bs_story_key	kirik_bedenler	broken_sizes	broken sizes: story key
+bs_story_key	kirik_depo	broken_dc	broken sizes: story key
+bs_story_key	alinan_bedenler	received_sizes	broken sizes: story key
+bs_story_key	en_erken_varis_gun	earliest_arrival_day	broken sizes: story key
+bs_story_key	en_gec_varis_gun	latest_arrival_day	broken sizes: story key
+bs_story_key	kargo	carriage	broken sizes: story key
+bs_story_key	rota	routes	broken sizes: story key
+bs_story_key	satis_indirime	sales_to_markdown	broken sizes: story key
+bs_story_key	alinan_sku	received_sku	broken sizes: story key
+bs_story_key	saha_indirime	field_to_markdown	broken sizes: story key
+bs_story_key	indirim_oncesi	before_markdown	broken sizes: story key
+bs_story_key	indirim_oncesi_gun	days_to_before_markdown	broken sizes: story key

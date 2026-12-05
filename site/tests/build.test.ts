@@ -746,6 +746,59 @@ describe('a published series on the map', () => {
   })
 })
 
+describe('the two broken-size series', () => {
+  // The Turkish site's checks for kiriklik-transferi and kiriklik-atil-stok,
+  // beyond what every published series gets above.
+  const ROOT_PATH = 'transfer/broken-size-transfer/'
+  const ARTICLES = [
+    'the-sizes-left-behind',
+    'how-the-decision-is-made',
+    'the-experts-rule',
+    'sales-potential',
+    'building-the-transfer',
+    'how-success-is-measured',
+  ]
+
+  it('the transfer overview lists its six articles in order', () => {
+    const overview = read(ROOT_PATH + 'index.html')
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((p) => p > -1), 'the overview links to all six').toBe(true)
+    expect([...places].sort((a, b) => a - b), 'in reading order').toEqual(places)
+  })
+
+  it('the story opens with the cast, the dial is in the fifth article, the bridge only at the end', () => {
+    expect(read(ROOT_PATH + 'the-sizes-left-behind/index.html')).toContain('cast-box')
+    expect(read(ROOT_PATH + 'building-the-transfer/index.html')).toContain('Net difference (TRY m)')
+    const last = read(ROOT_PATH + 'how-success-is-measured/index.html')
+    expect(last.split('lumtify-bridge').length - 1, 'the bridge exactly once').toBe(1)
+    const start = last.indexOf('lumtify-bridge')
+    const bridge = last.slice(start, last.indexOf('</aside>', start))
+    expect(bridge).toContain('a missing size does not lower the sales of the remaining')
+    expect(bridge).toContain('donor')
+    expect(bridge).toContain('Let Us Make Trade Intelligent For You')
+    expect(last).toContain('This world has no display effect')
+    for (const slug of ARTICLES.slice(0, -1)) {
+      expect(read(`${ROOT_PATH}${slug}/index.html`), slug).not.toContain('lumtify-bridge')
+    }
+  })
+
+  it('the concept series is published with two explainers, no story and no results article', () => {
+    const overview = read('business-intelligence/broken-sizes-and-slow-moving-stock/index.html')
+    expect(overview).not.toContain(NOINDEX)
+    for (const slug of ['what-is-a-broken-size', 'what-is-slow-moving-stock']) {
+      const url = `/business-intelligence/broken-sizes-and-slow-moving-stock/${slug}/`
+      expect(overview, slug).toContain(`href="${url}"`)
+      expect(read(`business-intelligence/broken-sizes-and-slow-moving-stock/${slug}/index.html`), slug).not.toContain(NOINDEX)
+      expect(read('sitemap-0.xml'), slug).toContain(url)
+    }
+    // Block transfer's note on its narrow definition links to the general one
+    // (the Turkish ruling R-PF2).
+    expect(read('transfer/block-transfer/how-the-decision-is-made/index.html')).toContain(
+      'href="/business-intelligence/broken-sizes-and-slow-moving-stock/what-is-a-broken-size/"',
+    )
+  })
+})
+
 describe('area page', () => {
   it('an area with series lists them', () => {
     expect(read('transfer/index.html')).toContain('href="/transfer/block-transfer/"')
@@ -920,7 +973,14 @@ describe('demo', () => {
     // indirim-takvimi, transfer-getirisi).
     const present = readdirSync(join(ROOT, 'src/data/scenarios')).map((name) => name.replace(/\.json$/, ''))
     expect(present).toEqual(
-      expect.arrayContaining(['block-transfer', 'transfer-profit', 'warehouse-to-store', 'store-grouping']),
+      expect.arrayContaining([
+        'block-transfer',
+        'transfer-profit',
+        'warehouse-to-store',
+        'store-grouping',
+        'initial-allocation',
+        'broken-size-transfer',
+      ]),
     )
     expect(statSync(join(ROOT, 'src/data/scenarios/warehouse-to-store.json')).size).toBeLessThan(500 * 1024)
     expect(statSync(join(ROOT, 'src/data/scenarios/store-grouping.json')).size).toBeLessThan(500 * 1024)
@@ -1089,6 +1149,55 @@ describe('demo', () => {
     expect(read('store-clustering/store-grouping/index.html')).toContain('href="/store-clustering/store-grouping/demo/"')
   })
 
+  it('broken-size transfer: every combination ready, labelled cards and dial, no raw key', () => {
+    // The dial: arm × cost package × season, 27 combinations (the Turkish
+    // kiriklik-transferi scenario, names through glossary/library.tsv:
+    // bs_scenario, bs_value, measure). The card values are the report's DEMO
+    // section: the rule at high cost over both seasons prints a net of −0.2
+    // (TRY m), −53 broken sizes, 97.8% received units sold and 17.8% true
+    // incremental sales; the free optimisation at medium cost +2.4 and −272.
+    expect(readdirSync(join(ROOT, 'src/data/scenarios'))).toContain('broken-size-transfer.json')
+    expect(statSync(join(ROOT, 'src/data/scenarios/broken-size-transfer.json')).size).toBeLessThan(500 * 1024)
+    const data = readScenario('broken-size-transfer')
+    expect(product(data)).toBe(27)
+    expect(Object.keys(data.results).length).toBe(27)
+    const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
+    expect([...measures].sort()).toEqual([
+      'broken_size_gap',
+      'incremental_sales_pct',
+      'net_gap_mtry',
+      'received_sold_pct',
+    ])
+    const html = read('transfer/broken-size-transfer/demo/index.html')
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
+    for (const label of [
+      'Net difference (TRY m)',
+      'Change in broken sizes',
+      'Received units sold (%)',
+      'True incremental sales (%)',
+    ]) {
+      expect(html, label).toContain(`<dt>${label}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    for (const legend of ['Decision rule', 'Transfer cost', 'Season']) {
+      expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    }
+    for (const value of ["the expert's rule", 'optimisation, sets completed', 'optimisation, free', 'medium cost', 'both seasons']) {
+      expect(html, value).toContain(`<span>${escapeHtml(value)}</span>`)
+    }
+    const rule = excerpt(html, 'class="demo-result" data-key="rule|high|total"', '</dl>')
+    for (const value of ['-0.2', '-53', '97.8', '17.8']) {
+      expect(rule, value).toContain(`<dd>${value}</dd>`)
+    }
+    const free = excerpt(html, 'class="demo-result" data-key="opt|medium|total"', '</dl>')
+    for (const value of ['2.4', '-272', '95.4', '60.9']) {
+      expect(free, value).toContain(`<dd>${value}</dd>`)
+    }
+    // The rule at medium cost in summer is −0.0 in the file; the card prints 0.0.
+    expect(excerpt(html, 'class="demo-result" data-key="rule|medium|summer"', '</dl>')).toContain('<dd>0.0</dd>')
+    expect(read('transfer/broken-size-transfer/index.html')).toContain('href="/transfer/broken-size-transfer/demo/"')
+  })
+
   // needs the size and pack scenario; phase 4
   it.skip(`size and pack: labelled cards, values with the report's decimals (${NEEDS_DEMO})`, () => {
     // The report prints these as 96.5% and 535,940,376.
@@ -1159,6 +1268,7 @@ describe('demo', () => {
       'transfer/block-transfer/how-success-is-measured/index.html',
       'replenishment/warehouse-to-store/how-success-is-measured/index.html',
       'allocation/initial-allocation/how-success-is-measured/index.html',
+      'transfer/broken-size-transfer/building-the-transfer/index.html',
     ]) {
       const html = read(path)
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
@@ -1172,6 +1282,9 @@ describe('demo', () => {
     expect(read('replenishment/warehouse-to-store/how-success-is-measured/index.html')).toContain('data-key="40|rule|unconstrained"')
     // Initial allocation embeds its dial in its last article, as the Turkish site does.
     expect(read('allocation/initial-allocation/how-success-is-measured/index.html')).toContain('data-key="lumoda|0"')
+    // Broken-size transfer embeds its dial in the fifth article, which builds the
+    // optimisation, as the Turkish site does (transferi-kurmak).
+    expect(read('transfer/broken-size-transfer/building-the-transfer/index.html')).toContain('data-key="rule|low|winter"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1281,6 +1394,7 @@ describe('site-wide promises', () => {
       'business-intelligence/lost-sales/who-owns-the-loss/index.html',
       'store-clustering/store-grouping/how-success-is-measured/index.html',
       'allocation/initial-allocation/how-success-is-measured/index.html',
+      'transfer/broken-size-transfer/how-success-is-measured/index.html',
     ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))

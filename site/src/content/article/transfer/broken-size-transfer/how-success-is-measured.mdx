@@ -1,0 +1,269 @@
+---
+title: How a broken-size transfer's success is measured
+type: results
+order: 6
+summary: >-
+  How do you tell whether a broken-size transfer worked? The field sees almost
+  all the received stock sell; under the rule, most of those sales are lost at
+  the donor or would have happened in the outlet anyway. The model that
+  completes sets does the same job better.
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+How do you tell whether a broken-size transfer worked? That is the question
+of this article. In the first article five units went to Istanbul 17, and all
+five sold before the markdown. In the field that is success. But Veli's
+question was left hanging: "Wouldn't the ones that left my stores have sold
+where they were?" In this article we look at two measures, broken sizes and
+sell-through of the stock moved, and then answer that question.
+
+## The referee
+
+The reason we can give that answer is that we can live the same season twice.
+Lumoda is a synthetic chain and I generated its data. Every arm plays the
+season from the start: the same customer stream, the same stock, the same
+price decisions. The only difference is the transfer. The baseline is Lumoda,
+which makes no broken-size transfer.
+
+## The first measure: broken sizes
+
+Let us look at the difference in the number of broken sizes across the whole
+stock, against Lumoda. In the winter season, on the last Monday before the
+markdown, it is −26 for the expert's rule, −56 for the optimisation that
+completes sets and −169 for the free optimisation. On the first Monday after
+arrival those differences were about three times as big. On the Monday before
+exit, that is the day the stock is collected from the season's stores, the
+rule's difference opens up again in winter but not in summer; I do not build
+any reading on that day.
+
+Looking only at the receiver and donor pairs of the products moved does not
+change the picture: before the markdown, −22 for the rule and −156 for the
+free optimisation. The effect hardly spreads beyond the products moved.
+
+The effect melts away. The reason is simple: once the stock that came in
+sells, the set breaks again.
+
+"So a successful transfer brings the broken sizes back," says Pelin.
+
+"It does," says Pars. "Broken sizes look like the target of this job, but
+they're not a good measure. If the stock didn't sell, broken sizes would look
+better."
+
+The scale is small too. In winter Lumoda goes into the last Monday before the
+markdown with 4,011 broken sizes. The free optimisation's difference is a few
+per cent of that, the rule's below one per cent. A broken-size transfer is not
+a job that solves the chain's broken sizes.
+
+A pair whose stock has run out completely drops out of the broken count,
+because the store no longer has the product. All of the rule's difference
+before the markdown (in summer, −27 as well) comes from there; in the stores
+where the product is on the rail in both worlds, broken sizes go up by 14 in
+winter and 18 in summer. In the free optimisation the same count makes the
+effect look smaller: in the same stores, −306 in winter and −213 in summer.
+
+## The second measure: sell-through
+
+You can measure how much of the moved stock turns into sales in two ways. The
+field measure: the share of units received at the receiver that sell there up
+to exit. It is the only measure the field can see. The true effect: against
+Lumoda without the transfer, by how many units did the chain's total sales of
+that product go up, as a share of the units moved. We added money to the table
+too: net, the revenue difference against Lumoda minus the transfer cost.
+
+| Two seasons | Field measure | True effect | Net, medium cost (TRY m) |
+|---|---:|---:|---:|
+| The expert's rule | 97.8% | 17.8% | 0.0 |
+| Optimisation, sets completed | 96.2% | 51.0% | +0.9 |
+| Optimisation, free | 95.4% | 60.9% | +2.4 |
+
+Seen from the field, the three arms are almost the same, the rule even ahead.
+Seen through the true effect, the rule is far behind.
+
+The fair comparison for a broken-size transfer is the first two rows. Both
+complete sets, and both take stock only from stores whose set is already
+broken. Apply the same idea with optimisation instead of a rule and the true
+effect gets close to three times as big, and the net moves from zero into the
+black.
+
+Veli's question sits in the rule's row. Under the expert's rule, over the two
+seasons, the field sees 946 units sold at the receiver up to exit. The true
+effect is +172 units.
+
+The first part of the gap is the donor. The transfer wins 1,122 units of sales
+at the receiver. That is more than the field sees, because the field measure
+is capped at the units received, while the receiver's difference counts all
+the sales of those sizes. At the donor it loses 581 units. In the physical
+stores that leaves a plus of about half of what was moved; the outlet and
+online channels take back most of it. Period by period, it is +487 units in
+the full-price period and −327 units in the outlet. Most of the sales rescued
+in the season are sales of stock that would have sold in the outlet anyway.
+
+That is not all bad news. A unit that would have gone cheaply in the outlet
+sells at full price; even if units barely go up, money does.
+
+## The free model
+
+Do not read the third row as the winner. The free optimisation moves close to
+four times the stock, loses less at the donor than the rule and pays less
+carriage than the rule too. But it takes 90.0% of its stock from full sets in
+winter and 82.3% in summer, and takes almost no size down to zero; it thins
+out thick stock. That is a general redistribution, and it drifts a long way
+from a broken-size transfer. It shows us how far the idea can go.
+
+Two things bring in the money together: a full route carries stock cheaply,
+and the thick stock of full sets costs the donor little. We did not run the
+two separately; we cannot say how much each one brings.
+
+## Cost
+
+We worked the cost out under three assumptions. The rule is slightly ahead at
+low cost and at TRY −0.2 million at high cost. In winter almost all of its cost
+is carriage, because it carries one or two units per route. Both optimisations
+are ahead under all three assumptions.
+
+One item is outside this sum. In the free optimisation the revenue difference
+of the products outside the scope is TRY −0.2 million in winter. The reason is
+very likely <T k="substitution">substitution</T>: once the missing size is
+completed, that customer does not move on to the product next to it. This
+difference is not in the net; if it were, the gain would be a little smaller.
+Under the rule the same item is bigger than its gain; had it been counted, the
+rule's net at medium cost would turn negative. Unmet demand also falls by
+about 1% in winter under the free optimisation.
+
+All of this is the result of the published world and a single customer
+stream. Is it the same in other streams? Largely, yes. In five streams out of
+five, all three arms are ahead of Lumoda over the two seasons and cut broken
+sizes. In ten comparisons out of ten, five streams and two seasons, the free
+model is ahead of the arm that completes sets. The rule's plus, though, is
+always small: a median of TRY 0.04 million; in summer on its own it is ahead
+in only one stream of the five, with a median of −0.01. Also in summer, in one
+stream neither the rule nor the arm that completes sets cuts broken sizes. The
+oracle, which knows demand and the price path, is ahead of the free model in
+ten comparisons out of ten, but the median gap is TRY 0.04 million: knowing
+pays in every stream, but it pays little.
+
+## What we expected
+
+Before running these results we wrote down four expectations.
+
+**Sell-through will come out low: it did not hold.** Because it is the end of
+the season, we expected the received stock not to sell as well as in Block
+Transfer. Under the rule the received stock sold 92.6% up to the markdown; the
+figure up to exit is in the table. The reason is very likely this: the
+receiver gets one or two units per size, that size's demand in that store is
+well above that, and the weeks before the markdown are still busy. In
+[Block Transfer](/transfer/block-transfer/how-success-is-measured/) the figure
+on the receiver's side was clearly lower, but the measures are not the same:
+there we counted the share of the moved stock that met unmet demand, here the
+receiver's sales. The real limit is not in the field figure but in the true
+effect.
+
+**A rule that ignores cost will go negative at high cost: it held.** See
+above.
+
+**Optimisation will build fewer but fuller routes: it held.** We saw it in the
+last article.
+
+**The set condition will reduce the gain but cut broken sizes more: half of it
+held.** It does reduce the gain. But it cuts broken sizes less; before the
+markdown, over the two seasons, the free model cuts them three times as much.
+That is because the free model moves more stock and completes more sets.
+
+## Where these measures fall short
+
+- **This world has no display effect.** A set's missing size does not lower
+  the sales of the remaining sizes. Yet the first reason given for this job in
+  the field is the display: the customer should see all the sizes together.
+  We did not measure that reason here. In a real chain broken sizes may cost
+  more. The free model takes a lot from full sets but takes no size to zero;
+  how much the display suffers when a size gets thinner, this world cannot
+  say.
+- **One decision morning.** One decision per season, three and a half weeks
+  before the markdown in winter and four in summer. Several waves could give a
+  different result.
+- **Price and <T k="repeat-order">RPT</T> are fixed.** In every arm they are
+  Lumoda's decisions. Even though transfer and markdown are alternatives to
+  each other, here the order is fixed: transfer first, then the same markdown.
+- **One world, two seasons.** The five streams change only the customers; the
+  products, the buy and the stores are the same.
+
+## What is hard in your own data
+
+The hardest part is having no referee. A season is lived once, and the report
+the field holds is the receiver's report. Without measuring the donor, every
+transfer looks like a success.
+
+You can only see the donor's lost sales with a control group. You need to
+pick similar stores or similar products where no transfer is made and compare
+the donor's later sales with them. That means deliberately not transferring
+some of the products; few people are willing to risk that at the end of the
+season.
+
+Measuring the display effect is harder still. How does the same product sell
+in the same store with a full set and with a broken one? A product whose set
+breaks is a product that has already sold well, and the weeks in which sets
+break are the weeks in which the season is running out of steam. You cannot
+find that number without setting up a separate experiment.
+
+## The question we started with
+
+Let us go back to Veli's question: wouldn't the ones that left my stores have
+sold where they were?
+
+We know the answer for the last L in Diyarbakir 1. In Lumoda without the
+transfer, that L sells in Diyarbakir 1 three days later, at the same price.
+The other four donors each lose one sale of that size too. Istanbul 17 wins
+five sales and the donors lose five; on those sizes the chain stands still in
+units. The revenue difference is TRY +1,467, because some of the sales the
+donors lost were at markdown prices. The carriage on the five routes is TRY
+1,500 under the lowest assumption and TRY 2,500 in the middle; the revenue
+difference does not cover even the lowest carriage.
+
+On a single jacket luck plays a big part. Over the total, the answer is this:
+some of them would have sold. In the scene the ratio was one for one; in the
+rule's total, for every two sales won at the receiver one sale is lost at the
+donor. On top of that, a good share of the rescued sales are the outlet's
+sales. Ali was right too: the completed size sells at full price. They are two
+sides of the same transfer.
+
+After six articles, this is what we have. The expert's rule looks very good in
+the field and barely pays its carriage in money. Give the same idea, completing
+sets and not breaking full ones, to an optimisation, and both the true effect
+and the money go up clearly. The free model earns more, but it is doing a
+different job by then. Knowing demand changes the result little.
+
+I said in the first article why I like this subject: the number that makes the
+transfer look like a success is right in front of the field, and the number
+that would make it look like a failure is in no report. At the end of the
+series let me add one thing. A broken-size transfer is not a bad job; but you
+cannot judge its success by looking at the receiver. Stock sells where it goes
+and is missed where it leaves. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published.
+In Lumoda's world a missing size does not lower the sales of the remaining
+sizes, carriage is the same on every route and a store's capacity to receive is
+unlimited; we could race the arms with the same stock, on the same customer
+stream. In a real chain the carriage tariff changes line by line, substitution
+is not recorded separately, days in stock are not ready in most systems, and
+there is no referee to say what a transfer cost the donor: a season is lived
+once. And the decision is made in the last weeks before the markdown, for
+hundreds of options.
+
+<Fragment slot="end">
+
+It builds the sales potential from your own sales and stock records, fills
+the routes with your real carriage tariff and store capacity, and takes your
+current rule as the baseline to compare against with a measurement that counts
+the donor's loss too. That way it tells you which size should go to which
+store, and what that will bring in net, by measurement rather than by
+instinct.
+
+</Fragment>
+
+</Lumtify>

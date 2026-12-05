@@ -1,0 +1,203 @@
+---
+title: What is slow-moving stock?
+type: explainer
+order: 2
+summary: >-
+  When do we say that stock on the rail is not selling? Non-selling and
+  slow-moving stock, the 28-day window and the threshold. How moving the
+  threshold lengthens the slow-moving list, and do options with a broken set
+  really sit idle more often?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+If a product has not sold in a store for weeks, when do we flag it as "not
+selling"? Should we wait a week, or a month? If it sold one unit in that time,
+does that count as selling? That is the question of this article: when do we
+say that stock on the rail is not selling, and what does the threshold that
+makes that call change?
+
+Stock that does not sell takes up space on the rail; it was paid for long ago,
+but the money does not come back. While stock that could sell in another
+store waits here, the season moves on. That is why chains want to spot this
+stock early: to move it to another store, to mark it down, or to wait on
+purpose. Spotting it takes two decisions. How far back do we look, and how few
+sales in that time count as too few?
+
+## The window: 28 days
+
+At Lumoda we look at the last 28 days. Four weeks contain every day of the
+week four times. A single quiet week or a single busy Saturday does not
+decide the result on its own.
+
+The length of the window is a balance. The shorter it is, the more the list
+changes every week: every product that fails to sell in two quiet weeks goes
+on the list and comes off it the week after. The longer it is, the later the
+list comes: if it takes two months to tell that a product is not selling, much
+of the season in which something could be done with it has gone. Four weeks
+sits between the two.
+
+The window has a precondition too: only stock that has been on the rail for
+at least as long as the window counts. A product that arrived last week
+selling little tells you nothing; it has not had time to sell. Newly arrived
+stock is left out of this measure.
+
+## Non-selling and slow-moving
+
+Within this window there are two separate classes. **Non-selling stock** is
+stock that has not sold at all in that time.
+<T k="slow-moving-stock">Slow-moving stock</T> has sold, but very little: at
+least one unit, and at most a threshold. The company sets the threshold. At
+Lumoda we set it at two at option and store level: a pair that sells one or two
+units in the window counts as slow-moving. A pair means one option's stock in
+one store.
+
+The two ask the same question from different angles: for stock that does not
+sell at all, is the product right for this store; for stock that sells a
+little, there is demand, but is it enough to clear this stock?
+
+Neither of them is <T k="dead-stock">dead stock</T>. Dead stock is stock left
+over once both the season and the outlet are over, which will never sell
+again. Non-selling and slow-moving stock show up within the season, while
+something can still be done.
+
+The same measure is taken at two levels. At pair level all the option's sizes
+are counted together. At size level each size is counted on its own, because
+an option can be selling while one of its sizes does not sell at all. At size
+level we set the threshold at one: a size that sells a single unit in the
+window is slow-moving.
+
+## A Monday at Lumoda
+
+In the winter season, three weeks before the markdown, the table at pair level
+looks like this. The slow-moving rows are for three different values of the
+threshold. Each row counts its own class: the threshold-two row has the pairs
+that sold one or two units, not the ones that sold nothing.
+
+| Class | Pairs | Store stock (units) | Cost value (TRY thousand) |
+|---|---:|---:|---:|
+| Non-selling | 47 | 993 | 317 |
+| Slow-moving, threshold one | 69 | 2,107 | 697 |
+| Slow-moving, threshold two | 164 | 5,036 | 1,657 |
+| Slow-moving, threshold three | 269 | 9,033 | 3,021 |
+
+At the threshold Lumoda uses, two, the slow-moving pairs hold about five times
+as much store stock as the pairs that sold nothing at all. The real burden is
+in the pairs that sell, but sell slowly.
+
+## What the threshold changes
+
+Moving the threshold up by one unit looks like a small decision. The table
+says it is not. When the threshold goes from one to three, the number of
+slow-moving pairs almost quadruples, and their store stock more than
+quadruples.
+
+"Which threshold is right?" says Pelin.
+
+"None of these numbers will tell you," says Pars. "The threshold is a
+decision. It's set by what's going to be done with the slow-moving list: who
+will look at it, how many pairs a week they can get through, what it costs to
+move that stock or sell it in the markdown. The higher the threshold, the
+longer the list, and every new pair on it sells more than the one before."
+
+## At size level
+
+On the same Monday, at size level, non-selling stock is 20,351 units and
+slow-moving stock 24,403 units. At pair level, stock that sold nothing at all
+was only 993 units. Most of the difference is sizes that do not sell while
+their option does.
+
+Think of an example. A jumper has sold five units in a store in four weeks,
+all of them in the second and third sizes. The two units of the first size on
+the rail have not sold at all in that time. At pair level the jumper is
+selling and does not go on the list. At size level the first size is
+non-selling stock. The product is doing its job overall, but one of its sizes
+is sitting on the rail. A report that looks only at pair level does not see
+that stock.
+
+## Over the season
+
+In the first weeks of the season the list is empty, because the stock has not
+yet been on the rail for as long as the window. Then slow-moving stock grows
+with the season. In the winter season, with the threshold at two, 52 pairs are
+slow-moving eight weeks before the markdown. In markdown week that number is
+358, and seven weeks after the markdown 705. Non-selling pairs rise in the
+same weeks from 4 to 119, and from there to 341.
+
+The markdown does not stop that growth. Towards the end of the season, an
+ever bigger share of the pairs left on the rail either sell little or do not
+sell at all.
+
+## Together with broken sizes
+
+The first question that comes to mind is this: does a pair whose set has
+broken sit idle more often? If customers looking for the missing size leave
+empty-handed, that is what you would expect.
+
+At Lumoda it does not show on the decision morning. In the winter season,
+three weeks before the markdown, 5.5% of pairs with at least one size at zero
+stock are slow-moving or non-selling. In pairs with every size on the rail
+the share is 5.0%. On the summer season's decision morning, four weeks before
+the markdown, the shares are 2.0% and 3.2%. The winter before, 7.4% and 8.1%;
+the summer before, 6.8% and 5.1%. The difference is small, and its direction
+changes from season to season. A
+<T k="broken-size-set">broken</T> pair, like a full one, is most of the time a
+pair that sells.
+
+In the weeks after the markdown the gap can open up, but that depends on the
+season too. In the winter season and in both summers, pairs whose set has
+broken are a few points ahead for a few weeks: three weeks after, in winter,
+18.6% and 14.6%. In the previous winter the gap is below one point in most
+weeks, and its direction changes. Seven weeks after, the gap closes except in
+the previous summer: in winter, 33.3% and 32.7%.
+
+There is an easy trap here. If you count a pair's sales only from the sizes
+still on the rail, a gap seems to appear: in winter, on the same morning, the
+share for pairs whose set has broken goes up to 11.4%. But if two of the
+jumper's sizes sold through and ran out in these four weeks, those sales have
+dropped out of the sum and the jumper looks as if it is not selling. A pair
+with every size on the rail has no size to drop. The two groups have not been
+measured with the same yardstick.
+
+These shares do not say either that a missing size does no harm to sales. The
+customer may have left without finding the size they wanted; that demand never
+gets into the records, and the pair still stays above the threshold. The
+slow-moving list does not see that.
+
+So this is how we read it: the broken-set list and the slow-moving list are
+two separate lists, and one does not replace the other. Does completing the
+missing size of a pair whose set has broken increase its sales, or would the
+remaining sizes do more work in another store? These two measures do not
+answer that question on their own. The
+[Broken-Size Transfer](/transfer/broken-size-transfer/) series looks at it by
+comparing the expert's rule and optimisation with making no transfer at all,
+with the same stock.
+
+## What is hard in your own data
+
+A threshold does not say the same thing everywhere. Selling two units in four
+weeks in a big, busy store is not the same as selling two units in a small
+one. Category changes it too: a jacket and a T-shirt do not sell at the same
+pace. One threshold for the whole chain hides the big store's slow stock and
+exaggerates the small store's. Setting the threshold not in units but against
+the store's or the category's own rate of sale eases this problem. But then
+which period and which products the rate is measured from becomes a new
+decision.
+
+Most ERPs do not know how many days stock has been on the rail. At Lumoda
+every movement is recorded, so when stock entered a store is known. In a real
+chain the stock table tells you what is there today, not since when it has
+been there. Does stock that arrives by transfer reset that clock? Does a size
+that has not sold for a month in another store count as new in its new store?
+
+Returns and stock-count adjustments can get mixed up with sales. If a size
+found missing at a stock count is written off the stock like a sale, stock
+that never sold looks as if it is selling. If a return is not taken off sales,
+stock that did not really sell counts as sold.
+
+Finally, which week of the season you are in. In the first months of the
+season, a product that has not sold for four weeks is an alarm. At the end of
+the season, just before the markdown, the same figure may be normal. The same
+threshold says two different things at the two ends of the season.

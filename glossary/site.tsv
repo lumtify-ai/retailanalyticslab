@@ -116,3 +116,11 @@ article	magaza-kumeleme/magaza-gruplama/kural-tabanli-yontem	Kural Tabanlı Yön
 article	magaza-kumeleme/magaza-gruplama/makine-ogrenmesiyle-gruplama	Makine Öğrenmesiyle Gruplama	store-clustering/store-grouping/grouping-with-machine-learning	Grouping with machine learning	
 article	magaza-kumeleme/magaza-gruplama/kumeyi-kullanmak	Kümeyi Kullanmak	store-clustering/store-grouping/putting-the-clusters-to-use	Putting the clusters to use	
 article	magaza-kumeleme/magaza-gruplama/basari-nasil-olculur	Başarı Nasıl Ölçülür	store-clustering/store-grouping/how-success-is-measured	How a clustering's success is measured	
+article	transfer/kiriklik-transferi/tek-kalan-bedenler	Tek Kalan Bedenler	transfer/broken-size-transfer/the-sizes-left-behind	The sizes left behind	
+article	transfer/kiriklik-transferi/karar-nasil-verilir	Bu Karar Nasıl Verilir	transfer/broken-size-transfer/how-the-decision-is-made	How the broken-size transfer decision is made	
+article	transfer/kiriklik-transferi/kural-tabanli-yontem	Kural Tabanlı Yöntem	transfer/broken-size-transfer/the-experts-rule	The expert's rule	
+article	transfer/kiriklik-transferi/satis-potansiyeli	Satış Potansiyeli	transfer/broken-size-transfer/sales-potential	Sales potential	
+article	transfer/kiriklik-transferi/transferi-kurmak	Transferi Kurmak	transfer/broken-size-transfer/building-the-transfer	Building the transfer	
+article	transfer/kiriklik-transferi/basari-nasil-olculur	Başarı Nasıl Ölçülür	transfer/broken-size-transfer/how-success-is-measured	How a broken-size transfer's success is measured	
+article	is-zekasi/kiriklik-atil-stok/kiriklik-nedir	Kırıklık Nedir	business-intelligence/broken-sizes-and-slow-moving-stock/what-is-a-broken-size	What is a broken size?	
+article	is-zekasi/kiriklik-atil-stok/atil-stok-nedir	Atıl Stok Nedir	business-intelligence/broken-sizes-and-slow-moving-stock/what-is-slow-moving-stock	What is slow-moving stock?	

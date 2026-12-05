@@ -1,0 +1,428 @@
+{
+ "version": "Turkish edition 97634bf4b113",
+ "parameters": [
+  {
+   "name": "arm",
+   "label": "Decision rule",
+   "values": [
+    "rule",
+    "opt_set",
+    "opt"
+   ],
+   "value_labels": {
+    "rule": "the expert's rule",
+    "opt_set": "optimisation, sets completed",
+    "opt": "optimisation, free"
+   }
+  },
+  {
+   "name": "cost_package",
+   "label": "Transfer cost",
+   "values": [
+    "low",
+    "medium",
+    "high"
+   ],
+   "value_labels": {
+    "low": "low cost",
+    "medium": "medium cost",
+    "high": "high cost"
+   }
+  },
+  {
+   "name": "season",
+   "label": "Season",
+   "values": [
+    "winter",
+    "summer",
+    "total"
+   ],
+   "value_labels": {
+    "winter": "winter season",
+    "summer": "summer season",
+    "total": "both seasons"
+   }
+  }
+ ],
+ "twins": {},
+ "results": {
+  "rule|low|winter": {
+   "summary": {
+    "net_gap_mtry": 0.1,
+    "broken_size_gap": -26,
+    "received_sold_pct": 97.1,
+    "incremental_sales_pct": 19.1
+   },
+   "rows": [
+    {
+     "run": "rule_AW24"
+    }
+   ]
+  },
+  "rule|low|summer": {
+   "summary": {
+    "net_gap_mtry": 0.0,
+    "broken_size_gap": -27,
+    "received_sold_pct": 98.8,
+    "incremental_sales_pct": 16.0
+   },
+   "rows": [
+    {
+     "run": "rule_SS25"
+    }
+   ]
+  },
+  "rule|low|total": {
+   "summary": {
+    "net_gap_mtry": 0.1,
+    "broken_size_gap": -53,
+    "received_sold_pct": 97.8,
+    "incremental_sales_pct": 17.8
+   },
+   "rows": [
+    {
+     "run": "rule_AW24"
+    },
+    {
+     "run": "rule_SS25"
+    }
+   ]
+  },
+  "rule|medium|winter": {
+   "summary": {
+    "net_gap_mtry": 0.0,
+    "broken_size_gap": -26,
+    "received_sold_pct": 97.1,
+    "incremental_sales_pct": 19.1
+   },
+   "rows": [
+    {
+     "run": "rule_AW24"
+    }
+   ]
+  },
+  "rule|medium|summer": {
+   "summary": {
+    "net_gap_mtry": -0.0,
+    "broken_size_gap": -27,
+    "received_sold_pct": 98.8,
+    "incremental_sales_pct": 16.0
+   },
+   "rows": [
+    {
+     "run": "rule_SS25"
+    }
+   ]
+  },
+  "rule|medium|total": {
+   "summary": {
+    "net_gap_mtry": 0.0,
+    "broken_size_gap": -53,
+    "received_sold_pct": 97.8,
+    "incremental_sales_pct": 17.8
+   },
+   "rows": [
+    {
+     "run": "rule_AW24"
+    },
+    {
+     "run": "rule_SS25"
+    }
+   ]
+  },
+  "rule|high|winter": {
+   "summary": {
+    "net_gap_mtry": -0.1,
+    "broken_size_gap": -26,
+    "received_sold_pct": 97.1,
+    "incremental_sales_pct": 19.1
+   },
+   "rows": [
+    {
+     "run": "rule_AW24"
+    }
+   ]
+  },
+  "rule|high|summer": {
+   "summary": {
+    "net_gap_mtry": -0.1,
+    "broken_size_gap": -27,
+    "received_sold_pct": 98.8,
+    "incremental_sales_pct": 16.0
+   },
+   "rows": [
+    {
+     "run": "rule_SS25"
+    }
+   ]
+  },
+  "rule|high|total": {
+   "summary": {
+    "net_gap_mtry": -0.2,
+    "broken_size_gap": -53,
+    "received_sold_pct": 97.8,
+    "incremental_sales_pct": 17.8
+   },
+   "rows": [
+    {
+     "run": "rule_AW24"
+    },
+    {
+     "run": "rule_SS25"
+    }
+   ]
+  },
+  "opt_set|low|winter": {
+   "summary": {
+    "net_gap_mtry": 0.7,
+    "broken_size_gap": -56,
+    "received_sold_pct": 95.4,
+    "incremental_sales_pct": 52.2
+   },
+   "rows": [
+    {
+     "run": "opt_set_AW24"
+    }
+   ]
+  },
+  "opt_set|low|summer": {
+   "summary": {
+    "net_gap_mtry": 0.2,
+    "broken_size_gap": -33,
+    "received_sold_pct": 97.4,
+    "incremental_sales_pct": 49.1
+   },
+   "rows": [
+    {
+     "run": "opt_set_SS25"
+    }
+   ]
+  },
+  "opt_set|low|total": {
+   "summary": {
+    "net_gap_mtry": 1.0,
+    "broken_size_gap": -89,
+    "received_sold_pct": 96.2,
+    "incremental_sales_pct": 51.0
+   },
+   "rows": [
+    {
+     "run": "opt_set_AW24"
+    },
+    {
+     "run": "opt_set_SS25"
+    }
+   ]
+  },
+  "opt_set|medium|winter": {
+   "summary": {
+    "net_gap_mtry": 0.7,
+    "broken_size_gap": -56,
+    "received_sold_pct": 95.4,
+    "incremental_sales_pct": 52.2
+   },
+   "rows": [
+    {
+     "run": "opt_set_AW24"
+    }
+   ]
+  },
+  "opt_set|medium|summer": {
+   "summary": {
+    "net_gap_mtry": 0.2,
+    "broken_size_gap": -33,
+    "received_sold_pct": 97.4,
+    "incremental_sales_pct": 49.1
+   },
+   "rows": [
+    {
+     "run": "opt_set_SS25"
+    }
+   ]
+  },
+  "opt_set|medium|total": {
+   "summary": {
+    "net_gap_mtry": 0.9,
+    "broken_size_gap": -89,
+    "received_sold_pct": 96.2,
+    "incremental_sales_pct": 51.0
+   },
+   "rows": [
+    {
+     "run": "opt_set_AW24"
+    },
+    {
+     "run": "opt_set_SS25"
+    }
+   ]
+  },
+  "opt_set|high|winter": {
+   "summary": {
+    "net_gap_mtry": 0.5,
+    "broken_size_gap": -56,
+    "received_sold_pct": 95.4,
+    "incremental_sales_pct": 52.2
+   },
+   "rows": [
+    {
+     "run": "opt_set_AW24"
+    }
+   ]
+  },
+  "opt_set|high|summer": {
+   "summary": {
+    "net_gap_mtry": 0.1,
+    "broken_size_gap": -33,
+    "received_sold_pct": 97.4,
+    "incremental_sales_pct": 49.1
+   },
+   "rows": [
+    {
+     "run": "opt_set_SS25"
+    }
+   ]
+  },
+  "opt_set|high|total": {
+   "summary": {
+    "net_gap_mtry": 0.6,
+    "broken_size_gap": -89,
+    "received_sold_pct": 96.2,
+    "incremental_sales_pct": 51.0
+   },
+   "rows": [
+    {
+     "run": "opt_set_AW24"
+    },
+    {
+     "run": "opt_set_SS25"
+    }
+   ]
+  },
+  "opt|low|winter": {
+   "summary": {
+    "net_gap_mtry": 1.6,
+    "broken_size_gap": -169,
+    "received_sold_pct": 94.9,
+    "incremental_sales_pct": 68.1
+   },
+   "rows": [
+    {
+     "run": "opt_AW24"
+    }
+   ]
+  },
+  "opt|low|summer": {
+   "summary": {
+    "net_gap_mtry": 0.9,
+    "broken_size_gap": -103,
+    "received_sold_pct": 96.1,
+    "incremental_sales_pct": 51.4
+   },
+   "rows": [
+    {
+     "run": "opt_SS25"
+    }
+   ]
+  },
+  "opt|low|total": {
+   "summary": {
+    "net_gap_mtry": 2.5,
+    "broken_size_gap": -272,
+    "received_sold_pct": 95.4,
+    "incremental_sales_pct": 60.9
+   },
+   "rows": [
+    {
+     "run": "opt_AW24"
+    },
+    {
+     "run": "opt_SS25"
+    }
+   ]
+  },
+  "opt|medium|winter": {
+   "summary": {
+    "net_gap_mtry": 1.6,
+    "broken_size_gap": -169,
+    "received_sold_pct": 94.9,
+    "incremental_sales_pct": 68.1
+   },
+   "rows": [
+    {
+     "run": "opt_AW24"
+    }
+   ]
+  },
+  "opt|medium|summer": {
+   "summary": {
+    "net_gap_mtry": 0.8,
+    "broken_size_gap": -103,
+    "received_sold_pct": 96.1,
+    "incremental_sales_pct": 51.4
+   },
+   "rows": [
+    {
+     "run": "opt_SS25"
+    }
+   ]
+  },
+  "opt|medium|total": {
+   "summary": {
+    "net_gap_mtry": 2.4,
+    "broken_size_gap": -272,
+    "received_sold_pct": 95.4,
+    "incremental_sales_pct": 60.9
+   },
+   "rows": [
+    {
+     "run": "opt_AW24"
+    },
+    {
+     "run": "opt_SS25"
+    }
+   ]
+  },
+  "opt|high|winter": {
+   "summary": {
+    "net_gap_mtry": 1.4,
+    "broken_size_gap": -169,
+    "received_sold_pct": 94.9,
+    "incremental_sales_pct": 68.1
+   },
+   "rows": [
+    {
+     "run": "opt_AW24"
+    }
+   ]
+  },
+  "opt|high|summer": {
+   "summary": {
+    "net_gap_mtry": 0.7,
+    "broken_size_gap": -103,
+    "received_sold_pct": 96.1,
+    "incremental_sales_pct": 51.4
+   },
+   "rows": [
+    {
+     "run": "opt_SS25"
+    }
+   ]
+  },
+  "opt|high|total": {
+   "summary": {
+    "net_gap_mtry": 2.1,
+    "broken_size_gap": -272,
+    "received_sold_pct": 95.4,
+    "incremental_sales_pct": 60.9
+   },
+   "rows": [
+    {
+     "run": "opt_AW24"
+    },
+    {
+     "run": "opt_SS25"
+    }
+   ]
+  }
+ }
+}
