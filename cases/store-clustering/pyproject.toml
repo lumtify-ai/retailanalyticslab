@@ -1,0 +1,35 @@
+[project]
+name = "store-clustering"
+version = "0.1.0"
+description = "Store clustering case of the Retail Analytics Lab (v4): rule-based store groups (region, sales volume grade, location) and machine-learning clusters"
+requires-python = ">=3.11"
+# The source connection and the clean views live in the shared library (cases/shared/pyproject.toml).
+# The referee (and the tests) also need the pinned generator `perakende-veri` and the glossary
+# package `retail-lab-data` (both come with data/). Library versions in the same band as Initial
+# Allocation (cases/initial-allocation/pyproject.toml): Initial Allocation imports this package.
+# Setup: pip install -e ../shared, -e ../../data, then -e ".[dev]" (README).
+dependencies = ["retail-analytics", "duckdb>=1.0", "pandas>=2.0,<3", "numpy>=1.26,<3", "scikit-learn>=1.3,<1.8",
+                "threadpoolctl>=3.1",   # learn: KMeans single-threaded (a sklearn dependency)
+                "scipy>=1.10"]          # metrics: the Hungarian matching (a sklearn dependency)
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["store_clustering*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+# the parity tests compare this case's outputs with the Turkish run's; they skip without outputs:
+# `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = [
+    "data: needs the real English v4 data (slow)",
+    "parity: compares this case's outputs with the Turkish run's outputs",
+]
+# numpy 2.5 + pandas 2.3: a "generic unit" warning inside Timedelta (not ours)
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

@@ -6,7 +6,7 @@ summary: >-
   Lumoda groups its stores by region and turnover. But are two Istanbul
   stores really alike? Rule-based groups and clusters found by machine
   learning from the sales mix compete on the same stores.
-demo: false
+demo: true
 ---
 
 This series works out from the ground up how a chain should group its

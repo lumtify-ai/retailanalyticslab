@@ -1,0 +1,639 @@
+{
+ "version": "e0ae7f483758",
+ "parameters": [
+  {
+   "name": "family",
+   "label": "Feature set",
+   "values": [
+    "S1",
+    "S2",
+    "S4"
+   ],
+   "value_labels": {
+    "S1": "sales mix",
+    "S2": "mix + size + season",
+    "S4": "assortment-adjusted mix + size + season"
+   }
+  },
+  {
+   "name": "k",
+   "label": "Number of clusters",
+   "values": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "value_labels": {
+    "4": "4 clusters",
+    "5": "5 clusters",
+    "6": "6 clusters",
+    "7": "7 clusters",
+    "8": "8 clusters"
+   }
+  }
+ ],
+ "results": {
+  "S1|4": {
+   "summary": {
+    "referee_ari": 0.948,
+    "stability": 0.923,
+    "smallest_cluster": 7,
+    "silhouette": 0.275
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 32,
+     "distinctive": "Basic+NOS · fit · regular"
+    },
+    {
+     "cluster": 2,
+     "stores": 14,
+     "distinctive": "Basic+NOS · fit · oversized"
+    },
+    {
+     "cluster": 3,
+     "stores": 14,
+     "distinctive": "Basic+NOS · fit · slim"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    }
+   ]
+  },
+  "S1|5": {
+   "summary": {
+    "referee_ari": 1.0,
+    "stability": 0.851,
+    "smallest_cluster": 7,
+    "silhouette": 0.308
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 32,
+     "distinctive": "Basic+NOS · fit · regular"
+    },
+    {
+     "cluster": 2,
+     "stores": 14,
+     "distinctive": "Basic+NOS · fit · slim"
+    },
+    {
+     "cluster": 3,
+     "stores": 7,
+     "distinctive": "Basic+NOS · fit · oversized"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · subcategory · Sweatshirt"
+    },
+    {
+     "cluster": 5,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    }
+   ]
+  },
+  "S1|6": {
+   "summary": {
+    "referee_ari": 0.734,
+    "stability": 0.791,
+    "smallest_cluster": 7,
+    "silhouette": 0.267
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 22,
+     "distinctive": "Basic+NOS · subcategory · Bag"
+    },
+    {
+     "cluster": 2,
+     "stores": 14,
+     "distinctive": "Basic+NOS · fit · slim"
+    },
+    {
+     "cluster": 3,
+     "stores": 10,
+     "distinctive": "Basic+NOS · fit · regular"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · fit · oversized"
+    },
+    {
+     "cluster": 5,
+     "stores": 7,
+     "distinctive": "Basic+NOS · subcategory · Sweatshirt"
+    },
+    {
+     "cluster": 6,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    }
+   ]
+  },
+  "S1|7": {
+   "summary": {
+    "referee_ari": 0.58,
+    "stability": 0.85,
+    "smallest_cluster": 7,
+    "silhouette": 0.267
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 17,
+     "distinctive": "Collection · subcategory · Skirt"
+    },
+    {
+     "cluster": 2,
+     "stores": 13,
+     "distinctive": "Basic+NOS · fit · slim"
+    },
+    {
+     "cluster": 3,
+     "stores": 8,
+     "distinctive": "Collection · price segment · premium"
+    },
+    {
+     "cluster": 4,
+     "stores": 8,
+     "distinctive": "Collection · price segment · entry"
+    },
+    {
+     "cluster": 5,
+     "stores": 7,
+     "distinctive": "Basic+NOS · fit · oversized"
+    },
+    {
+     "cluster": 6,
+     "stores": 7,
+     "distinctive": "Basic+NOS · subcategory · Sweatshirt"
+    },
+    {
+     "cluster": 7,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    }
+   ]
+  },
+  "S1|8": {
+   "summary": {
+    "referee_ari": 0.534,
+    "stability": 0.874,
+    "smallest_cluster": 6,
+    "silhouette": 0.267
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 17,
+     "distinctive": "Collection · subcategory · Skirt"
+    },
+    {
+     "cluster": 2,
+     "stores": 8,
+     "distinctive": "Collection · price segment · premium"
+    },
+    {
+     "cluster": 3,
+     "stores": 8,
+     "distinctive": "Basic+NOS · subcategory · Jumper"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · fit · oversized"
+    },
+    {
+     "cluster": 5,
+     "stores": 7,
+     "distinctive": "Basic+NOS · subcategory · Sweatshirt"
+    },
+    {
+     "cluster": 6,
+     "stores": 7,
+     "distinctive": "Collection · price segment · entry"
+    },
+    {
+     "cluster": 7,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    },
+    {
+     "cluster": 8,
+     "stores": 6,
+     "distinctive": "Collection · fit · slim"
+    }
+   ]
+  },
+  "S2|4": {
+   "summary": {
+    "referee_ari": 0.022,
+    "stability": 0.988,
+    "smallest_cluster": 5,
+    "silhouette": 0.257
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 24,
+     "distinctive": "size order 5"
+    },
+    {
+     "cluster": 2,
+     "stores": 21,
+     "distinctive": "size order 3"
+    },
+    {
+     "cluster": 3,
+     "stores": 17,
+     "distinctive": "size order 1"
+    },
+    {
+     "cluster": 4,
+     "stores": 5,
+     "distinctive": "July share"
+    }
+   ]
+  },
+  "S2|5": {
+   "summary": {
+    "referee_ari": 0.137,
+    "stability": 0.986,
+    "smallest_cluster": 5,
+    "silhouette": 0.277
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 22,
+     "distinctive": "size order 5"
+    },
+    {
+     "cluster": 2,
+     "stores": 18,
+     "distinctive": "size order 3"
+    },
+    {
+     "cluster": 3,
+     "stores": 15,
+     "distinctive": "size order 1"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    },
+    {
+     "cluster": 5,
+     "stores": 5,
+     "distinctive": "July share"
+    }
+   ]
+  },
+  "S2|6": {
+   "summary": {
+    "referee_ari": 0.143,
+    "stability": 0.963,
+    "smallest_cluster": 1,
+    "silhouette": 0.281
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 22,
+     "distinctive": "size order 5"
+    },
+    {
+     "cluster": 2,
+     "stores": 18,
+     "distinctive": "size order 3"
+    },
+    {
+     "cluster": 3,
+     "stores": 14,
+     "distinctive": "size order 1"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    },
+    {
+     "cluster": 5,
+     "stores": 5,
+     "distinctive": "July share"
+    },
+    {
+     "cluster": 6,
+     "stores": 1,
+     "distinctive": "February share"
+    }
+   ]
+  },
+  "S2|7": {
+   "summary": {
+    "referee_ari": 0.133,
+    "stability": 0.901,
+    "smallest_cluster": 1,
+    "silhouette": 0.291
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 22,
+     "distinctive": "size order 5"
+    },
+    {
+     "cluster": 2,
+     "stores": 18,
+     "distinctive": "size order 3"
+    },
+    {
+     "cluster": 3,
+     "stores": 14,
+     "distinctive": "size order 1"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    },
+    {
+     "cluster": 5,
+     "stores": 3,
+     "distinctive": "July share"
+    },
+    {
+     "cluster": 6,
+     "stores": 2,
+     "distinctive": "June share"
+    },
+    {
+     "cluster": 7,
+     "stores": 1,
+     "distinctive": "February share"
+    }
+   ]
+  },
+  "S2|8": {
+   "summary": {
+    "referee_ari": 0.191,
+    "stability": 0.772,
+    "smallest_cluster": 1,
+    "silhouette": 0.256
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 22,
+     "distinctive": "size order 5"
+    },
+    {
+     "cluster": 2,
+     "stores": 14,
+     "distinctive": "size order 1"
+    },
+    {
+     "cluster": 3,
+     "stores": 11,
+     "distinctive": "size order 3"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "size order 3"
+    },
+    {
+     "cluster": 5,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid"
+    },
+    {
+     "cluster": 6,
+     "stores": 3,
+     "distinctive": "July share"
+    },
+    {
+     "cluster": 7,
+     "stores": 2,
+     "distinctive": "June share"
+    },
+    {
+     "cluster": 8,
+     "stores": 1,
+     "distinctive": "February share"
+    }
+   ]
+  },
+  "S4|4": {
+   "summary": {
+    "referee_ari": 0.022,
+    "stability": 0.97,
+    "smallest_cluster": 5,
+    "silhouette": 0.251
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 24,
+     "distinctive": "size order 5 (per in-stock day)"
+    },
+    {
+     "cluster": 2,
+     "stores": 21,
+     "distinctive": "size order 3 (per in-stock day)"
+    },
+    {
+     "cluster": 3,
+     "stores": 17,
+     "distinctive": "size order 1 (per in-stock day)"
+    },
+    {
+     "cluster": 4,
+     "stores": 5,
+     "distinctive": "August share (per in-stock day)"
+    }
+   ]
+  },
+  "S4|5": {
+   "summary": {
+    "referee_ari": 0.137,
+    "stability": 0.995,
+    "smallest_cluster": 5,
+    "silhouette": 0.272
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 22,
+     "distinctive": "size order 5 (per in-stock day)"
+    },
+    {
+     "cluster": 2,
+     "stores": 18,
+     "distinctive": "size order 3 (per in-stock day)"
+    },
+    {
+     "cluster": 3,
+     "stores": 15,
+     "distinctive": "size order 1 (per in-stock day)"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid (per in-stock day)"
+    },
+    {
+     "cluster": 5,
+     "stores": 5,
+     "distinctive": "August share (per in-stock day)"
+    }
+   ]
+  },
+  "S4|6": {
+   "summary": {
+    "referee_ari": 0.201,
+    "stability": 0.896,
+    "smallest_cluster": 5,
+    "silhouette": 0.253
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 18,
+     "distinctive": "size order 3 (per in-stock day)"
+    },
+    {
+     "cluster": 2,
+     "stores": 15,
+     "distinctive": "size order 1 (per in-stock day)"
+    },
+    {
+     "cluster": 3,
+     "stores": 14,
+     "distinctive": "size order 5 (per in-stock day)"
+    },
+    {
+     "cluster": 4,
+     "stores": 8,
+     "distinctive": "Basic+NOS · subcategory · Dress (per in-stock day)"
+    },
+    {
+     "cluster": 5,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid (per in-stock day)"
+    },
+    {
+     "cluster": 6,
+     "stores": 5,
+     "distinctive": "August share (per in-stock day)"
+    }
+   ]
+  },
+  "S4|7": {
+   "summary": {
+    "referee_ari": 0.195,
+    "stability": 0.868,
+    "smallest_cluster": 2,
+    "silhouette": 0.27
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 18,
+     "distinctive": "size order 3 (per in-stock day)"
+    },
+    {
+     "cluster": 2,
+     "stores": 16,
+     "distinctive": "size order 5 (per in-stock day)"
+    },
+    {
+     "cluster": 3,
+     "stores": 15,
+     "distinctive": "size order 1 (per in-stock day)"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid (per in-stock day)"
+    },
+    {
+     "cluster": 5,
+     "stores": 6,
+     "distinctive": "Basic+NOS · subcategory · Dress (per in-stock day)"
+    },
+    {
+     "cluster": 6,
+     "stores": 3,
+     "distinctive": "July share (per in-stock day)"
+    },
+    {
+     "cluster": 7,
+     "stores": 2,
+     "distinctive": "September share (per in-stock day)"
+    }
+   ]
+  },
+  "S4|8": {
+   "summary": {
+    "referee_ari": 0.214,
+    "stability": 0.766,
+    "smallest_cluster": 2,
+    "silhouette": 0.255
+   },
+   "rows": [
+    {
+     "cluster": 1,
+     "stores": 15,
+     "distinctive": "size order 5 (per in-stock day)"
+    },
+    {
+     "cluster": 2,
+     "stores": 15,
+     "distinctive": "size order 3 (per in-stock day)"
+    },
+    {
+     "cluster": 3,
+     "stores": 13,
+     "distinctive": "size order 1 (per in-stock day)"
+    },
+    {
+     "cluster": 4,
+     "stores": 7,
+     "distinctive": "Basic+NOS · subcategory · Dress (per in-stock day)"
+    },
+    {
+     "cluster": 5,
+     "stores": 7,
+     "distinctive": "Basic+NOS · price segment · mid (per in-stock day)"
+    },
+    {
+     "cluster": 6,
+     "stores": 5,
+     "distinctive": "Basic+NOS · fit · slim (per in-stock day)"
+    },
+    {
+     "cluster": 7,
+     "stores": 3,
+     "distinctive": "July share (per in-stock day)"
+    },
+    {
+     "cluster": 8,
+     "stores": 2,
+     "distinctive": "September share (per in-stock day)"
+    }
+   ]
+  }
+ }
+}

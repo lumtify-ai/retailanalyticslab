@@ -1797,6 +1797,7 @@ ia_constant	tavan_olcutler	cap_metrics	initial allocation: report (upper case in
 ia_constant	tut_olcutler	hold_metrics	initial allocation: report (upper case in code)
 ia_constant	tutmalar	holds	initial allocation: scenarios (upper case in code)
 ia_constant	yalniz_yol0_kume	path0_only_clusters	initial allocation: report (upper case in code)
+ia_constant	ILK_DAGITIM_PAYI	initial_allocation_share	initial allocation: the v4 generator's constant (perakende_veri.v4.sabitler), INITIAL_ALLOCATION_SHARE in the article's English rendering of lumoda_ilk_dagitim; equals LUMODA_INITIAL_SHARE
 ia_engine	alt	sub	initial allocation: recorder log table column: the position in an RPT SKU array (-1 for a scalar value)
 ia_engine	arg0	arg0	initial allocation
 ia_engine	args	args	initial allocation
@@ -2952,3 +2953,1784 @@ sc_climate	ilıman	temperate	store clustering: the generator's hidden climate va
 sc_climate	karasal	continental	store clustering: the generator's hidden climate value
 sc_climate	sicak_sahil	warm_coast	store clustering: the generator's hidden climate value
 sc_climate	soguk	cold	store clustering: the generator's hidden climate value
+measure	hakem_ari	referee_ari	store clustering: demo measure
+measure	kararlilik	stability	store clustering: demo measure
+measure	en_kucuk_kume	smallest_cluster	store clustering: demo measure
+measure	siluet	silhouette	store clustering: demo measure
+sp_module	beden_paket	size_and_pack	size and pack: the case package
+sp_module	sabitler	constants	size and pack: module
+sp_module	kaynak	source	size and pack: module
+sp_module	egri	curve	size and pack: module
+sp_module	paket_tasarim	pack_design	size and pack: module
+sp_module	politika	policy	size and pack: module
+sp_module	simulasyon	simulation	size and pack: module
+sp_module	kosucu	runner	size and pack: module
+sp_module	oyun	game	size and pack: module
+sp_module	hakem	referee	size and pack: module
+sp_module	olcutler_egri	curve_metrics	size and pack: module
+sp_module	hikaye_sec	story	size and pack: module
+sp_module	hikaye_kos	story_run	size and pack: module
+sp_module	analiz	analysis	size and pack: case-root script
+sp_module	senaryolar	scenarios	size and pack: case-root script
+sp_module	rapor	report	size and pack: case-root script
+sp_module	sahte_rapor	fake_report	size and pack: tests helper
+sp_file	beden-paket	size_and_pack	size and pack: the case folder
+sp_file	cikti	output	size and pack: output folder
+sp_file	kosular	runs	size and pack: run cache folder
+sp_file	kucuk	small	size and pack: SMALL-world output folder
+sp_file	oyun.json	game_json	size and pack: grid measurements
+sp_file	analiz.json	analysis_json	size and pack: run-free diagnostics
+sp_file	hikaye.json	story_json	size and pack: story scene
+sp_file	ilerleme.jsonl	progress_jsonl	size and pack: progress log
+sp_file	rapor.txt	report_txt	size and pack: the report
+sp_file	beden-koli.json	size_and_pack_json	size and pack: demo scenario file
+sp_cli	dogrulama	validation	size and pack: runner command
+sp_cli	izgara	grid	size and pack: game command
+sp_cli	--yol	path	size and pack: CLI option
+sp_cli	--olcek	scale	size and pack: CLI option (TAM/KUCUK -> FULL/SMALL)
+sp_cli	--blok	block	size and pack: CLI option
+sp_cli	--ad	name	size and pack: CLI option
+sp_cli	--gizlisiz	no_referee	size and pack: story_run option
+sp_cli	--cikti	output	size and pack: story_run option
+sp_cli	--taslak	draft	size and pack: report option
+sp_cli	--kucuk	small	size and pack: report option
+sp_arm	dogrulama	validation	size and pack: L0, Lumoda's standard pack and own initial allocation
+sp_arm	p1	p1	size and pack: arm
+sp_arm	p2	p2	size and pack: arm
+sp_arm	p1_12	p1_12	size and pack: arm
+sp_arm	p3_12	p3_12	size and pack: arm
+sp_arm	pm_12	pm_12	size and pack: arm
+sp_arm	p2_12	p2_12	size and pack: arm
+sp_arm	p1_14	p1_14	size and pack: arm
+sp_arm	p2_ham	p2_raw	size and pack: ablation arm (uncorrected curve)
+sp_arm	p3	p3	size and pack: arm not run
+sp_arm	p4	p4	size and pack: arm not run
+sp_arm	pm	pm	size and pack: arm not run
+sp_arm	pk	po	size and pack: the oracle arm, not run (kahin = oracle)
+sp_block	ana	main	size and pack: grid block
+sp_block	ablasyon	ablation	size and pack: grid block
+sp_block	yol	paths	size and pack: grid block
+sp_block	hepsi	all	size and pack: every block
+sp_run_word	y	path	size and pack: path prefix of a run name (y1_p2 -> path1_p2)
+sp_class	Egri	curve	size and pack: curve (in code `Curve`)
+sp_class	_Kurulum	curve_setup	size and pack: curve (in code `_CurveSetup`)
+sp_class	Tasarim	design	size and pack: pack_design (in code `Design`)
+sp_class	PaketSecimi	pack_choice	size and pack: policy (in code `PackChoice`)
+sp_class	GidenIlkDagitim	shipped_initial_allocation	size and pack: policy (in code `ShippedInitialAllocation`)
+sp_class	Hazirlik	preparation	size and pack: simulation (in code `Preparation`)
+sp_class	PaketKaydi	pack_recorder	size and pack: simulation (in code `PackRecorder`)
+sp_class	Kol	arm	size and pack: game (in code `Arm`)
+sp_class	Ortam	setup	size and pack: game (in code `Setup`)
+sp_class	YolGirdisi	path_inputs	size and pack: game (in code `PathInputs`)
+sp_class	Kademe	step	size and pack: story (in code `Step`)
+sp_class	Hikaye	story	size and pack: story (in code `Story`)
+sp_class	Eksik	missing	size and pack: analysis, report (in code `Missing`)
+sp_class	Veri	data	size and pack: report (in code `Data`)
+sp_constant	KOK	root	size and pack: constants (in code `ROOT`)
+sp_constant	CIKTI	output	size and pack: constants (in code `OUTPUT`)
+sp_constant	KARAR_GUNU	decision_day	size and pack: constants (in code `DECISION_DAY`)
+sp_constant	KAL_KARAR_GUNU	calibration_decision_day	size and pack: constants (in code `CALIBRATION_DECISION_DAY`)
+sp_constant	BEDEN_SAYISI	size_count	size and pack: constants (in code `SIZE_COUNT`)
+sp_constant	PAKET_ADET	pack_units	size and pack: constants (in code `PACK_UNITS`)
+sp_constant	LUMODA_PAKET	lumoda_pack	size and pack: constants (in code `LUMODA_PACK`)
+sp_constant	CEKIRDEK_BEDENLER	core_sizes	size and pack: constants (in code `CORE_SIZES`)
+sp_constant	K_LISTESI	k_list	size and pack: constants (in code `K_LIST`)
+sp_constant	EGRI_PENCERE_HAFTA	curve_window_weeks	size and pack: constants (in code `CURVE_WINDOW_WEEKS`)
+sp_constant	GECMIS_PENCERE_HAFTA	history_window_weeks	size and pack: constants (in code `HISTORY_WINDOW_WEEKS`)
+sp_constant	EGRI_EN_AZ_ADET	curve_min_units	size and pack: constants (in code `CURVE_MIN_UNITS`)
+sp_constant	TOHUM	seed	size and pack: constants, pack_design (in code `SEED`)
+sp_constant	YOL_SAYISI	path_count	size and pack: constants (in code `PATH_COUNT`)
+sp_constant	VERITABANI	database	size and pack: source (in code `DATABASE`)
+sp_constant	GIZLI_TABLO_ONEKI	hidden_table_prefix	size and pack: source (in code `HIDDEN_TABLE_PREFIX`)
+sp_constant	AKSESUAR	accessories	size and pack: source (in code `ACCESSORIES`)
+sp_constant	KAPSAM_SUTUNLARI	scope_columns	size and pack: source (in code `SCOPE_COLUMNS`)
+sp_constant	SUTUNLAR	columns	size and pack: the five size-share columns s1..s5 (and policy's pack columns) (in code `COLUMNS`)
+sp_constant	HATLAR	lines	size and pack: curve, analysis (in code `LINES`)
+sp_constant	SEZONLUK	seasonal	size and pack: curve, story (in code `SEASONAL`)
+sp_constant	FIZIKSEL_DISI	non_physical	size and pack: curve (in code `NON_PHYSICAL`)
+sp_constant	EN_AZ_STOKLU_GUN	min_in_stock_days	size and pack: curve (in code `MIN_IN_STOCK_DAYS`)
+sp_constant	KAPPA_IZGARASI	kappa_grid	size and pack: curve (in code `KAPPA_GRID`)
+sp_constant	PROFIL_ADLARI	profile_names	size and pack: curve (in code `PROFILE_NAMES`)
+sp_constant	KOMSU	neighbours	size and pack: curve (in code `NEIGHBOURS`)
+sp_constant	TAM_ARAMA_SINIRI	full_search_limit	size and pack: pack_design (in code `FULL_SEARCH_LIMIT`)
+sp_constant	YENIDEN_BASLAMA	restarts	size and pack: pack_design (in code `RESTARTS`)
+sp_constant	STANDART	standard	size and pack: policy (in code `STANDARD`)
+sp_constant	ONEK	designed_separator	size and pack: policy (designed pack ids: PKD00-PKT01 -> PK01_00) (in code `DESIGNED_SEPARATOR`)
+sp_constant	OYUN_SEZONU	game_season	size and pack: simulation (in code `GAME_SEASON`)
+sp_constant	KOSU_DIZINI	run_dir	size and pack: simulation (in code `RUN_DIR`)
+sp_constant	PAKET_KOKU	package_root	size and pack: simulation (in code `PACKAGE_ROOT`)
+sp_constant	SIMULASYON_MODULLERI	simulation_modules	size and pack: simulation (in code `SIMULATION_MODULES`)
+sp_constant	SIMULASYON_DISI	simulation_excluded	size and pack: simulation (in code `SIMULATION_EXCLUDED`)
+sp_constant	ILK_DAGITIM_SUTUNLARI	initial_allocation_columns	size and pack: runner (in code `INITIAL_ALLOCATION_COLUMNS`)
+sp_constant	ILK4_GUN	first4_days	size and pack: runner (in code `FIRST4_DAYS`)
+sp_constant	ILERLEME	progress	size and pack: game (in code `PROGRESS`)
+sp_constant	OYUN_JSON	game_json	size and pack: game (in code `GAME_JSON`)
+sp_constant	OLCUM_SURUMU	measure_version	size and pack: game (in code `MEASURE_VERSION`)
+sp_constant	OLCUM_FONKSIYONLARI	measure_functions	size and pack: game (in code `MEASURE_FUNCTIONS`)
+sp_constant	OLCUM_ALANLARI	measure_fields	size and pack: game (in code `MEASURE_FIELDS`)
+sp_constant	OLCUM_OZETI	measure_digest	size and pack: game (in code `MEASURE_DIGEST`)
+sp_constant	DOGRULAMA	validation	size and pack: game (in code `VALIDATION`)
+sp_constant	YOLLAR	paths	size and pack: game (in code `PATHS`)
+sp_constant	P1_14_DESEN	p1_14_pattern	size and pack: game (in code `P1_14_PATTERN`)
+sp_constant	NS_YUVARLAMA	ns_rounding	size and pack: game (in code `NS_ROUNDING`)
+sp_constant	KOLLAR	arms	size and pack: game, scenarios (in code `ARMS`)
+sp_constant	YOL0_KOLLARI	path0_arms	size and pack: game (in code `PATH0_ARMS`)
+sp_constant	YOL_KOLLARI	path_arms	size and pack: game (in code `PATH_ARMS`)
+sp_constant	BLOKLAR	blocks	size and pack: game (in code `BLOCKS`)
+sp_constant	BLOK_SIRASI	block_order	size and pack: game (in code `BLOCK_ORDER`)
+sp_constant	KOSULMAYAN	not_run	size and pack: game (in code `NOT_RUN`)
+sp_constant	EGRI_TABLOLARI	curve_tables	size and pack: game (in code `CURVE_TABLES`)
+sp_constant	DEPO_TABLOLARI	dc_tables	size and pack: game (in code `DC_TABLES`)
+sp_constant	ERKEN_HAFTA	early_weeks	size and pack: story (in code `EARLY_WEEKS`)
+sp_constant	PENCERE_HAFTA	window_weeks	size and pack: story (in code `WINDOW_WEEKS`)
+sp_constant	HEDEF	target	size and pack: story (target sizes), scenarios (target file) (in code `TARGET`)
+sp_constant	KALAN	left	size and pack: story (in code `LEFT`)
+sp_constant	ADIMLAR	steps	size and pack: story (in code `STEPS`)
+sp_constant	MERDIVEN	ladder	size and pack: story (in code `LADDER`)
+sp_constant	YOL	story_json	size and pack: story_run (in code `STORY_JSON`)
+sp_constant	KAYIT_SURUMU	record_version	size and pack: story_run (in code `RECORD_VERSION`)
+sp_constant	KOD_MODULLERI	code_modules	size and pack: story_run (in code `CODE_MODULES`)
+sp_constant	SURUM	version	size and pack: analysis (in code `VERSION`)
+sp_constant	TASARIM_KOLLARI	design_arms	size and pack: analysis (in code `DESIGN_ARMS`)
+sp_constant	OYUN	game	size and pack: scenarios (in code `GAME`)
+sp_constant	ANALIZ	analysis	size and pack: scenarios (in code `ANALYSIS`)
+sp_constant	DIZI	series	size and pack: scenarios (in code `SERIES`)
+sp_constant	BUTCE	budget	size and pack: scenarios (in code `BUDGET`)
+sp_constant	PAKET_TIPLERI	pack_types	size and pack: scenarios (in code `PACK_TYPES`)
+sp_constant	ADETLER	pack_sizes	size and pack: scenarios (in code `PACK_SIZES`)
+sp_constant	PARAMETRELER	parameters	size and pack: scenarios (in code `PARAMETERS`)
+sp_constant	OZET_OLCUTLERI	summary_metrics	size and pack: scenarios (in code `SUMMARY_METRICS`)
+sp_function	baglan	connect	size and pack: source
+sp_function	yayimlanan_tablolar	published_tables	size and pack: source
+sp_function	kapsam_tablolari	scope_tables	size and pack: source
+sp_function	kapsam	scope	size and pack: source
+sp_function	bes_bedenli	five_size	size and pack: source
+sp_function	egri_tablolari	curve_tables	size and pack: curve
+sp_function	option_pencereleri	option_windows	size and pack: curve
+sp_function	_hucreler	window_cells	size and pack: curve (in code `_window_cells`)
+sp_function	hucre_talebi	cell_demand	size and pack: curve
+sp_function	_paya	shares	size and pack: curve (in code `_shares`)
+sp_function	_havuz	pool	size and pack: curve (in code `_pool`)
+sp_function	zincir	chain	size and pack: curve
+sp_function	ham	raw	size and pack: curve
+sp_function	orneklem	sample	size and pack: curve
+sp_function	duzeltilmis	corrected	size and pack: curve
+sp_function	daralt	shrink	size and pack: curve
+sp_function	ortalama_beden	mean_size	size and pack: curve
+sp_function	profil_adlari	profile_names	size and pack: curve
+sp_function	profiller	profiles	size and pack: curve
+sp_function	profil_egrileri	profile_curves	size and pack: curve
+sp_function	okunabilir	readable	size and pack: curve
+sp_function	yeni_secim	new_choice	size and pack: curve
+sp_function	sansur_tanisi	censoring_diagnosis	size and pack: curve
+sp_function	_kur	assemble	size and pack: curve (in code `_assemble`)
+sp_function	_son_egri	final_curve	size and pack: curve (in code `_final_curve`)
+sp_function	gerceklesen_pay	realised_share	size and pack: curve
+sp_function	kappa_sec	choose_kappa	size and pack: curve
+sp_function	magaza_egrisi	store_curve	size and pack: curve
+sp_function	uzaklik	distance	size and pack: curve_metrics
+sp_function	kararlilik	stability	size and pack: curve_metrics
+sp_function	ari	ari	size and pack: curve_metrics, report
+sp_function	dunya	world	size and pack: referee
+sp_function	kayma	shift	size and pack: referee
+sp_function	gercek_pay	true_share	size and pack: referee
+sp_function	adaylar	candidates	size and pack: pack_design
+sp_function	desen_adi	pattern_name	size and pack: pack_design
+sp_function	_eksik	shortfall	size and pack: pack_design (in code `_shortfall`)
+sp_function	uyumsuzluk	mismatch	size and pack: pack_design
+sp_function	en_yakin_desen	nearest_pattern	size and pack: pack_design
+sp_function	tasarla	design	size and pack: pack_design
+sp_function	desen_profil_capraz	pattern_profile_crosstab	size and pack: pack_design
+sp_function	desen_dizisi	pattern_array	size and pack: policy
+sp_function	paket_indisleri	pack_indexes	size and pack: policy
+sp_function	paket_ekle	add_packs	size and pack: policy
+sp_function	parametreler	parameters	size and pack: policy (a policy's identity)
+sp_function	vaka_kod_dosyalari	case_code_files	size and pack: simulation
+sp_function	vaka_kod_ozeti	case_code_digest	size and pack: simulation
+sp_function	dunya_kopyasi	world_copy	size and pack: simulation
+sp_function	oyun_optionlari	game_options	size and pack: simulation
+sp_function	option_idleri	option_ids	size and pack: simulation
+sp_function	hazirla	prepare	size and pack: simulation, report
+sp_function	kayit_tablosu	log_table	size and pack: simulation
+sp_function	onbellekte_mi	in_cache	size and pack: simulation
+sp_function	kos	run	size and pack: simulation, game
+sp_function	dogrulama_adi	validation_name	size and pack: simulation
+sp_function	dogrulama_hazirla	prepare_validation	size and pack: simulation
+sp_function	kos_dogrulama	run_validation	size and pack: simulation
+sp_function	ilk_dagitim_tablosu	initial_allocation_table	size and pack: runner
+sp_function	lumoda_giden	lumoda_shipped	size and pack: runner
+sp_function	giden_adet	shipped_units	size and pack: runner, game
+sp_function	ns_donustur	convert_ns	size and pack: runner
+sp_function	donusum_ozeti	conversion_summary	size and pack: runner
+sp_function	korunum	conservation	size and pack: runner, report
+sp_function	kiyas_optionlari	compared_options	size and pack: runner
+sp_function	paket_olcutleri	pack_metrics	size and pack: runner
+sp_function	ilk4_beden_olcutleri	first4_size_metrics	size and pack: runner
+sp_function	olc	measure	size and pack: runner
+sp_function	allocation_anahtari	allocation_key	size and pack: runner
+sp_function	allocation_lumoda	allocation_lumoda	size and pack: runner
+sp_function	salt_okunur_kayit	read_only_record	size and pack: runner
+sp_function	lumoda_ns	lumoda_ns	size and pack: runner
+sp_function	dogrula	validate	size and pack: runner
+sp_function	kosu_adi	run_name	size and pack: game
+sp_function	izgara_listesi	grid_list	size and pack: game
+sp_function	depo_tablosu	dc_table	size and pack: game
+sp_function	ham_egri	raw_curve	size and pack: game
+sp_function	on_denetim	pre_check	size and pack: game
+sp_function	sabit_tasarim	fixed_design	size and pack: game
+sp_function	ayni_tasarim	same_design	size and pack: game
+sp_function	k_egrisi	k_curve	size and pack: game
+sp_function	kahin_ayni_mi	oracle_check	size and pack: game
+sp_function	kahin	oracle	size and pack: game (PathInputs)
+sp_function	olcum_kaydi	measure_record	size and pack: game
+sp_function	olcum_metinleri	measure_texts	size and pack: game
+sp_function	olcum_ozeti	measure_digest	size and pack: game
+sp_function	olcum_kodu	measure_code	size and pack: game
+sp_function	tasarim_kaydi	design_record	size and pack: game
+sp_function	kos_bir	run_one	size and pack: game
+sp_function	ayni_kol	same_arm	size and pack: game
+sp_function	depo_tanimlari_ayni	dc_definitions_agree	size and pack: game
+sp_function	kos_hepsi	run_all	size and pack: game
+sp_function	egri_tanisi	curve_diagnosis	size and pack: game (PathInputs)
+sp_function	egri_tablosu	curve_table	size and pack: game (PathInputs)
+sp_function	depo_payi	dc_share	size and pack: game (PathInputs)
+sp_function	agirlik	weight	size and pack: game (PathInputs)
+sp_function	bilgi	info	size and pack: game (PathInputs)
+sp_function	hucreler	cells	size and pack: story
+sp_function	sec	choose	size and pack: story
+sp_function	sozluk	as_dict	size and pack: story (Story)
+sp_function	kod_ozeti	code_digest	size and pack: story_run, analysis
+sp_function	girdiler	inputs	size and pack: story_run
+sp_function	calistir	execute	size and pack: story_run
+sp_function	kayit	record	size and pack: story_run
+sp_function	veri_blogu	data_block	size and pack: analysis
+sp_function	paket_tablosu	pack_table	size and pack: analysis
+sp_function	paket_blogu	pack_block	size and pack: analysis
+sp_function	egri_blogu	curve_block	size and pack: analysis
+sp_function	tasarim_blogu	design_block	size and pack: analysis
+sp_function	kahin_blogu	oracle_block	size and pack: analysis
+sp_function	depo_blogu	dc_block	size and pack: analysis
+sp_function	ilk_sevkiyat_blogu	initial_allocation_block	size and pack: analysis
+sp_function	kur	build	size and pack: analysis
+sp_function	yaz	write	size and pack: analysis, scenarios
+sp_function	esdeger_K	equivalent_k	size and pack: scenarios
+sp_function	kol_haritasi	arm_map	size and pack: scenarios
+sp_function	sonuclar	results	size and pack: scenarios
+sp_function	ikizler	twins	size and pack: scenarios
+sp_function	uret	build_content	size and pack: scenarios
+sp_function	yuvarla	round_value	size and pack: scenarios
+sp_function	metin	text	size and pack: scenarios
+sp_function	hedef	target	size and pack: analysis
+sp_key	kosular	runs	size and pack: game.json
+sp_key	yollar	paths	size and pack: game.json
+sp_key	kosulmayan	not_run	size and pack: game.json
+sp_key	olcek	scale	size and pack: game.json, analysis.json
+sp_key	ad	name	size and pack: run record
+sp_key	yol	path	size and pack: run record, path info
+sp_key	kol	arm	size and pack: run record
+sp_key	aciklama	description	size and pack: run record
+sp_key	paket_adet	pack_units	size and pack: run record, design block
+sp_key	K	k	size and pack: run record (in code `K`)
+sp_key	egri	curve	size and pack: run record (corrected | raw), path info
+sp_key	desenler	patterns	size and pack: run record, k curve, design
+sp_key	notu	note	size and pack: run record
+sp_key	atama	assignment	size and pack: run record, design
+sp_key	egri_kaynagi	curve_source	size and pack: run record
+sp_key	ns_kaynagi	ns_source	size and pack: run record
+sp_key	tasarim	design	size and pack: run record
+sp_key	toplam_uyumsuzluk	total_mismatch	size and pack: design, k curve
+sp_key	en_iyi_mi	is_optimal	size and pack: design, k curve
+sp_key	yontem	method	size and pack: design, k curve
+sp_key	depo_uygun	dc_feasible	size and pack: design, k curve
+sp_key	depo_asimi	dc_excess	size and pack: design
+sp_key	on_denetim	pre_check	size and pack: run record
+sp_key	option	options	size and pack: a count of options (pre_check, conversion)
+sp_key	option_beden	option_sizes	size and pack: pre_check
+sp_key	asim_adet	excess_units	size and pack: pre_check
+sp_key	kontrol_option	checked_options	size and pack: pre_check
+sp_key	anahtar	key	size and pack: run record
+sp_key	olcum_kodu	measure_code	size and pack: run record
+sp_key	talep_tohumu	demand_seed	size and pack: run record
+sp_key	motor_sn	engine_seconds	size and pack: run record
+sp_key	kosu_sn	run_seconds	size and pack: run record
+sp_key	tepe_bellek_gb	peak_memory_gb	size and pack: run record
+sp_key	olcutler	metrics	size and pack: run record
+sp_key	korunum	conservation	size and pack: run record
+sp_key	donusum	conversion	size and pack: run record
+sp_key	ayni_mal	same_goods	size and pack: run record
+sp_key	ilk_sevkiyat	initial_allocation	size and pack: run record, analysis (comparison with the Initial allocation case)
+sp_key	olcum_sn	measure_seconds	size and pack: run record
+sp_key	ayni	same	size and pack: alias run, k curve twin, agreement flag
+sp_key	birebir	matching	size and pack: initial-allocation comparison
+sp_key	olcut	compared	size and pack: initial-allocation comparison
+sp_key	farkli	differing	size and pack: comparison lists
+sp_key	hucre	cells	size and pack: counts
+sp_key	fark_hucre	diff_cells	size and pack: conservation
+sp_key	fark_adet	diff_units	size and pack: conservation, conversion
+sp_key	net_fark_adet	net_diff_units	size and pack: conservation
+sp_key	lumoda_adet	lumoda_units	size and pack: conversion
+sp_key	kol_adet	arm_units	size and pack: conversion
+sp_key	sifir_hucre	zero_cells	size and pack: conversion
+sp_key	option_en_buyuk_fark	option_max_diff	size and pack: conversion
+sp_key	option_fark_siniri	option_diff_limit	size and pack: conversion
+sp_key	kirpilan_adet	clipped_units	size and pack: pack metrics
+sp_key	kirpilan_hucre	clipped_cells	size and pack: pack metrics
+sp_key	kirpilan_option	clipped_options	size and pack: pack metrics
+sp_key	istenen_adet	requested_units	size and pack: pack metrics
+sp_key	paket_tipi	pack_types	size and pack: pack metrics
+sp_key	kirik_cift_pay_yuzde_ilk4	broken_pair_share_pct_first4	size and pack: first-4-weeks metric
+sp_key	beden_kayip_payi_ilk4	size_loss_share_first4	size and pack: first-4-weeks metric
+sp_key	stoklu_cift_gun_ilk4	in_stock_pair_days_first4	size and pack: first-4-weeks metric
+sp_key	kaynak	source	size and pack: path info, curve source counts
+sp_key	lumoda_anahtar	lumoda_key	size and pack: path info, analysis
+sp_key	karar_gunu	decision_day	size and pack: path info, analysis, story
+sp_key	magaza	stores	size and pack: a count of stores
+sp_key	profil	profile	size and pack: curve profile counts
+sp_key	zincir	chain	size and pack: chain curve
+sp_key	yeni_secim	new_choice	size and pack: fallback-curve rule
+sp_key	sure_sn	seconds	size and pack: path info
+sp_key	paket	packs	size and pack: a count of packs
+sp_key	bes_bedenli_option	five_size_options	size and pack: counts
+sp_key	oyun_option	game_options	size and pack: counts
+sp_key	depo	dc	size and pack: path info, analysis
+sp_key	ilk_siparis	initial_order	size and pack: dc block
+sp_key	lumoda_giden	lumoda_shipped	size and pack: dc block
+sp_key	depo_payi_7	dc_share_7	size and pack: path info
+sp_key	depo_payi_12	dc_share_12	size and pack: path info
+sp_key	depo_payi_7_hatali_dusulmus	dc_share_7_net_of_defects	size and pack: path info
+sp_key	depo_payi_12_hatali_dusulmus	dc_share_12_net_of_defects	size and pack: path info
+sp_key	tanim	definition	size and pack: path info
+sp_key	tanimlar_ayni	definitions_agree	size and pack: path info
+sp_key	egri_tanisi	curve_diagnosis	size and pack: path info
+sp_key	donusum_12	conversion_12	size and pack: path info
+sp_key	donusum_14	conversion_14	size and pack: path info
+sp_key	kappa_tablosu	kappa_table	size and pack: curve diagnosis
+sp_key	ss24_l1	ss24_l1	size and pack: curve diagnosis
+sp_key	izgara_ucunda	at_grid_edge	size and pack: curve diagnosis
+sp_key	sansur	censoring	size and pack: curve diagnosis
+sp_key	adet	units	size and pack: pack size of a k-curve row, units
+sp_key	paket_basina	per_pack	size and pack: k curve, design
+sp_key	ayni_atama	same_assignment	size and pack: oracle check
+sp_key	farkli_magaza	differing_stores	size and pack: oracle check
+sp_key	ari_magaza	ari_stores	size and pack: oracle check, curve block
+sp_key	uyumsuzluk_gercek_tasarim	mismatch_true_design	size and pack: oracle check
+sp_key	uyumsuzluk_gercek_kahin	mismatch_true_oracle	size and pack: oracle check
+sp_key	secim	choice	size and pack: fallback-curve rule
+sp_key	l1_profil	l1_profile	size and pack: fallback-curve rule
+sp_key	l1_zincir	l1_chain	size and pack: fallback-curve rule, new store
+sp_key	isabet	hit_rate	size and pack: fallback-curve rule
+sp_key	stoksuz_satisli_hucre	stockless_sold_cells	size and pack: censoring diagnosis
+sp_key	stoksuz_satisli_adet	stockless_sold_units	size and pack: censoring diagnosis
+sp_key	az_gunlu_hucre	few_day_cells	size and pack: censoring diagnosis
+sp_key	seyrek_hucre	sparse_cells	size and pack: censoring diagnosis
+sp_key	seyrek_talep_payi	sparse_demand_share	size and pack: censoring diagnosis
+sp_key	en_buyuk_carpan	largest_multiplier	size and pack: censoring diagnosis
+sp_key	ns_ozeti	ns_digest	size and pack: policy identity
+sp_key	satir	row_count	size and pack: policy identity
+sp_key	toplam	total	size and pack: policy identity
+sp_key	optionlar	option_ids	size and pack: policy identity
+sp_key	harita	map	size and pack: policy identity
+sp_key	sezon	season	size and pack: simulation parameters
+sp_key	paket_satirlari	pack_rows	size and pack: simulation parameters
+sp_key	vaka	case	size and pack: run key content (the case's code digest)
+sp_key	surum	version	size and pack: json version
+sp_key	kod	code	size and pack: json code digest
+sp_key	oyun_olcum_kodu	game_measure_code	size and pack: analysis
+sp_key	kapsam	scope	size and pack: analysis data block
+sp_key	beden_setleri	size_sets	size and pack: analysis data block
+sp_key	lumoda	lumoda	size and pack: analysis
+sp_key	paket_tablosu	pack_table	size and pack: analysis pack block
+sp_key	bes_bedenli_set	five_size_sets	size and pack: analysis pack table
+sp_key	set_basina_paket_tipi	pack_types_per_set	size and pack: analysis pack table
+sp_key	tek_bedenli_set	one_size_sets	size and pack: analysis pack table
+sp_key	tek_bedenli_adet	one_size_units	size and pack: analysis pack table
+sp_key	zincir_l1	chain_l1	size and pack: analysis pack block
+sp_key	magaza_l1	store_l1	size and pack: analysis pack block
+sp_key	ortalama	mean	size and pack: analysis
+sp_key	en_az	min	size and pack: analysis
+sp_key	en_cok	max	size and pack: analysis
+sp_key	en_cok_magaza	max_store	size and pack: analysis
+sp_key	gercek_l1	true_l1	size and pack: analysis
+sp_key	ilk_dagitim	initial_allocation_sizes	size and pack: analysis pack block (Lumoda's initial allocation by size)
+sp_key	replenishment	replenishment	size and pack: analysis pack block
+sp_key	aday_7	candidates_7	size and pack: analysis pack block
+sp_key	aday_12	candidates_12	size and pack: analysis pack block
+sp_key	kappa_izgara	kappa_grid	size and pack: analysis curve block
+sp_key	okunabilir	readable	size and pack: analysis curve block
+sp_key	okunamaz	unreadable	size and pack: analysis curve block
+sp_key	en_az_adet	min_units	size and pack: analysis curve block
+sp_key	n_medyan	n_median	size and pack: analysis curve block
+sp_key	n_en_az	n_min	size and pack: analysis curve block
+sp_key	agirlik_medyan	weight_median	size and pack: analysis curve block
+sp_key	agirlik_en_az	weight_min	size and pack: analysis curve block
+sp_key	az_ornekli	small_sample	size and pack: analysis curve block
+sp_key	kayma	shift	size and pack: analysis curve block
+sp_key	profil_magaza	profile_store	size and pack: analysis curve block
+sp_key	profil_okunur	profile_readable	size and pack: analysis curve block
+sp_key	profil_egrisi	profile_curve	size and pack: analysis curve block
+sp_key	yeni	new	size and pack: analysis curve block
+sp_key	statik_profil	static_profile	size and pack: analysis curve block
+sp_key	l1_son	l1_final	size and pack: analysis curve block
+sp_key	l1_statik_profil	l1_static_profile	size and pack: analysis curve block
+sp_key	sansur_tanisi	censoring_diagnosis	size and pack: analysis curve block
+sp_key	l1	l1	size and pack: analysis curve block
+sp_key	ham	raw	size and pack: l1 by curve
+sp_key	duzeltilmis	corrected	size and pack: l1 by curve
+sp_key	daraltilmis	shrunk	size and pack: l1 by curve
+sp_key	l1_magaza	l1_stores	size and pack: analysis curve block
+sp_key	sansur_en_buyuk	censoring_max	size and pack: analysis curve block
+sp_key	sansur_ortalama	censoring_mean	size and pack: analysis curve block
+sp_key	hat	line	size and pack: analysis curve block (by line)
+sp_key	hakemli_ham	refereed_raw	size and pack: analysis line row
+sp_key	hakemli_duzeltilmis	refereed_corrected	size and pack: analysis line row
+sp_key	hakemsiz_duzeltilmis	unrefereed_corrected	size and pack: analysis line row
+sp_key	hakemsiz_secilen	unrefereed_chosen	size and pack: analysis line row
+sp_key	hakemsiz_magaza	unrefereed_stores	size and pack: analysis line row
+sp_key	kararlilik	stability	size and pack: analysis curve block
+sp_key	kal_karar_gunu	calibration_day	size and pack: analysis curve block
+sp_key	ari	ari	size and pack: analysis curve block, oracle
+sp_key	kayma_ham_2	raw_shift_2	size and pack: analysis curve block
+sp_key	profil_kayma	profile_shift	size and pack: analysis curve block
+sp_key	satirlar	rows	size and pack: crosstab rows; demo rows
+sp_key	sutunlar	columns	size and pack: crosstab columns
+sp_key	degerler	values	size and pack: crosstab values; demo parameter values
+sp_key	ham_duz_l1	raw_corrected_l1	size and pack: analysis curve block
+sp_key	desen_magaza	pattern_stores	size and pack: analysis design block
+sp_key	desen_agirlik	pattern_weight	size and pack: analysis design block
+sp_key	profil_desen	profile_pattern	size and pack: analysis design block
+sp_key	giden_gercek_l1	shipped_true_l1	size and pack: analysis design block
+sp_key	giden_egri_l1	shipped_curve_l1	size and pack: analysis design block
+sp_key	farkli_agirlik_payi	differing_weight_share	size and pack: analysis oracle block
+sp_key	giden_gercek_l1_kahin	shipped_true_l1_oracle	size and pack: analysis oracle block
+sp_key	hatali_dusulmus	net_of_defects	size and pack: analysis dc block
+sp_key	pay	share	size and pack: analysis dc block
+sp_key	siparis	order	size and pack: analysis dc block
+sp_key	oyun	game	size and pack: analysis dc block (the share the game uses)
+sp_key	tasarim_ayni	design_same	size and pack: analysis dc block
+sp_key	iki_tanim	both_definitions	size and pack: analysis dc block
+sp_key	anahtar_ayni	key_same	size and pack: analysis initial-allocation block
+sp_key	onbellekte	in_cache	size and pack: analysis initial-allocation block
+sp_key	parametreler	parameters	size and pack: demo file
+sp_key	ikizler	twins	size and pack: demo file
+sp_key	sonuclar	results	size and pack: demo file
+sp_key	ozet	summary	size and pack: demo result
+sp_key	desen	pattern	size and pack: demo row, story store record
+sp_key	kosu	run	size and pack: demo row
+sp_key	etiket	label	size and pack: demo parameter
+sp_key	deger_etiketleri	value_labels	size and pack: demo parameter
+sp_analysis	veri	data	size and pack: analysis.json block
+sp_analysis	paket	pack	size and pack: analysis.json block
+sp_analysis	egri	curve	size and pack: analysis.json block
+sp_analysis	tasarim	design	size and pack: analysis.json block
+sp_analysis	k_egrisi	k_curve	size and pack: analysis.json block
+sp_analysis	kahin	oracle	size and pack: analysis.json block
+sp_analysis	depo	dc	size and pack: analysis.json block
+sp_analysis	ilk_sevkiyat	initial_allocation	size and pack: analysis.json block
+sp_story	buyuk	large	size and pack: story.json, the store shifted to large sizes
+sp_story	kucuk	small	size and pack: story.json, the store shifted to small sizes
+sp_story	kademe	step	size and pack: story.json
+sp_story	gevseyen	relaxed	size and pack: story.json
+sp_story	roller	roles	size and pack: story.json
+sp_story	zincir	chain	size and pack: story.json
+sp_story	elenen	rejected	size and pack: story.json
+sp_story	dogrulama	check	size and pack: story.json, the referee's check
+sp_story	pencere_hafta	window_weeks	size and pack: story.json
+sp_story	alternatif	alternative	size and pack: story.json
+sp_story	magazalar	stores	size and pack: story.json
+sp_story	hakemsiz_ayni	unrefereed_same	size and pack: story.json
+sp_story	once_sarti	first_condition	size and pack: story.json
+sp_story	sonradan	added_later	size and pack: story.json
+sp_story	oncesiz	without	size and pack: story.json
+sp_story	ayni	same	size and pack: story.json
+sp_story	option_buyuk	option_large	size and pack: story.json
+sp_story	option_kucuk	option_small	size and pack: story.json
+sp_story	kayma	shift	size and pack: story.json
+sp_story	magaza	store	size and pack: story.json store record (an id)
+sp_story	istanbul	istanbul	size and pack: story.json store record
+sp_story	profil	profile	size and pack: story.json store record
+sp_story	egri	curve	size and pack: story.json store record
+sp_story	option	option	size and pack: story.json store record (an id)
+sp_story	sezon	season	size and pack: story.json store record
+sp_story	beden_seti	size_set	size and pack: story.json store record
+sp_story	varis	arrival	size and pack: story.json store record
+sp_story	bas	start	size and pack: story.json store record
+sp_story	desen	pattern	size and pack: story.json store record
+sp_story	paket	packs	size and pack: story.json store record
+sp_story	satis	sales	size and pack: story.json store record
+sp_story	bedenler	sizes	size and pack: story.json store record
+sp_story	beden_sira	size_order	size and pack: story.json size row
+sp_story	beden	size	size and pack: story.json size row
+sp_story	gelen	received	size and pack: story.json size row
+sp_story	biten_hafta	sold_out_week	size and pack: story.json size row
+sp_story	bos_gun	empty_days	size and pack: story.json size row
+sp_story	kalan	left	size and pack: story.json size row
+sp_story	ad	name	size and pack: story.json store card
+sp_story	sehir	city	size and pack: story.json store card
+sp_story	bolge	region	size and pack: story.json store card
+sp_story	tip	type	size and pack: story.json store card
+sp_story	metrekare	area_sqm	size and pack: story.json store card
+sp_story	surum	version	size and pack: story.json
+sp_story	kod	code	size and pack: story.json
+sp_story	karar_gunu	decision_day	size and pack: story.json
+sp_story	erken	early	size and pack: Step field
+sp_story	ayni_option	same_option	size and pack: Step field
+sp_story	iki_beden	two_sizes	size and pack: Step field
+sp_story	once	first	size and pack: Step field (target sizes sell out first)
+sp_column	b1	s1	size and pack: size-share column, size order 1
+sp_column	b2	s2	size and pack: size-share column, size order 2
+sp_column	b3	s3	size and pack: size-share column, size order 3
+sp_column	b4	s4	size and pack: size-share column, size order 4
+sp_column	b5	s5	size and pack: size-share column, size order 5
+sp_column	bas	start	size and pack: window start
+sp_column	bit	end	size and pack: window end
+sp_column	s	s	size and pack: cell sales in the window
+sp_column	f	f	size and pack: cell in-stock days
+sp_column	L	l	size and pack: observed length (days) (in code `L`)
+sp_column	profil	profile	size and pack: profile label
+sp_column	desen	pattern	size and pack: pattern index / name
+sp_column	agirlik	weight	size and pack: shrinkage weight w
+sp_column	okunabilir	readable	size and pack: readable curve flag
+sp_column	l1	l1	size and pack: L1 distance
+sp_column	n	n	size and pack: sample (units)
+sp_column	paket	packs	size and pack: initial allocation table
+sp_column	icerik	content	size and pack: pack content per size
+sp_column	depo	dc	size and pack: DC units per option and size
+sp_column	kappa	kappa	size and pack: kappa table
+sp_column	gun	day	size and pack: pack-choice log
+sp_column	indis	index	size and pack: pack-choice log
+sp_column	deger	value	size and pack: pack-choice log
+sp_hidden	gizli_magaza	hidden_store	size and pack: the generator's hidden store table (library.tsv, not hidden.tsv; see store clustering)
+sp_hidden	beden_kayma	size_shift	size and pack: hidden store size shift (-1 small, 0 chain, +1 large; +2 clipped to +1)
+sp_value	magaza	store	size and pack: curve source (readable store) and K value (store-specific pack)
+sp_value	profil	profile	size and pack: curve source (fallback profile)
+sp_value	zincir	chain	size and pack: curve source (fallback chain)
+sp_value	kucuk	small	size and pack: size profile; scale
+sp_value	orta	medium	size and pack: size profile
+sp_value	buyuk	large	size and pack: size profile
+sp_value	tam	full	size and pack: scale; search method
+sp_value	donusumlu	alternating	size and pack: search method
+sp_value	mip	mip	size and pack: search method
+sp_value	sabit	fixed	size and pack: search method; K of the fixed-pattern arm
+sp_value	duzeltilmis	corrected	size and pack: curve kind
+sp_value	ham	raw	size and pack: curve kind
+sp_value	yakin	nearest	size and pack: ns rounding
+sp_value	asagi	down	size and pack: ns rounding
+sp_value	siparis	order	size and pack: DC definition (first order units)
+sp_value	depo	dc	size and pack: DC definition (net of defects)
+sp_value	hepsi	all	size and pack: story season step
+sp_value	kal	calibration	size and pack: story season step
+sp_value	kadro	cast	size and pack: story roles
+sp_value	serbest	free	size and pack: story roles
+sp_value	ters	reversed	size and pack: story roles
+sp_value	yayimlanan	published	size and pack: path source name
+sp_value	vaka	case	size and pack: source name prefix (vaka:<folder> -> case:<folder>)
+sp_value	allocation	initial_allocation	size and pack: source name prefix (allocation:<folder>)
+sp_value	optimal	optimal	size and pack: solver status
+sp_value	uygunsuz	infeasible	size and pack: solver status
+sp_value	kanitsiz	unproven	size and pack: solver status
+sp_value	hata	error	size and pack: solver status
+sp_value	havuz	pool	size and pack: curve line group (Collection + Basic/NOS)
+sp_value	lumoda	lumoda	size and pack: k-curve row of Lumoda's pack; ns source
+sp_demo	paket_tipi	pack_types	size and pack: demo parameter
+sp_demo	adet	pack_size	size and pack: demo parameter
+sp_demo	magaza	store	size and pack: demo value (store-specific pack)
+measure	bulunabilirlik_ilk4	availability_first4	size and pack: demo measure
+measure	beden_kayip_payi_ilk4	size_loss_share_first4	size and pack: demo measure
+measure	kirik_cift_pay_yuzde_ilk4	broken_pair_share_pct_first4	size and pack: demo measure
+measure	brut_kar_tl	gross_profit_try	size and pack: demo measure
+sp_function	eksik	missing	size and pack: scenarios
+sp_function	_kodla	encode	size and pack: curve (in code `_encode`)
+sp_function	_pazartesi	monday	size and pack: curve, story (in code `_monday`)
+sp_function	_pazartesi_gun	monday_day	size and pack: curve (in code `_monday_day`)
+sp_function	_ids	ids	size and pack: curve (in code `_ids`)
+sp_function	_fiziksel	physical	size and pack: curve (in code `_physical`)
+sp_function	_statik	static	size and pack: curve (in code `_static`)
+sp_function	_tani	diagnosis	size and pack: curve (in code `_diagnosis`)
+sp_function	_en_yakin_profil	nearest_profile	size and pack: curve (in code `_nearest_profile`)
+sp_function	_l1	l1	size and pack: curve_metrics, analysis (in code `_l1`)
+sp_constant	_AD	name	size and pack: source, table-name pattern (in code `_NAME`)
+sp_constant	_URUN_SUTUNLARI	product_columns	size and pack: source (in code `_PRODUCT_COLUMNS`)
+sp_constant	_SIRA	order	size and pack: curve, size orders 1..5 (in code `_ORDER`)
+sp_constant	_HAFTA	week	size and pack: curve, story (in code `_WEEK`)
+sp_constant	_TABLO	table_tr	size and pack: referee, the generator's hidden table name (in code `_TABLE_TR`)
+sp_constant	_SUTUNLAR	hidden_columns	size and pack: referee (in code `_HIDDEN_COLUMNS`)
+sp_field	magaza	store	size and pack: Curve field
+sp_field	profil	profile	size and pack: Curve, _CurveSetup field
+sp_field	zincir	chain	size and pack: Curve, _CurveSetup field
+sp_field	kaynak	source	size and pack: Curve, _CurveSetup field
+sp_field	agirlik	weight	size and pack: Curve field
+sp_field	duzeltilmis	corrected	size and pack: Curve field
+sp_field	duz	corrected_curve	size and pack: _CurveSetup field (in code `corrected`)
+sp_field	profil_egrisi	profile_curve	size and pack: Curve field
+sp_field	yeni_atama	new_assignment	size and pack: Curve, _CurveSetup field
+sp_field	yeni_secim	new_choice	size and pack: Curve, _CurveSetup field
+sp_field	kappa_tablosu	kappa_table	size and pack: Curve field
+sp_field	sansur	censoring	size and pack: Curve field
+sp_field	okunur	readable	size and pack: _CurveSetup field
+sp_field	oncul	prior	size and pack: _CurveSetup field
+sp_field	tani	diagnosis	size and pack: _CurveSetup field
+sp_argument	tablolar	tables	size and pack: argument
+sp_argument	karar_gunu	decision_day	size and pack: argument
+sp_argument	hatlar	lines	size and pack: argument
+sp_argument	zincir_egrisi	chain_curve	size and pack: argument
+sp_argument	tohum	seed	size and pack: argument
+sp_argument	en_az_adet	min_units	size and pack: argument
+sp_argument	yedek	fallback	size and pack: argument (curve._assemble)
+sp_argument	kal_karar_gunu	calibration_day	size and pack: argument
+sp_argument	izgara	grid	size and pack: argument (curve.choose_kappa)
+sp_argument	oncul	prior	size and pack: argument (curve.shrink)
+sp_argument	kirp	clip	size and pack: argument (referee.shift)
+sp_argument	w_ya_da_tablo	world_or_table	size and pack: argument (referee)
+sp_argument	tahmin	estimate	size and pack: argument (curve_metrics.distance)
+sp_argument	gercek	truth	size and pack: argument (curve_metrics.distance)
+sp_argument	egri_a	curve_a	size and pack: argument (curve_metrics.stability)
+sp_argument	egri_b	curve_b	size and pack: argument (curve_metrics.stability)
+sp_argument	kayma	shift	size and pack: argument (curve_metrics.ari)
+sp_argument	profil	profile	size and pack: argument
+sp_argument	urunler	products	size and pack: argument
+sp_argument	magazalar	stores	size and pack: argument (curve._window_cells)
+sp_argument	pencereler	windows	size and pack: argument (curve._window_cells)
+sp_argument	hucre	cell	size and pack: argument (curve.cell_demand)
+sp_argument	kapsam	scope	size and pack: argument
+sp_argument	egri	curve	size and pack: argument
+sp_argument	duz	corrected_	size and pack: argument (curve.readable, new_choice; in code `corrected_`)
+sp_argument	okunur	readable_ids	size and pack: argument (curve.new_choice)
+sp_argument	adlar	names	size and pack: argument (source.published_tables)
+sp_argument	yol	path	size and pack: argument (source.connect)
+sp_column	lansman	launch	size and pack: curve, an option's first launch date
+sp_column	sezon	season	size and pack: curve, an option's season code
+sp_column	v	v	size and pack: curve, a cell value in `_shares`
+sp_column	magaza	stores	size and pack: curve, the κ table's store count
+sp_function	_esit_ya_da_kucuk	le_tol	size and pack: pack_design (in code `_le_tol`)
+sp_function	_kumeler	sets	size and pack: pack_design (in code `_sets`)
+sp_function	_tam	full	size and pack: pack_design (in code `_full`)
+sp_function	_donusumlu	alternating	size and pack: pack_design (in code `_alternating`)
+sp_function	_asim	excess	size and pack: pack_design (in code `_excess`)
+sp_function	_sessiz	quiet	size and pack: pack_design (in code `_quiet`)
+sp_function	_coz	solve	size and pack: pack_design (in code `_solve`)
+sp_function	_baskilanmayan	undominated	size and pack: pack_design (in code `_undominated`)
+sp_function	_kisitli_ata	constrained_assign	size and pack: pack_design (in code `_constrained_assign`)
+sp_function	_onde	better	size and pack: pack_design (in code `_better`)
+sp_function	_deger	value	size and pack: pack_design (in code `_value`)
+sp_function	_ozel	per_store	size and pack: pack_design (in code `_per_store`)
+sp_function	_yedek	fallback	size and pack: pack_design (in code `_fallback`)
+sp_function	_en_agir	heaviest	size and pack: pack_design (in code `_heaviest`)
+sp_function	_bolmeler	partitions	size and pack: pack_design (in code `_partitions`)
+sp_function	_kisitli_kume	constrained_sets	size and pack: pack_design (in code `_constrained_sets`)
+sp_function	_kisitli_donusumlu	constrained_alternating	size and pack: pack_design (in code `_constrained_alternating`)
+sp_function	_kisitli	constrained	size and pack: pack_design (in code `_constrained`)
+sp_function	_ozet	digest	size and pack: policy (in code `_digest`; story_run's `_ozet` may need another kind)
+sp_function	_bes_bedenli_setler	five_size_sets	size and pack: policy (in code `_five_size_sets`)
+sp_function	_sozluk	assignment_dict	size and pack: policy (in code `_assignment_dict`)
+sp_function	_harita	as_map	size and pack: policy (in code `_as_map`)
+sp_constant	_DONUSUM_EN_COK	alternation_max	size and pack: pack_design (in code `_ALTERNATION_MAX`)
+sp_constant	_ESITLIK	tie	size and pack: pack_design (in code `_TIE`)
+sp_constant	_DEPO_TOL	dc_tol	size and pack: pack_design (in code `_DC_TOL`)
+sp_constant	_PARCA	chunk	size and pack: pack_design (in code `_CHUNK`)
+sp_constant	_KISITLI_BASLAMA	constrained_starts	size and pack: pack_design (in code `_CONSTRAINED_STARTS`)
+sp_constant	_MIP_EN_COK	mip_max	size and pack: pack_design (in code `_MIP_MAX`)
+sp_argument	agirlik	weight	size and pack: pack_design.design
+sp_argument	depo_payi	dc_share	size and pack: pack_design.design
+sp_argument	adet	units	size and pack: pack_design.design, candidates
+sp_argument	asim_ust	excess_max	size and pack: pack_design._constrained_assign
+sp_argument	alt_sinir	lower_bound	size and pack: pack_design._constrained_sets
+sp_argument	yedekler	fallbacks	size and pack: pack_design._constrained_sets
+sp_argument	baslangiclar	starts	size and pack: pack_design._constrained_alternating
+sp_argument	ozel	per_store	size and pack: pack_design._constrained
+sp_argument	harita	pack_map	size and pack: policy.PackChoice (attribute too)
+sp_argument	temel	base	size and pack: policy.ShippedInitialAllocation (attribute; the engine's policy_identity recurses into it)
+sp_argument	desenler	patterns	size and pack: policy.PackChoice, add_packs
+sp_argument	atama	assignment	size and pack: policy.PackChoice
+sp_argument	optionlar	options	size and pack: policy.PackChoice, ShippedInitialAllocation
+sp_argument	paketler	packs	size and pack: policy.add_packs
+sp_value	PKD	designed_pack	size and pack: policy: Turkish designed pack id PKD{d:02d}-PKT{n} -> English PK{n}_{d:02d} (separator `_`)
+sp_constant	_YOLDAN	from_path	size and pack: simulation (in code `_FROM_PATH`)
+sp_constant	BASLANGIC	window_start	size and pack: simulation, the published window's first day (v4 sabitler.BASLANGIC; in code `WINDOW_START`)
+sp_constant	BITIS	window_end	size and pack: simulation, the published window's last day (v4 sabitler.BITIS; in code `WINDOW_END`)
+sp_hook	paket_secimi	pack_choice	size and pack: the engine hook and log of the pack choice (in code `simulation.PACK_CHOICE`)
+sp_hook	ilk_dagitim	initial_allocation	size and pack: the engine hook and log of the initial allocation
+sp_hook	rpt	rpt	size and pack: the engine hook and log of the repeat order
+sp_hook	markdown	markdown	size and pack: the engine hook and log of the markdown
+sp_function	en_buyuk_kalan	largest_remainder	size and pack: simulation, the generator's largest-remainder rule re-exported
+sp_function	yayimlanan_bicim	published_form	size and pack: simulation (the engine's published form with the copy's world)
+sp_function	_yazilabilir	writable	size and pack: simulation (in code `_writable`)
+sp_function	_tablo	table	size and pack: runner (in code `_table`)
+sp_function	_paket_boylari	pack_sizes	size and pack: runner (in code `_pack_sizes`)
+sp_function	_referans	reference	size and pack: runner (in code `_reference`)
+sp_function	_baglanti	connection	size and pack: game PathInputs (in code `_connection`)
+sp_function	_kararlar	decisions	size and pack: game PathInputs (in code `_decisions`)
+sp_function	siparis_deposu	order_dc	size and pack: game PathInputs
+sp_function	oyun_ids	game_ids	size and pack: game PathInputs
+sp_function	bes_optionlar	five_size_options	size and pack: game PathInputs
+sp_function	_giden	shipped	size and pack: game PathInputs (in code `_shipped`)
+sp_function	_agirlik_kur	build_weight	size and pack: game PathInputs (in code `_build_weight`)
+sp_function	kollar	arms	size and pack: game PathInputs (the path's arm set)
+sp_function	_bilgi	cached_info	size and pack: game PathInputs (in code `_info`)
+sp_function	_bilgi_kur	build_info	size and pack: game PathInputs (in code `_build_info`)
+sp_function	kaynak_adi	source_name	size and pack: game PathInputs
+sp_field	ad	name	size and pack: Arm, Preparation field
+sp_field	adet	units	size and pack: Arm field (pack units)
+sp_field	egri	curve	size and pack: Arm field (corrected | raw)
+sp_field	aciklama	description	size and pack: Arm field
+sp_field	desen	pattern	size and pack: Arm field (a fixed pattern)
+sp_field	notu	note	size and pack: Arm field
+sp_field	olcek	scale	size and pack: Setup, Preparation field
+sp_field	onbellek	cache	size and pack: Setup field
+sp_field	cikti	output	size and pack: Setup field
+sp_field	gun_sayisi	n_days	size and pack: Setup, Preparation field
+sp_field	ilerleme	progress	size and pack: Setup field
+sp_field	ilerleme_yolu	progress_path	size and pack: Setup property
+sp_field	oyun_yolu	game_path	size and pack: Setup property
+sp_field	yayimlanan_mi	published	size and pack: Setup method
+sp_field	yol	path	size and pack: Preparation, PathInputs field
+sp_field	talep_tohumu	demand_seed	size and pack: Preparation field
+sp_field	operasyon_tohumu	operations_seed	size and pack: Preparation field
+sp_field	dunya	world	size and pack: Preparation field (the copy's English World)
+sp_field	harita	pack_map	size and pack: Preparation field
+sp_field	desenler	patterns	size and pack: Preparation field
+sp_field	oyun	game	size and pack: Preparation field (game option indexes)
+sp_field	politikalar	policies	size and pack: Preparation field
+sp_field	icerik	content	size and pack: Preparation field
+sp_field	anahtar	key	size and pack: Preparation field
+sp_field	kayit	log	size and pack: PackRecorder field
+sp_field	_tasarimlar	designs	size and pack: PathInputs field (in code `_designs`)
+sp_field	_agirlik	weights	size and pack: PathInputs field (in code `_weight`)
+sp_argument	ad	name	size and pack: simulation.run, prepare
+sp_argument	ns	ns	size and pack: simulation.run, policy
+sp_argument	olcek	scale	size and pack: argument
+sp_argument	talep_tohumu	demand_seed	size and pack: argument
+sp_argument	operasyon_tohumu	operations_seed	size and pack: argument
+sp_argument	onbellek	cache	size and pack: argument
+sp_argument	gun_sayisi	n_days	size and pack: argument
+sp_argument	tembel	lazy	size and pack: argument (simulation.run)
+sp_argument	kok	root	size and pack: argument (simulation.case_code_digest)
+sp_argument	kosu_tablolari	run_tables	size and pack: argument (runner)
+sp_argument	paket_adet	pack_units	size and pack: argument (runner.convert_ns)
+sp_argument	yuvarlama	rounding	size and pack: argument (runner.convert_ns)
+sp_argument	referans_adet	reference_units	size and pack: argument (runner.conservation)
+sp_argument	gun	days	size and pack: argument (runner.first4_size_metrics)
+sp_argument	blok	block	size and pack: argument (game.grid_list, run_all)
+sp_argument	ortam	setup	size and pack: argument (game)
+sp_argument	onceki	previous	size and pack: argument (game.run_one)
+sp_argument	kol	arm	size and pack: argument (game)
+sp_argument	depo	dc	size and pack: argument (game.design, same_arm)
+sp_argument	tanim	definition	size and pack: argument (game.dc_share)
+sp_argument	tur	kind	size and pack: argument (game.curve_table)
+sp_argument	siparis	orders	size and pack: argument (game.dc_table)
+sp_argument	kalite	quality	size and pack: argument (game.dc_table)
+sp_argument	ham	raw	size and pack: argument (game.raw_curve)
+sp_argument	adetler	unit_sizes	size and pack: argument (game.k_curve)
+sp_argument	K_listesi	k_list	size and pack: argument (game.k_curve)
+sp_argument	tasarim	design	size and pack: argument (game.oracle_check)
+sp_argument	metinler	texts	size and pack: argument (game.measure_digest)
+sp_argument	surum	version	size and pack: argument (game.measure_digest)
+sp_key	tepe_gb	peak_gb	size and pack: progress line
+sp_key	surec_tepe_gb	process_peak_gb	size and pack: progress line
+sp_key	bulunabilirlik	availability	size and pack: progress line (the metric)
+sp_key	turler	types	size and pack: run meta (the injected hooks' types)
+sp_run_word	girdiler	inputs	size and pack: the progress name of a path's inputs (y<p>_girdiler -> path<p>_inputs)
+sp_file	kosucu.py	runner_py	size and pack: a measurement-digest text
+sp_file	olcutler.py	metrics_py	size and pack: a measurement-digest text (Initial allocation's metrics.py)
+sp_file	test_kosucu	test_runner	size and pack
+sp_file	test_oyun	test_game	size and pack
+sp_cli	komut	command	size and pack: argparse dest
+sp_story_function	_pazartesi	next_monday	size and pack: story, the first Monday on or after a date (in code `_next_monday`; curve's `_pazartesi` is the Monday of the week, sp_function)
+sp_story_function	_kal_sezonu	calibration_season	size and pack: story (in code `_calibration_season`)
+sp_story_function	_desen	pack_contents	size and pack: story (in code `_pack_contents`)
+sp_story_function	_uygun	eligible	size and pack: story (in code `_eligible`)
+sp_story_function	_sahneler	scenes	size and pack: story (in code `_scenes`)
+sp_story_function	_kayit	scene_record	size and pack: story (in code `_scene_record`)
+sp_story_function	_bul	find	size and pack: story (in code `_find`)
+sp_story_function	_merdiven	ladder	size and pack: story (in code `_ladder`)
+sp_story_function	_kunye	store_cards	size and pack: story_run (in code `_store_cards`)
+sp_story_function	_ayni	same_scene	size and pack: story_run (in code `_same_scene`)
+sp_story_function	_ozet	scene_summary	size and pack: story_run (in code `_scene_summary`; policy's `_ozet` is `digest`, sp_function)
+sp_constant	_GUN	day	size and pack: story (in code `_DAY`)
+sp_argument	gizli	referee_check	size and pack: story_run.execute
+sp_argument	once	first	size and pack: story.choose
+sp_argument	haric	excluded	size and pack: story
+sp_argument	dunya	world	size and pack: story (the scene's lookup dict)
+sp_argument	kademe	step	size and pack: story
+sp_argument	rol	role	size and pack: story
+sp_argument	kal_sezon	calibration_season	size and pack: story
+sp_argument	adaylar	candidates	size and pack: story.cells
+sp_argument	hakemsiz	unrefereed	size and pack: story_run.record
+sp_argument	oncesiz	without_first	size and pack: story_run.record
+sp_story	kal_sezon	calibration_season	size and pack: story, the scene's lookup dict
+sp_column	gelen	received	size and pack: story cells, received_<b>
+sp_column	satis	sales	size and pack: story cells, sales_<b>
+sp_column	biten	sold_out	size and pack: story cells, sold_out_<b>
+sp_column	bos	empty	size and pack: story cells, empty_<b>
+sp_column	foto	snapshots	size and pack: story cells, snapshots_<b>
+sp_column	kalan	left	size and pack: story cells, left_<b>
+sp_column	tam	full	size and pack: story cells, full_<b>
+sp_column	beden	size	size and pack: story cells, size_<b>
+sp_column	paket_idler	pack_ids	size and pack: story cells
+sp_column	varis	arrival	size and pack: story cells
+sp_column	beden_seti	size_set	size and pack: story cells
+sp_column	n_biten	n_sold_out	size and pack: story candidates
+sp_column	erken	early	size and pack: story candidates
+sp_column	stoklu	in_stock	size and pack: story stock snapshots
+sp_file	test_hikaye	test_story	size and pack
+sp_file	test_sizinti	test_leak	size and pack
+sp_function	y	y	size and pack: report, analysis, tests/fake_report
+sp_function	yd	pct	size and pack: report, analysis, tests/fake_report
+sp_function	isaretli	signed	size and pack: report, analysis, tests/fake_report
+sp_function	tl	try	size and pack: report, analysis, tests/fake_report (in code `try_`)
+sp_function	yuv	shown	size and pack: report, analysis, tests/fake_report
+sp_function	fark	diff	size and pack: report, analysis, tests/fake_report
+sp_function	tek_ondalik	one_decimal	size and pack: report, analysis, tests/fake_report
+sp_function	fark1	diff1	size and pack: report, analysis, tests/fake_report
+sp_function	bolum	ratio	size and pack: report, analysis, tests/fake_report
+sp_function	oran	share_text	size and pack: report, analysis, tests/fake_report
+sp_function	baslik	heading	size and pack: report, analysis, tests/fake_report
+sp_function	alt	sub	size and pack: report, analysis, tests/fake_report
+sp_function	soru	question	size and pack: report, analysis, tests/fake_report
+sp_function	b	fmt	size and pack: report, analysis, tests/fake_report
+sp_function	fb	fmt_diff	size and pack: report, analysis, tests/fake_report
+sp_function	desenler_metni	patterns_text	size and pack: report, analysis, tests/fake_report
+sp_function	pay_metni	shares_text	size and pack: report, analysis, tests/fake_report
+sp_function	tamponla	buffered	size and pack: report, analysis, tests/fake_report
+sp_function	_capraz	crosstab	size and pack: report, analysis, tests/fake_report (in code `_crosstab`)
+sp_function	kosu_dizini	run_folder	size and pack: report, analysis, tests/fake_report
+sp_function	gecerli_kosular	valid_runs	size and pack: report, analysis, tests/fake_report
+sp_report_function	_kumeler	clusters	size and pack: report (in code `_clusters`; its own kind: pack_design's `_kumeler` is `_sets`)
+sp_function	K	r	size and pack: report, analysis, tests/fake_report (in code `R`)
+sp_function	O	m	size and pack: report, analysis, tests/fake_report (in code `M`)
+sp_function	kol_adi	arm_name	size and pack: report, analysis, tests/fake_report
+sp_function	yollar	paths	size and pack: report, analysis, tests/fake_report
+sp_function	ad_	name	size and pack: report, analysis, tests/fake_report (in code `name_`)
+sp_function	en_sik_ilk_tukenen	most_frequent_first_sold_out	size and pack: report, analysis, tests/fake_report
+sp_function	k_satiri	k_row	size and pack: report, analysis, tests/fake_report
+sp_function	k_kosusu	k_run	size and pack: report, analysis, tests/fake_report
+sp_function	_kiyas_tablosu	compare_table	size and pack: report, analysis, tests/fake_report (in code `_compare_table`)
+sp_function	_fark_satiri	diff_line	size and pack: report, analysis, tests/fake_report (in code `_diff_line`)
+sp_function	veri_bolumu	data_section	size and pack: report, analysis, tests/fake_report
+sp_function	paket_bolumu	pack_section	size and pack: report, analysis, tests/fake_report
+sp_function	egri_bolumu	curve_section	size and pack: report, analysis, tests/fake_report
+sp_function	tasarim_bolumu	design_section	size and pack: report, analysis, tests/fake_report
+sp_function	kollar_bolumu	arms_section	size and pack: report, analysis, tests/fake_report
+sp_function	ayni_mal_metni	same_goods_text	size and pack: report, analysis, tests/fake_report
+sp_function	_yol_degerleri	path_values	size and pack: report, analysis, tests/fake_report (in code `_path_values`)
+sp_function	yol_farklari	path_diffs	size and pack: report, analysis, tests/fake_report
+sp_function	yollar_bolumu	paths_section	size and pack: report, analysis, tests/fake_report
+sp_function	k_egrisi_bolumu	k_curve_section	size and pack: report, analysis, tests/fake_report
+sp_function	ablasyon_bolumu	ablation_section	size and pack: report, analysis, tests/fake_report
+sp_function	kumeleme_bolumu	clustering_section	size and pack: report, analysis, tests/fake_report
+sp_function	_sahne	scene	size and pack: report, analysis, tests/fake_report (in code `_scene`)
+sp_function	hikaye_bolumu	story_section	size and pack: report, analysis, tests/fake_report
+sp_function	demo_bolumu	demo_section	size and pack: report, analysis, tests/fake_report
+sp_function	anlati_bolumu	narrative_section	size and pack: report, analysis, tests/fake_report
+sp_function	korunum_bolumu	conservation_section	size and pack: report, analysis, tests/fake_report
+sp_function	govde	body	size and pack: report, analysis, tests/fake_report
+sp_function	_satir	row	size and pack: report, analysis, tests/fake_report (in code `_row`)
+sp_function	_hat_satiri	line_row	size and pack: report, analysis, tests/fake_report (in code `_line_row`)
+sp_function	_replenishment_beden	replenishment_sizes	size and pack: report, analysis, tests/fake_report (in code `_replenishment_sizes`)
+sp_function	_giden_uzaklik	shipped_distance	size and pack: report, analysis, tests/fake_report (in code `_shipped_distance`)
+sp_function	_jsonla	jsonable	size and pack: report, analysis, tests/fake_report (in code `_jsonable`)
+sp_function	oyun_kaydi	game_record	size and pack: report, analysis, tests/fake_report
+sp_function	analiz_kaydi	analysis_record	size and pack: report, analysis, tests/fake_report
+sp_function	_sahne_magazasi	scene_store	size and pack: report, analysis, tests/fake_report (in code `_scene_store`)
+sp_function	hikaye_kaydi	story_record	size and pack: report, analysis, tests/fake_report
+sp_function	kumeler_kaydi	clusters_record	size and pack: report, analysis, tests/fake_report
+sp_function	olcutler	metrics	size and pack: report, analysis, tests/fake_report
+sp_constant	ANLATI_VARSAYIMLARI	narrative_assumptions	size and pack: report, tests/fake_report (in code `NARRATIVE_ASSUMPTIONS`)
+sp_constant	BAGIMSIZ_ARI	independent_ari	size and pack: report, tests/fake_report (in code `INDEPENDENT_ARI`)
+sp_constant	KIL_PAYI	near_tie	size and pack: report, tests/fake_report (in code `NEAR_TIE`)
+sp_constant	BICIM	format	size and pack: report, tests/fake_report (in code `FORMAT`)
+sp_constant	BASLIK	headline	size and pack: report, tests/fake_report (in code `HEADLINE`)
+sp_constant	SEZON	season	size and pack: report, tests/fake_report (in code `SEASON`)
+sp_constant	OLCUTLER	metrics	size and pack: report, tests/fake_report (in code `METRICS`)
+sp_constant	YUKSEK_IYI	higher_is_better	size and pack: report, tests/fake_report (in code `HIGHER_IS_BETTER`)
+sp_constant	KOL_ADLARI	arm_names	size and pack: report, tests/fake_report (in code `ARM_NAMES`)
+sp_constant	YOL_KIYASLARI	path_comparisons	size and pack: report, tests/fake_report (in code `PATH_COMPARISONS`)
+sp_constant	BOLUMLER	sections	size and pack: report, tests/fake_report (in code `SECTIONS`)
+sp_constant	OLCUM	measure	size and pack: report, tests/fake_report (in code `MEASURE`)
+sp_constant	HIKAYE	story	size and pack: report, tests/fake_report (in code `STORY`)
+sp_constant	MAGAZALAR	stores	size and pack: report, tests/fake_report (in code `STORES`)
+sp_constant	PROFIL	profile	size and pack: report, tests/fake_report (in code `PROFILE`)
+sp_constant	DESEN	patterns	size and pack: report, tests/fake_report (in code `PATTERNS`)
+sp_constant	ATAMA	assignment	size and pack: report, tests/fake_report (in code `ASSIGNMENT`)
+sp_constant	K_DEGERI	k_value	size and pack: report, tests/fake_report (in code `K_VALUE`)
+sp_constant	ETKI	effect	size and pack: report, tests/fake_report (in code `EFFECT`)
+sp_report	VERİ	data	size and pack: report section title, label word or narrative-assumption key
+sp_report	PAKET	pack	size and pack: report section title, label word or narrative-assumption key
+sp_report	EĞRİ	curve	size and pack: report section title, label word or narrative-assumption key
+sp_report	TASARIM	design	size and pack: report section title, label word or narrative-assumption key
+sp_report	KOLLAR	arms	size and pack: report section title, label word or narrative-assumption key
+sp_report	YOLLAR	paths	size and pack: report section title, label word or narrative-assumption key
+sp_report	K EĞRİSİ	k_curve	size and pack: report section title, label word or narrative-assumption key
+sp_report	ABLASYON	ablation	size and pack: report section title, label word or narrative-assumption key
+sp_report	KÜMELEME ÇAPRAZI	clustering_crosstab	size and pack: report section title, label word or narrative-assumption key
+sp_report	HİKÂYE	story	size and pack: report section title, label word or narrative-assumption key
+sp_report	DEMO	demo	size and pack: report section title, label word or narrative-assumption key
+sp_report	ANLATI VARSAYIMLARI	narrative_assumptions	size and pack: report section title, label word or narrative-assumption key
+sp_report	KORUNUM	conservation	size and pack: report section title, label word or narrative-assumption key
+sp_report	SORU	question	size and pack: report section title, label word or narrative-assumption key
+sp_report	TASLAK	draft	size and pack: report section title, label word or narrative-assumption key
+sp_report	SAHNE	scene	size and pack: report section title, label word or narrative-assumption key
+sp_report	ALTERNATİF	alternative	size and pack: report section title, label word or narrative-assumption key
+sp_report	puan	pts	size and pack: report section title, label word or narrative-assumption key
+sp_report	TL	try	size and pack: report section title, label word or narrative-assumption key
+sp_report	iyi	good	size and pack: report section title, label word or narrative-assumption key
+sp_report	kötü	poor	size and pack: report section title, label word or narrative-assumption key
+sp_report	eşit	even	size and pack: report section title, label word or narrative-assumption key
+sp_report	evet	yes	size and pack: report section title, label word or narrative-assumption key
+sp_report	hayır	no	size and pack: report section title, label word or narrative-assumption key
+sp_report	yaklaşık	approx	size and pack: report section title, label word or narrative-assumption key
+sp_report	koşulmadı	not_run	size and pack: report section title, label word or narrative-assumption key
+sp_report	kanıtlı	proven	size and pack: report section title, label word or narrative-assumption key
+sp_report	kanıtsız	unproven	size and pack: report section title, label word or narrative-assumption key
+sp_report	aranmaz	not_searched	size and pack: report section title, label word or narrative-assumption key
+sp_report	uygun	fits	size and pack: report section title, label word or narrative-assumption key
+sp_report	aşıyor	exceeds	size and pack: report section title, label word or narrative-assumption key
+sp_report	eksik	missing	size and pack: report section title, label word or narrative-assumption key
+sp_report	kadro	cast	size and pack: report section title, label word or narrative-assumption key
+sp_report	depo	dc	size and pack: report section title, label word or narrative-assumption key
+sp_report	ilk_haftalar	first_weeks	size and pack: report section title, label word or narrative-assumption key
+sp_report	hikaye_penceresi	story_window	size and pack: report section title, label word or narrative-assumption key
+sp_report	once_sarti	first_condition	size and pack: report section title, label word or narrative-assumption key
+sp_report	bagimsizlik	independence	size and pack: report section title, label word or narrative-assumption key
+sp_report	kil_payi	near_tie	size and pack: report section title, label word or narrative-assumption key
+sp_field	analiz	analysis	size and pack: report.Data / report.Missing field
+sp_field	hikaye	story	size and pack: report.Data / report.Missing field
+sp_field	kumeler	clusters	size and pack: report.Data / report.Missing field
+sp_field	demo_dosya	demo_file	size and pack: report.Data / report.Missing field
+sp_field	taslak	draft	size and pack: report.Data / report.Missing field
+sp_field	demo_bayt	demo_bytes	size and pack: report.Data / report.Missing field
+sp_field	gecerli	valid	size and pack: report.Data / report.Missing field
+sp_field	eksik	missing	size and pack: report.Data / report.Missing field
+sp_field	neler	what	size and pack: report.Data / report.Missing field
+sp_argument	kucuk	small	size and pack: report.prepare argument
+sp_argument	cikti	output	size and pack: report.prepare argument
+sp_argument	demo_yol	demo_path	size and pack: report.prepare argument
+sp_argument	olcum_kodu	measure_code	size and pack: report.prepare argument
+sp_argument	analiz_kodu	analysis_code	size and pack: report.prepare argument
+sp_argument	hikaye_kodu	story_code	size and pack: report.prepare argument
+sp_argument	kumeler	clusters	size and pack: report.prepare argument
+sp_file	test_rapor	test_report	size and pack: tests/test_report.py
+sp_function	anahtar	key	size and pack: scenarios, the combination key "K|units"
+sp_function	_oku	read	size and pack: scenarios (in code `_read`)
+sp_function	_surum	version	size and pack: scenarios, the content digest (in code `_version`)
+sp_file	test_senaryolar	test_scenarios	size and pack
+sp_key	kahin	oracle	size and pack: analysis oracle block, the oracle's pattern of a differing store
+sp_runner_function	_sozluk	as_dict	size and pack: runner, (option, store) -> value dict (in code `_as_dict`; policy's `_sozluk` is sp_function assignment_dict)
+sp_runner_argument	harita	cmap	size and pack: runner, the Initial allocation cell map (initial_allocation.source.build_map; policy's `harita` is sp_argument pack_map)
+md_module	markdown	markdown_calendar	markdown calendar: the package (Turkish vakalar/markdown/markdown)
+md_module	sabitler	constants	markdown calendar
+md_module	kaynak	source	markdown calendar
+md_module	hakem	referee	markdown calendar
+md_module	model	model	markdown calendar
+md_module	ogrenme	learning	markdown calendar: imported by the broken-size and life-cycle cases
+md_module	tahmin	forecast	markdown calendar
+md_module	politika	policy	markdown calendar
+md_module	politika_ablasyon	policy_ablation	markdown calendar
+md_module	simulasyon	simulation	markdown calendar
+md_module	olcutler	metrics	markdown calendar
+md_module	oyun	game	markdown calendar
+md_module	hikaye	story	markdown calendar
+md_module	analiz	analysis	markdown calendar: case root analiz.py
+md_module	rapor	report	markdown calendar: case root rapor.py
+md_module	senaryolar	scenarios	markdown calendar: case root senaryolar.py
+md_module	sahte_rapor	fake_report	markdown calendar: tests/sahte_rapor.py
+md_module	test_fikstur	test_fixture	markdown calendar
+md_module	test_kaynak	test_source	markdown calendar
+md_module	test_tahmin	test_forecast	markdown calendar
+md_module	test_ogrenme	test_learning	markdown calendar
+md_module	test_politika	test_policy	markdown calendar
+md_module	test_politika_ablasyon	test_policy_ablation	markdown calendar
+md_module	test_olcutler	test_metrics	markdown calendar
+md_module	test_simulasyon	test_simulation	markdown calendar
+md_module	test_oyun	test_game	markdown calendar
+md_module	test_hikaye	test_story	markdown calendar
+md_module	test_sizinti	test_leak	markdown calendar
+md_module	test_senaryolar	test_scenarios	markdown calendar
+md_module	test_rapor	test_report	markdown calendar
+md_module	test_model	test_model	markdown calendar
+md_file	cikti	output	markdown calendar: the output folder
+md_file	kosular	runs	markdown calendar: output/runs/ (the run cache)
+md_file	ogrenme	learning	markdown calendar: output/learning/ (the learning cache)
+md_file	olcum	measure	markdown calendar: output/measure/<run>.parquet
+md_file	oyun	game	markdown calendar: output/game.json
+md_file	kalibrasyon	calibration	markdown calendar: output/calibration.json
+md_file	analiz	analysis	markdown calendar: output/analysis.json
+md_file	hikaye	story	markdown calendar: output/story.json
+md_file	rapor	report	markdown calendar: output/report.txt
+md_file	ilerleme	progress	markdown calendar: output/progress.jsonl
+md_file	kucuk	small	markdown calendar: output/small/
+md_file	gunluk	daily	markdown calendar: learning cache daily.parquet
+md_file	carpanlar	multipliers	markdown calendar: learning cache multipliers.pkl
+md_file	kimlik	identity	markdown calendar: learning cache identity.json
+md_file	indirim_takvimi	markdown_calendar	markdown calendar: the site's scenario file indirim-takvimi.json -> markdown-calendar.json
+md_cli	kalibrasyon	calibration	markdown calendar: game subcommand
+md_cli	izgara	grid	markdown calendar: game subcommand
+md_cli	olc	measure	markdown calendar: game subcommand
+md_cli	blok	block	markdown calendar: --blok
+md_cli	yol	path	markdown calendar: --yol
+md_cli	ad	name	markdown calendar: --ad
+md_cli	zorla	force	markdown calendar: --zorla
+md_cli	olcek	scale	markdown calendar: --olcek
+md_cli	taslak	draft	markdown calendar: report --taslak
+md_cli	kucuk	small	markdown calendar: report/scenarios --kucuk; --olcek KUCUK -> --scale SMALL
+md_cli	tam	full	markdown calendar: --olcek TAM -> FULL
+md_block	kalibrasyon	calibration	markdown calendar
+md_block	yol0	path0	markdown calendar
+md_block	yollar	paths	markdown calendar
+md_block	ablasyon	ablation	markdown calendar
+md_block	hepsi	all	markdown calendar: grid_list's every block
+md_class	Cozum	solution	markdown calendar: in code Solution
+md_class	Ogrenilen	learnt	markdown calendar: in code Learnt
+md_class	Tahminci	forecaster	markdown calendar: in code Forecaster
+md_class	Sarmalayici	wrapper	markdown calendar: in code Wrapper
+md_class	Tekduze	uniform	markdown calendar: in code Uniform
+md_class	Kural	rule	markdown calendar: in code Rule
+md_class	Optimizasyon	optimisation	markdown calendar: in code Optimisation
+md_class	KahinGirdisi	oracle_input	markdown calendar: in code OracleInput
+md_class	Kahin	oracle	markdown calendar: in code Oracle
+md_class	KuralTakvim	rule_calendar	markdown calendar: in code RuleCalendar
+md_class	KuralDeposuz	rule_no_dc	markdown calendar: in code RuleNoDc
+md_class	Hazirlik	prepared	markdown calendar: in code Prepared
+md_class	Kol	arm	markdown calendar: in code Arm
+md_class	Kosum	run_spec	markdown calendar: in code RunSpec
+md_class	Ortam	setup	markdown calendar: in code Setup
+md_class	Yol	game_path	markdown calendar: in code GamePath
+md_class	Eksik	missing	markdown calendar: in code Missing (story, analysis, report)
+md_class	Veri	report_data	markdown calendar: in code ReportData
+md_class	Kapsam	scope	markdown calendar: in code Scope
+md_class	_Yapi	structure	markdown calendar: in code _Structure
+md_class	_Fiyat	price	markdown calendar: in code _Price
+md_class	_Pencere	window	markdown calendar: in code _Window
+md_class	_Option	option	markdown calendar: in code _Option (forecast)
+md_class	AcikDunya	open_world	markdown calendar: tests: in code OpenWorld
+md_class	Gorunum	toy_view	markdown calendar: tests: the fake view, in code ToyView
+md_function	baglan	connect	markdown calendar
+md_function	yayimlanan_tablolar	published_tables	markdown calendar
+md_function	test_optionlari	season_options	markdown calendar
+md_function	_pazartesiye_ileri	forward_to_monday	markdown calendar
+md_function	karar_penceresi	decision_window	markdown calendar
+md_function	merdiven_indisi	ladder_index	markdown calendar
+md_function	haftalik_satis	weekly_sales	markdown calendar
+md_function	_satis_egrileri	sales_curves	markdown calendar
+md_function	_satis_egrileri_hepsi	sales_curves_all	markdown calendar
+md_function	_sec	choose	markdown calendar
+md_function	_sec_tek	choose_one	markdown calendar
+md_function	_interp_satirlar	interp_rows	markdown calendar
+md_function	_adaylar	candidates	markdown calendar
+md_function	coz	solve	markdown calendar
+md_function	_kanonik	canonical	markdown calendar
+md_function	kimlik	identity	markdown calendar
+md_function	eps	eps	markdown calendar
+md_function	yasam_egrisi	life_cycle_curve	markdown calendar
+md_function	yasam_orani	life_cycle_rate	markdown calendar
+md_function	_veri_basi	data_start	markdown calendar
+md_function	ayni_tip_sezonlar	same_type_seasons	markdown calendar
+md_function	_liste	sql_list	markdown calendar
+md_function	_kod_dosyalari	code_files	markdown calendar
+md_function	kaynak_kimligi_bul	find_source_identity	markdown calendar
+md_function	_kesik_baglanti	cut_connection	markdown calendar
+md_function	_urunler	products	markdown calendar
+md_function	yasam_kayitlari	life_cycle_records	markdown calendar
+md_function	yasam_egrileri	life_cycle_curves	markdown calendar
+md_function	kalinti	salvage	markdown calendar
+md_function	iade	returns	markdown calendar
+md_function	islem	transaction_discount	markdown calendar
+md_function	eps_saf	eps_plain	markdown calendar
+md_function	ogren	learn	markdown calendar
+md_function	fiyat_carpani	price_multiplier	markdown calendar
+md_function	_dolu	given	markdown calendar
+md_function	_kapsam	scope	markdown calendar
+md_function	_kampanya_kurallari	promotion_rules	markdown calendar
+md_function	_kampanya_uygula	apply_promotions	markdown calendar
+md_function	kampanya_oranlari	promotion_rates	markdown calendar
+md_function	_dunya	world	markdown calendar
+md_function	_gunluk_hazirlik	daily_preparation	markdown calendar
+md_function	_hazir	ready	markdown calendar
+md_function	_gun_carpani	day_multiplier	markdown calendar
+md_function	_md	md	markdown calendar
+md_function	_kampanya	promotion	markdown calendar
+md_function	option_eps	option_eps	markdown calendar
+md_function	hucreler	cells	markdown calendar
+md_function	_gunluk_talep	daily_demand	markdown calendar
+md_function	taban	base_demand	markdown calendar
+md_function	satilabilir	sellable	markdown calendar
+md_function	_acik_siparis	open_orders	markdown calendar
+md_function	carpan	multiplier	markdown calendar
+md_function	iade_payi	return_share	markdown calendar
+md_function	_haftalik	weekly	markdown calendar
+md_function	merdivene	to_ladder	markdown calendar
+md_function	pazartesi_mi	is_monday	markdown calendar
+md_function	izinli	allowed	markdown calendar
+md_function	_karar	decide	markdown calendar
+md_function	oran_gecmisi	rate_history	markdown calendar
+md_function	kayit_tablosu	log_table	markdown calendar
+md_function	parametreler	parameters	markdown calendar
+md_function	_hucre_yapisi	cell_structure	markdown calendar
+md_function	hiz	sales_rate	markdown calendar
+md_function	_talep	demand	markdown calendar
+md_function	sutunlar	columns	markdown calendar
+md_function	satirlar	rows	markdown calendar
+md_function	kod_ozeti	code_digest	markdown calendar
+md_function	raf_yolda	shelf_in_transit	markdown calendar
+md_function	kahin_hucreleri	oracle_cells	markdown calendar
+md_function	varsayilan_ufuk	default_horizon	markdown calendar
+md_function	kahin_girdisi	oracle_input	markdown calendar
+md_function	_hucre_bul	find_cell	markdown calendar
+md_function	gercek_eps	true_eps	markdown calendar
+md_function	vaka_kod_dosyalari	case_code_files	markdown calendar
+md_function	vaka_kod_ozeti	case_code_digest	markdown calendar
+md_function	lumoda_adi	lumoda_name	markdown calendar
+md_function	_kol_kur	build_arm	markdown calendar
+md_function	hazirla	prepare	markdown calendar
+md_function	_yazilabilir	writable	markdown calendar
+md_function	kos	run	markdown calendar
+md_function	onbellekte_mi	in_cache	markdown calendar
+md_function	_lumoda_mi	is_lumoda	markdown calendar
+md_function	rpt_takvimi	rpt_schedule	markdown calendar
+md_function	yayimlanan	published	markdown calendar
+md_function	_oran	rate	markdown calendar
+md_function	_gun	day	markdown calendar
+md_function	_kodla	encode	markdown calendar
+md_function	_toplam	sum	markdown calendar
+md_function	hat	lane	markdown calendar
+md_function	yer	where	markdown calendar
+md_function	pencere	window	markdown calendar
+md_function	_hafta	week	markdown calendar
+md_function	_ara_kur	build_split	markdown calendar
+md_function	satir_orani	row_rate	markdown calendar
+md_function	haftalar	weeks	markdown calendar
+md_function	sezon_ici	in_season	markdown calendar
+md_function	ilk_md	first_md	markdown calendar
+md_function	_fotograf	snapshot	markdown calendar
+md_function	_arz	supply	markdown calendar
+md_function	option_tablosu	option_table	markdown calendar
+md_function	ozetle	summarise	markdown calendar
+md_function	hesapla	compute	markdown calendar
+md_function	indirim_basi_str	markdown_start_str	markdown calendar
+md_function	_str_serisi	str_series	markdown calendar
+md_function	ceyrek	quartiles	markdown calendar
+md_function	_kol_kaydi	arm_log	markdown calendar
+md_function	isabet	accuracy	markdown calendar
+md_function	_tablo_esit	tables_equal	markdown calendar
+md_function	_kol_beyani	arm_declaration	markdown calendar
+md_function	korunum	conservation	markdown calendar
+md_function	_satis_urun	sales_by_product	markdown calendar
+md_function	_elle	manual	markdown calendar
+md_function	_ikame	substitution	markdown calendar
+md_function	yan_etki	side_effects	markdown calendar
+md_function	deger_etiketi	value_label	markdown calendar
+md_function	kosu_adi	run_name	markdown calendar
+md_function	_kosum	spec	markdown calendar
+md_function	izgara_listesi	grid_list	markdown calendar
+md_function	yayimlanan_mi	is_published	markdown calendar
+md_function	kalibrasyon_oku	read_calibration	markdown calendar
+md_function	kalibrasyon_sec	choose_calibration	markdown calendar
+md_function	ogrenilen_ozeti	learnt_summary	markdown calendar
+md_function	kaynak_adi	source_name	markdown calendar
+md_function	_baglanti	connection	markdown calendar
+md_function	ogrenilen	learnt	markdown calendar
+md_function	test_idx	test_idx	markdown calendar
+md_function	_kos_argumanlari	run_arguments	markdown calendar
+md_function	lumoda_tablo	lumoda_table	markdown calendar
+md_function	lumoda_str	lumoda_str	markdown calendar
+md_function	bilgi	info	markdown calendar
+md_function	_kayitlar	records	markdown calendar
+md_function	_tablo_yaz	write_table	markdown calendar
+md_function	lumoda_sezonlari	lumoda_seasons	markdown calendar
+md_function	olcum_kaydi	measurement_record	markdown calendar
+md_function	_tablolar_var	tables_exist	markdown calendar
+md_function	_saf	plain	markdown calendar
+md_function	_kol_parametreleri	arm_parameters	markdown calendar
+md_function	olcum_kodu	measure_code	markdown calendar
+md_function	kos_bir	run_one	markdown calendar
+md_function	toplam_kaydi	totals_record	markdown calendar
+md_function	kos_hepsi	run_all	markdown calendar
+md_function	en_erken_karar	earliest_decision	markdown calendar
+md_function	kalibrasyon	calibrate	markdown calendar
+md_function	olcum_metinleri	measure_texts	markdown calendar
+md_function	olcum_ozeti	measure_digest	markdown calendar
+md_function	_ortam	setup	markdown calendar
+md_function	kunye	profile	markdown calendar
+md_function	haftalik_seri	weekly_series	markdown calendar
+md_function	stok_dagilimi	stock_spread	markdown calendar
+md_function	_depo_gunu	dc_on	markdown calendar
+md_function	_magaza_gunu	store_on	markdown calendar
+md_function	_son_gun	last_day	markdown calendar
+md_function	satis_once	sales_before	markdown calendar
+md_function	magazaya_giden	sent_to_stores	markdown calendar
+md_function	_lumoda_orani	lumoda_rate	markdown calendar
+md_function	tulum	jumpsuit	markdown calendar
+md_function	gomlek	shirt	markdown calendar
+md_function	sahne_sec	choose_scene	markdown calendar
+md_function	_gunler	days	markdown calendar
+md_function	karar_ani	decision_moment	markdown calendar
+md_function	temizleme_indirimi	clearance_markdown	markdown calendar
+md_function	_bos_gecmis	empty_history	markdown calendar
+md_function	_kayit_satiri	log_row	markdown calendar
+md_function	esneklik_hesabi	elasticity_calculation	markdown calendar
+md_function	_kosu_kaydi	run_record	markdown calendar
+md_function	_fiyat_yolu	price_path	markdown calendar
+md_function	kol_yollari	arm_paths	markdown calendar
+md_function	indirim_haftalari	markdown_weeks	markdown calendar
+md_function	pazartesi_listesi	monday_list	markdown calendar
+md_function	kur	build	markdown calendar
+md_function	_jsonla	jsonable	markdown calendar
+md_function	hedef	target	markdown calendar
+md_function	en_buyuk_kalan	largest_remainder	markdown calendar
+md_function	veri_sinirlari	data_bounds	markdown calendar
+md_function	analiz_sezonlari	analysis_seasons	markdown calendar
+md_function	huni	funnel	markdown calendar
+md_function	kademe	step_distribution	markdown calendar
+md_function	erken_kademe	early_steps	markdown calendar
+md_function	ceyrek_etiketi	quartile_label	markdown calendar
+md_function	str_blogu	str_block	markdown calendar
+md_function	sezon_blogu	season_block	markdown calendar
+md_function	_lumoda_hazirlik	lumoda_prepared	markdown calendar
+md_function	olcutler_blogu	metrics_block	markdown calendar
+md_function	yaz	write	markdown calendar
+md_function	anahtar	key	markdown calendar
+md_function	_yuv	round	markdown calendar
+md_function	yuvarla	round1	markdown calendar
+md_function	fark1	diff1	markdown calendar
+md_function	_oku	read	markdown calendar
+md_function	ozet	summary	markdown calendar
+md_function	sonuclar	results	markdown calendar
+md_function	_surum	version	markdown calendar
+md_function	metin	text	markdown calendar
+md_function	yuv	rnd	markdown calendar
+md_function	s	s	markdown calendar
+md_function	yd	pct	markdown calendar
+md_function	y	pct_of	markdown calendar
+md_function	isaretli	signed	markdown calendar
+md_function	fark	diff	markdown calendar
+md_function	tek_ondalik	one_decimal	markdown calendar
+md_function	bolum	ratio	markdown calendar
+md_function	mtl	mtry	markdown calendar
+md_function	deger	value_text	markdown calendar
+md_function	farki	gap_text	markdown calendar
+md_function	yon	direction	markdown calendar
+md_function	baslik	heading	markdown calendar
+md_function	alt	sub	markdown calendar
+md_function	soru	question	markdown calendar
+md_function	_tablo	table	markdown calendar
+md_function	tamponla	buffered	markdown calendar
+md_function	yillar	years	markdown calendar
+md_function	gun_metni	day_text	markdown calendar
+md_function	hk	wk	markdown calendar
+md_function	hafta_metni	week_text	markdown calendar
+md_function	izgara	grid	markdown calendar
+md_function	kosu_kimligi	run_identity	markdown calendar
+md_function	_kimlik_farki	identity_gap	markdown calendar
+md_function	gecerli_kosular	valid_runs	markdown calendar
+md_function	K	r	markdown calendar
+md_function	ad_	name_	markdown calendar
+md_function	O	m	markdown calendar
+md_function	katki_mtl	contribution_mtry	markdown calendar
+md_function	kfark	cgap	markdown calendar
+md_function	kfark_metni	cgap_text	markdown calendar
+md_function	kirli_pay_icinde	within_dirty_allowance	markdown calendar
+md_function	_huni_satirlari	funnel_lines	markdown calendar
+md_function	veri_bolumu	data_section	markdown calendar
+md_function	esneklik_bolumu	elasticity_section	markdown calendar
+md_function	kalibrasyon_bolumu	calibration_section	markdown calendar
+md_function	_olcut_tablosu	metric_table	markdown calendar
+md_function	yol0_bolumu	path0_section	markdown calendar
+md_function	ayrisim_bolumu	decomposition_section	markdown calendar
+md_function	kural_ayrisimi	rule_decomposition	markdown calendar
+md_function	ceyrek_bolumu	quartile_section	markdown calendar
+md_function	mevcut_yollar	current_paths	markdown calendar
+md_function	yollar_bolumu	paths_section	markdown calendar
+md_function	isabet_bolumu	accuracy_section	markdown calendar
+md_function	yan_etki_bolumu	side_effects_section	markdown calendar
+md_function	_seri_tablosu	series_table	markdown calendar
+md_function	_dagilim	spread	markdown calendar
+md_function	_tulum_bolumu	jumpsuit_section	markdown calendar
+md_function	_yol_metni	path_text	markdown calendar
+md_function	hikaye_bolumu	story_section	markdown calendar
+md_function	demo_bolumu	demo_section	markdown calendar
+md_function	anlati_bolumu	narrative_section	markdown calendar
+md_function	korunum_bolumu	conservation_section	markdown calendar
+md_function	govde	body	markdown calendar
+md_function	girdiler	inputs	markdown calendar
+md_function	oyun_kaydi	game_record	markdown calendar
+md_function	kalibrasyon_kaydi	calibration_record	markdown calendar
+md_function	analiz_kaydi	analysis_record	markdown calendar
+md_function	hikaye_kaydi	story_record	markdown calendar
+md_function	gorunum	view	markdown calendar
+md_function	oyuncak_tablolar	toy_tables	markdown calendar
+md_function	oyuncak_baglan	toy_connect	markdown calendar
+md_function	oyuncak_optionlar	toy_options	markdown calendar
+md_function	gun_indisi	day_index	markdown calendar
+md_function	doldur	fill	markdown calendar
+md_constant	TEST_SEZONLARI	test_seasons	markdown calendar
+md_constant	KAL_SEZONLARI	calibration_seasons	markdown calendar
+md_constant	KADEMELER	steps	markdown calendar
+md_constant	ERKEN_GUN	early_days	markdown calendar
+md_constant	RPT_SON_GUN	rpt_last_day	markdown calendar
+md_constant	TAKVIM_TABANI	calendar_floor	markdown calendar
+md_constant	HIZ_GUN	rate_days	markdown calendar
+md_constant	HIZ_GUN_UZUN	rate_days_long	markdown calendar
+md_constant	YOL_SAYISI	path_count	markdown calendar
+md_constant	TALEP_TOHUM_TABANI	demand_seed_base	markdown calendar
+md_constant	STOK_KOVA	stock_buckets	markdown calendar
+md_constant	OGRENME_BITIS	learning_end	markdown calendar
+md_constant	GUN_SIFIRI	day_zero	markdown calendar
+md_constant	VERITABANI	database	markdown calendar
+md_constant	GIZLI_TABLO_ONEKI	hidden_table_prefix	markdown calendar
+md_constant	DONEM_SUTUNLARI	period_columns	markdown calendar
+md_constant	ACIK_TABLOLAR	open_tables	markdown calendar
+md_constant	KOL_TIPLERI	arm_kinds	markdown calendar
+md_constant	_ESIT	equal	markdown calendar
+md_constant	_ORAN_PAYI	rate_margin	markdown calendar
+md_constant	ONBELLEK_SURUMU	cache_version	markdown calendar
+md_constant	OUTLET_PENCERE_GUN	outlet_window_days	markdown calendar
+md_constant	KALINTI_ONCE_GUN	salvage_before_days	markdown calendar
+md_constant	YASAM_ESIGI	life_threshold	markdown calendar
+md_constant	YASAM_DUZEYLERI	life_levels	markdown calendar
+md_constant	SEZON_TIPLERI	season_types	markdown calendar
+md_constant	_GUNLUK_TABLOLARI	daily_tables	markdown calendar
+md_constant	_YASAM_OZELLIKLERI	life_features	markdown calendar
+md_constant	_KOD_MODULLERI	code_modules	markdown calendar
+md_constant	HIZ_ESIGI	rate_threshold	markdown calendar
+md_constant	PAY_GUN	share_days	markdown calendar
+md_constant	_KANALLAR	channels	markdown calendar
+md_constant	_OZEL	special	markdown calendar
+md_constant	KAYIT_SUTUNLARI	log_columns	markdown calendar
+md_constant	_EK_SUTUNLAR	extra_columns	markdown calendar
+md_constant	KIPLER	modes	markdown calendar
+md_constant	_KIP_PENCERE	mode_window	markdown calendar
+md_constant	_KIP_TABAN	mode_floor	markdown calendar
+md_constant	EPS_KAYNAKLARI	eps_sources	markdown calendar
+md_constant	KOD_DOSYALARI	code_files	markdown calendar
+md_constant	KOD	code	markdown calendar
+md_constant	KOLLAR	arms	markdown calendar
+md_constant	PAKET_KOKU	package_root	markdown calendar
+md_constant	KOSU_DIZINI	run_dir	markdown calendar
+md_constant	SIMULASYON_MODULLERI	simulation_modules	markdown calendar
+md_constant	KOSU_DISI	run_excluded	markdown calendar
+md_constant	SEZONLAR	seasons	markdown calendar
+md_constant	SATIS	sales	markdown calendar
+md_constant	FIYAT	price	markdown calendar
+md_constant	SIPARIS	order	markdown calendar
+md_constant	GERCEK	truth	markdown calendar
+md_constant	SEVK	shipment	markdown calendar
+md_constant	HATLAR	lanes	markdown calendar
+md_constant	OUTLET_GUN	outlet_days	markdown calendar
+md_constant	OLU_STOK_GUN	dead_stock_days	markdown calendar
+md_constant	CIKIS_FOTO_GUN	exit_snapshot_days	markdown calendar
+md_constant	CIKTI	output	markdown calendar
+md_constant	OLCUM_SURUMU	measure_version	markdown calendar
+md_constant	OLCUM_FONKSIYONLARI	measure_functions	markdown calendar
+md_constant	OLCUM_ALANLARI	measure_fields	markdown calendar
+md_constant	YOLLAR	paths	markdown calendar
+md_constant	YOL0_KOLLARI	path0_arms	markdown calendar
+md_constant	ABLASYON_KOLLARI	ablation_arms	markdown calendar
+md_constant	YOL_KOLLARI	path_arms	markdown calendar
+md_constant	KAL_DEGERLERI	cal_values	markdown calendar
+md_constant	BLOKLAR	blocks	markdown calendar
+md_constant	OLCUM_OZETI	measure_digest	markdown calendar
+md_constant	SAHNE	scene	markdown calendar
+md_constant	SEZON	season	markdown calendar
+md_constant	KAYIT_SURUMU	record_version	markdown calendar
+md_constant	EN_BUYUK_MAGAZA	largest_stores	markdown calendar
+md_constant	LISTE_SATIRI	list_rows	markdown calendar
+md_constant	LUMODA_ONCE_GUN	lumoda_before_days	markdown calendar
+md_constant	ISTANBUL	istanbul	markdown calendar
+md_constant	DEPO	dc	markdown calendar
+md_constant	SONUC_SUTUNLARI	result_columns	markdown calendar
+md_constant	SURUM	version	markdown calendar
+md_constant	HAFTALIK_ONCE_GUN	weekly_before_days	markdown calendar
+md_constant	OLCUTLER_ALANLARI	metric_fields	markdown calendar
+md_constant	DIZI	series	markdown calendar
+md_constant	HEDEF	target	markdown calendar
+md_constant	KUCUK_HEDEF	small_target	markdown calendar
+md_constant	BUTCE	budget	markdown calendar
+md_constant	PARAMETRELER	parameters	markdown calendar
+md_constant	KARTLAR	cards	markdown calendar
+md_constant	TOPLAM	total	markdown calendar
+md_constant	SEZON_ADLARI	season_labels	markdown calendar
+md_constant	KORUNUM_ALANLARI	conservation_fields	markdown calendar
+md_constant	ANLATI_VARSAYIMLARI	narrative_assumptions	markdown calendar
+md_constant	OLCUTLER	metrics	markdown calendar
+md_constant	FARK_OLCUTLERI	gap_metrics	markdown calendar
+md_constant	ONDALIK	decimals	markdown calendar
+md_constant	KOL_ADLARI	arm_labels	markdown calendar
+md_constant	YOL0	path0	markdown calendar
+md_constant	KIMLIK_ALANLARI	identity_fields	markdown calendar
+md_constant	KIRLI_STOK_PAYI	ghost_stock_allowance	markdown calendar
+md_constant	BOLUMLER	sections	markdown calendar
+md_constant	YIL	year	markdown calendar
+md_constant	KOK	root	markdown calendar
+md_constant	OLCUM	measure	markdown calendar
+md_constant	ANALIZ	analysis	markdown calendar
+md_constant	HIKAYE	story	markdown calendar
+md_constant	KIMLIK	identity	markdown calendar
+md_constant	OPTION	options	markdown calendar
+md_constant	SEZON_TABANI	season_base	markdown calendar
+md_constant	ETKI	effect	markdown calendar
+md_constant	PAYLAR	shares	markdown calendar
+md_constant	TOPLANAN	summed	markdown calendar
+md_constant	YAN	side	markdown calendar
+md_constant	KAL	cal	markdown calendar
+md_constant	LUMODA	lumoda	markdown calendar
+md_column	gun	day	markdown calendar: the arm's log
+md_column	option	option	markdown calendar: the arm's log: world option index
+md_column	oran	rate	markdown calendar: the arm's log
+md_column	tahmini_satis	forecast_sales	markdown calendar: the arm's log
+md_column	satilabilir	sellable	markdown calendar: the arm's log
+md_column	beklenen_kalan	expected_left	markdown calendar: the arm's log
+md_column	sezon_tipi	season_type	markdown calendar: life-cycle table
+md_column	duzey	level	markdown calendar: life-cycle table
+md_column	grup	group	markdown calendar: life-cycle table
+md_column	dalga	wave	markdown calendar: life-cycle table
+md_column	hafta	week	markdown calendar: life-cycle table
+md_column	carpan	multiplier	markdown calendar: life-cycle table
+md_column	kaynak	source	markdown calendar: life-cycle table: the link's level
+md_column	hucre	cell	markdown calendar: life-cycle records
+md_column	A	a	markdown calendar: life-cycle records: adjusted sales
+md_column	N	n	markdown calendar: life-cycle records: in-stock days
+md_column	pay	num	markdown calendar: life-cycle link numerator
+md_column	payda	den	markdown calendar: life-cycle link denominator
+md_column	ust_kategori	category	markdown calendar: option table
+md_column	arz_adet	supply_units	markdown calendar
+md_column	arz_alis	supply_cost	markdown calendar
+md_column	ciro_sezon	season_revenue	markdown calendar
+md_column	ciro_outlet	outlet_revenue	markdown calendar
+md_column	satilan_alis	sold_cost	markdown calendar
+md_column	markdown_tl	markdown_try	markdown calendar
+md_column	markdown_tl_online	markdown_try_online	markdown calendar
+md_column	kampanya_tl	promotion_try	markdown calendar
+md_column	islem_tl	transaction_discount_try	markdown calendar
+md_column	outlet_indirim_tl	outlet_discount_try	markdown calendar
+md_column	tam_fiyat_adet	full_price_units	markdown calendar
+md_column	satis_cikis	sales_to_exit	markdown calendar
+md_column	satis_indirim	sales_to_markdown	markdown calendar
+md_column	ilk_indirim_gun	first_markdown_day	markdown calendar
+md_column	indirim_haftasi_gun	markdown_week_day	markdown calendar
+md_column	en_derin	deepest	markdown calendar
+md_column	indirim_gun	markdown_day	markdown calendar
+md_column	ilk_md_gun	first_md_day	markdown calendar
+md_column	cikis_kalan_magaza_adet	exit_left_store_units	markdown calendar
+md_column	cikis_kalan_depo_adet	exit_left_dc_units	markdown calendar
+md_column	cikis_kalan_liste	exit_left_list_value	markdown calendar
+md_column	cikis_kalan_alis	exit_left_cost	markdown calendar
+md_column	olu_stok_adet	dead_stock_units	markdown calendar
+md_column	olu_stok_alis	dead_stock_cost	markdown calendar
+md_column	talepli_hucre_gun	demand_cell_days	markdown calendar
+md_column	bulunan_hucre_gun	found_cell_days	markdown calendar
+md_column	talep	demand	markdown calendar
+md_column	karsilanmayan	unmet_demand	markdown calendar
+md_column	arz_ilk	supply_initial	markdown calendar: analysis option table
+md_column	arz_rpt	supply_rpt	markdown calendar
+md_column	arz	supply	markdown calendar
+md_column	satis_tam	sales_full	markdown calendar
+md_column	satis_erken	sales_early	markdown calendar
+md_column	satis_once	sales_before	markdown calendar
+md_column	satis_ind	sales_markdown	markdown calendar
+md_column	ciro_ind	revenue_markdown	markdown calendar
+md_column	md_ind	md_markdown	markdown calendar
+md_column	md_ind_net	md_markdown_net	markdown calendar
+md_column	kampanya_ind	promotion_markdown	markdown calendar
+md_column	brut_ind	gross_markdown	markdown calendar
+md_column	liste_ind	list_markdown	markdown calendar
+md_column	outlet_satis	outlet_sales	markdown calendar
+md_column	outlet_brut	outlet_gross	markdown calendar
+md_column	outlet_liste	outlet_list	markdown calendar
+md_column	outlet_indirim	outlet_discount	markdown calendar
+md_column	outlet_indirim_net	outlet_discount_net	markdown calendar
+md_column	rpt_gec_adet	rpt_late_units	markdown calendar
+md_column	kalan_magaza	left_store	markdown calendar
+md_column	kalan_magaza_liste	left_store_list	markdown calendar
+md_column	kalan_magaza_alis	left_store_cost	markdown calendar
+md_column	kalan_depo	left_dc	markdown calendar
+md_column	kalan_depo_liste	left_dc_list	markdown calendar
+md_column	kalan_depo_alis	left_dc_cost	markdown calendar
+md_column	olu_stok	dead_stock	markdown calendar
+md_column	outlet_akisi	outlet_transfer	markdown calendar
+md_column	hafta_bas	week_start	markdown calendar
+md_column	adet	units	markdown calendar
+md_column	liste	list_price	markdown calendar
+md_column	alis	cost_price	markdown calendar
+md_column	alt_kategori	subcategory	markdown calendar
+md_key	olcek	scale	markdown calendar
+md_key	kosular	runs	markdown calendar
+md_key	yollar	paths	markdown calendar
+md_key	toplamlar	totals	markdown calendar
+md_key	ad	name	markdown calendar
+md_key	yol	path	markdown calendar
+md_key	kol	arm	markdown calendar
+md_key	sezon	season	markdown calendar
+md_key	deger	value	markdown calendar
+md_key	kalibrasyon	calibration	markdown calendar
+md_key	aciklama	description	markdown calendar
+md_key	parametreler	parameters	markdown calendar
+md_key	anahtar	key	markdown calendar
+md_key	lumoda_anahtar	lumoda_key	markdown calendar
+md_key	olcum_kodu	measure_code	markdown calendar
+md_key	talep_tohumu	demand_seed	markdown calendar
+md_key	motor_sn	engine_seconds	markdown calendar
+md_key	kosu_sn	run_seconds	markdown calendar
+md_key	tepe_bellek_gb	peak_memory_gb	markdown calendar
+md_key	olcutler	metrics	markdown calendar
+md_key	ceyrek	quartiles	markdown calendar
+md_key	isabet	accuracy	markdown calendar
+md_key	korunum	conservation	markdown calendar
+md_key	yan_etki	side_effects	markdown calendar
+md_key	option_tablosu	option_table	markdown calendar
+md_key	gecerli	valid	markdown calendar
+md_key	olcum_sn	measure_seconds	markdown calendar
+md_key	kaynak	source	markdown calendar
+md_key	lumoda	lumoda	markdown calendar
+md_key	ogrenme	learning	markdown calendar
+md_key	kahin_girdisi	oracle_input	markdown calendar
+md_key	kimlik	identity	markdown calendar
+md_key	bitis	end	markdown calendar
+md_key	sezonlar	seasons	markdown calendar
+md_key	eps_kampanya	eps_promotion	markdown calendar
+md_key	eps_markdown	eps_markdown	markdown calendar
+md_key	eps_saf	eps_plain	markdown calendar
+md_key	kalinti	salvage	markdown calendar
+md_key	iade	returns	markdown calendar
+md_key	islem	transaction_discount	markdown calendar
+md_key	sn	seconds	markdown calendar
+md_key	gercek_eps	true_eps	markdown calendar
+md_key	magaza	store	markdown calendar: returns by channel; stock spread: in stores
+md_key	pencere	window	markdown calendar
+md_key	taban	floor	markdown calendar
+md_key	test_optionlari	test_options	markdown calendar
+md_key	test_option_sayisi	test_option_count	markdown calendar
+md_key	alfa	alpha	markdown calendar
+md_key	hiz_gun	rate_days	markdown calendar
+md_key	kip	mode	markdown calendar
+md_key	eps	eps	markdown calendar
+md_key	ogrenilen	learnt	markdown calendar
+md_key	kova	buckets	markdown calendar
+md_key	stok	stock	markdown calendar
+md_key	kod	code	markdown calendar
+md_key	option_sayisi	option_count	markdown calendar
+md_key	ciro_toplam	total_revenue	markdown calendar
+md_key	brut_kar	gross_profit	markdown calendar
+md_key	katki	contribution	markdown calendar
+md_key	tam_fiyat_str	full_price_str	markdown calendar
+md_key	son_str	end_str	markdown calendar
+md_key	cikis_kalan_adet	exit_left_units	markdown calendar
+md_key	indirilen_option	marked_down_options	markdown calendar
+md_key	ilk_indirim_hafta_medyan	first_markdown_week_median	markdown calendar
+md_key	ort_en_derin	mean_deepest	markdown calendar
+md_key	muaf_str_ind	exempt_markdown_start_str	markdown calendar
+md_key	bulunabilirlik	availability	markdown calendar
+md_key	kayip_orani	lost_sales_rate	markdown calendar
+md_key	str_alt	str_low	markdown calendar
+md_key	str_ust	str_high	markdown calendar
+md_key	wape	wape	markdown calendar
+md_key	yanlilik	bias	markdown calendar
+md_key	wape_ilk	wape_first	markdown calendar
+md_key	satir	rows	markdown calendar
+md_key	rpt_birebir	rpt_identical	markdown calendar
+md_key	ilk_dagitim_birebir	initial_allocation_identical	markdown calendar
+md_key	arz_birebir	supply_identical	markdown calendar
+md_key	merdiven	ladder	markdown calendar
+md_key	siglasmaz	no_shallowing	markdown calendar
+md_key	takvim_tabani	calendar_floor	markdown calendar
+md_key	ciro_farki_test_disi	revenue_gap_non_test	markdown calendar
+md_key	ciro_test_disi_lumoda	revenue_non_test_lumoda	markdown calendar
+md_key	ciro_farki_basic	revenue_gap_basic	markdown calendar
+md_key	ciro_farki_collection	revenue_gap_collection	markdown calendar
+md_key	ciro_farki_nos	revenue_gap_nos	markdown calendar
+md_key	ciro_farki_outlet	revenue_gap_outlet	markdown calendar
+md_key	ikame_alinan	substitute_received	markdown calendar
+md_key	ikame_alinan_lumoda	substitute_received_lumoda	markdown calendar
+md_key	ikame_alinan_farki	substitute_received_gap	markdown calendar
+md_key	ikame_giden	substituted	markdown calendar
+md_key	ikame_giden_lumoda	substituted_lumoda	markdown calendar
+md_key	ikame_giden_farki	substituted_gap	markdown calendar
+md_key	elle_transfer_farki	manual_transfer_gap	markdown calendar
+md_key	elle_transfer_farki_test	manual_transfer_gap_test	markdown calendar
+md_key	tablo	table	markdown calendar
+md_key	izgara_ucunda	at_grid_edge	markdown calendar
+md_key	toplam	total	markdown calendar
+md_key	olcut	criterion	markdown calendar
+md_key	en_erken_karar	earliest_decision	markdown calendar
+md_key	surum	version	markdown calendar
+md_key	veri	data	markdown calendar
+md_key	ilk_gun	first_day	markdown calendar
+md_key	son_gun	last_day	markdown calendar
+md_key	analiz_sezonlari	analysis_seasons	markdown calendar
+md_key	gunler	days	markdown calendar
+md_key	lansman_ilk	first_launch	markdown calendar
+md_key	indirim	markdown	markdown calendar
+md_key	cikis	exit	markdown calendar
+md_key	huni	funnel	markdown calendar
+md_key	kademe	steps	markdown calendar
+md_key	dagilim	distribution	markdown calendar
+md_key	erken_indirilen	early_marked_down	markdown calendar
+md_key	lumoda_oncesi_indirilen	marked_down_before_lumoda	markdown calendar
+md_key	alt_yari_kalan_payi	low_half_left_share	markdown calendar
+md_key	option_str	option_str	markdown calendar
+md_key	haftalik	weekly	markdown calendar
+md_key	kalan	left	markdown calendar
+md_key	kalan_payi	left_share	markdown calendar
+md_key	str_ort	str_mean	markdown calendar
+md_key	kalan_liste	left_list	markdown calendar
+md_key	kalan_alis	left_cost	markdown calendar
+md_key	ind_fiyat_payi	markdown_price_share	markdown calendar
+md_key	outlet_fiyat_payi	outlet_price_share	markdown calendar
+md_key	rpt_gec_option	rpt_late_options	markdown calendar
+md_key	rpt_option	rpt_options	markdown calendar
+md_key	sahne	scene	markdown calendar
+md_key	sahne_yedek	scene_fallback	markdown calendar
+md_key	tulumlar	jumpsuits	markdown calendar
+md_key	gomlek	shirt	markdown calendar
+md_key	kollar	arms	markdown calendar
+md_key	eksik_kollar	missing_arms	markdown calendar
+md_key	esneklik	elasticity	markdown calendar
+md_key	ders	lesson	markdown calendar
+md_key	pazartesi_listesi	monday_list	markdown calendar
+md_key	indirim_haftalari	markdown_weeks	markdown calendar
+md_key	karar_gunu_tutarli	decision_day_consistent	markdown calendar
+md_key	model_adi	model_name	markdown calendar
+md_key	renk	colour	markdown calendar
+md_key	lansman	launch	markdown calendar
+md_key	karar_gunu	decision_day	markdown calendar
+md_key	indirim_pazartesi	markdown_monday	markdown calendar
+md_key	siparis	ordered	markdown calendar
+md_key	teslim	delivered	markdown calendar
+md_key	teslim_indirime_gun	delivered_to_markdown_days	markdown calendar
+md_key	siparis_indirime_gun	ordered_to_markdown_days	markdown calendar
+md_key	hafta_lansman	launch_week	markdown calendar
+md_key	satis	sales	markdown calendar
+md_key	outlet_oran	outlet_rate	markdown calendar
+md_key	magaza_stok	store_stock	markdown calendar
+md_key	outlet_stok	outlet_stock	markdown calendar
+md_key	depo	dc	markdown calendar
+md_key	istanbul	istanbul	markdown calendar
+md_key	anadolu	anatolia	markdown calendar
+md_key	magaza_sayisi	store_count	markdown calendar
+md_key	en_buyuk	largest	markdown calendar
+md_key	sehir	city	markdown calendar
+md_key	str_ind	str_markdown	markdown calendar
+md_key	karar	decision_stock	markdown calendar
+md_key	indirim_gunu	markdown_stock	markdown calendar
+md_key	cikis_kalan	exit_left	markdown calendar
+md_key	ilk_indirim_hafta	first_markdown_week	markdown calendar
+md_key	satis_once_fiziksel	sales_before_physical	markdown calendar
+md_key	magazaya_giden	sent_to_stores	markdown calendar
+md_key	str_lumoda	str_lumoda	markdown calendar
+md_key	str_arz	str_supply	markdown calendar
+md_key	fiyat_yolu	price_path	markdown calendar
+md_key	sonuc	result	markdown calendar
+md_key	karar_gunu_kaydi	decision_day_log	markdown calendar
+md_key	optionlar	options	markdown calendar
+md_key	kosu	run	markdown calendar
+md_key	indirime_hafta	weeks_to_markdown	markdown calendar
+md_key	epsler	eps_rows	markdown calendar
+md_key	temizleme_ham	clearance_raw	markdown calendar
+md_key	temizleme_kademe	clearance_step	markdown calendar
+md_key	dp_oran	dp_rate	markdown calendar
+md_key	dp_yol	dp_path	markdown calendar
+md_key	dp_kalan	dp_left	markdown calendar
+md_key	dp_satis	dp_sales	markdown calendar
+md_key	dp_ciro	dp_revenue	markdown calendar
+md_key	dogrulama	checks	markdown calendar
+md_key	kayit	log	markdown calendar
+md_key	hesap	computed	markdown calendar
+md_key	satilabilir_option	sellable_options	markdown calendar
+md_key	satilabilir_esit	sellable_equal	markdown calendar
+md_key	esit	equal	markdown calendar
+md_key	kol_kararlari	arm_decisions	markdown calendar
+md_key	cok_opt_ilk_indirim_hafta	many_opt_first_markdown_week	markdown calendar
+md_key	lumoda_baslangic_hafta	lumoda_start_week	markdown calendar
+md_key	cok_lumoda_oncesi	many_before_lumoda	markdown calendar
+md_key	cok_indirim_oncesi	many_before_markdown	markdown calendar
+md_key	az_opt_indirdi	few_opt_marked_down	markdown calendar
+md_key	az_opt_ilk_indirim_hafta	few_opt_first_markdown_week	markdown calendar
+md_key	indirimli	marked_down	markdown calendar
+md_key	oranlar	rates	markdown calendar
+md_key	yok	none	markdown calendar
+md_key	magaza_id	store_id	markdown calendar
+md_key	hucre	cell	markdown calendar
+md_key	hafta_gunu	weekday	markdown calendar
+md_key	ozel_gun	special_day	markdown calendar
+md_key	yasam	life_cycle	markdown calendar
+md_key	beden_payi	size_share	markdown calendar
+md_key	test_sezonu	test_season	markdown calendar
+md_value	tekduze	uniform	markdown calendar: arm
+md_value	kural	rule	markdown calendar: arm
+md_value	opt_tuzak	opt_trap	markdown calendar: arm
+md_value	opt	opt	markdown calendar: arm
+md_value	opt_takvim	opt_calendar	markdown calendar: arm
+md_value	opt_erken_yok	opt_no_early	markdown calendar: arm
+md_value	opt_taban	opt_floor	markdown calendar: arm
+md_value	kahin	oracle	markdown calendar: arm
+md_value	kural_takvim	rule_calendar	markdown calendar: arm (R24)
+md_value	kural_deposuz	rule_no_dc	markdown calendar: arm (R24)
+md_value	lumoda	lumoda	markdown calendar: arm
+md_value	sarmalayici	wrapper	markdown calendar: Wrapper.name
+md_value	optimizasyon	optimisation	markdown calendar: Optimisation.name
+md_value	serbest	free	markdown calendar: mode and window
+md_value	takvim	calendar	markdown calendar: mode and window
+md_value	erken_yok	no_early	markdown calendar: mode
+md_value	taban	floor	markdown calendar: mode
+md_value	kampanya	promotion	markdown calendar: eps source; one-option ε row
+md_value	markdown	markdown	markdown calendar: eps source
+md_value	saf	plain	markdown calendar: one-option ε row
+md_value	gercek	true	markdown calendar: one-option ε row
+md_value	cok	many	markdown calendar: scene role
+md_value	az	few	markdown calendar: scene role
+md_value	gomlek	shirt	markdown calendar: scene role
+md_value	yayimlanan	published	markdown calendar: learning/analysis source
+md_value	vaka	case	markdown calendar: source name prefix vaka:<folder> -> case:<folder>
+md_value	raf_yolda	shelf_in_transit	markdown calendar: RuleNoDc parameters stock
+md_value	alt_kategori	subcategory	markdown calendar: life-cycle level
+md_value	ust_kategori	category	markdown calendar: life-cycle level
+md_value	line	line	markdown calendar: life-cycle level
+md_value	yok	none	markdown calendar: life-cycle link source
+md_value	tam	full	markdown calendar: scale
+md_value	kucuk	small	markdown calendar: scale
+md_value	yaz	summer	markdown calendar: demo season value
+md_value	kis	winter	markdown calendar: demo season value
+md_value	toplam	total	markdown calendar: demo season value; report's both-seasons key
+md_run_word	kal	cal	markdown calendar: calibration run prefix kal_ -> cal_
+md_run_word	y	p	markdown calendar: path run prefix y<p>_ -> p<p>_
+md_run_word	ogrenme	learning	markdown calendar: progress line y<p>_ogrenme_<season> -> p<p>_learning_<season>
+md_report	VERİ	data	markdown calendar: section === DATA ===
+md_report	ESNEKLİK	elasticity	markdown calendar: section === ELASTICITY ===
+md_report	KALİBRASYON	calibration	markdown calendar: section === CALIBRATION ===
+md_report	YOL 0	path_0	markdown calendar: section === PATH 0 ===
+md_report	AYRIŞIM	decomposition	markdown calendar: section === DECOMPOSITION ===
+md_report	ÇEYREK	quartiles	markdown calendar: section === QUARTILES ===
+md_report	YOLLAR	paths	markdown calendar: section === PATHS ===
+md_report	TAHMİN İSABETİ	forecast_accuracy	markdown calendar: section === FORECAST ACCURACY ===
+md_report	YAN ETKİ	side_effects	markdown calendar: section === SIDE EFFECTS ===
+md_report	HİKÂYE	story	markdown calendar: section === STORY ===
+md_report	DEMO	demo	markdown calendar: section === DEMO ===
+md_report	ANLATI VARSAYIMLARI	narrative_assumptions	markdown calendar: section === NARRATIVE ASSUMPTIONS ===
+md_report	KORUNUM	conservation	markdown calendar: section === CONSERVATION ===
+md_report	SORU	question	markdown calendar: QUESTION n · ...
+md_report	TASLAK	draft	markdown calendar: DRAFT: ...
+md_report	kadro	cast	markdown calendar: narrative assumption
+md_report	istanbul	istanbul	markdown calendar: narrative assumption
+md_report	mayista	in_may	markdown calendar: narrative assumption
+md_report	karar_gunu	decision_day	markdown calendar: narrative assumption
+md_report	hafta	week	markdown calendar: narrative assumption
+md_report	markdown_tl	markdown_try	markdown calendar: narrative assumption
+md_report	kucuk	small	markdown calendar: narrative assumption
+md_scenario	surum	version	markdown calendar
+md_scenario	parametreler	parameters	markdown calendar
+md_scenario	ikizler	twins	markdown calendar
+md_scenario	sonuclar	results	markdown calendar
+md_scenario	ad	name	markdown calendar
+md_scenario	etiket	label	markdown calendar
+md_scenario	degerler	values	markdown calendar
+md_scenario	deger_etiketleri	value_labels	markdown calendar
+md_scenario	ozet	summary	markdown calendar
+md_scenario	satirlar	rows	markdown calendar
+md_scenario	kosu	run	markdown calendar
+md_scenario	kol	arm	markdown calendar
+md_scenario	sezon	season	markdown calendar
+md_analysis_column	outlet_ciro	outlet_revenue	markdown calendar: analysis option table: the outlet window's net revenue; the same window as the run metric ciro_outlet, one English name
+md_analysis_key	ceyrekler	quartiles	markdown calendar: analysis.json: the Lumoda quartiles of a season; the game record's ceyrek is the same thing, one English name
+measure	katki_farki_mtl	contribution_gap_mtry	markdown calendar: demo measure (the site's name)
+measure	olu_stok_bin	dead_stock_k	markdown calendar: demo measure (the site's name)
+measure	markdown_mtl	markdown_mtry	markdown calendar: demo measure (the site's name)
+measure	tf_str	fp_str	markdown calendar: demo measure (the site's name)
+measure	son_str	end_str	markdown calendar: demo measure (the site's name)

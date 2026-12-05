@@ -163,25 +163,43 @@ Phase 0 (glossary):
      safety-stock, rate-of-sale. Wording for the owner: the six titles ("How the
      replenishment decision is made", since titles must be unique); pack/eaches; pick
      list; cut rule; rationing priority; core/edge sizes; rail; Bayram as Eid.
-   - Initial allocation: `cases/initial-allocation/` ported (uncommitted; package
-     `initial_allocation`, from `vakalar/allocation`; kinds `ia_*`, 890 rows): 342 unit
-     tests pass with `store_clustering` installed; the fake-report parity (5,338 numbers)
-     and a SMALL-world parity (lumoda + 11 arms, 612 metrics bit-identical, allocation
-     logs same SHA-256) pass. The Turkish case had no outputs on this machine, so its
-     full run is running in the Turkish repo (`vakalar/replenishment/.venv`,
-     `PYTHONPATH=vakalar\allocation;vakalar\kumeleme`, ~3.4 h, ~8 GB; its
-     `senaryolar.py` step is skipped so the Turkish site's tracked demo file is not
-     rewritten). Name choices to review: benzer → lookalike, paylastir → apportion, run
-     prefixes pay/tut/es/sabit → share/hold/matched/fixed.
-   - Store clustering: `cases/store-clustering/` ported (uncommitted; package
-     `store_clustering`; kinds `sc_*`, 542 rows; hidden-store names in library.tsv, not
-     hidden.tsv, because the leak tests treat every hidden.tsv name as hidden and
-     `outlet` is a plain flag elsewhere): 267 unit tests pass; SMALL-world parity is
-     bit-identical block by block; the fake report matches line by line (272 lines). The
-     Turkish full run was made here (2.5 min; the tracked `kumeler.json` came out
-     unchanged). Its report covers all but 62 numbers of two Turkish articles
-     (basari-nasil-olculur, kumeyi-kullanmak); those come from the allocation report's
-     KÜME section, so the articles wait for the Turkish allocation run.
+   - **Initial allocation series done** (`/allocation/initial-allocation/`, 6 articles,
+     published, with its demo). Code in `cases/initial-allocation/` (package
+     `initial_allocation`, from `vakalar/allocation`; kinds `ia_*`). Rule B parity: the
+     fake report (5,338 numbers) and a SMALL world (lumoda + 11 arms, 612 metrics
+     bit-identical, allocation logs same SHA-256) equal the Turkish code's. Every article
+     number is in the Turkish `vakalar/allocation/cikti/rapor.txt`, made here on
+     2026-12-05 (see the decisions log); no stale figure. Demo JSON translated
+     (`site_demo.py`, 63 numbers). Wording for the owner: the six titles; "share error"
+     (WAPE); "the store's past share" for benzer; matched arm; fixed schedule; the dial's
+     "DC" against "warehouse" in prose; article 3 shows the generator's own rule
+     (`perakende_veri` v4) in English names, which the owner should confirm.
+   - **Store clustering series done** (`/store-clustering/store-grouping/`, 6 articles,
+     published, with its demo). Code in `cases/store-clustering/` (package
+     `store_clustering`; kinds `sc_*`). Rule B parity: SMALL world bit-identical block by
+     block; fake report equal line by line (272 lines). Every article number is in the
+     Turkish clustering report (made here, 2.5 min) or the allocation report's KÜME
+     section; no stale figure. Demo JSON translated (`site_demo.py`; its version is a
+     content digest, as the case's schema test requires). Wording for the owner: the six
+     titles; answer key; referee; the hidden profiles (Anatolian family, metro young,
+     metro premium, warm coast, cold climate); "You two are siblings".
+   - Size and pack: `cases/size-and-pack/` ported (uncommitted; package `size_and_pack`,
+     from `vakalar/beden-paket`; kinds `sp_*`, 959 rows). Rule B parity: SMALL grid
+     51,135 values, `analysis.json` 863, the fake report (3,246 numbers) and the SMALL
+     report (3,227 numbers) equal the Turkish code's line by line; no code fix needed.
+     Demo JSON translated (67 numbers). The Turkish case had no outputs here; its full
+     run (~3.5 h, ~8 GB) needs the Turkish allocation run's cache, so it runs right
+     after it. Its `senaryolar.py` is not run (it would rewrite the Turkish site's
+     tracked file); the script checks `senaryolar.uret()` equals that file instead.
+   - Markdown calendar: `cases/markdown-calendar/` ported (uncommitted; package
+     `markdown_calendar`, from `vakalar/markdown`; kinds `md_*`, 818 rows). Rule B
+     parity: the fake report (3,703 numbers) is equal; the SMALL world's 91 runs (273
+     log digests), everything learnt on 5 paths × 2 seasons, 98 measurement tables,
+     23,013 JSON numbers and the SMALL report (4,139 numbers) are equal. A parity run
+     found that the category → elasticity dicts came out in English alphabetical
+     order. The values were equal; the dicts are now keyed canonically. Demo JSON
+     translated. The Turkish case had no outputs here; its full run is ~6 h with a
+     ~13 GB peak and runs after size and pack.
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
@@ -325,3 +343,24 @@ Phase 0 (glossary):
 - 2026-12-04: `number_check` gains a Turkish-report mode: article numbers in English
   format are matched against a report printed in Turkish format (`.` thousands, `,`
   decimals) by value as printed, digit for digit.
+- 2026-12-05: **one tolerance in parity, for DuckDB parallel sums.** In markdown
+  calendar, 111 side-effect revenue-gap values and one `supply_cost` are DuckDB
+  parallel `GROUP BY` sums whose addition order changes from run to run within one
+  edition (shown with DuckDB 2.0.1), so their last bits differ between any two runs.
+  The parity test compares them to a millionth of a lira (`translate.DUCKDB_SUMS`);
+  every other value is exact, and the reports are equal line for line. Later ports may
+  use the same tolerance only for values shown to be non-deterministic this way.
+- 2026-12-05: the Turkish allocation full run failed on its first pass: the full grid
+  reads `kume_kalibrasyon.json`, so `oyun kume_kalibrasyon` must run before `oyun
+  izgara`. The Turkish README lists them the other way round (a Turkish-side bug to
+  tell the owner). The second pass resumed from the run cache.
+- 2026-12-05: the Turkish allocation full run made here finished, but its report refused
+  to print: five run keys are pinned in `allocation/oyun.py` (`MEVCUT_ANAHTARLAR`), and a
+  run key hashes the v4 file's fingerprint (incl. mtime), so the pinned keys only hold on
+  the machine that made them. The report was built by a wrapper that sets those five
+  keys, in memory only, to this run's own keys (nothing in the Turkish repo edited). The
+  run reproduced the published numbers: the Turkish number check finds every figure of
+  the six Turkish allocation articles in the new `rapor.txt`, and every figure of the six
+  store-clustering articles in the clustering and allocation reports together. Turkish
+  side note for the owner: the pinned keys make the published report unreproducible on
+  another machine without that step.

@@ -7,7 +7,7 @@ summary: >-
   which store, and how much stays in the warehouse? A rule that follows the
   category plan, the history of similar products and a forecasting model
   compete in the same season.
-demo: false
+demo: true
 ---
 
 This series builds a new product's first shipment to the stores at the start

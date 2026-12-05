@@ -919,8 +919,11 @@ describe('demo', () => {
     // ported (Turkish: blok-transfer, magaza-gruplama, beden-paket,
     // indirim-takvimi, transfer-getirisi).
     const present = readdirSync(join(ROOT, 'src/data/scenarios')).map((name) => name.replace(/\.json$/, ''))
-    expect(present).toEqual(expect.arrayContaining(['block-transfer', 'transfer-profit', 'warehouse-to-store']))
+    expect(present).toEqual(
+      expect.arrayContaining(['block-transfer', 'transfer-profit', 'warehouse-to-store', 'store-grouping']),
+    )
     expect(statSync(join(ROOT, 'src/data/scenarios/warehouse-to-store.json')).size).toBeLessThan(500 * 1024)
+    expect(statSync(join(ROOT, 'src/data/scenarios/store-grouping.json')).size).toBeLessThan(500 * 1024)
     for (const series of present) {
       const data = readScenario(series)
       expect(Array.isArray(data.parameters), series).toBe(true)
@@ -1014,16 +1017,76 @@ describe('demo', () => {
     expect(read('replenishment/warehouse-to-store/index.html')).toContain('href="/replenishment/warehouse-to-store/demo/"')
   })
 
-  // needs the store grouping scenario; phase 4
-  it.skip(`store grouping: labelled cards, no raw key (${NEEDS_DEMO})`, () => {
+  it('initial allocation: every combination ready, labelled cards and dial, no raw key', () => {
+    // The dial: share source × share held back, 12 combinations (the Turkish
+    // ilk-sevkiyat scenario, names through glossary/library.tsv: ia_key, ia_arm,
+    // ia_run, measure). The card values are the Turkish report's DEMO section:
+    // forecast|0 (tahmin|0) prints 70.4% availability and 363,599 replenishment
+    // units; full-price STR keeps its whole-number print (54.0 → 54).
+    expect(readdirSync(join(ROOT, 'src/data/scenarios'))).toContain('initial-allocation.json')
+    expect(statSync(join(ROOT, 'src/data/scenarios/initial-allocation.json')).size).toBeLessThan(500 * 1024)
+    const data = readScenario('initial-allocation')
+    expect(product(data)).toBe(12)
+    expect(Object.keys(data.results).length).toBe(12)
+    const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
+    expect([...measures].sort()).toEqual([
+      'availability',
+      'end_of_season_left_pct',
+      'full_price_str',
+      'lost_sales_rate',
+      'replenishment_units',
+    ])
+    const html = read('allocation/initial-allocation/demo/index.html')
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
+    for (const label of [
+      'Availability (%)',
+      'Full-price STR (%)',
+      'Left at end of season (%)',
+      'Lost sales (%)',
+      'Replenishment (units)',
+    ]) {
+      expect(html, label).toContain(`<dt>${label}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    for (const legend of ['Share source of the initial allocation', 'Share held back in the DC']) {
+      expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    }
+    for (const value of ['plan share (Lumoda)', 'equal for every store', 'LightGBM forecast', '0%', '15%', '30%']) {
+      expect(html, value).toContain(`<span>${value}</span>`)
+    }
+    const card = excerpt(html, 'class="demo-result" data-key="forecast|0"', '</dl>')
+    for (const value of ['70.4', '54', '17.7', '33.3', '363,599']) {
+      expect(card, value).toContain(`<dd>${value}</dd>`)
+    }
+    expect(read('allocation/initial-allocation/index.html')).toContain('href="/allocation/initial-allocation/demo/"')
+  })
+
+  it('store grouping: every combination ready, labelled cards and dial, no raw key', () => {
+    // The dial: feature set × number of clusters, 15 combinations (the Turkish
+    // magaza-gruplama scenario, names through glossary/library.tsv: sc_key,
+    // measure). The card values are the report's DEMO section: S1|5, the
+    // recommendation, prints ARI 1.000, stability 0.851, 7 stores, silhouette 0.308.
     const data = readScenario('store-grouping')
+    expect(product(data)).toBe(15)
     const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
     expect([...measures].sort()).toEqual(['referee_ari', 'silhouette', 'smallest_cluster', 'stability'])
     const html = read('store-clustering/store-grouping/demo/index.html')
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
     for (const label of ['Agreement with the referee, ARI', 'Stability', 'Smallest cluster', 'Silhouette']) {
       expect(html, label).toContain(`<dt>${label}</dt>`)
     }
     for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    for (const legend of ['Feature set', 'Number of clusters']) {
+      expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    }
+    for (const value of ['sales mix', 'assortment-adjusted mix + size + season', '5 clusters']) {
+      expect(html, value).toContain(`<span>${value}</span>`)
+    }
+    const card = excerpt(html, 'class="demo-result" data-key="S1|5"', '</dl>')
+    for (const value of ['1.000', '0.851', '7', '0.308']) {
+      expect(card, value).toContain(`<dd>${value}</dd>`)
+    }
+    expect(read('store-clustering/store-grouping/index.html')).toContain('href="/store-clustering/store-grouping/demo/"')
   })
 
   // needs the size and pack scenario; phase 4
@@ -1095,6 +1158,7 @@ describe('demo', () => {
       'transfer/block-transfer/results/index.html',
       'transfer/block-transfer/how-success-is-measured/index.html',
       'replenishment/warehouse-to-store/how-success-is-measured/index.html',
+      'allocation/initial-allocation/how-success-is-measured/index.html',
     ]) {
       const html = read(path)
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
@@ -1106,6 +1170,8 @@ describe('demo', () => {
     expect(read('transfer/block-transfer/results/index.html')).toContain('data-key="6|0|greedy"')
     expect(read('transfer/block-transfer/how-success-is-measured/index.html')).toContain('data-key="15|10|low"')
     expect(read('replenishment/warehouse-to-store/how-success-is-measured/index.html')).toContain('data-key="40|rule|unconstrained"')
+    // Initial allocation embeds its dial in its last article, as the Turkish site does.
+    expect(read('allocation/initial-allocation/how-success-is-measured/index.html')).toContain('data-key="lumoda|0"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1213,6 +1279,8 @@ describe('site-wide promises', () => {
       'transfer/block-transfer/how-success-is-measured/index.html',
       'replenishment/warehouse-to-store/how-success-is-measured/index.html',
       'business-intelligence/lost-sales/who-owns-the-loss/index.html',
+      'store-clustering/store-grouping/how-success-is-measured/index.html',
+      'allocation/initial-allocation/how-success-is-measured/index.html',
     ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))

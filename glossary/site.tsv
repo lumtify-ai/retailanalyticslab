@@ -104,3 +104,15 @@ article	replenishment/depodan-magazaya/koli-mi-acik-mi	On Adet, On Mağaza	reple
 article	replenishment/depodan-magazaya/kural-tabanli-yontem	Kural Tabanlı Yöntem	replenishment/warehouse-to-store/the-rule-based-method	The rule-based method	
 article	replenishment/depodan-magazaya/tahminle-yontem	Tahminle Yöntem ve Dürüst Karşılaştırma	replenishment/warehouse-to-store/the-forecast-based-method	The forecast-based method, and an honest comparison	
 article	replenishment/depodan-magazaya/basari-nasil-olculur	Başarılı Bir Replenishment Nasıl Ölçülür	replenishment/warehouse-to-store/how-success-is-measured	How successful replenishment is measured	
+article	allocation/ilk-sevkiyat/plan-boyle-diyor	Plan Böyle Diyor	allocation/initial-allocation/the-plan-says-so	The plan says so	
+article	allocation/ilk-sevkiyat/karar-nasil-verilir	Bu Karar Nasıl Verilir	allocation/initial-allocation/how-the-allocation-decision-is-made	How the allocation decision is made	
+article	allocation/ilk-sevkiyat/kural-tabanli-yontem	Kural Tabanlı Yöntem	allocation/initial-allocation/rule-based-allocation	Rule-based allocation	
+article	allocation/ilk-sevkiyat/tahminle-yontem	Tahminle Yöntem	allocation/initial-allocation/forecast-based-allocation	Forecast-based allocation	
+article	allocation/ilk-sevkiyat/ne-kadarini-tutmali	Ne Kadarını Depoda Tutmalı	allocation/initial-allocation/how-much-to-hold-back	How much to hold back in the warehouse	
+article	allocation/ilk-sevkiyat/basari-nasil-olculur	Başarı Nasıl Ölçülür	allocation/initial-allocation/how-success-is-measured	How an initial allocation's success is measured	
+article	magaza-kumeleme/magaza-gruplama/ali-nin-anadolu-magazasi	Ali'nin Anadolu Mağazası	store-clustering/store-grouping/alis-anatolian-store	Ali's Anatolian store	
+article	magaza-kumeleme/magaza-gruplama/karar-nasil-verilir	Bu Karar Nasıl Verilir	store-clustering/store-grouping/how-the-clustering-decision-is-made	How the clustering decision is made	
+article	magaza-kumeleme/magaza-gruplama/kural-tabanli-yontem	Kural Tabanlı Yöntem	store-clustering/store-grouping/grouping-by-rule	Grouping by rule	
+article	magaza-kumeleme/magaza-gruplama/makine-ogrenmesiyle-gruplama	Makine Öğrenmesiyle Gruplama	store-clustering/store-grouping/grouping-with-machine-learning	Grouping with machine learning	
+article	magaza-kumeleme/magaza-gruplama/kumeyi-kullanmak	Kümeyi Kullanmak	store-clustering/store-grouping/putting-the-clusters-to-use	Putting the clusters to use	
+article	magaza-kumeleme/magaza-gruplama/basari-nasil-olculur	Başarı Nasıl Ölçülür	store-clustering/store-grouping/how-success-is-measured	How a clustering's success is measured	

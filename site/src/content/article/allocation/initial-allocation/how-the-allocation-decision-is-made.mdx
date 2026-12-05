@@ -1,0 +1,208 @@
+---
+title: How the allocation decision is made
+type: explainer
+order: 2
+summary: Who gets it, how much, and how much stays in the warehouse? The unit is the pack, and a pack is never opened. "We hold back thirty per cent" is true in total, not by size. Plus the trade's three most common mistakes.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+We closed the last article with one sentence: the initial allocation is the
+decision made before the product has seen a single sale, and the rest of the
+season tries to correct it. In this article we take that decision apart.
+There are no formulas; we build the rule in the third article and the model
+in the fourth. This article's job is to pin down which questions those
+formulas will answer.
+
+## Three questions
+
+An <T k="option">option</T>'s <T k="initial-allocation">initial
+allocation</T> is the answer to three questions.
+
+**Who gets it?** Which stores will receive the product? At Lumoda part of this
+question is answered before the decision: every option's candidate stores are
+known. An option can go to at least 16 and at most 39 stores; 25.5 on
+average. Across all options there are 5,354 (option, store) pairs. A store
+due to open by launch is a candidate too, and it has no history at all. The
+initial allocation does not go outside these pairs, but sending a candidate
+nothing at all is also an answer.
+
+**How much?** How is the stock split between the candidates? In the last
+article's dress, 448 to Izmir 4 and 112 to Erzurum 2 was the answer to this
+question. Lumoda's answer is the plan's share: the bigger a store's sales
+target in the category, the bigger the share it gets.
+
+**How much stays in the warehouse?** You do not have to send all of it. Stock
+you <T k="hold-back">hold back</T> in the warehouse goes out, once sales have
+started, as <T k="replenishment">replenishment</T> to the stores that turn out
+to need it. Erzurum 2 could sell 228 in four weeks only because stock from the
+warehouse came on top of the 112 it first received.
+
+The three questions are tied together. You cannot work out who gets how much
+without knowing how much you will hold back. And you cannot know how much to
+hold back without knowing who will sell how much. They are all answered on
+the same night, at the same time.
+
+## The unit: the pack
+
+That Monday Pelin had asked Ali one more thing: why are the dress's
+quantities always multiples of seven? 448 to Izmir 4, 112 to Erzurum 2.
+
+"I don't send units to stores," Ali had said. "I send packs."
+
+At Lumoda a five-size product's <T k="pack">pack</T> holds seven units, 1-2-2-1-1
+in size order (the [Product Hierarchy](/foundations/product-hierarchy/)
+article explains size sets). For a one-size accessory the pack is six units
+of the same size. The warehouse picks the pack as one piece and the store
+receives it as one piece. In the initial allocation the pack is never
+opened.
+
+The reason is speed and cost. A warehouse preparing stock for every store at
+once in a wave has no time to count sizes one by one. What the difference
+between packs and eaches costs during the season we measured in the
+[Warehouse to Store](/replenishment/warehouse-to-store/packs-or-eaches/)
+series. Here the rule is fixed: the answer to "how much" is not a number of
+units but a number of packs.
+
+The pack makes the decision easier, but it comes at a price. To see that
+price we have to look at Lumoda's most repeated sentence.
+
+## "We hold back thirty per cent"
+
+Pelin says it every season:
+
+"Our rule is clear. Seventy per cent of the initial buy goes out in the
+initial allocation, thirty per cent waits in the warehouse."
+
+"In total, yes," says Pars. "Now look at it by size."
+
+The initial buy is not split equally across sizes. In the 193 five-size
+options, the initial buy's size shares are, in size order, 10.0% / 22.0% /
+32.0% / 24.0% / 12.0%. The pack, though, gives each size its own fixed
+place. The smallest size gets one unit in seven, which is 14.3%.
+
+The initial buy gives the smallest size 10.0%; the pack wants 14.3%. As the
+packs fill up, the smallest size runs out first. How many packs can be made
+is decided by the size that runs out first while packing; at Lumoda that is
+the smallest size. The sum has a neat side too: once all of the smallest
+size is packed, exactly seventy per cent of the initial buy has been packed.
+Lumoda's rule sits exactly on that limit.
+
+On paper the rule says 120,054 packs: 838,522 units, 70.0% of the initial
+buy. But part of the initial buy is set aside at quality control when it
+comes into the warehouse. In 177 of the 210 options the warehouse cannot make
+as many packs as the rule asks for in the tightest size. The system trims
+those packs: 14,357 units, 1.7% of what is sent. The most packs that can go
+out is 118,003, or 824,165 units.
+
+The stock that is not sent splits like this, size by size:
+
+| Size | Share of the initial buy | Units in the pack | Not sent (of the initial buy) |
+|---|---:|---:|---:|
+| 1 (smallest) | 10.0% | 1 | 1.8% |
+| 2 | 22.0% | 2 | 10.7% |
+| 3 | 32.0% | 2 | 38.6% |
+| 4 | 24.0% | 1 | 59.1% |
+| 5 (largest) | 12.0% | 1 | 18.1% |
+
+Almost nothing of the smallest size stays in the warehouse (0.0%); the small
+gap is stock set aside at quality control. More than half of the fourth size,
+on the other hand, is in the warehouse.
+
+"What you call thirty per cent in the warehouse," says Pars, "means almost
+none of the smallest size and more than half of the fourth size."
+
+Pelin looks at the table for a while.
+
+"So most of what we call insurance is sitting in the third and fourth sizes.
+If the smallest size sells out in a store, there's nothing to send from the
+warehouse until a repeat order comes in."
+
+"There isn't. The ratio in total is right, but customers don't buy totals,
+they buy sizes."
+
+There is one more thing. In the (option, store) pairs that ran out of a size
+during the season, the size that ran out first was most often the fourth
+(31.1%). The size with the most stock left in the warehouse is the size that
+most often runs out first in the store. The link is inside the pack: the pack
+gives the fourth size one place in seven (14.3%), while 24.0% of the initial
+buy is in that size. In the stock that goes to the stores, the fourth size's
+share is much smaller than its share of the buy. We work out what that costs
+in the sixth article, when we measure the size mismatch.
+
+## Constraints
+
+The answers to the three questions are not free. There are a few limits a
+rule has to respect.
+
+**Candidate stores.** Stock goes only to candidates, and the share is
+calculated among the candidates too. In the last article's dress, Izmir 4's
+share of the category plan was 5.1%; among the 25 stores that were candidates
+for the dress it rose to 10.3%. As the candidate set shrinks, everyone's
+share grows by the same factor. The ratio between stores does not change; the
+plan sets it.
+
+**Minimum display.** If a product goes to a store, enough of it should go to
+be seen on the rail. A product hung in a single size sells poorly; customers
+cannot find their size and leave. The pack partly takes care of this by
+itself: a single pack means at least one unit of every size. Beyond that,
+Lumoda's rule has no minimum display rule.
+
+**Coverage cap.** The idea is that no store should get more than it can sell
+in the first few weeks. It is the first constraint that comes to mind on
+seeing Izmir 4's 415 dresses. Lumoda's rule has no cap. The idea looks
+simple; measuring what the cap really changes is not so simple. We measure it
+in the third article.
+
+## The trade's three mistakes
+
+**Taking the category plan for the product's share.** The plan knows how much
+a store will sell of that category. It does not know whether this product will
+take off in that store. The mistake is not using the plan; it is taking the
+plan's share for the product's share. Not every product is the average of its
+category. The Bodycon Dress did not take off in Izmir 4; in the same store the
+Dungarees did. The [Block Transfer](/transfer/block-transfer/) series tells
+what it costs to move stock that went to the wrong store after the fact. In
+the fourth article we will see whether a model that forecasts store by store
+beats the plan with the same stock, and what it sees to do so.
+
+**Sending everyone the same.** If we know nothing about the product, let us
+give everyone the same; at first sight it looks fair. We measured it. We
+allocated the same stock with Lumoda's plan share and with an equal share,
+and played the season through to the end. Availability in the table says on
+what percentage of the days with demand for a size in a store that size was
+on the rail:
+
+| | Plan share | Equal share |
+|---|---:|---:|
+| Availability | 69.0% | 67.6% |
+| Stock left at the end of the season | 19.8% | 22.2% |
+| Full-price <T k="sell-through-rate">STR</T> | 52.7% | 51.3% |
+| Gross profit | TRY 534,433,105 | TRY 519,113,339 |
+
+The plan share is ahead on every row of the table. The number of pairs that
+could not sell even a fifth of what they first received in four weeks is
+1,498 (28.0%) with the equal split and 1,065 (19.9%) with the plan share. The
+plan knows one thing at least: a big store is a big store.
+
+**Holding back nothing, or holding back everything.** A chain that holds back
+nothing spends its reserve at the start. When a store like Erzurum 2 asks for
+more in the second week, there is nothing left to send. A chain that holds
+back everything opens the season with empty rails; stock sitting in the
+warehouse does not sell in the store. The right ratio is somewhere in
+between. We have just seen that, with a single pack type, that ratio also
+changes from size to size. How much to hold back we measure in the fifth
+article.
+
+## Three questions, one night
+
+None of the three questions is hard on its own. What is hard is that all
+three are answered in a single night per wave, for 210 options and 5,354
+pairs over the season, without a single sale being seen. And unless the pack
+changes, the answer you give in total turns into something else by size.
+
+In the next article we open up Lumoda's rule: how the plan share is worked
+out, how useful the history of <T k="lookalike">lookalike products</T> is,
+and what a coverage cap really changes.

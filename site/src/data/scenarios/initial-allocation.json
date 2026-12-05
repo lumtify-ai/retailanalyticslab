@@ -1,0 +1,157 @@
+{
+ "version": "Turkish edition 62c05a1",
+ "parameters": [
+  {
+   "name": "share",
+   "label": "Share source of the initial allocation",
+   "values": [
+    "lumoda",
+    "equal",
+    "lookalike",
+    "forecast"
+   ],
+   "value_labels": {
+    "lumoda": "plan share (Lumoda)",
+    "equal": "equal for every store",
+    "lookalike": "the store's past share",
+    "forecast": "LightGBM forecast"
+   }
+  },
+  {
+   "name": "hold",
+   "label": "Share held back in the DC",
+   "values": [
+    0,
+    15,
+    30
+   ],
+   "value_labels": {
+    "0": "0%",
+    "15": "15%",
+    "30": "30%"
+   }
+  }
+ ],
+ "results": {
+  "lumoda|0": {
+   "summary": {
+    "availability": 69.0,
+    "full_price_str": 52.7,
+    "end_of_season_left_pct": 19.8,
+    "lost_sales_rate": 35.1,
+    "replenishment_units": 370692
+   },
+   "rows": []
+  },
+  "lumoda|15": {
+   "summary": {
+    "availability": 70.1,
+    "full_price_str": 54.0,
+    "end_of_season_left_pct": 18.8,
+    "lost_sales_rate": 33.5,
+    "replenishment_units": 477899
+   },
+   "rows": []
+  },
+  "lumoda|30": {
+   "summary": {
+    "availability": 70.8,
+    "full_price_str": 55.0,
+    "end_of_season_left_pct": 17.8,
+    "lost_sales_rate": 32.3,
+    "replenishment_units": 583690
+   },
+   "rows": []
+  },
+  "equal|0": {
+   "summary": {
+    "availability": 67.6,
+    "full_price_str": 51.3,
+    "end_of_season_left_pct": 22.2,
+    "lost_sales_rate": 37.7,
+    "replenishment_units": 374572
+   },
+   "rows": []
+  },
+  "equal|15": {
+   "summary": {
+    "availability": 69.5,
+    "full_price_str": 53.3,
+    "end_of_season_left_pct": 19.8,
+    "lost_sales_rate": 34.9,
+    "replenishment_units": 488736
+   },
+   "rows": []
+  },
+  "equal|30": {
+   "summary": {
+    "availability": 70.4,
+    "full_price_str": 54.6,
+    "end_of_season_left_pct": 18.5,
+    "lost_sales_rate": 33.4,
+    "replenishment_units": 593207
+   },
+   "rows": []
+  },
+  "lookalike|0": {
+   "summary": {
+    "availability": 69.5,
+    "full_price_str": 52.9,
+    "end_of_season_left_pct": 19.6,
+    "lost_sales_rate": 35.0,
+    "replenishment_units": 368760
+   },
+   "rows": []
+  },
+  "lookalike|15": {
+   "summary": {
+    "availability": 70.4,
+    "full_price_str": 54.1,
+    "end_of_season_left_pct": 18.6,
+    "lost_sales_rate": 33.4,
+    "replenishment_units": 475386
+   },
+   "rows": []
+  },
+  "lookalike|30": {
+   "summary": {
+    "availability": 71.0,
+    "full_price_str": 55.0,
+    "end_of_season_left_pct": 17.7,
+    "lost_sales_rate": 32.3,
+    "replenishment_units": 582112
+   },
+   "rows": []
+  },
+  "forecast|0": {
+   "summary": {
+    "availability": 70.4,
+    "full_price_str": 54.0,
+    "end_of_season_left_pct": 17.7,
+    "lost_sales_rate": 33.3,
+    "replenishment_units": 363599
+   },
+   "rows": []
+  },
+  "forecast|15": {
+   "summary": {
+    "availability": 71.0,
+    "full_price_str": 55.0,
+    "end_of_season_left_pct": 17.4,
+    "lost_sales_rate": 32.3,
+    "replenishment_units": 467760
+   },
+   "rows": []
+  },
+  "forecast|30": {
+   "summary": {
+    "availability": 71.3,
+    "full_price_str": 55.5,
+    "end_of_season_left_pct": 17.1,
+    "lost_sales_rate": 31.6,
+    "replenishment_units": 574005
+   },
+   "rows": []
+  }
+ }
+}

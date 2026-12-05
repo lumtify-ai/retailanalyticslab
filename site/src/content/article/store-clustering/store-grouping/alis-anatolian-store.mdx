@@ -1,0 +1,224 @@
+---
+title: Ali's Anatolian store
+type: story
+order: 1
+summary: >-
+  Pelin wants to build this season's plan on groups set up by region and
+  turnover. Istanbul 13 and Istanbul 10 are in the same group, but they do not
+  sell the same things. Istanbul 13 looks more like a store in Eskisehir.
+author: Sabri Suyunu
+status: published
+---
+
+import Cast from '../../../../components/Cast.astro'
+import T from '../../../../components/T.astro'
+
+<Cast />
+
+In the [Initial Allocation](/allocation/initial-allocation/) series, every
+time we split stock across the stores we leaned on the same thing: Pelin's
+plan. The rule divided a product's packs by each store's share in the
+category plan. We always took the plan as given. This series goes one step
+back: if the plan were built not store by store but by groups, how should the
+groups have been chosen?
+
+As the number of stores grows, building a separate plan for every store gets
+heavy. That is why most chains group their stores, make one plan per group
+and split the group's plan across its stores by size. On the shop floor this
+is called clustering, and the group is a <T k="cluster">cluster</T>. It sounds
+like a technical detail, but which stock goes to a store is very often decided
+by which group that store has been put in.
+
+## Pelin's grid
+
+The setting is Lumoda again. As the spring-summer season opens, 69 stores
+will receive stock. Two are new: one opens on the first day of the season,
+and the other does not have even half a year of history. The remaining 67
+stores have at least half a year of sales. The outlet stores are left out of
+this sum; they sell different stock and are planned in a group of their own.
+
+The stores are split between Ali and Veli by region. Of these 67 stores, 12
+are in Istanbul and are Ali's, and 55 are in Anatolia and are Veli's.
+
+Lumoda's published plan is store by store: what each store will sell in each
+category is a separate row in Pelin's spreadsheet. This season Pelin wants to
+build it by groups. Lumoda has two groupings ready to hand. One is region:
+Marmara, Central Anatolia, the Mediterranean and four other regions. The
+other is the <T k="sales-volume-grade">sales volume grade</T>: stores are
+ranked by turnover over the last twelve months, the top 20% become A, the next
+30% B and the rest C. Cross the two, merge the cells with few stores into the
+neighbouring grade, and you get 12 groups. Pelin's idea is to give each cell
+one category mix; the stores in a cell will get the same mix, and their size
+will decide only their total.
+
+## The meeting
+
+Pelin puts the grid up on the wall.
+
+"I'm going to build this season's plan on these twelve cells," Pelin says.
+"You know your stores, I don't. Are the cells right?"
+
+The Marmara × C cell has 12 stores; 8 of them are in Istanbul. Ali looks at
+the list and objects.
+
+"Don't put Istanbul in the same cell as the rest of Marmara. Istanbul's
+customer is different. My twelve stores are alike; make them all one group."
+
+"Then make mine one group too," says Veli. "Anatolia's customer is a known
+quantity. There's no need to split it region by region."
+
+"I'm splitting it by region because that's how you two work," says Pelin.
+"And I put the volume grade in so that a big store gets a big plan. Now
+you're asking me to break both."
+
+Each of them thinks they are right. Each of them has known their own stores
+for years.
+
+## Pars wants two stores
+
+Pars has heard the end of the conversation standing by the door.
+
+"Let's put the cells aside," says Pars. "Give me two stores from the same
+cell."
+
+"Istanbul 13 and Istanbul 10," says Ali. "Both mine. Both high street stores,
+both grade C, both in Marmara × C. One is 304 square metres, the other 374.
+Turnover over the last twelve months is TRY 31.5 million and TRY 39.2
+million. They're twins."
+
+Pars opens the last two years of sales for the two stores.
+
+"Let's not look at how much they sell," says Pars. "Let's look at what they
+sell. What percentage of sales is in which subcategory, which price segment,
+which fit? That's what we call the <T k="sales-mix">sales mix</T>."
+
+Three rows from the Collection products come up on the screen:
+
+| Share of Collection | Istanbul 13 | Istanbul 10 |
+|---|---:|---:|
+| Sweatshirt | 3.7% | 15.8% |
+| Entry price segment | 23.8% | 45.5% |
+| Regular fit | 30.8% | 13.0% |
+
+"Almost half of Istanbul 10's Collection sales are entry-price products,"
+says Pars. "At Istanbul 13 it's a quarter. The sweatshirt share is much
+higher at Istanbul 10. In regular fit it's the other way round."
+
+"But they're both Istanbul," says Ali. "And their cells are the same too."
+
+"Their cells are the same, their sales aren't," says Pars. "Let's see who
+Istanbul 13 looks like."
+
+Pars closes Istanbul 10's column and opens another store's.
+
+| Share of Collection | Istanbul 13 | Eskisehir 2 |
+|---|---:|---:|
+| Sweatshirt | 3.7% | 7.7% |
+| Entry price segment | 23.8% | 26.9% |
+| Regular fit | 30.8% | 31.5% |
+
+Eskisehir 2 is Veli's store. It is a high street store too, 279 square
+metres, also grade C. But it is in Central Anatolia, in a different cell of
+Pelin's grid. In regular fit there are 0.6 points between the two stores; the
+gap to Istanbul 10 is 17.9 points.
+
+"My store sells like Veli's store," says Ali.
+
+"Welcome aboard," says Veli.
+
+## The answer key
+
+Here I need to say something plainly. Lumoda is a synthetic chain and I
+generated its data. I gave every store a customer profile that does not
+appear in the published data. In real life there is no such answer key; here
+there is, and I use it only to measure. Ali, Veli, Pelin and Pars do not know
+it.
+
+According to the answer key, Istanbul 13 is an Anatolian family store. The
+store is in Istanbul, and its customer is the same as Eskisehir 2's. Istanbul
+10's customer, on the other hand, is the young metro customer. Ali's twins are
+in the same city, the same grade, the same cell; their customers are
+different.
+
+## 45 numbers, 45 digits
+
+The three shares Pars looked at are only three of the shares that describe a
+store's sales. At Lumoda a store's sales mix is described by 45 numbers: the
+subcategory, price segment and fit shares in two line groups, the Collection
+products and the Basic and NOS products. A store is 45 numbers; the chain is
+67 stores.
+
+Imagine you want to split these 67 stores into five groups. How many
+different ways are there?
+
+**564,687,724,083,229,495,998,241,410,642,735,921,006,446,990**
+
+Roughly 5.6 × 10⁴⁴; a 45-digit number. There is no way to try them all one
+by one and pick the best. That is why Pelin's grid exists: with two pieces of
+information it brings this number down to 12 cells. The trouble is that the
+two pieces chosen, region and turnover, say very little about what a store
+sells.
+
+Pars tries another way. Pars gives the computer only the 45 numbers; no
+region, no turnover, no square metres. The computer is asked to bring
+together the stores whose mixes resemble each other. How it does that I will
+explain in the fourth article. The result is five clusters.
+
+One of the clusters has 32 stores. Eskisehir 2 is there, and so is Istanbul
+13. Istanbul 10 is in another cluster. 7 of Istanbul's 12 stores fall into
+this 32-store cluster; in other words, more than half of Ali's stores, just
+like Istanbul 13, sell like Anatolia's family stores.
+
+"My Anatolia isn't all one piece either," says Veli, looking at the screen.
+
+It is not. Outside the metros, the 14 stores of the warm coastal cities are
+in a cluster of their own, and so are the 7 stores of the cold cities.
+
+## Whose store?
+
+Pelin stares at the screen for a while.
+
+"So I was going to give Istanbul 13 the same mix as Istanbul 10."
+
+"You were," says Pars. "Plan those two from the same mix and at least one of
+them gets the wrong stock: either Istanbul 10 is left waiting for
+sweatshirts, or sweatshirts pile up in Istanbul 13's stockroom."
+
+"Then I'll hand Istanbul 13 over to Veli," says Ali, laughing.
+
+"Who manages a store can come from the map," says Pars. "Istanbul 13 can
+still call you. But which plan goes to the store shouldn't come from the map.
+Group a store not by where it sits on the map or by its size, but by what its
+customers buy."
+
+"And I thought I'd known these stores for years," says Veli.
+
+"You do. Knowing a store and knowing its customer aren't the same thing. You
+two are siblings; there's no fight to be had over this."
+
+## What we will do in this series
+
+In this series we race Lumoda's rules, that is, region, sales volume grade
+and the grid of the two, against clusters found from the sales mix, on the
+same stores. We will measure how well they fit the answer key, but because
+that key does not exist in real life we will also set up measures that need
+no key. We will look at how well the clusters hold from season to season, and
+where a new store with no sales history at all should go. At the end we come
+to the real question: does a plan made by cluster send the stock in Initial
+Allocation to better stores?
+
+## Definition
+
+**A store cluster is a group of stores with similar sales mixes, which the
+plan and the initial allocation treat as a single unit.**
+
+Let me also say why I like this subject. The map is very persuasive. Every
+allocator knows their own region and is usually right: which store has a
+small stockroom, which has a meticulous manager, whose sales take off at Eid.
+But two stores standing at the same point on the map can have entirely
+different customers. To see that you need to look not at the store but at the
+product going through the till.
+
+In the next article we take the decision apart: what is a cluster for, what
+do you look at, how many clusters do you set up? And keep Istanbul 13 in
+mind: Ali's Anatolian store. 🙂
