@@ -217,6 +217,25 @@ Phase 0 (glossary):
      the eight titles; net and gross broken-size rate; core and edge sizes; field
      measure against true effect; days in stock; non-selling against slow-moving stock;
      phantom stock; funnel; exit; "blush bomber jacket".
+   - **Life-cycle curve series done** (`/range-plan/life-cycle-curve/`, 6 articles, with
+     its demo and bridge). Code in `cases/life-cycle-curve/` (package
+     `life_cycle_curve`, from `vakalar/yasam-egrisi`; kinds `lc_*`, 736 rows). Rule B
+     parity, clean Turkish SMALL run against the English one: fake report (2,232
+     numbers) and SMALL draft report (2,994 numbers) equal line by line; 3,305 report
+     checks equal; `calibration`, `analysis` and `scene` JSON exact; `game.json` 61,912
+     of 62,754 numbers exact. The other 842 are run-to-run noise of the Turkish code
+     itself, shown by five English SMALL repeats: the E2b curve family (largest gap
+     1.8e-13 relative, compared to 1e-11), DuckDB side-effect revenue gaps (4.5e-8 TRY,
+     the markdown tolerance), `clipped_links` (3 links, compared to 4) and
+     `exposure_mean` (2.9e-16). E1, E2a, E3 and the control arm are exact. Every article
+     number is in the Turkish `vakalar/yasam-egrisi/cikti/rapor.txt`, and each English
+     article prints the same numbers as its Turkish one; no stale figure. The demo's 40
+     values equal the Turkish `yasam-egrisi.json`. Wording for the owner: the six titles
+     ("Pelin's cardigan": the product is Cardigan Navy in the English data); arm names
+     (raw sales, today's method, stratified link, regression cleaning, oracle); hidden
+     truth; phase 1 / phase 2; window; tail; excess; exposure; median across paths;
+     matched chain; fallback levels; "dividing out the week's character"; season
+     contribution; markdown spend; level with.
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.

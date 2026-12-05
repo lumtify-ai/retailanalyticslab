@@ -5387,3 +5387,739 @@ bs_story_key	alinan_sku	received_sku	broken sizes: story key
 bs_story_key	saha_indirime	field_to_markdown	broken sizes: story key
 bs_story_key	indirim_oncesi	before_markdown	broken sizes: story key
 bs_story_key	indirim_oncesi_gun	days_to_before_markdown	broken sizes: story key
+lc_module	yasam_egrisi	life_cycle_curve	life-cycle curve: the package
+lc_module	sabitler	constants	life-cycle curve: module
+lc_module	tipler	datatypes	life-cycle curve: module
+lc_module	ortam	environment	life-cycle curve: module
+lc_module	kayit	records	life-cycle curve: module
+lc_module	maruziyet	exposure	life-cycle curve: module
+lc_module	egri	curve	life-cycle curve: module
+lc_module	hakem	referee	life-cycle curve: module
+lc_module	olcutler	metrics	life-cycle curve: module
+lc_module	oyun	game	life-cycle curve: module
+lc_module	hikaye	story	life-cycle curve: module
+lc_module	analiz	analysis	life-cycle curve: case-root script
+lc_module	senaryolar	scenarios	life-cycle curve: case-root script
+lc_module	sayi_denetimi	number_check	life-cycle curve: case-root script
+lc_module	test_egri	test_curve	life-cycle curve: test module
+lc_module	test_hakem	test_referee	life-cycle curve: test module
+lc_module	test_hikaye	test_story	life-cycle curve: test module
+lc_module	test_kayit	test_records	life-cycle curve: test module
+lc_module	test_maruziyet	test_exposure	life-cycle curve: test module
+lc_module	test_olcutler	test_metrics	life-cycle curve: test module
+lc_module	test_oyun	test_game	life-cycle curve: test module
+lc_module	test_ortam	test_environment	life-cycle curve: test module
+lc_module	test_rapor	test_report	life-cycle curve: test module
+lc_module	test_sizinti	test_leak	life-cycle curve: test module
+lc_file	oyun	game	life-cycle curve: output/game.json, the grid record
+lc_file	analiz	analysis	life-cycle curve: output/analysis.json, analysis.py output
+lc_file	kalibrasyon	calibration	life-cycle curve: output/calibration.json, the control arm's calibration
+lc_file	sahne	scene	life-cycle curve: output/scene.json, story.py output
+lc_file	egriler	curves	life-cycle curve: output folder: curve cache
+lc_file	hakem	referee	life-cycle curve: output folder: trend cache
+lc_file	kucuk	small	life-cycle curve: output folder of the SMALL scale
+lc_cli	dogruluk	accuracy	life-cycle curve: game CLI subcommand
+lc_cli	para	money	life-cycle curve: game CLI subcommand
+lc_cli	hepsi	all	life-cycle curve: game CLI subcommand
+lc_cli	yol	path	life-cycle curve: --path
+lc_cli	sezon	season	life-cycle curve: --season
+lc_cli	kol	arm	life-cycle curve: --arm
+lc_cli	olcek	scale	life-cycle curve: --scale
+lc_cli	kontrolsuz	no_control	life-cycle curve: --no-control
+lc_cli	sadece_onbellek	cache_only	life-cycle curve: --cache-only
+lc_cli	zorla	force	life-cycle curve: --force
+lc_cli	aday	candidates	life-cycle curve: story --candidates
+lc_cli	rapor	report	life-cycle curve: scenarios --report
+lc_cli	yazi	articles	life-cycle curve: number_check --articles
+lc_cli	tam	full	life-cycle curve: --scale value FULL (SMALL: kucuk → small)
+lc_class	Kayit	records	life-cycle curve: datatypes: in code Records
+lc_class	Egilim	trend	life-cycle curve: referee: in code Trend
+lc_class	Evre	phases	life-cycle curve: metrics: in code Phases
+lc_class	_Grup	group	life-cycle curve: metrics: in code _Group
+lc_class	ParaKosumu	money_run	life-cycle curve: game: in code MoneyRun
+lc_class	EgriYol	curve_path	life-cycle curve: game: in code CurvePath
+lc_class	YolGirdisi	path_input	life-cycle curve: game: in code PathInput
+lc_field	yol	path	life-cycle curve: datatypes.Records, game.PathInput
+lc_field	sezon	season	life-cycle curve: datatypes.Records
+lc_field	bitis	end	life-cycle curve: datatypes.Records
+lc_field	sezonlar	seasons	life-cycle curve: datatypes.Records
+lc_field	ogrenilen	learnt	life-cycle curve: datatypes.Records
+lc_field	kayit	records	life-cycle curve: datatypes.Records: the record table
+lc_field	ham	raw	life-cycle curve: datatypes.Records
+lc_field	tablo	table	life-cycle curve: referee.Trend
+lc_field	bilgi	info	life-cycle curve: referee.Trend
+lc_field	pencere	window	life-cycle curve: metrics.Phases
+lc_field	evre1	phase1	life-cycle curve: metrics.Phases
+lc_field	evre2	phase2	life-cycle curve: metrics.Phases
+lc_field	alt	sub	life-cycle curve: metrics._Group
+lc_field	ust	cat	life-cycle curve: metrics._Group
+lc_field	dalga	wave	life-cycle curve: metrics._Group
+lc_field	evre	phases	life-cycle curve: metrics._Group
+lc_field	kosum	spec	life-cycle curve: game.MoneyRun
+lc_field	egri	curve	life-cycle curve: game.MoneyRun
+lc_field	kayitlar	season_records	life-cycle curve: game.PathInput: season → Records
+lc_field	maruziyetler	exposures	life-cycle curve: game.PathInput
+lc_constant	TEST_SEZONLARI	test_seasons	life-cycle curve: constant
+lc_constant	TUKETICI	consumer	life-cycle curve: constant
+lc_constant	KONTROL	control	life-cycle curve: constant
+lc_constant	YOLLAR	paths	life-cycle curve: constant
+lc_constant	MARUZIYET_DILIM	exposure_bins	life-cycle curve: constant
+lc_constant	MARUZIYET_ESIGI	exposure_threshold	life-cycle curve: constant
+lc_constant	GUNLUK	log	life-cycle curve: constant
+lc_constant	PAKET_KOKU	package_root	life-cycle curve: constant
+lc_constant	CIKTI	output	life-cycle curve: constant
+lc_constant	_OKUNAMAZ	unreadable	life-cycle curve: constant
+lc_constant	HAM_SUTUNLARI	raw_columns	life-cycle curve: constant
+lc_constant	TABAN_HAFTA	base_weeks	life-cycle curve: constant
+lc_constant	_DEVAMLI_SEZON	continuity_season	life-cycle curve: constant
+lc_constant	_SORGU	query	life-cycle curve: constant
+lc_constant	SUTUNLAR	columns	life-cycle curve: constant
+lc_constant	DUZEYLER	levels	life-cycle curve: constant
+lc_constant	E1_ONEK	e1_prefix	life-cycle curve: constant
+lc_constant	YAYILIM_ORANI	spread_ratio	life-cycle curve: constant
+lc_constant	_MARUZIYET_SUTUNLARI	exposure_columns	life-cycle curve: constant
+lc_constant	BILESENLER	components	life-cycle curve: constant
+lc_constant	EGILIM_BILESENLERI	trend_components	life-cycle curve: constant
+lc_constant	KIMLIK_SUTUNLARI	id_columns	life-cycle curve: constant
+lc_constant	YASAM_SUTUNLARI	life_columns	life-cycle curve: constant
+lc_constant	UYUM_RTOL	match_rtol	life-cycle curve: constant
+lc_constant	KUYRUK_HAFTASI	tail_week	life-cycle curve: constant
+lc_constant	SEZON_TARIHLERI	season_dates	life-cycle curve: constant
+lc_constant	KARAR_HAFTA_ONCE	decision_weeks_before	life-cycle curve: constant
+lc_constant	PENCERE_HAFTA	window_weeks	life-cycle curve: constant
+lc_constant	BILESEN_SIRASI	component_order	life-cycle curve: constant
+lc_constant	_YASAM	life	life-cycle curve: constant
+lc_constant	_FARKLAR	gaps	life-cycle curve: constant
+lc_constant	E2A_SWEEP	e2a_sweep	life-cycle curve: constant
+lc_constant	DOGRULUK_KOLLARI	accuracy_arms	life-cycle curve: constant
+lc_constant	EGRI_MODULLERI	curve_modules	life-cycle curve: constant
+lc_constant	ALT_KATEGORI	subcategory	life-cycle curve: constant
+lc_constant	EGRI_KOLU	curve_arm	life-cycle curve: constant
+lc_constant	ORAN_ONDALIK	ratio_decimals	life-cycle curve: constant
+lc_constant	ADET_ONDALIK	unit_decimals	life-cycle curve: constant
+lc_constant	LAM0_ONDALIK	lam0_decimals	life-cycle curve: constant
+lc_constant	EN_AZ_ADET	min_units	life-cycle curve: constant
+lc_constant	YUZDELIKLER	percentiles	life-cycle curve: constant
+lc_constant	SAHNE_ADI	scene_name	life-cycle curve: constant
+lc_constant	SURUM	version	life-cycle curve: constant
+lc_constant	CIZELGE_SUTUNLARI	chart_columns	life-cycle curve: constant
+lc_constant	HAFTA_SUTUNLARI	week_columns	life-cycle curve: constant
+lc_constant	SIRA	order	life-cycle curve: constant
+lc_constant	SIRA_YONU	order_ascending	life-cycle curve: constant
+lc_constant	KOD_DOSYALARI	code_files	life-cycle curve: constant
+lc_constant	RAPOR	report	life-cycle curve: constant
+lc_constant	DIZI	series	life-cycle curve: constant
+lc_constant	HEDEF	target	life-cycle curve: constant
+lc_constant	BUTCE	budget	life-cycle curve: constant
+lc_constant	PARAMETRELER	parameters	life-cycle curve: constant
+lc_constant	KARTLAR	cards	life-cycle curve: constant
+lc_constant	SAYI	number	life-cycle curve: constant
+lc_constant	HUCRE	cell	life-cycle curve: constant
+lc_constant	YAZI_DIZINI	articles	life-cycle curve: constant
+lc_constant	RAPOR_KOMUTU	report_command	life-cycle curve: constant
+lc_constant	TASLAK_IMI	draft_marks	life-cycle curve: number_check: in code DRAFT_MARKS (both editions' marks)
+lc_function	kur	setup	life-cycle curve: environment
+lc_function	markdown_ciktisi	markdown_output	life-cycle curve: environment
+lc_function	_lumoda_dizinleri	lumoda_folders	life-cycle curve: environment
+lc_function	_yoksa_kopyala	copy_if_missing	life-cycle curve: environment
+lc_function	onbellek_devral	inherit_cache	life-cycle curve: environment
+lc_function	_sezon_denetle	check_season	life-cycle curve: records
+lc_function	_anahtar_dizini	key_folder	life-cycle curve: records
+lc_function	_ogren	learn	life-cycle curve: records
+lc_function	_hucre_haritalari	cell_maps	life-cycle curve: records
+lc_function	_kimlik_sutunlari	id_columns	life-cycle curve: records
+lc_function	_ham_tablo	raw_table	life-cycle curve: records
+lc_function	kayit_uret	build_records	life-cycle curve: records
+lc_function	kayit_al	get_records	life-cycle curve: records
+lc_function	kardes_kumesi	sibling_set	life-cycle curve: exposure
+lc_function	_urun_tablosu	product_table	life-cycle curve: exposure
+lc_function	maruziyet_tablosu	exposure_table	life-cycle curve: exposure
+lc_function	dilim	exposure_bin	life-cycle curve: exposure
+lc_function	_egri_kur	build_curve	life-cycle curve: curve
+lc_function	_bag_bul	find_link	life-cycle curve: curve
+lc_function	_bag_sayilari	link_counts	life-cycle curve: curve
+lc_function	_ciftler	pairs	life-cycle curve: curve
+lc_function	_eslesmis_baglar	matched_links	life-cycle curve: curve
+lc_function	_havuz_baglar	pooled_links	life-cycle curve: curve
+lc_function	_kukla_regresyon	dummy_regression	life-cycle curve: curve
+lc_function	_binli_baglar	binned_links	life-cycle curve: curve
+lc_function	_fark_baglar	diff_links	life-cycle curve: curve
+lc_function	_duzey_baglar	level_links	life-cycle curve: curve
+lc_function	e0_ham	e0_raw	life-cycle curve: curve
+lc_function	e1_bugunku	e1_current	life-cycle curve: curve
+lc_function	e2a_katmanli	e2a_stratified	life-cycle curve: curve
+lc_function	e2b_regresyon	e2b_regression	life-cycle curve: curve
+lc_function	e2b_fark	e2b_diff	life-cycle curve: curve
+lc_function	e2b_duzey	e2b_level	life-cycle curve: curve
+lc_function	_maruziyet_kolu	exposure_arm	life-cycle curve: curve
+lc_function	uret	build	life-cycle curve: curve, scenarios
+lc_function	_maruziyet_denetle	check_exposure	life-cycle curve: curve
+lc_function	_gun_karakteri	day_character	life-cycle curve: referee
+lc_function	_bol	divide	life-cycle curve: referee
+lc_function	hesapla	compute	life-cycle curve: referee
+lc_function	_anahtar	key	life-cycle curve: referee
+lc_function	_oku	read	life-cycle curve: referee, metrics
+lc_function	gercek_egri	true_curve	life-cycle curve: referee
+lc_function	e3_kahin	e3_oracle	life-cycle curve: referee
+lc_function	evre_haftalari	phase_weeks	life-cycle curve: metrics
+lc_function	_zincirler	chains	life-cycle curve: metrics
+lc_function	_hafta_ort	week_mean	life-cycle curve: metrics
+lc_function	_orani	ratio_of	life-cycle curve: metrics
+lc_function	pencere_agirligi	window_weight	life-cycle curve: metrics._Group
+lc_function	_evreler	phases	life-cycle curve: metrics
+lc_function	_agirliklar	weights	life-cycle curve: metrics
+lc_function	_gruplar	groups	life-cycle curve: metrics
+lc_function	_havuz_orani	pooled_ratio	life-cycle curve: metrics
+lc_function	_ayri_ve_havuz	separate_and_pooled	life-cycle curve: metrics
+lc_function	_haftalik	weekly	life-cycle curve: metrics, story
+lc_function	dogruluk	accuracy	life-cycle curve: metrics
+lc_function	_basamak_egrileri	step_curves	life-cycle curve: metrics
+lc_function	_evre_ayristir	phase_decompose	life-cycle curve: metrics
+lc_function	ayristir	decompose	life-cycle curve: metrics
+lc_function	_farklar	gaps	life-cycle curve: metrics
+lc_function	sweep_etiketi	sweep_label	life-cycle curve: game
+lc_function	kol_coz	resolve_arm	life-cycle curve: game
+lc_function	kosu_adi	run_name	life-cycle curve: game
+lc_function	izgara_listesi	grid_list	life-cycle curve: game
+lc_function	kol_sec	choose_arm	life-cycle curve: game.CurvePath
+lc_function	ogrenme_ver	give_learning	life-cycle curve: game.CurvePath
+lc_function	egri_kimligi	curve_identity	life-cycle curve: game.CurvePath
+lc_function	ogrenilen	learnt	life-cycle curve: game.CurvePath (Markdown calendar's GamePath.learnt)
+lc_function	kosu_anahtari	run_key	life-cycle curve: game
+lc_function	ogrenilenler	season_learnt	life-cycle curve: game.PathInput
+lc_function	bilgi	info	life-cycle curve: game.PathInput
+lc_function	yol_girdisi	path_input	life-cycle curve: game
+lc_function	egri_kod_ozeti	curve_code_digest	life-cycle curve: game
+lc_function	_kaynak_anahtari	source_key	life-cycle curve: game
+lc_function	_onbellek_secenegi	cache_options	life-cycle curve: game
+lc_function	egri_yolu	curve_path	life-cycle curve: game
+lc_function	egri_bilgisi	curve_info	life-cycle curve: game
+lc_function	_sade	plain_attrs	life-cycle curve: game
+lc_function	_egri_yaz	write_curve	life-cycle curve: game
+lc_function	_egri_oku	read_curve	life-cycle curve: game
+lc_function	egriler_onbellekte	curves_cached	life-cycle curve: game
+lc_function	egriler_al	get_curves	life-cycle curve: game
+lc_function	egilim_al	get_trend	life-cycle curve: game
+lc_function	_egri_boyu	curve_length	life-cycle curve: game
+lc_function	_dogruluk_satiri	accuracy_row	life-cycle curve: game
+lc_function	dogruluk_izgarasi	accuracy_grid	life-cycle curve: game
+lc_function	kalibrasyonu_kur	ensure_calibration	life-cycle curve: game
+lc_function	toplam_kaydi	totals_record	life-cycle curve: game
+lc_function	_katki_tablosu	contribution_table	life-cycle curve: game
+lc_function	bedel_kaydi	cost_record	life-cycle curve: game
+lc_function	_egri_cakismasi	curve_overlap	life-cycle curve: game
+lc_function	_ozetle	summarise	life-cycle curve: game
+lc_function	para_izgarasi	money_grid	life-cycle curve: game
+lc_function	kod_ozeti	code_digest	life-cycle curve: story, analysis
+lc_function	_aralik	span	life-cycle curve: story
+lc_function	_olc	measure	life-cycle curve: story
+lc_function	sahne_cizelgesi	scene_chart	life-cycle curve: story
+lc_function	hucre_haftalari	cell_weeks	life-cycle curve: story
+lc_function	dersi_tasiyanlar	lesson_carriers	life-cycle curve: story
+lc_function	sirala	sort_candidates	life-cycle curve: story
+lc_function	e1_egrisi	e1_curve	life-cycle curve: story
+lc_function	_adlar	names	life-cycle curve: story
+lc_function	sahne_adaylari	scene_candidates	life-cycle curve: story
+lc_function	_yuzdelik	percentile	life-cycle curve: story
+lc_function	_ozet	summary	life-cycle curve: story
+lc_function	konum	location	life-cycle curve: story
+lc_function	_sahne_satiri	scene_row	life-cycle curve: story
+lc_function	kayit	record	life-cycle curve: story
+lc_function	olc_kayit	measure_records	life-cycle curve: analysis
+lc_function	olc_ham	measure_raw	life-cycle curve: analysis
+lc_function	olc_maruziyet	measure_exposure	life-cycle curve: analysis
+lc_function	olc_sezon	measure_season	life-cycle curve: analysis
+lc_function	turkce	english	life-cycle curve: scenarios: the report's number format
+lc_function	_sutunlar	columns	life-cycle curve: scenarios
+lc_function	hucre	cell	life-cycle curve: scenarios
+lc_function	sonuclar	results	life-cycle curve: scenarios
+lc_function	_surum	version	life-cycle curve: scenarios
+lc_function	oku_rapor	read_report	life-cycle curve: scenarios
+lc_function	metin	text	life-cycle curve: scenarios
+lc_function	_yollar	given	life-cycle curve: number_check
+lc_column	hucre	cell	life-cycle curve: records / referee
+lc_column	maruziyet	exposure	life-cycle curve: exposure table
+lc_column	kardes_sayisi	siblings	life-cycle curve: exposure table
+lc_column	devamli_kardes	continuity_siblings	life-cycle curve: exposure table: CONTINUITY siblings
+lc_column	lam0_egilim	lam0_trend	life-cycle curve: referee trend
+lc_column	gun	days	life-cycle curve: referee trend: measured days of the cell-week
+lc_column	statik	static	life-cycle curve: referee component
+lc_column	yasam	life	life-cycle curve: referee component
+lc_column	suruklenme	drift	life-cycle curve: referee component
+lc_column	mevsim	seasonal	life-cycle curve: referee component
+lc_column	magaza_gun	store_day	life-cycle curve: referee component
+lc_column	kanibalizasyon	cannibalisation	life-cycle curve: referee component
+lc_column	takvim_gunu	calendar_day	life-cycle curve: referee component (the day character)
+lc_column	ad	name	life-cycle curve: story: option name
+lc_column	magaza_ad	store_name	life-cycle curve: story
+lc_column	e1_oran	e1_ratio	life-cycle curve: story
+lc_column	gercek_oran	actual_ratio	life-cycle curve: story
+lc_column	fazla	excess	life-cycle curve: story
+lc_column	fazla_beklenen_adet	excess_expected_units	life-cycle curve: story
+lc_column	ustte_hafta	weeks_above	life-cycle curve: story
+lc_column	evre2_hafta	phase2_weeks	life-cycle curve: story
+lc_column	pencere_lam0	window_lam0	life-cycle curve: story
+lc_column	evre2_lam0	phase2_lam0	life-cycle curve: story
+lc_column	pencere_gun	window_days	life-cycle curve: story
+lc_column	evre2_gun	phase2_days	life-cycle curve: story
+lc_scenario	kol	arm	life-cycle curve: demo parameter
+lc_scenario	sezon	season	life-cycle curve: demo parameter
+lc_value	kis	winter	life-cycle curve: demo season value
+lc_value	yaz	summer	life-cycle curve: demo season value
+lc_value	E2b_fark	e2b_diff	life-cycle curve: ablation arm label (in code E2b_diff)
+lc_value	E2b_duzey	e2b_level	life-cycle curve: ablation arm label (in code E2b_level)
+lc_value	devamli	continuity	life-cycle curve: season code DEVAMLI (in data CONTINUITY)
+measure	wape	wape	life-cycle curve: demo measure (the site's name)
+measure	simetrik_wape	symmetric_wape	life-cycle curve: demo measure (the site's name)
+measure	evre2_yanlilik	phase2_bias	life-cycle curve: demo measure (the site's name)
+measure	kuyruk_ort	tail_mean	life-cycle curve: demo measure (the site's name)
+measure	katki_mtl	contribution_mtry	life-cycle curve: demo measure (the site's name)
+lc_key	olculemeyen	unmeasurable	life-cycle curve: analysis.json key
+lc_key	olculemeyen_payi	unmeasurable_share	life-cycle curve: analysis.json key
+lc_key	dilim_kenarlari	bin_edges	life-cycle curve: analysis.json key
+lc_key	dilim_satirlari	bin_rows	life-cycle curve: analysis.json key
+lc_key	kardes_ortalama	siblings_mean	life-cycle curve: analysis.json key
+lc_key	kardes_min	siblings_min	life-cycle curve: analysis.json key
+lc_key	kardes_maks	siblings_max	life-cycle curve: analysis.json key
+lc_key	kardessiz_satir	rows_without_siblings	life-cycle curve: analysis.json key
+lc_key	devamli_ortalama	continuity_mean	life-cycle curve: analysis.json key
+lc_key	devamli_maks	continuity_max	life-cycle curve: analysis.json key
+lc_key	alt_kategori	subcategories	life-cycle curve: analysis.json key
+lc_key	hafta_maks	max_week	life-cycle curve: analysis.json key
+lc_key	duzeltilmis_satis	adjusted_sales	life-cycle curve: analysis.json key
+lc_key	egri_cakismasi	curve_overlap	life-cycle curve: game.json key
+lc_key	ayristirma	decomposition	life-cycle curve: game.json key
+lc_key	ayristirma_kol	decomposition_arm	life-cycle curve: game.json key
+lc_key	hakem_bilgi	referee_info	life-cycle curve: game.json key
+lc_key	evreler	phases	life-cycle curve: game.json key
+lc_key	girdi	input	life-cycle curve: game.json key
+lc_key	egri_boyu	curve_length	life-cycle curve: game.json key
+lc_key	egri_bilgi	curve_info	life-cycle curve: game.json key
+lc_key	egilim_yanliligi	trend_bias	life-cycle curve: game.json key
+lc_key	olculen_agirlik_payi	measured_weight_share	life-cycle curve: game.json key
+lc_key	ort_mutlak	mean_abs	life-cycle curve: game.json key
+lc_key	agirlikli_mutlak	weighted_abs	life-cycle curve: game.json key
+lc_key	agirlik_payi	weight_share	life-cycle curve: game.json key
+lc_key	kendi_bagi	own_links	life-cycle curve: game.json key
+lc_key	bagsiz	no_link	life-cycle curve: game.json key
+lc_key	dislanan_olculemeyen	excluded_unmeasurable	life-cycle curve: game.json key
+lc_key	katmanli_esik	stratified_threshold	life-cycle curve: game.json key
+lc_key	kirilan_cift	broken_pairs	life-cycle curve: game.json key
+lc_key	maruziyet_katsayisi	exposure_coefficient	life-cycle curve: game.json key
+lc_key	dislanan_cift	excluded_pairs	life-cycle curve: game.json key
+lc_key	kirpilan_bag	clipped_links	life-cycle curve: game.json key
+lc_key	yedek_az_dilim	fallback_few_bins	life-cycle curve: game.json key
+lc_key	yedek_esik	fallback_threshold	life-cycle curve: game.json key
+lc_key	yedek_dar_yayilim	fallback_narrow_spread	life-cycle curve: game.json key
+lc_key	dislanan_sifir_satis	excluded_zero_sales	life-cycle curve: game.json key
+lc_key	bilesenler	components	life-cycle curve: game.json key
+lc_key	log_pay	log_share	life-cycle curve: game.json key
+lc_key	yasam_disi	non_life	life-cycle curve: game.json key
+lc_key	dusen_hucre_gun	dropped_cell_days	life-cycle curve: game.json key
+lc_key	hucre_hafta	cell_weeks	life-cycle curve: game.json key
+lc_key	kapali_hucre_gun	closed_cell_days	life-cycle curve: game.json key
+lc_key	lansman_oncesi_hucre_gun	pre_launch_cell_days	life-cycle curve: game.json key
+lc_key	olculen_hucre_gun	measured_cell_days	life-cycle curve: game.json key
+lc_key	grup_sayisi	group_count	life-cycle curve: game.json key
+lc_key	bos_pencere	empty_window	life-cycle curve: game.json key
+lc_key	pencere_payi	window_share	life-cycle curve: game.json key
+lc_key	uret	base_arm	life-cycle curve: game.json key
+lc_key	dilim_sayisi	bin_count	life-cycle curve: game.json key
+lc_key	kuyruk_n	tail_n	life-cycle curve: game.json key
+lc_key	kuyruk_medyan	tail_median	life-cycle curve: game.json key
+lc_key	kuyruk_ort_mutlak	tail_mean_abs	life-cycle curve: game.json key
+lc_key	kapsam	coverage	life-cycle curve: game.json key
+lc_key	son_hafta_min	last_week_min	life-cycle curve: game.json key
+lc_key	son_hafta_medyan	last_week_median	life-cycle curve: game.json key
+lc_key	son_hafta_maks	last_week_max	life-cycle curve: game.json key
+lc_key	egri_grup_sayisi	curve_group_count	life-cycle curve: game.json key
+lc_key	yol_farklari	path_gaps	life-cycle curve: game.json key
+lc_key	yon_sayisi	direction_count	life-cycle curve: game.json key
+lc_key	yol_sayisi	path_count	life-cycle curve: game.json key
+lc_key	egri_girdisi	curve_input	life-cycle curve: game.json key
+lc_key	kayit_satiri	record_rows	life-cycle curve: game.json key
+lc_key	ham_satiri	raw_rows	life-cycle curve: game.json key
+lc_key	maruziyet_nan_payi	exposure_nan_share	life-cycle curve: game.json key
+lc_key	maruziyet_ortalama	exposure_mean	life-cycle curve: game.json key
+lc_key	ceyrek	quartile	life-cycle curve: game.json key
+lc_key	egri_kolu	curve_arm	life-cycle curve: scene.json key
+lc_key	dalgalar	waves	life-cycle curve: scene.json key
+lc_key	fazlasi_pozitif_olmayan	excess_not_positive	life-cycle curve: scene.json key
+lc_key	adedi_az	units_below_min	life-cycle curve: scene.json key
+lc_key	en_az_fazla	min_excess	life-cycle curve: scene.json key
+lc_key	en_cok_fazla	max_excess	life-cycle curve: scene.json key
+lc_key	medyan_fazla	median_excess	life-cycle curve: scene.json key
+lc_key	en_az_fazla_hucre	min_excess_cells	life-cycle curve: scene.json key
+lc_key	en_cok_fazla_hucre	max_excess_cells	life-cycle curve: scene.json key
+lc_key	en_cok_adet	max_units	life-cycle curve: scene.json key
+lc_key	medyan_adet	median_units	life-cycle curve: scene.json key
+lc_key	en_az_adet_hucre	min_units_cells	life-cycle curve: scene.json key
+lc_key	en_cok_adet_hucre	max_units_cells	life-cycle curve: scene.json key
+lc_key	yuzdelik	percentile	life-cycle curve: scene.json key
+lc_key	yuzdelik_komsu	percentile_neighbours	life-cycle curve: scene.json key
+lc_key	yuzdelik_ustu	percentile_at_or_above	life-cycle curve: scene.json key
+lc_key	pencere_araligi	window_range	life-cycle curve: scene.json key
+lc_report	KEŞİF	discovery	life-cycle curve: report.py: section === DISCOVERY ===
+lc_report	DOĞRULUK	accuracy	life-cycle curve: report.py: section === ACCURACY ===
+lc_report	SAHNE	scene	life-cycle curve: report.py: section === SCENE ===
+lc_report	AYRIŞTIRMA	decomposition	life-cycle curve: report.py: section === DECOMPOSITION ===
+lc_report	PARA	money	life-cycle curve: report.py: section === MONEY ===
+lc_report	KONTROL	control	life-cycle curve: report.py: section === CONTROL ===
+lc_report	SINIRLAR	limits	life-cycle curve: report.py: section === LIMITS ===
+lc_report	TASLAK	draft	life-cycle curve: report.py: DRAFT: ...
+lc_report	MANŞET	headline	life-cycle curve: report.py: HEADLINE · ...
+lc_report	YAN ETKİ	side_effects	life-cycle curve: report.py: block --- SIDE EFFECTS · ... ---
+lc_report	kış	winter	life-cycle curve: report.py: season label AW24 (winter)
+lc_report	yaz	summer	life-cycle curve: report.py: season label SS25 (summer)
+lc_report	iki sezon	both_seasons	life-cycle curve: report.py: season label of the total
+lc_report	kadro	cast	life-cycle curve: report.py: narrative assumption key
+lc_report	evre	phase	life-cycle curve: report.py: narrative assumption key
+lc_report	kuyruk	tail	life-cycle curve: report.py: narrative assumption key
+lc_report	ayni_mal	same_goods	life-cycle curve: report.py: narrative assumption key
+lc_key	kimlik	identity	life-cycle curve: report.py: conservation class key (printed label: identity)
+lc_key	tripwire	tripwire	life-cycle curve: report.py: conservation class key (printed label: range tripwire)
+lc_key	kayit	record	life-cycle curve: report.py: conservation class key (printed label: record check)
+lc_key	bulgu	finding	life-cycle curve: report.py: conservation class key (printed label: measured reading)
+lc_key	pekistirme	reinforcement	life-cycle curve: report.py: conservation class key (printed label: strict repeat)
+lc_file	rapor	report	life-cycle curve: output/report.txt (report.py: REPORT_NAME)
+lc_file	rapor_taslak	report_draft	life-cycle curve: output/report-draft.txt (report.py: DRAFT_NAME)
+lc_cli	taslak	draft	life-cycle curve: report.py: --draft
+lc_cli	kucuk	small	life-cycle curve: report.py: --small (always a draft)
+lc_class	Eksik	missing	life-cycle curve: report.py: in code Missing
+lc_class	Veri	report_data	life-cycle curve: report.py: in code ReportData
+lc_constant	KOK	root	life-cycle curve: report.py
+lc_constant	RAPOR_ADI	report_name	life-cycle curve: report.py
+lc_constant	TASLAK_ADI	draft_name	life-cycle curve: report.py
+lc_constant	KORUNUM_TABANI	check_floor	life-cycle curve: report.py
+lc_constant	KORUNUM_TUR_SAYISI	check_kind_count	life-cycle curve: report.py
+lc_constant	KORUNUM_TUR_TABANI	check_kind_floor	life-cycle curve: report.py
+lc_constant	SEZONLAR	seasons	life-cycle curve: report.py
+lc_constant	TOPLAM	total	life-cycle curve: report.py
+lc_constant	SEZON_ADLARI	season_labels	life-cycle curve: report.py
+lc_constant	ANA_YOL	main_path	life-cycle curve: report.py
+lc_constant	KOLLAR	arms	life-cycle curve: report.py
+lc_constant	PARA_KOLLARI	money_arms	life-cycle curve: report.py
+lc_constant	ABLASYONLAR	ablations	life-cycle curve: report.py
+lc_constant	KORUNUM_ALANLARI	conservation_fields	life-cycle curve: report.py
+lc_constant	TOPLAMSAL	additive	life-cycle curve: report.py
+lc_constant	KOL_ACIKLAMALARI	arm_descriptions	life-cycle curve: report.py
+lc_constant	ANLATI_VARSAYIMLARI	narrative_assumptions	life-cycle curve: report.py
+lc_constant	SINIFLAR	classes	life-cycle curve: report.py
+lc_constant	SINIF_TANIMLARI	class_definitions	life-cycle curve: report.py
+lc_constant	KAYIT_SAGLAMASI	record_checks	life-cycle curve: report.py
+lc_constant	BULGU	findings	life-cycle curve: report.py
+lc_constant	PEKISTIRME	reinforcements	life-cycle curve: report.py
+lc_constant	OLCUT_SUTUNLARI	measure_columns	life-cycle curve: report.py
+lc_constant	EN_IYI_KRITERLERI	best_criteria	life-cycle curve: report.py
+lc_constant	OLCUT_BASLIKLARI	measure_headings	life-cycle curve: report.py
+lc_constant	ORAN_ORTALAMA_BANDI	ratio_mean_band	life-cycle curve: report.py
+lc_constant	SAHNE_ADET_ONDALIK	scene_unit_decimals	life-cycle curve: report.py
+lc_constant	SAHNE_OLCU_BASLIKLARI	scene_measure_headings	life-cycle curve: report.py
+lc_constant	SAHNE_KIRILGAN	scene_fragile	life-cycle curve: report.py
+lc_constant	SAHNE_KIRILGAN_TURLERI	scene_fragile_kinds	life-cycle curve: report.py
+lc_constant	EVRELER	phases	life-cycle curve: report.py
+lc_constant	EVRE_ADLARI	phase_labels	life-cycle curve: report.py
+lc_constant	YASAM_DISI_HARIC	non_life_excluded	life-cycle curve: report.py
+lc_constant	BASILAN_CARPIM_BANDI	printed_product_band	life-cycle curve: report.py
+lc_constant	MANSET	headline	life-cycle curve: report.py
+lc_constant	FARK_SATIRLARI	gap_rows	life-cycle curve: report.py
+lc_constant	MANSET_OKUMALARI	headline_readings	life-cycle curve: report.py
+lc_constant	BOLUMLER	sections	life-cycle curve: report.py
+lc_function	_yok	none	life-cycle curve: report.py
+lc_function	_sifir_mi	is_zero	life-cycle curve: report.py
+lc_function	yuv	rnd	life-cycle curve: report.py
+lc_function	yd	pct	life-cycle curve: report.py
+lc_function	y	pct_of	life-cycle curve: report.py
+lc_function	isaretli	signed	life-cycle curve: report.py
+lc_function	fark	diff	life-cycle curve: report.py
+lc_function	bolum	ratio	life-cycle curve: report.py
+lc_function	mtl	mtry	life-cycle curve: report.py
+lc_function	oran3	ratio3	life-cycle curve: report.py
+lc_function	yon	direction	life-cycle curve: report.py
+lc_function	baslik	heading	life-cycle curve: report.py
+lc_function	alt	sub	life-cycle curve: report.py
+lc_function	tablo	table	life-cycle curve: report.py
+lc_function	korunum_sinifi	check_class	life-cycle curve: report.py
+lc_function	kor	check	life-cycle curve: report.py
+lc_function	bant	band	life-cycle curve: report.py
+lc_function	fark_bandi	diff_band	life-cycle curve: report.py
+lc_function	oran_bandi	ratio_band	life-cycle curve: report.py
+lc_function	oran_tutuyor	ratio_holds	life-cycle curve: report.py
+lc_function	isaret	sign	life-cycle curve: report.py
+lc_function	yakin	close	life-cycle curve: report.py
+lc_function	korunum	conservation	life-cycle curve: report.py
+lc_function	tamponla	buffered	life-cycle curve: report.py
+lc_function	izgara_adlari	grid_names	life-cycle curve: report.py
+lc_function	hazirla	prepare	life-cycle curve: report.py
+lc_function	satirlar	rows	life-cycle curve: report.py
+lc_function	SAT	row	life-cycle curve: report.py
+lc_function	AYR	det	life-cycle curve: report.py
+lc_function	KOL	arm	life-cycle curve: report.py
+lc_function	KOSU	run	life-cycle curve: report.py
+lc_function	KURAL	rule	life-cycle curve: report.py
+lc_function	ham_katki	raw_contribution	life-cycle curve: report.py
+lc_function	katki_mtl	contribution_mtry	life-cycle curve: report.py
+lc_function	ham_yan	raw_side	life-cycle curve: report.py
+lc_function	yan_mtl	side_mtry	life-cycle curve: report.py
+lc_function	medyan	median	life-cycle curve: report.py
+lc_function	_analiz	analysis	life-cycle curve: report.py
+lc_function	kesif_bolumu	discovery_section	life-cycle curve: report.py
+lc_function	_olcut_satiri	measure_row	life-cycle curve: report.py
+lc_function	_secim_etiketi	choice_label	life-cycle curve: report.py
+lc_function	_satir_korunumlari	row_checks	life-cycle curve: report.py
+lc_function	_kol_kirilim_korunumlari	arm_breakdown_checks	life-cycle curve: report.py
+lc_function	_en_iyi	best	life-cycle curve: report.py
+lc_function	okuma_cumlesi	reading_sentence	life-cycle curve: report.py
+lc_function	dogruluk_bolumu	accuracy_section	life-cycle curve: report.py
+lc_function	_sahne	scene	life-cycle curve: report.py
+lc_function	_kapali	closed	life-cycle curve: report.py
+lc_function	_uc_sozu	end_phrase	life-cycle curve: report.py
+lc_function	_yuzdelik_sozu	percentile_phrase	life-cycle curve: report.py
+lc_function	_olcek_sozu	scale_phrase	life-cycle curve: report.py
+lc_function	_lam0_sozu	lam0_phrase	life-cycle curve: report.py
+lc_function	_havuz_satiri	pool_row	life-cycle curve: report.py
+lc_function	_havuz_korunumlari	pool_checks	life-cycle curve: report.py
+lc_function	sahne_bolumu	scene_section	life-cycle curve: report.py
+lc_function	_basilan_carpim	printed_product	life-cycle curve: report.py
+lc_function	ayristirma_bolumu	decomposition_section	life-cycle curve: report.py
+lc_function	manset_okumasi	headline_reading	life-cycle curve: report.py
+lc_function	_olcut_korunumlari	metric_checks	life-cycle curve: report.py
+lc_function	para_bolumu	money_section	life-cycle curve: report.py
+lc_function	_kal	cal	life-cycle curve: report.py
+lc_function	secilen_deger	chosen_value	life-cycle curve: report.py
+lc_function	kontrol_bolumu	control_section	life-cycle curve: report.py
+lc_function	_en_iyi_kollar	best_arms	life-cycle curve: report.py
+lc_function	sinirlar_bolumu	limits_section	life-cycle curve: report.py
+lc_function	govde	body	life-cycle curve: report.py
+lc_function	rapor_yolu	report_path	life-cycle curve: report.py
+lc_function	yaz	write	life-cycle curve: report.py
+lc_module	sahte_rapor	fake_report	life-cycle curve: tests/sahte_rapor.py
+lc_module	rapor	report	life-cycle curve: rapor.py
+lc_constant	SUTUN	curve_columns	life-cycle curve: tests/fake_report.py
+lc_constant	ALTLAR	subcategories	life-cycle curve: tests/fake_report.py
+lc_constant	HAFTA	weeks	life-cycle curve: tests/fake_report.py
+lc_constant	OLCUM_KODU	measure_code	life-cycle curve: tests/fake_report.py
+lc_constant	KALIBRASYON_SEZONLARI	calibration_seasons	life-cycle curve: tests/fake_report.py
+lc_constant	TABANLAR	bases	life-cycle curve: tests/fake_report.py
+lc_constant	SEZON_TABANLARI	season_bases	life-cycle curve: tests/fake_report.py
+lc_constant	KATKI_KAYMASI	contribution_shift	life-cycle curve: tests/fake_report.py
+lc_constant	YAN_KAYMASI	side_shift	life-cycle curve: tests/fake_report.py
+lc_constant	KURAL_KAYMASI	rule_shift	life-cycle curve: tests/fake_report.py
+lc_constant	LUMODA_KAYMASI	lumoda_shift	life-cycle curve: tests/fake_report.py
+lc_constant	ALT_PAYLARI	sub_shares	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_EVRE	scene_phases	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_TABAN	scene_base	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_ALT	scene_sub	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_UST	scene_cat	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_MAGAZALAR	scene_stores	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_KAYMA	scene_shift	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_OPTIONLARI	scene_options	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_MIKRO	scene_micro	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_EGRISI	scene_curve	life-cycle curve: tests/fake_report.py
+lc_constant	_ONBELLEK	cache	life-cycle curve: tests/fake_report.py
+lc_constant	BOZMALAR	mutations	life-cycle curve: tests/fake_report.py
+lc_constant	SAHNE_BOZMALARI	scene_mutations	life-cycle curve: tests/fake_report.py
+lc_function	egri_tablosu	curve_table	life-cycle curve: tests/fake_report.py
+lc_function	egilim	trend	life-cycle curve: tests/fake_report.py
+lc_function	girdi_bilgisi	input_info	life-cycle curve: tests/fake_report.py
+lc_function	tabanlar	bases	life-cycle curve: tests/fake_report.py
+lc_function	dogruluk_kaydi	accuracy_record	life-cycle curve: tests/fake_report.py
+lc_function	_olcutler	metrics	life-cycle curve: tests/fake_report.py
+lc_function	_yan_etki	side_effects	life-cycle curve: tests/fake_report.py
+lc_function	para_kayitlari	money_records	life-cycle curve: tests/fake_report.py
+lc_function	_topla	sum	life-cycle curve: tests/fake_report.py
+lc_function	_topla_bloklar	sum_blocks	life-cycle curve: tests/fake_report.py
+lc_function	toplamlar	totals	life-cycle curve: tests/fake_report.py
+lc_function	bedel	cost	life-cycle curve: tests/fake_report.py
+lc_function	analiz_kaydi	analysis_record	life-cycle curve: tests/fake_report.py
+lc_function	kalibrasyon_kaydi	calibration_record	life-cycle curve: tests/fake_report.py
+lc_function	_sahne_hucresi	scene_cell	life-cycle curve: tests/fake_report.py
+lc_function	sahne_egilimi	scene_trend	life-cycle curve: tests/fake_report.py
+lc_function	sahne_egrisi	scene_curve	life-cycle curve: tests/fake_report.py
+lc_function	sahne_kaydi	scene_record	life-cycle curve: tests/fake_report.py
+lc_function	oyun_kaydi	game_record	life-cycle curve: tests/fake_report.py
+lc_function	_ayrinti	detail	life-cycle curve: tests/fake_report.py
+lc_function	_kirilim	breakdown	life-cycle curve: tests/fake_report.py
+lc_function	_mar	exp	life-cycle curve: tests/fake_report.py
+lc_function	_kyt	rec	life-cycle curve: tests/fake_report.py
+lc_function	_agirligi_takasla	swap_weight	life-cycle curve: tests/fake_report.py
+lc_function	_haftayi_kaydir	move_week	life-cycle curve: tests/fake_report.py
+lc_function	olcutleri_ayristir	split_measures	life-cycle curve: tests/fake_report.py
+lc_function	manseti_isaretle	sign_headline	life-cycle curve: tests/fake_report.py
+lc_key	bozuk	broken	life-cycle curve: tests/fake_report.py: write() argument
+lc_key	olcut_ayrisir	measures_differ	life-cycle curve: tests/fake_report.py: write() argument
+lc_key	sezon_ayrisir	seasons_differ	life-cycle curve: tests/fake_report.py: write() argument
+lc_key	manset_isareti	headline_sign	life-cycle curve: tests/fake_report.py: write() argument
+lc_key	yan_sifir	side_zero	life-cycle curve: tests/fake_report.py: write() argument
+lc_key	analiz_kodu	analysis_code	life-cycle curve: tests/fake_report.py: write() argument
+lc_value	KZK	jmp	life-cycle curve: tests/fake_report.py: synthetic option-id prefix of the scene pool (KZK1 → JMP1)
+lc_value	Yelek	waistcoat	life-cycle curve: tests/fake_report.py: the intruder subcategory of the `sub` set mutation (test data only)
+lc_value	Mağaza	store	life-cycle curve: tests/fake_report.py: synthetic store name prefix (Mağaza 1 → Store 1)
+lc_function	kurulu	ready	life-cycle curve: tests/test_report.py
+lc_function	metin_al	get_text	life-cycle curve: tests/test_report.py
+lc_function	bicimsiz_sayilar	unformatted_numbers	life-cycle curve: tests/test_report.py
+lc_function	_tam	whole	life-cycle curve: tests/test_report.py
+lc_function	_en_iyi_tablosu	best_table	life-cycle curve: tests/test_report.py
+lc_function	_en_iyi_cumlesi	best_sentence	life-cycle curve: tests/test_report.py
+lc_function	_korunum_listesi	check_list	life-cycle curve: tests/test_report.py
+lc_function	_efsane	legend	life-cycle curve: tests/test_report.py
+lc_function	_son_sayilar	last_numbers	life-cycle curve: tests/test_report.py
+lc_function	ayristirma_carpimlarini_dogrula	check_decomposition_products	life-cycle curve: tests/test_report.py
+lc_function	_sahne_tablosu	scene_table	life-cycle curve: tests/test_report.py
+lc_function	_sayi	number	life-cycle curve: tests/test_report.py
+lc_function	_blok	block	life-cycle curve: tests/test_report.py
+lc_function	_satir_sayilari	row_numbers	life-cycle curve: tests/test_report.py
+lc_function	_manset_farki	headline_gap	life-cycle curve: tests/test_report.py
+lc_function	_mini_veri	mini_data	life-cycle curve: tests/test_report.py
+lc_function	toy_kayit	toy_records	life-cycle curve: tests/test_report.py
+lc_function	_sekil	shape	life-cycle curve: tests/test_report.py
+lc_constant	KORUNUM_SATIRI	check_line	life-cycle curve: tests/test_report.py
+lc_constant	UYELIK_SAYISI	quantity	life-cycle curve: tests/test_report.py
+lc_constant	GERCEK_KAYIT	real_record	life-cycle curve: tests/test_report.py
+lc_constant	GERCEK_RAPOR	real_report	life-cycle curve: tests/test_report.py
+lc_constant	GERCEK_ANALIZ	real_analysis	life-cycle curve: tests/test_report.py
+lc_constant	GERCEK_KALIBRASYON	real_calibration	life-cycle curve: tests/test_report.py
+lc_constant	GERCEK_SAHNE	real_scene	life-cycle curve: tests/test_report.py
+lc_mutation	kesif_kayit_satiri	discovery_record_rows	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_dilim_toplami	discovery_bin_total	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_alt_toplami	discovery_sub_total	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_hakem_dusen	discovery_referee_dropped	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_pencere_lam0	discovery_window_lam0	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_capraz_hucre	discovery_cross_cells	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_yuzdelik	discovery_percentile	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_alt_lam0	accuracy_sub_lam0	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kapsam	accuracy_coverage	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_yanlilik	accuracy_bias	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kahin	accuracy_oracle	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_arz_lam0	accuracy_cross_arm_lam0	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_haftalik_pay	accuracy_weekly_share	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kuyruk_n	accuracy_tail_n	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_toplu_wape	accuracy_pooled_wape	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_carpim	decomposition_product	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_log_pay	decomposition_log_share	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_yasam_disi	decomposition_non_life	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_yanlilik	decomposition_bias	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_gercek	decomposition_actual	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_ciro_toplam	money_total_revenue	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_katki	money_contribution	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_arz_alis	money_supply_cost	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_kalan	money_left	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_toplam_katki	money_total_contribution	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_medyan	money_median	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_yon_sayisi	money_direction_count	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_yol_farki	money_path_gap	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_cakisma	money_overlap	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_egri_etiketi	money_curve_label	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_sozlesme	money_contract	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_ozet_hatasi	money_summary_error	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_alfa	control_alpha	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_egri	control_curve	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_olcum_kodu	control_measure_code	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_alt_stoklu	discovery_sub_in_stock	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_alt_satis	discovery_sub_sales	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_alt_kategori_sayisi	discovery_subcategory_count	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_devamli_kardes	discovery_continuity_siblings	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_maruziyet_araligi	discovery_exposure_range	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_dilim_kenar_sirasi	discovery_bin_edge_order	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_dilim_kenar_sayisi	discovery_bin_edge_count	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_olculemeyen_dilimi	discovery_unmeasurable_bin	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_olculemeyen_payi	discovery_unmeasurable_share	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_capraz_ham	discovery_cross_raw	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_capraz_maruziyet	discovery_cross_exposure	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_hakem_sezonu	discovery_referee_season	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_hakem_olculen	discovery_referee_measured	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_bos_pencere	discovery_empty_window	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_pencere_grubu	discovery_window_groups	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_pencere_paylari	discovery_window_shares	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_gercek_kollar_arasi	accuracy_actual_across_arms	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kahin_tahmini	accuracy_oracle_forecast	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kahin_yanliligi	accuracy_oracle_bias	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_alt_wape	accuracy_sub_wape	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_alt_simetrik	accuracy_sub_symmetric	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_alt_agirlik	accuracy_sub_weight	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_alt_yanlilik	accuracy_sub_bias	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_alt_kumesi	accuracy_sub_set	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_egilim_yanliligi	accuracy_trend_bias	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kuyruk_payi	accuracy_tail_share	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kuyruk_baslangici	accuracy_tail_start	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_egri_boyu	accuracy_curve_length	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_egri_grubu	accuracy_curve_groups	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_supurme_etiketi	accuracy_sweep_label	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_negatif_olcut	accuracy_negative_measure	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_supurme_varsayilani	accuracy_sweep_default	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_kol_kumesi	accuracy_arm_set	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_satir_tekrari	accuracy_row_repeat	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_sezon_kumesi	accuracy_season_set	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_yol_kumesi	accuracy_path_set	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_olcegi	accuracy_scale	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_alt_carpimi	decomposition_sub_product	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_bilesen_kumesi	decomposition_component_set	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_kolu	decomposition_arm	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_arz_adedi	money_supply_units	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_option_sayisi	money_option_count	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_bedel_anahtari	money_cost_key	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_bedel_yol_sayisi	money_cost_path_count	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_egri_kimligi_ayni	money_curve_identity_same	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_egri_kimligi_yok	money_curve_identity_missing	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_kosu_gecersiz	money_run_invalid	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_lumoda_anahtari	money_lumoda_key	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_toplam_gecersiz	money_total_invalid	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_toplam_kol_kumesi	money_total_arm_set	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_toplam_kosulari	money_total_runs	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_lumoda_sezon_eksik	money_lumoda_season_missing	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_lumoda_option_tablosu	money_lumoda_option_table	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_lumoda_sezon_katkisi	money_lumoda_season_contribution	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_lumoda_sezon_toplami	money_lumoda_season_total	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_yan_ayri_anahtar	money_side_separate_key	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_yan_mansetle_ayni	money_side_same_as_headline	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_yan_yol_farki	money_side_path_gap	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_bedel_yol_farki_ince	money_cost_path_gap_fine	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_yan_yol_farki_ince	money_side_path_gap_fine	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_yan_medyani	money_side_median	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_brut_kar	money_gross_profit	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_arz_sifir	money_supply_zero	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_kalibrasyon_secilen	control_calibration_chosen	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_izgara_ucunda	control_at_grid_edge	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_izgara_ucu_kaydi	control_grid_edge_record	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_kalibrasyon_olcegi	control_calibration_scale	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_kisa_izgara	control_short_grid	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_tekrarli_deger	control_repeated_value	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kontrol_kural_kolu	control_rule_arm	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sinirlar_asimetri	limits_asymmetry	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sinirlar_kuyruk_agir	limits_tail_heavy	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sinirlar_kuyruk_medyani	limits_tail_median	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_markdown_cirodan_buyuk	money_markdown_above_revenue	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_indirilen_option	money_marked_down_options	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	para_option_tablosu_yok	money_no_option_table	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	dogruluk_alt_agirlik_sifir	accuracy_sub_weight_zero	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_option_hucreden_buyuk	discovery_options_above_cells	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_kardessiz_satir	discovery_rows_without_siblings	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	kesif_capraz_ogrenilen	discovery_cross_learnt	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	ayristirma_evre_orani	decomposition_phase_ratio	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_alt_agirligi	scene_sub_weight	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_kod	scene_code	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_surum	scene_version	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_olcek	scene_scale	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_yolu	scene_path	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_aday_basi	scene_candidate_head	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_aday_sirasi	scene_candidate_order	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_fazla	scene_excess	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_haftalik_fazla	scene_weekly_excess	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_hafta	scene_week	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_ustte_hafta	scene_weeks_above	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_evre2_araligi	scene_phase2_range	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_evre2_gun	scene_phase2_days	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_kesirli_gun	scene_fractional_days	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_gercek_oran	scene_actual_ratio	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_e1_oran	scene_e1_ratio	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_haftalik_adet	scene_weekly_units	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_pencere_lam0	scene_window_lam0	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_dalga_hucre	scene_wave_cells	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_option_hucre	scene_option_cells	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_option_e1	scene_option_e1	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_havuz_araligi	scene_pool_range	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_yuzdelik_sirasi	scene_percentile_order	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_yuzdelik_agirligi	scene_percentile_weight	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_yuzdelik_ustu	scene_percentile_at_or_above	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_mutation	sahne_dalga_disinda	scene_outside_wave	life-cycle curve: tests/fake_report.py: MUTATIONS key
+lc_column	lam0	lam0	life-cycle curve: the referee's true demand rate, the generator's own name, kept

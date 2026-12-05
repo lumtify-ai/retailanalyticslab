@@ -1,0 +1,116 @@
+{
+ "version": "Turkish edition 76fe745ada11",
+ "parameters": [
+  {
+   "name": "arm",
+   "label": "Curve method",
+   "values": [
+    "E1",
+    "E2a",
+    "E2b",
+    "E3"
+   ],
+   "value_labels": {
+    "E1": "today's method",
+    "E2a": "stratified link",
+    "E2b": "regression cleaning",
+    "E3": "oracle: the true curve"
+   }
+  },
+  {
+   "name": "season",
+   "label": "Season",
+   "values": [
+    "winter",
+    "summer"
+   ],
+   "value_labels": {
+    "winter": "winter season",
+    "summer": "summer season"
+   }
+  }
+ ],
+ "twins": {},
+ "results": {
+  "E1|winter": {
+   "summary": {
+    "wape": 0.26,
+    "symmetric_wape": 0.195,
+    "phase2_bias": 1.501,
+    "tail_mean": 1.111,
+    "contribution_mtry": 417.87
+   },
+   "rows": []
+  },
+  "E1|summer": {
+   "summary": {
+    "wape": 0.169,
+    "symmetric_wape": 0.148,
+    "phase2_bias": 1.07,
+    "tail_mean": 0.607,
+    "contribution_mtry": 473.28
+   },
+   "rows": []
+  },
+  "E2a|winter": {
+   "summary": {
+    "wape": 0.234,
+    "symmetric_wape": 0.202,
+    "phase2_bias": 1.123,
+    "tail_mean": 0.583,
+    "contribution_mtry": 417.73
+   },
+   "rows": []
+  },
+  "E2a|summer": {
+   "summary": {
+    "wape": 0.165,
+    "symmetric_wape": 0.154,
+    "phase2_bias": 0.913,
+    "tail_mean": 0.562,
+    "contribution_mtry": 470.86
+   },
+   "rows": []
+  },
+  "E2b|winter": {
+   "summary": {
+    "wape": 0.234,
+    "symmetric_wape": 0.182,
+    "phase2_bias": 1.212,
+    "tail_mean": 1.663,
+    "contribution_mtry": 418.14
+   },
+   "rows": []
+  },
+  "E2b|summer": {
+   "summary": {
+    "wape": 0.143,
+    "symmetric_wape": 0.132,
+    "phase2_bias": 1.042,
+    "tail_mean": 0.747,
+    "contribution_mtry": 473.5
+   },
+   "rows": []
+  },
+  "E3|winter": {
+   "summary": {
+    "wape": 0.0,
+    "symmetric_wape": 0.0,
+    "phase2_bias": 1.0,
+    "tail_mean": 0.0,
+    "contribution_mtry": 417.14
+   },
+   "rows": []
+  },
+  "E3|summer": {
+   "summary": {
+    "wape": 0.0,
+    "symmetric_wape": 0.0,
+    "phase2_bias": 1.0,
+    "tail_mean": 0.0,
+    "contribution_mtry": 470.62
+   },
+   "rows": []
+  }
+ }
+}

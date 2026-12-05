@@ -1,0 +1,212 @@
+---
+title: Pelin's cardigan
+type: story
+order: 1
+summary: >-
+  While the markdown calendar is being built, the navy cardigan's curve says
+  "it is still selling": 0.596 of its rate before the decision. The trend of
+  demand itself comes out at 0.139. In seven weeks out of seven the curve is
+  above the truth. Then Veli asks: why did the curve say that?
+author: Sabri Suyunu
+status: published
+---
+
+import Cast from '../../../../components/Cast.astro'
+import T from '../../../../components/T.astro'
+
+<Cast />
+
+When you decide whether to put a product on markdown, you are really
+answering a single question: if I leave the price alone, how much more will
+this stock sell over the coming weeks? You do not have the sales of those
+weeks; they have not happened yet. What you have is a curve.
+
+The curve tells you how a product's sales rise and fade from the week it
+enters the store; it is called the
+<T k="life-cycle-curve">life-cycle curve</T>. It is learned from past seasons
+and it finds its way into every part of the plan. This series asks how that
+curve is read from sales and where it goes wrong. The first article starts
+with a markdown calendar.
+
+## Still selling
+
+The markdown is three weeks away. It is Monday. Pelin is building the
+<T k="markdown">markdown</T> calendar on screen: one product, one Monday, one
+price step. The navy cardigan comes up.
+
+"I'm not marking this one down this week," says Pelin.
+
+Veli looks at the screen over Pelin's shoulder.
+
+"Why not?"
+
+"Because it's still selling. Or rather, the curve says so. I know the rate
+the cardigan held over the four weeks before the decision; the curve says
+that, on average over the seven weeks of the markdown period, it will do
+0.596 of that rate. The weeks differ one from another; 0.596 is their
+average. Why would I mark down stock that will sell at full price?"
+
+"In which store?" says Veli.
+
+"I'm looking at Ankara 3 first," says Pelin. "The cardigan still has stock
+there."
+
+The calendar works simply: every Monday a price step is chosen for every
+product, and there is no going back from the step chosen. Pelin has to close
+the list by Friday evening. There are hundreds of lines, and every line asks
+the same question: how much more would this stock sell without a markdown?
+
+Pars is sitting at the end of the table, stirring a coffee.
+
+"Careful with that number," says Pars. "0.596 isn't Ankara 3's number."
+
+## Whose curve is it?
+
+"How is it not?" says Pelin. "It's right there on the screen."
+
+"It's there, but the curve isn't learned store by store," says Pars. "It's
+learned from last winter's data, at subcategory and wave level — a wave
+being the set of products that enter the stores in the same period. Your
+cardigan is in this winter's second wave, and the curve is read for that
+wave's jumpers. Every store of this <T k="option">option</T> has the same
+number."
+
+Pars draws a cross on a sheet of paper.
+
+"Let's name something up front," says Pars. "Where an option and a store
+meet, 'navy cardigan, Ankara 3', we'll call a **cell** for short. What
+you're looking at is a cell; the curve comes from the group, not the cell."
+
+"So nothing changes from store to store," says Veli.
+
+"Something does," says Pars. "The curve doesn't change; the truth does. The
+jumper family has its curve, and Ankara 3 has its own truth."
+
+"Why don't we learn it store by store?" says Veli.
+
+"Because the weekly sales of one jumper in one store aren't enough to draw a
+curve," says Pars. "Two units one week, none the next. To draw a curve you
+have to pool similar products. The curve itself doesn't give units, it gives
+ratios; the units come from the cell's own measured rate. So the shape comes
+from the family, the scale from the cell. The trouble is that the shape can
+be wrong."
+
+In the field the sentence ends here, because you cannot see the truth. You
+see what sold off the rail; you do not see the trend of demand itself, the
+part that carries on even when the rail is empty. Lumoda is a synthetic
+chain, so in this article the two stand side by side.
+
+## Seven weeks out of seven
+
+In this wave the markdown period runs from week 15 to week 21 after the
+launch. In Ankara 3 the trend of demand over those seven weeks is 0.139 of
+the rate in the four weeks before the decision. Against the curve's 0.596,
+0.139.
+
+Week by week, the gap closes in no week at all. Even in the last week, with
+the curve at 0.383, the trend of demand is at 0.039. In seven of the seven
+weeks measured, the curve stays above the truth. We will call this gap
+between what the curve says and the truth the **excess**; in this cell it is
+0.457.
+
+"What's that in units?" says Veli.
+
+"The excess expected units come to 351," says Pars. "You multiply each
+week's excess by the window's daily rate and the number of days in the week,
+and add them up."
+
+"So 351 units were left on the rail."
+
+"No," says Pars. "This calculation doesn't measure what was left over. What
+it measures is this: the curve said it would sell this many more units, and
+the demand didn't come. The stock the simulation actually had left over is a
+different number, and it wasn't measured here."
+
+Ali turns over a list.
+
+"On the store side this cardigan already looked as if it had stopped," says
+Ali. "The manager told me last week, 'this cardigan isn't moving any more'.
+I thought it was the merchandising."
+
+Pelin looks at the screen.
+
+"I didn't mark this cardigan down because I trusted the curve," says Pelin.
+"The manager said it wasn't moving, and I believed the screen."
+
+## I picked the extreme cell
+
+Here I will raise an objection myself, because it is a fair one. I am the
+one who chose this scene, and I chose the most extreme cell.
+
+The comparison pool is this: every jumper cell of this winter, measured the
+same way — 630 cells, 24 options, 70 stores. The median excess of this pool
+is 0.257. The scene's excess is 0.457, equal to the largest in the pool;
+seven cells share that value. So it is not a typical cell; it is the cell
+that shows most clearly what the error is. The pool compared here is jumpers
+only.
+
+Let me have the second objection ready too. I picked the scene from a list
+that takes one cell per option — the candidate list; the list is sorted by
+excess, largest first, and the scene sits at its top. That one cell is also
+the one with the largest excess among the option's cells, not a store chosen
+at random. In all five of the list's five candidates the curve's ratio is
+the same: 0.596; that is just what Pars said, the curve belongs to the group.
+The gap between the first and second candidates on the list is 0.001. The
+spread across the same option's stores is 0.033, or 33 times that gap. The
+ranking sits inside that spread. So being at the top of the list is no
+championship; the scene is a cell chosen because it shows the error most
+clearly.
+
+## Veli's question
+
+Ali closes the list.
+
+"So the markdown list closes as it is," says Ali.
+
+"It does," says Pelin. "The cardigan isn't on it."
+
+Veli puts a glass down on the table.
+
+"One question," says Veli. "Why did the curve say that?"
+
+"What do you mean?" says Pelin.
+
+"The curve said 'it's still selling', and it didn't sell. If it got this
+cardigan so wrong, something is broken in whatever builds the curve. Who
+built the curve, and from what?"
+
+Nobody answers.
+
+"First we'll look at this," says Pars. "Which decisions this curve goes
+into, and which of them we're measuring in this case."
+
+## Definition
+
+**A life-cycle curve is the series of ratios that gives how a product's
+sales rise and fade from the week it enters the store.** Its shape is learned
+from past seasons; it carries no units itself, and its scale comes from the
+product's own measured rate. The range plan decides how much of a product to
+buy, when it goes in and when it comes out by looking at this curve.
+
+The cardigan was not picked for this series at random; it was measured. The
+demand the simulation knows but no report ever records we will call the
+hidden truth for short, and the estimate the chain uses today, today's
+method. This winter the subcategory with the largest share of hidden-truth
+demand is Jumper (23.75%), and the bias of today's method in the markdown
+period — in this series, phase 2 for short — is also largest there (2.344).
+Bias is the forecast divided by the truth; 1 means unbiased. Both numbers
+are printed in the report. Both are at **subcategory** level: 2.344 is the
+phase 2 bias of the Jumper subcategory. It is not the same kind of number as
+the scene's own figures, the cell-level excess or the pool of 630 cells; do
+not mix them up.
+
+Let me also say why I like this subject. The curve is the part of planning
+that is trusted most and tested least. It goes into hundreds of decisions
+every week, and no report has a line saying "the curve was this far out" —
+because to write that line you need to know the truth, and nobody does.
+With the best of intentions, you can use the same curve for years.
+
+In this series we estimate the curve in several ways and measure how close
+each one gets to the truth; we keep the stock, the price and the decision
+rule fixed and change only the curve. And keep the cardigan in Ankara 3 in
+mind. 🙂

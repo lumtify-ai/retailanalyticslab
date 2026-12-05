@@ -1,0 +1,268 @@
+---
+title: How a life-cycle curve's success is measured
+type: results
+order: 6
+summary: >-
+  In the markdown calendar chain, the arm that knows the true curve earns
+  less than today's method: TRY −2.72 million over two seasons (median across
+  paths), the same way in all five paths. It spends more on markdown and
+  leaves less dead stock. The money ranking does not follow the accuracy
+  ranking.
+author: Sabri Suyunu
+status: published
+---
+
+import Demo from '../../../../components/Demo.astro'
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+In the second article I made a promise: the oracle arm — the arm that uses
+the hidden truth's curve directly — is an upper bound on accuracy, and being
+the upper bound on accuracy does not mean being the upper bound on money
+too. That distinction is the subject of this article.
+
+Now we put the same curves into a decision chain and measure the money. The
+measure is season contribution: total revenue minus the cost value of the
+supply. The chain is the optimisation arm of the Markdown Calendar case; the
+stock, the price steps and the decision rule are fixed, and the only thing
+that changes is the curve the rule is fed. The arms sell the same stock, so
+a difference in contribution is a difference in revenue.
+
+## The headline
+
+Over the two seasons combined, the oracle's difference in contribution
+against today's method is, across the five paths: −3.40, −2.20, −4.86, −1.95
+and −2.72 (TRY million). The median across paths is **TRY −2.72 million**,
+and all five of the five paths point the same way.
+
+So knowing the true curve **loses** money in this decision chain. On accuracy
+the oracle is flawless by definition — WAPE zero, bias one — but on money it
+falls below today's method.
+
+There are two traps in reading this number.
+
+**The headline is the median of the per-path differences, not the difference
+of the medians.** In the two-season table today's method's median across
+paths is TRY 893.02 million and the oracle's TRY 890.47 million. Subtracting
+the two does not give the headline, because the median is not linear. That is
+why the report prints the difference rows separately and builds each
+difference from the path's own two contributions.
+
+**Season medians do not add up.** The same difference has a median across
+paths of TRY −1.14 million in winter (five of the five paths the same way)
+and TRY −2.38 million in summer (five out of five). The median of the two
+seasons is −2.72; it is not the sum of the seasons' medians. The median is
+taken per path, not added up over the seasons.
+
+## What the corrections did on the money side
+
+The stratified link sits below today's method in both seasons: a median
+across paths of TRY −0.58 million in winter (four of the five paths the same
+way) and TRY −2.42 million in summer (five out of five). On the row that takes
+the two seasons together, the median across paths is TRY −3.19 million (five
+out of five).
+
+The method that extends exposure to zero, on the other hand, **changes
+direction with the season.** In winter its median across paths is TRY +0.20
+million and only three of the five paths point the same way — so in winter
+the sign is unsettled. In summer it is TRY −1.44 million (four out of five);
+on the row that takes the two seasons together, TRY −1.45 million (four out
+of five). So the sentence "every correction loses money" cannot be written:
+this arm is ahead in winter, though with an unsettled sign, and behind in
+summer.
+
+## What contribution does not count
+
+The headline comes only from the contribution of the test options. When a
+marked-down product sells out early, some of the customers looking for it buy
+the product next to it (<T k="substitution">substitution</T>), and that
+revenue flows outside the test. The report prints this flow on a separate
+row and **does not add it** to the headline.
+
+The numbers there: the oracle's difference in non-test revenue over the two
+seasons is TRY −0.12 million (four of the five paths the same way), the
+stratified link's +1.94 (five out of five), and the method that extends
+exposure to zero −0.48 (five out of five). This −0.12 is **not** the headline;
+the headline is −2.72.
+
+## What a rule without a curve shows
+
+To see the grid's noise there is a control arm: a markdown rule that **does
+not consume the curve at all** and looks only at the stock. Today's method's
+difference against this rule changes sign from path to path: positive in two
+paths, negative in three, with extremes of −3.30 and +2.32 (TRY million). So
+there is no clear direction between today's method and the curve-free rule.
+The oracle's difference against the same rule, by contrast, is negative in
+all five of the five paths, with extremes of −0.40 and −5.25 (TRY million). A
+stock rule that never uses the curve beats, in every path, the arm that knows
+the curve exactly. (The CONTROL table prints the five paths but has no "same
+direction" column; both sign counts are mine.)
+
+The rule's own setting is not solid either: the calibration grid is flat, and
+the gap between the best coefficient and the second is TRY 0.28 million, or
+0.04%. The calibration **picked** a value; it did not show that the value is
+right.
+
+## Fewer units left over, a worse measure
+
+This is the series' real finding. In the report's table of other measures, the
+two seasons' total on path 0 reads as follows. <T k="markdown">Markdown</T>
+spend is TRY 313.03 million under today's method and TRY 334.90 million under
+the oracle. Units left at season exit fall from 294,832 to 280,250.
+<T k="dead-stock">Dead stock</T> falls from 145,028 to 134,921.
+
+The report prints no median across paths for these measures; it prints the
+five paths one by one, and for all three the direction is the same in the
+five paths — the count is mine, there is no "same direction" column.
+
+The three measures together say this: the arm that knows the true curve sells
+the stock with more markdown and leaves less stock and less dead stock at the
+end of the season. On the series' measure — season contribution — the same
+arm falls behind.
+
+How much of the markdown comes from starting earlier and how much from a
+deeper step is not separated in this report; they are not printed as separate
+numbers. The two measurements side by side are these: today's method
+over-forecasts in the markdown period (winter, phase 2, path 0: a bias of
+1.501) and produces less markdown spend. The relation between the two has not
+been taken apart.
+
+I do not conclude from this that "the oracle is better after all" or that
+"contribution is the wrong measure". What follows is narrower: **which
+measure you look at decides which curve wins.**
+
+## We do not declare a winner on accuracy either
+
+The money side breaks the ranking, but the accuracy side does not give a
+single order either. In winter, WAPE does **not separate the two corrections
+at the printed precision**: 0.234 and 0.234. In summer the same measure picks
+the arm that extends exposure to zero (0.143). The other columns of the same
+tables do not give a single arm either: the symmetric measure picks the arm
+that extends exposure to zero in both seasons, the tail column the stratified
+link in both seasons, and the only column that changes arm is the
+markdown-period bias — the stratified link in winter, the other one in
+summer. That is why the report prints the best arm per measure separately and
+builds no single line of superiority. The sentence that can be written is
+this: **the measure changes the ranking.**
+
+## The Markdown Calendar's published figures
+
+In the Markdown Calendar, the optimisation arm's published figures were
+produced with today's method's curves; that series' `rule` control arm
+and the Lumoda baseline do not consume the curve at all. If that curve is
+wrong, have those results fallen over?
+
+The published figure is not wrong: it is the contribution actually earned with
+today's method's curve. But the direction is surprising. This case measures
+that swapping that curve for the oracle moves the contribution by TRY −2.72
+million, so the published contribution is **above** what the true curve would
+earn. Swapping the curve for the true one does not raise that number; it
+lowers it.
+
+One sentence does fall over, though. The Markdown Calendar published that the
+optimisation arm was level with the curve-free rule; in this case today's
+method's difference against the rule really is of mixed sign. But run with
+the oracle, the same comparison comes out in the rule's favour in all five of
+the five paths. So "level" is a statement that depends on today's method's
+curve; when the curve changes, that sentence changes too.
+
+The business note stands apart: none of the three curve arms measured beats
+today's method's contribution on the two seasons' median across paths — the
+oracle −2.72, the stratified link −3.19, the one that extends exposure to
+zero −1.45 (TRY million). Where the oracle pulls ahead is dead stock and units
+left over — and those measures are not this series' headline. If you are going
+to argue for improving the curve as a project, contribution will not be your
+ground.
+
+## Turn the dial yourself
+
+The cards below change the curve method and the season, and show the series'
+contradiction on one screen: the oracle's WAPE is zero, its bias one, and its
+contribution at the bottom. Every card comes from **a single demand path** —
+path 0 — so it is not the median across paths the headline uses: today's
+method's winter contribution here is TRY 417.87 million, while the same arm's
+median across paths is TRY 419.27 million.
+
+<Demo series="life-cycle-curve" />
+
+## What is hard in your data
+
+**There is no oracle, so this comparison cannot be built.** What can be built
+is more modest: comparing the decisions made with today's curve against the
+sales that actually followed, and finding where the curve goes wrong in a
+consistent direction.
+
+**The measure has to be chosen before the measurement.** Here, swapping the
+curve for the true one lowered both dead stock and contribution; choose which
+one matters after the fact and the measurement will tell you what you want to
+hear.
+
+**You cannot measure the side effect.** Here we can see the non-test options'
+revenue on a separate row, because we defined the test set. In a real chain
+price is chain-wide and products are linked by substitution; the trial group's
+markdown moves the comparison group too.
+
+**A curve measured in one decision is measured incompletely.** This case
+measures only the markdown calendar; the same curve also goes into the buy
+plan and the repeat order, and produces other money there. The sentence "the
+curve has improved" stays incomplete until its direction has been measured in
+all three decisions.
+
+**The easiest mistake is mixing up units of measurement.** In this series
+cell, subcategory, pool, path 0 and median-across-paths figures have stood
+side by side; none of the five can stand in for another.
+
+## The question we started with
+
+Pelin had not marked down the navy cardigan, because the curve said "it is
+still selling": 0.596 of its rate before the decision. The truth came out at
+0.139; in seven of the seven weeks the curve was above the truth. And Veli had
+asked: why did the curve say that?
+
+Six articles later, this is what we have. The curve is read from sales, and
+sales are not demand: in between sit the cell's own empty days, its siblings'
+empty days and the week's character. This series described all three one by
+one but gave none of them a share: the arms produce a single curve, and there
+is no honest way to share the error out among components. What was measured
+is this: today's method over-forecasts in the markdown period; cleaning it of
+sibling stockouts improves some measures and worsens others; the
+substitution flow itself is never solved.
+
+And the unexpected part. The most accurate curve — the truth itself — moves
+contribution by TRY −2.72 million over two seasons, the same way in five
+paths out of five; a stock rule that never uses the curve beats the same arm
+in every path. But the same accurate curve leaves less dead stock. So the
+curve's directional error is a real error; in this chain its measured cost
+shows up not in season contribution but in the **units** left in the
+warehouse at the end of the season — and the money in those units was not
+measured in this case at all.
+
+I said in the first article why I like this subject: the curve is the part of
+planning that is trusted most and tested least. Knowing that a part is wrong
+is not enough to decide to improve it; you also need to know what that error
+costs on which measure. Here the two answers came out pointing in opposite
+directions, and I have written both down. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published.
+Because Lumoda is a synthetic chain, the trend of the hidden truth can be
+read, and every curve can race with the same stock, the same customer stream
+and the same markdown rule. In a real chain the demand of a week the product
+was not on the rail is written down nowhere, a sibling's gap is often not
+recorded, and there is no referee to say how far a curve was out: a season is
+lived once. And the decision is made every season for hundreds of options.
+
+<Fragment slot="end">
+
+It builds the life-cycle curve from your own sales records, separating out the
+in-stock days and the week's character; it measures the trace left by sibling
+stockouts and tests on your own data whether cleaning the curve of it works.
+It then puts the same curve into the buy plan, the markdown calendar and the
+repeat-order decisions and shows what it does in each of them separately —
+because this case measured only one decision chain, and did not measure what
+the curve does in the other two.
+
+</Fragment>
+
+</Lumtify>

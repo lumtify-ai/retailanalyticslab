@@ -1,0 +1,206 @@
+---
+title: How the curve feeds the decision
+type: explainer
+order: 2
+summary: >-
+  The life-cycle curve makes decisions in three places: the buy plan, the
+  markdown calendar and the repeat order. This case measures the markdown
+  calendar, with the curve fed into that case's arm and its rule. And there
+  is an oracle: the true curve can be read in this dataset, never in real
+  life.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+Pelin's cardigan was a single line: one product, one Monday, one price step.
+But the curve that set that line does not stay there. In this article we ask:
+which decisions does the life-cycle curve sit inside, which of them does this
+case measure, and what does it get as a gift while measuring?
+
+## It makes decisions in three places
+
+**The buy plan.** Before the season starts, you decide how many units of a
+product to buy, which week it goes into the stores and when it comes out.
+You have no sales of that product at all. A product that opens fast and fades
+quickly and one that opens slowly and sells for a long time are not managed
+with the same quantity and the same calendar; the range plan takes that
+difference into account by assuming a curve for each product. Here the shape
+of the curve turns straight into units.
+
+**The markdown calendar.** Pelin's Monday. The question asked on the decision
+day is this: if I leave the price alone, how much more will this stock sell
+over the coming weeks? The curve gives the answer as a ratio — the rate of
+the coming weeks against the weeks just past. If the ratio comes out higher
+than it really is, you delay the markdown and sell the stock at a deeper
+step; if it comes out lower, you mark down stock that is still selling at
+full price. The decision's own rule is set out in the
+[Markdown Calendar](/markdown/markdown-calendar/) series.
+
+**The repeat order.** A <T k="repeat-order">repeat order</T> (RPT) is
+reordering from the supplier a product that is selling better than expected
+in-season; it is not a shipment from the warehouse to the stores. The
+question here is not "is the product catching on?" but "where on its curve
+will the product be when the stock arrives?" The stock arrives weeks later,
+and if the curve does not say it will still be selling that week, the order
+misses the season. The [Repeat Order](/rpt/repeat-order/) series builds that
+decision from the ground up.
+
+All three consume the same curve. Correct the curve and all three move
+together; but their money does not have to move the same way, because each
+reads something different from the curve: one the quantity, one the timing,
+and one both.
+
+## The chain this case measures
+
+This case measures the markdown calendar. The curve is fed into the
+optimisation arm of the Markdown Calendar case, and the decision is made by
+that case's own rule. So in this series the logic of the markdown decision
+never changes: the stock is the same, the price steps are the same, the rule
+is the same. The only thing that changes is the curve the rule is fed.
+
+We keep one more thing fixed: the stock. Every arm sells the same stock —
+units and cost value are identical across the arms. That is the detail that
+makes the comparison readable: because supply is the same, the difference in
+contribution between arms is directly a difference in revenue. Had one arm
+bought less stock, we would have to argue over how much of the gap came from
+the curve and how much from the buy.
+
+That has a price, and it needs saying plainly: what we measure is the answer
+to "what does reading the curve correctly change in this decision chain?",
+not to "what does reading the curve correctly earn the company?" The same
+curve produces different money in the buy plan or in the repeat order. This
+report does not measure that.
+
+## Phase, window, decision day
+
+Every number from here on stands on these definitions. All of them come from
+published dates and stay the same throughout the series.
+
+**Weeks are counted from the launch.** Not calendar weeks but the product's
+own weeks. The set of products that go into the stores in the same period we
+call a wave; every wave has its own launch date, so its own week numbers.
+Pelin's cardigan was in the winter season's second wave.
+
+**The decision day** is three weeks before the markdown Monday. Decide early
+and you have not seen the product's latest rate; decide late and the stock
+has no days left to sell.
+
+**The window** is the 28 days before the decision: the product's rate at the
+moment of the decision. Every ratio is read against this window. The 0.596 on
+Pelin's screen was one of these too — not a multiple of the rate held in the
+window but a fraction of it.
+
+The window has a side effect, and it matters for understanding the decision:
+because everything becomes a ratio, the **level** of the curve is not used in
+this decision. How many units the cardigan sold is measured in the window;
+the only thing asked of the curve is how the coming weeks will compare with
+that window. So what this case tests is the shape of the curve. If the shape
+is wrong, having measured the level correctly does not save the decision.
+
+**Phase 1** is the full-price period, **phase 2** the markdown period. The
+part-week in which the markdown starts belongs to neither phase, because that
+week carries both full-price and marked-down days. Leaving it out is more
+honest than writing it into one of the two.
+
+The demand this rule sees has been measured. In the winter season the unit
+of measurement is 44 groups (subcategory × wave), and these groups' total
+hidden-truth demand is 1,231,238. The window sees 24.52% of that demand,
+phase 1 7.30% and phase 2 10.31%; the three together 42.13%. In the summer
+season it is 43 groups and 1,588,691 of demand: 21.63%, 7.08% and 11.78%
+respectively, and 40.49% in total.
+
+Two misreadings need heading off here.
+
+**These shares are not the coverage of the accuracy measurement.** The
+accuracy grid measures every week in which the true curve is defined: the
+report's `coverage` column — printed only in the path 0 blocks — is 1.000 for
+every arm in both seasons there, so all the weight of those weeks goes into
+the measurement. The shares above say something else: how much of the hidden
+truth's demand the decision's own window and phases cover. The window and the
+two phases do not cover the whole season; some weeks fall outside, for
+example the product's first weeks in the store — the launch ramp — and the
+part-week in which the markdown starts. Which weeks fall outside varies by
+wave, because every wave has its own week numbers. This is not a flaw but the
+decision's own scope; the markdown decision is made on a slice of the season
+anyway.
+
+**Nor is the tail an unmeasured slice.** Week 20 after the launch and later
+we call the tail; the accuracy measurement covers those weeks too. What marks
+the tail out is not that it is invisible but that it is **light**: in winter,
+on path 0, it is 1.38% of the hidden truth's demand weight (121 group-week
+pairs). The report therefore prints the tail row unweighted: read weighted, it
+barely moves the pooled measure; printed separately, the arms' behaviour in
+the late weeks still shows.
+
+Two more details. The curves can be learned only up to a finite week: week
+26 at the latest for winter, week 27 for summer. Beyond that the last value
+is carried forward. And the definition of the window rule was derived from
+the winter season's decision day and applied to the summer season without
+being measured; the shares above measure how much demand the rule sees in
+each season, not whether the rule fits the season.
+
+## The oracle can be built in this dataset
+
+Now the most important sentence of this series. Because Lumoda is a synthetic
+chain, the trend of the hidden truth's demand can be read; that is, the
+product's "true" life-cycle curve is in our hands. So an **oracle** arm can
+be built: an arm that does not estimate the curve at all but uses the truth
+directly.
+
+**This is a gift, not a method.** In real life no chain has such a curve, nor
+can it, because the demand of a week the product was not on the rail is
+written down nowhere (<T k="censored-demand">censored demand</T>). In this
+series the oracle is not a target but an upper bound **on accuracy**: it is
+there to measure how accurately the other methods read the curve. Being the
+upper bound on accuracy does not mean being the upper bound on money too;
+that distinction is the subject of the series' last article.
+
+Even the oracle is not "everything". The measurement is made only where
+measuring makes sense: in winter there are 3,767,358 cell-days measured and
+1,236,606 cell-days drop out of the measurement — 296,156 of them stores
+that were closed, 940,450 days before the launch. The share dropped is
+32.82%; in summer 31.52%. So the oracle's "truth" sits inside a scope too:
+the truth of the cell-days measured.
+
+The last definition is the paths. The demand engine is drawn five times, and
+those five paths are not a distribution: they are five draws of the same
+world, not a confidence interval. That is why the report prints no average;
+it prints the median across paths and in how many paths the sign is the
+same. The accuracy grid is five paths × two seasons × 11 arms, or 110 rows.
+
+## What is hard in your data
+
+**The decision day is written in no system.** The markdown Monday is set in a
+meeting; the window is defined from it. Put the decision day in the wrong
+place and the wrong weeks sit in the window, and part of what you measure as
+the curve's "error" is a calendar error.
+
+**The launch date may be a plan date.** Because weeks are counted from the
+launch, the curve's horizontal axis is tied to that date. If the date in the
+master data is the planned entry date and the stock went in two weeks late,
+the whole curve shifts; the result looks like a shape error when it is an
+alignment error.
+
+**How many places in the chain consume the curve.** In most set-ups the buy
+plan, the markdown and the repeat order read the same curve table at
+different cuts. When you correct the curve all three decisions move together,
+but you measure only one; if you have not measured the direction of the
+others, the sentence "the curve has improved" is incomplete.
+
+**Without a wave definition the shape flattens.** If the master data has no
+waves, the curve is learned from a mix of different launch dates; because
+every product's peak falls in a different week, the average curve comes out
+flatter than it really is and the markdown decision comes late.
+
+**There is no oracle, so you cannot measure your error directly.** The
+comparison this report makes cannot be built in your data. What can be built
+is more modest: comparing the ratio the curve gave on the decision day with
+the in-stock-day rate the same products actually achieved later. That mixes
+the censoring back in — but it is better than not looking at all, and looking
+once a year is more than most chains do today.
+
+In the next article we look at how the curve is built: exactly which steps
+reading a curve from sales involves, and how far it is from drawing sales as
+they are.

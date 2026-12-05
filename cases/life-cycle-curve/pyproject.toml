@@ -1,0 +1,37 @@
+[project]
+name = "life-cycle-curve"
+version = "0.1.0"
+description = "Life-cycle curve case of the Retail Analytics Lab (v4): learn a product life-cycle curve from the published synthetic sales and measure it on the same goods in the v4 engine"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/yasam-egrisi, the Markdown calendar band). The shared
+# library (cases/shared) brings the source connection and the clean views; Initial allocation's English
+# case (cases/initial-allocation) brings the engine, Store clustering (cases/store-clustering) its profile
+# clusters and Markdown calendar (cases/markdown-calendar) the learning, the game and the `opt` arm the
+# curve is injected into. Setup: pip install -e ../shared, -e ../../data, --no-deps -e ../initial-allocation,
+# ../store-clustering, ../markdown-calendar, then --no-deps -e ".[dev]" (README).
+dependencies = ["retail-analytics", "initial-allocation", "store-clustering", "markdown-calendar",
+                "duckdb>=1.0", "pandas>=2.0,<3", "numpy>=1.26,<3",
+                "scikit-learn>=1.3,<1.8", "lightgbm>=4.3,<4.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["life_cycle_curve*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+# the parity tests compare this case with the Turkish code; they skip without the parity outputs:
+# `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = [
+    "data: needs the real English v4 data (slow)",
+    "slow: a run of minutes",
+    "parity: compares this case's outputs with the Turkish code's outputs",
+]
+# numpy 2.5 + pandas 2.3: a "generic unit" warning inside Timedelta (not ours)
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning", "ignore:.*force_all_finite:FutureWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

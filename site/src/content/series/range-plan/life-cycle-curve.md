@@ -10,7 +10,7 @@ summary: >-
   one gets to the truth and what the difference is worth in money. It does
   not declare a winner at the end; it shows, as it is, which criterion
   favours which method.
-demo: false
+demo: true
 ---
 
 This series tries to read from sales how a product's sales rise and fade

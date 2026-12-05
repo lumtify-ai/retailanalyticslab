@@ -640,7 +640,17 @@ describe('series pages', () => {
 })
 
 describe('Life-cycle curve series', () => {
+  // The Turkish site's checks for yasam-egrisi, beyond what every published
+  // series gets elsewhere in this file.
   const ROOT_PATH = 'range-plan/life-cycle-curve/'
+  const ARTICLES = [
+    'pelins-cardigan',
+    'how-the-decision-is-made',
+    'reading-the-curve-from-sales',
+    'why-we-misread-the-curve',
+    'correcting-the-curve',
+    'how-success-is-measured',
+  ]
 
   it('the area and the series overview are built, and the area lists the series', () => {
     expect(read('range-plan/index.html')).toContain(`href="/${ROOT_PATH}"`)
@@ -674,8 +684,7 @@ describe('Life-cycle curve series', () => {
     expect(codes).toEqual([])
   })
 
-  // needs a demo scenario; phase 4
-  it.skip(`the demo page is built, its cards are labelled and no raw key leaks (${NEEDS_DEMO})`, () => {
+  it('the demo page is built, its cards are labelled and no raw key leaks', () => {
     // The cards (two WAPEs, phase 2 bias, tail mean, season contribution) get
     // their labels from LABELS in Demo.astro and their decimals from
     // demoFormat.ts; without a label the reader would see 'phase2_bias'.
@@ -699,8 +708,7 @@ describe('Life-cycle curve series', () => {
     expect(read(ROOT_PATH + 'index.html')).toContain(`href="/${ROOT_PATH}demo/"`)
   })
 
-  // needs a demo scenario; phase 4
-  it.skip(`the life-cycle scenario keeps the contract; ratio cards print three decimals (${NEEDS_DEMO})`, () => {
+  it('the life-cycle scenario keeps the contract; ratio cards print three decimals', () => {
     const data = readScenario('life-cycle-curve')
     const expected = data.parameters.reduce((product, p) => product * p.values.length, 1)
     expect(Object.keys(data.results).length).toBe(expected)
@@ -717,6 +725,83 @@ describe('Life-cycle curve series', () => {
       // en-GB: thousands with commas, decimals with a point (the Turkish site
       // printed tr-TR, 1.234,567).
       for (const value of values) expect(value, label).toMatch(new RegExp(`^-?\\d{1,3}(,\\d{3})*\\.\\d{${decimals}}$`))
+    }
+  })
+
+  it('every combination is ready, the dial is labelled and the cards print the report on path 0', () => {
+    // The dial: curve method × season, 8 combinations (the Turkish yasam-egrisi
+    // scenario, names through glossary/library.tsv: lc_scenario, lc_value,
+    // measure). The report has no DEMO section; the cards are path 0 of its
+    // ACCURACY block (kol × ölçüt, yol 0) and its MONEY block (`opt` katkısı,
+    // yol 0): today's method in winter prints WAPE 0.260 | 0.195, phase 2 bias
+    // 1.501, tail 1.111 and TRY 417.87m; the oracle in summer 0.000, 1.000 and
+    // TRY 470.62m.
+    const data = readScenario('life-cycle-curve')
+    expect(Object.keys(data.results).length).toBe(8)
+    const html = read(ROOT_PATH + 'demo/index.html')
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
+    for (const legend of ['Curve method', 'Season']) {
+      expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    }
+    for (const value of ["today's method", 'stratified link', 'regression cleaning', 'oracle: the true curve', 'summer season']) {
+      expect(html, value).toContain(`<span>${escapeHtml(value)}</span>`)
+    }
+    const today = excerpt(html, 'class="demo-result" data-key="E1|winter"', '</dl>')
+    for (const value of ['0.260', '0.195', '1.501', '1.111', '417.87']) {
+      expect(today, value).toContain(`<dd>${value}</dd>`)
+    }
+    const oracle = excerpt(html, 'class="demo-result" data-key="E3|summer"', '</dl>')
+    for (const value of ['0.000', '1.000', '470.62']) {
+      expect(oracle, value).toContain(`<dd>${value}</dd>`)
+    }
+  })
+
+  it('the overview lists its six articles in order', () => {
+    const overview = read(ROOT_PATH + 'index.html')
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((p) => p > -1), 'the overview links to all six').toBe(true)
+    expect([...places].sort((a, b) => a - b), 'in reading order').toEqual(places)
+  })
+
+  it('the story opens with the cast, the demo is in the last article, the bridge only at the end', () => {
+    // As on the Turkish site: the story (pelinin-kazagi) carries the cast box,
+    // the results article (basari-nasil-olculur) embeds the series demo and the
+    // Lumtify bridge with the series' own paragraphs.
+    expect(read(ROOT_PATH + 'pelins-cardigan/index.html')).toContain('cast-box')
+    const last = read(ROOT_PATH + 'how-success-is-measured/index.html')
+    expect(last).toContain('data-key="E1|winter"')
+    expect(last.split('lumtify-bridge').length - 1, 'the bridge exactly once').toBe(1)
+    const start = last.indexOf('lumtify-bridge')
+    const bridge = last.slice(start, last.indexOf('</aside>', start))
+    expect(bridge).toContain('the trend of the hidden truth can be')
+    expect(bridge).toContain('It builds the life-cycle curve from your own sales records')
+    expect(bridge).toContain('Let Us Make Trade Intelligent For You')
+    for (const slug of ARTICLES.slice(0, -1)) {
+      const html = read(`${ROOT_PATH}${slug}/index.html`)
+      expect(html, slug).not.toContain('lumtify-bridge')
+      expect(html, slug).not.toContain('demo-results')
+    }
+  })
+
+  it('the articles link to the markdown calendar and repeat order series, and cite their terms', () => {
+    const decision = read(ROOT_PATH + 'how-the-decision-is-made/index.html')
+    expect(decision).toContain('href="/markdown/markdown-calendar/"')
+    expect(decision).toContain('href="/rpt/repeat-order/"')
+    const all = ARTICLES.map((slug) => read(`${ROOT_PATH}${slug}/index.html`)).join('')
+    for (const term of [
+      'life-cycle-curve',
+      'markdown',
+      'option',
+      'repeat-order',
+      'censored-demand',
+      'stockout-day',
+      'substitution',
+      'cannibalisation',
+      'dead-stock',
+    ]) {
+      // A term with its own page links there, the others to their glossary entry.
+      const linked = all.includes(`href="/glossary/#${term}"`) || all.includes(`href="/glossary/${term}/"`)
+      expect(linked, term).toBe(true)
     }
   })
 })
@@ -980,6 +1065,7 @@ describe('demo', () => {
         'store-grouping',
         'initial-allocation',
         'broken-size-transfer',
+        'life-cycle-curve',
       ]),
     )
     expect(statSync(join(ROOT, 'src/data/scenarios/warehouse-to-store.json')).size).toBeLessThan(500 * 1024)
@@ -1269,6 +1355,7 @@ describe('demo', () => {
       'replenishment/warehouse-to-store/how-success-is-measured/index.html',
       'allocation/initial-allocation/how-success-is-measured/index.html',
       'transfer/broken-size-transfer/building-the-transfer/index.html',
+      'range-plan/life-cycle-curve/how-success-is-measured/index.html',
     ]) {
       const html = read(path)
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
@@ -1285,6 +1372,9 @@ describe('demo', () => {
     // Broken-size transfer embeds its dial in the fifth article, which builds the
     // optimisation, as the Turkish site does (transferi-kurmak).
     expect(read('transfer/broken-size-transfer/building-the-transfer/index.html')).toContain('data-key="rule|low|winter"')
+    // Life-cycle curve embeds its dial in its last article, which measures
+    // success, as the Turkish site does (basari-nasil-olculur).
+    expect(read('range-plan/life-cycle-curve/how-success-is-measured/index.html')).toContain('data-key="E1|winter"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1395,6 +1485,7 @@ describe('site-wide promises', () => {
       'store-clustering/store-grouping/how-success-is-measured/index.html',
       'allocation/initial-allocation/how-success-is-measured/index.html',
       'transfer/broken-size-transfer/how-success-is-measured/index.html',
+      'range-plan/life-cycle-curve/how-success-is-measured/index.html',
     ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))

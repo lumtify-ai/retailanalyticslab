@@ -1,0 +1,213 @@
+---
+title: Why we misread the curve
+type: explainer
+order: 4
+summary: >-
+  What is the hidden truth's markdown-period fall made of? Almost all of it
+  is the product's own life-cycle curve; the multiplier a pure life-cycle
+  curve would miss is 0.999 in winter's phase 2. Today's method's bias is
+  still 1.501. Different kinds of number: this does not locate the error.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+The previous article measured today's method's remaining error: in the
+markdown period — in this series, phase 2 — today's method over-forecasts.
+The natural question is this: where does that error come from?
+
+This case cannot answer that question honestly, and the reason needs saying
+up front. The arms produce a single curve; that one curve has to carry the
+product's own fade, the season and the calendar all together. There is no
+honest way to share an arm's error out among components. The only number
+tied to the arm is bias.
+
+The question that can be answered is more modest, and it is the one this
+article asks: **what parts is the hidden truth's fall in the markdown period
+made of?** The answer to that question does not depend on the arm at all —
+every arm shares the same truth.
+
+## What the truth's fall is made of
+
+In Lumoda a cell's daily demand trend is the product of multipliers, and the
+multipliers are known one by one. In order:
+
+- `static`: the option × store pair's base rate, which does not change over
+  time.
+- `life`: the product's own life-cycle curve, that is, what this series is
+  looking for.
+- `drift`: a random week-to-week drift at option level.
+- `seasonal`: the product's seasonal multiplier.
+- `store_day`: the store's traffic that day.
+- `cannibalisation`: other products in the range eating into this product's
+  share (<T k="cannibalisation">cannibalisation</T>).
+
+The measurement gives these multipliers **in steps**. The multipliers are
+added one at a time in the order above, and each step yields a curve; that
+curve's markdown period ÷ window ratio is computed. A component's number in
+the row is its own step's ratio divided by the one before. The product of the
+six gives the truth's own ratio — there is no residual term.
+
+The subtle point here: these are **not** independent marginal effects. Each
+component is conditional on the ones before it, and for the cell-specific
+components the values of the steps depend on the order. When we say "the
+seasonal effect is this much", what we read is the multiplier the season adds
+**after** life and drift have been added.
+
+The winter season's phase 2 row, path 0 (every number from the report, as
+printed):
+
+- the truth's ratio 0.257
+- `life` 0.258
+- `drift` 0.983
+- `seasonal` 1.048
+- `store_day` 1.031
+- `cannibalisation` 0.941
+- `static` 1.000
+
+The `static` step comes out at 1.000. This row carries the cell's own scale
+and the shift in the make-up of cells: as long as the set of cells stays the
+same week to week, it stays close to 1. All the rest sit on one side of 1 or
+the other: the season and store traffic pull demand up in this period, drift
+and cannibalisation pull it down.
+
+The row can be rebuilt by hand: the product of the six printed cells is
+0.258, the printed true ratio 0.257. The gap between the two is inside the
+0.002 band the report gives for this block; the equality itself is tested by
+a check on the raw values.
+
+What shows at a glance is this: most of the truth's fall is in the `life`
+column. As the truth falls to 0.257, the life multiplier falls on its own to
+0.258. None of the other four multipliers strays this far from 1.
+
+## The multiplier a pure life-cycle curve would miss
+
+I closed the previous article with this question: how much would a method
+that models only the life-cycle curve miss? The report prints this as a
+separate column — the product of the components other than life and static.
+
+In winter's phase 2 this multiplier is 0.999. So in the markdown period,
+while each of the four is apart from 1 on its own, their product is almost
+exactly 1: what the season and store traffic pull up, drift and
+cannibalisation pull back down. In summer the same multiplier is 0.985.
+
+The cancelling-out is not this clean in every season and phase. In the
+full-price period (phase 1) the same multiplier is 1.005 in winter and 1.035
+in summer; it is weakest in summer's full-price period.
+
+The same thing can be read a second way. The report also splits the fall into
+log shares; the shares sum to 1, and a negative share marks a component that
+works against the fall. In winter's phase 2 the share of `life` is 0.999,
+`cannibalisation` 0.045, `drift` 0.013, `seasonal` −0.034 and `store_day`
+−0.023. In summer's phase 2, `life` 0.988, `cannibalisation` 0.043,
+`seasonal` −0.018, `store_day` −0.013, `drift` 0.001. In both seasons the
+product's own life-cycle curve explains almost all of the fall, while the
+season works against it.
+
+## This section does not say where the error is
+
+Now we come to the sentence that should not be written, because it is very
+easy to write.
+
+Bias — the forecast divided by the truth, 1 meaning unbiased — is the only
+number tied to the arm. On path 0, today's method's bias is 1.202 in phase 1
+and 1.501 in phase 2 in winter; 1.037 and 1.070 in summer. The same table
+also holds the next article's two corrections — one builds the link from the
+cleanest slice, the other cleans out the neighbours' stockouts: 1.123 and
+1.212 respectively in winter's phase 2, 0.913 and 1.042 in summer.
+
+We have two numbers. One is the multiplier a pure life-cycle curve would
+miss: 0.999 in winter's phase 2. The other is today's method's bias in the
+same season and phase: 1.501. The first does not depend on the arm at all;
+the second depends only on the arm. So reading one as the cause of the other
+would be an unmeasured sentence — this case does not measure how much of
+today's method's 1.501 comes from which component.
+
+What is measured is this: the truth's fall in phase 2 is made almost entirely
+of the life-cycle curve, and the product of the non-life multipliers is very
+close to 1 in that phase. These two numbers show where the "missing
+component" story sits in this data; they do not give the error's address.
+
+## What cancels out in the pool does not cancel out in every subcategory
+
+The 0.999 above is the value printed for the whole pool: the unit of
+measurement is the (subcategory × wave) group, and the groups are weighted by
+window demand. The same decomposition is printed for subcategory pools too —
+weighing each subcategory's own groups together — and there the
+cancelling-out is not as clean.
+
+In the winter season, the Jumper row of phase 2 — the subcategory of Pelin's
+cardigan — reads: the truth's ratio 0.219, `life` 0.200, `drift` 1.000,
+`seasonal` 1.129, `store_day` 1.031, `cannibalisation` 0.943, the product of
+the printed cells 0.220. The seasonal multiplier here is 1.129, well above
+the pool's 1.048: in jumpers the season works against the fall more than the
+pool average does.
+
+The spread runs both ways. In the same season and phase, Jacket's seasonal
+multiplier is 0.865 and Coat's 1.224. So the sentence "the season pulls
+demand up in this period" is true for the pool and false for Jacket.
+
+The practical meaning is this: if you learn a curve table at subcategory
+level — as today's method does — each group's curve has that group's season
+sitting inside it. The make-up of the measured truth differs from group to
+group, but the curve is a single series of numbers: it does not separate the
+product's fade from its season, and it was not built to.
+
+## A second channel when the curve is read from sales
+
+Everything so far has been about the truth itself. Today's method's error, on
+the other hand, may lie on the side of the **reading** rather than the truth —
+that is, in the step that pulls a curve out of sales.
+
+Remember the distinction from the second article: on a day the rail is empty,
+demand does not stop, it just goes unrecorded
+(<T k="censored-demand">censored demand</T>). Today's method deals with one
+half of this: it drops the cell's own stockout days from the table
+(<T k="stockout-day">stockout day</T>).
+
+There is a half it does not deal with. When a product sells out, some of the
+customers looking for it buy the product next to it; we call this
+<T k="substitution">substitution</T>. So the sales of a product whose
+neighbour has sold out can be higher than its own demand. That extra sale is
+recorded on the product's in-stock days, and the in-stock-day filter does not
+see it: the filter corrects the cell's own gap, not its neighbour's.
+
+I draw no claim from this. This case does not measure the substitution flow;
+what it measures is how far each cell's **siblings** were out of stock — we
+call this exposure — and two methods that try to clean the curve according to
+that exposure. The next article describes those two methods and the wall both
+of them run into.
+
+## What is hard in your data
+
+**You do not have the truth's make-up at all.** The decomposition above comes
+from Lumoda's simulation multipliers. In your own data you have sales, not
+multipliers; you can answer "how much of the fall is the season?" only by
+building a model, and that model's error stays inside the answer.
+
+**The season and the life-cycle curve compete on the same axis.** A product's
+fade and its season passing both move with the weeks counted from the launch.
+The way to tell them apart is to see the same product at different points in
+the season; in most chains a product lives in one window of one season, so
+that comparison can never be built and the season's share is written into the
+curve as life.
+
+**A group curve carries the group's season.** If you learn the curve at
+subcategory × wave level, that curve carries inside it that subcategory's
+seasonal multiplier for that period. When the product mix changes — a new
+line, a different spread of climates — last year's curve carries not only the
+shape of the life cycle but last year's seasonal position as well.
+
+**You cannot see cannibalisation in your own range.** The decomposition above
+knows cannibalisation as a separate multiplier. In your data, how much the
+new product took from the old one is not written on the sales line; it also
+gets mixed up with substitution. Telling the two apart needs the stock
+position, and that information is missing exactly where it is needed most.
+
+**The biggest trap is the unit of measurement.** This article has used
+numbers at two different levels — the whole pool and the subcategory — plus
+the only number tied to an arm, bias. The three cannot stand in for one
+another. In your own report too, this is where the easiest mistake shows up:
+reading a subcategory figure as if it were one product's, or putting an arm's
+error down to the truth's make-up.
