@@ -83,8 +83,7 @@ Phase 2 (site), `site/`:
   break that touches an inline element in a template ("dataset:Lumoda"). A build test
   now fails on any word glued to a link or inline element. The Turkish site shows
   "üzerinde çalışır:Lumoda" on its home page.
-- Not done (owner): Cloudflare Worker and domain, analytics dataset, Search Console
-  property, deployment. The GitHub link in the menu points at the private repository.
+- Deployed 2026-12-06 (see Next, 4). Not done (owner): the domain and Search Console.
 
 Phase 0 (glossary):
 
@@ -284,9 +283,20 @@ Phase 0 (glossary):
      matched chain; fallback levels; "dividing out the week's character"; season
      contribution; markdown cost (as in markdown calendar); level with.
 3. Full CRM run: done 2026-12-06 (see above).
-4. GitHub `lumtify-ai/retailanalyticslab`, private, `main` pushed (owner, 2026-12-06).
-   Made public later; Cloudflare Worker and domain, Search Console and deployment
-   follow when it goes public (owner, 2026-12-06).
+4. GitHub `lumtify-ai/retailanalyticslab` is public since 2026-12-06 (owner), homepage
+   set to https://retailanalyticslab.com. Before the switch the whole history was
+   scanned for secrets (none) and for machine-local paths (one test default, removed).
+   The Worker `retailanalyticslab` is deployed (`npx wrangler deploy` from `site/`,
+   124 pages, the counter's Analytics Engine dataset `retaillab_counter`) and answers at
+   https://retailanalyticslab.suyunu.workers.dev; every page's canonical URL is on
+   retailanalyticslab.com. Left for the owner:
+   - the domain: retailanalyticslab.com is registered at Natro and uses Natro's name
+     servers, so it is not a zone in the Cloudflare account. Add the zone in Cloudflare,
+     switch the name servers at Natro, then attach the apex and www to the Worker as
+     custom domains in the dashboard (wrangler.jsonc leaves `routes` out on purpose).
+     Afterwards `workers_dev` can be turned off so only the canonical host serves.
+   - Search Console: a domain property for retailanalyticslab.com (DNS TXT record in the
+     new Cloudflare zone), then submit `sitemap-index.xml`.
 5. Wording review done (2026-12-06; see the decisions log).
 
 ## Decisions log
@@ -491,3 +501,6 @@ Phase 0 (glossary):
   recommended option and report at the end): series title "Narrowing the Collection",
   the six article titles above, `demo: true` as for every series with a dial, and the
   Algorithm Success "ten series" line left as the Turkish edition has it.
+- 2026-12-06 (owner): repository made public, and the site deployed to Cloudflare
+  Workers on the public switch, as decided earlier the same day. The custom domain and
+  Search Console need the owner's registrar and Google accounts.
