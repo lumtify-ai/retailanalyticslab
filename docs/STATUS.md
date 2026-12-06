@@ -286,20 +286,22 @@ Phase 0 (glossary):
 4. GitHub `lumtify-ai/retailanalyticslab` is public since 2026-12-06 (owner), homepage
    set to https://retailanalyticslab.com. Before the switch the whole history was
    scanned for secrets (none) and for machine-local paths (one test default, removed).
-   The Worker `retailanalyticslab` is deployed (`npx wrangler deploy` from `site/`,
-   124 pages, the counter's Analytics Engine dataset `retaillab_counter`) and answers at
-   https://retailanalyticslab.suyunu.workers.dev; every page's canonical URL is on
-   retailanalyticslab.com. Left for the owner:
-   - the domain: retailanalyticslab.com is registered at Natro. The zone was added to the
-     Cloudflare account on 2026-12-06 (Free plan; the scan found a parking A record, a
-     www CNAME to Natro's redirect and an SPF TXT, no MX). Still to do: at Natro, replace
-     ns1/ns2.natrohost.com with brenna.ns.cloudflare.com and venkat.ns.cloudflare.com
-     (DNSSEC off), wait for the zone to turn active, then remove the parking A and www
-     CNAME and attach the apex and www to the Worker as
-     custom domains in the dashboard (wrangler.jsonc leaves `routes` out on purpose).
-     Afterwards `workers_dev` can be turned off so only the canonical host serves.
-   - Search Console: a domain property for retailanalyticslab.com (DNS TXT record in the
-     new Cloudflare zone), then submit `sitemap-index.xml`.
+   The Worker `retailanalyticslab` is live at https://retailanalyticslab.com (124 pages,
+   the counter's Analytics Engine dataset `retaillab_counter`), since 2026-12-06:
+   - zone retailanalyticslab.com added to the Cloudflare account (Free plan); the owner
+     switched the name servers at Natro to brenna/venkat.ns.cloudflare.com. Natro's
+     parking A record and www CNAME were deleted; the SPF TXT record is kept (no MX: the
+     domain receives no mail).
+   - apex and www attached as Worker custom domains with
+     `npx wrangler deploy --domain retailanalyticslab.com --domain www.retailanalyticslab.com`;
+     a plain `npx wrangler deploy` (from `site/`) keeps them. `wrangler.jsonc` sets
+     `workers_dev` and `preview_urls` to false, so the workers.dev copy is off.
+   - as on the Turkish site: Always Use HTTPS on (http → https, 301) and a redirect rule
+     from the template "Redirect from WWW to root" (301, query string kept). robots.txt
+     is served unchanged (Cloudflare's managed robots.txt is off).
+   - left for the owner: Search Console. Add a domain property for
+     retailanalyticslab.com with the owner's Google account (Cloudflare can add the TXT
+     record from the verification flow), then submit `sitemap-index.xml`.
 5. Wording review done (2026-12-06; see the decisions log).
 
 ## Decisions log

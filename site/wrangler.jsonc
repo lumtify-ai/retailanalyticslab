@@ -39,11 +39,19 @@
     // was never served. `404-page` serves the nearest 404.html with a 404
     // status code.
     "not_found_handling": "404-page"
-  }
+  },
 
   // `routes` is left out on purpose: the apex and www are attached to the
   // Worker as custom domains in the dashboard, and wrangler does not remove
   // routes the configuration does not list — the Turkish site's successful
   // deployment of 30 August ran without them and its domains stayed in place.
   // Writing them here would create a second source of truth.
+  //
+  // The apex and www were attached on 2026-12-06 with
+  // `npx wrangler deploy --domain retailanalyticslab.com --domain www.retailanalyticslab.com`;
+  // a plain `npx wrangler deploy` keeps them. Without routes in this file wrangler
+  // would turn the workers.dev address back on at every deploy, a second copy of
+  // the site; these two lines keep only the canonical host serving.
+  "workers_dev": false,
+  "preview_urls": false
 }
