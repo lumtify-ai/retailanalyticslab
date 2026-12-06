@@ -299,9 +299,11 @@ Phase 0 (glossary):
    - as on the Turkish site: Always Use HTTPS on (http → https, 301) and a redirect rule
      from the template "Redirect from WWW to root" (301, query string kept). robots.txt
      is served unchanged (Cloudflare's managed robots.txt is off).
-   - left for the owner: Search Console. Add a domain property for
-     retailanalyticslab.com with the owner's Google account (Cloudflare can add the TXT
-     record from the verification flow), then submit `sitemap-index.xml`.
+   - Search Console: the owner opened the domain property sc-domain:retailanalyticslab.com;
+     `https://retailanalyticslab.com/sitemap-index.xml` was submitted on 2026-12-06 (it
+     lists `sitemap-0.xml`, 123 URLs, served 200 application/xml to a Googlebot user
+     agent). Google's first read, minutes after the name-server switch, said "Couldn't
+     fetch"; check again once DNS has settled and resubmit if it still says so.
 5. Wording review done (2026-12-06; see the decisions log).
 
 ## Decisions log
