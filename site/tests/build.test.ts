@@ -1082,6 +1082,51 @@ describe('the two broken-size series', () => {
   })
 })
 
+describe('the algorithm success series', () => {
+  // The Turkish site checks this series' numbers in algoritmaBasari.test.ts
+  // (here algorithmSuccess.test.ts) and its bridge in the bridge list below.
+  // These checks are this edition's: the order, the cast, the bridge's own
+  // paragraphs, and a link to each series it quotes.
+  const ROOT_PATH = 'business-intelligence/algorithm-success/'
+  const ARTICLES = ['everyone-won', 'successful-by-what-measure', 'without-a-referee']
+
+  it('the overview lists its three articles in order', () => {
+    const overview = read(ROOT_PATH + 'index.html')
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((p) => p > -1), 'the overview links to all three').toBe(true)
+    expect([...places].sort((a, b) => a - b), 'in reading order').toEqual(places)
+  })
+
+  it("the story opens with the cast, the bridge is in the last article with the series' own paragraphs", () => {
+    expect(read(ROOT_PATH + 'everyone-won/index.html')).toContain('cast-box')
+    const last = read(ROOT_PATH + 'without-a-referee/index.html')
+    const start = last.indexOf('lumtify-bridge')
+    const bridge = last.slice(start, last.indexOf('</aside>', start))
+    expect(bridge).toContain('built in a synthetic chain so that they')
+    expect(bridge).toContain('Let Us Make Trade Intelligent For You')
+    expect(bridge).toContain('builds the control group and the backward')
+    expect(bridge).not.toContain("carrier's tariff")
+  })
+
+  it('the results table links to each series it quotes', () => {
+    const html = read(ROOT_PATH + 'without-a-referee/index.html')
+    for (const href of [
+      '/business-intelligence/lost-sales/three-methods-one-referee/',
+      '/transfer/block-transfer/how-success-is-measured/',
+      '/transfer/broken-size-transfer/how-success-is-measured/',
+      '/rpt/repeat-order/the-rpt-has-arrived/',
+      '/replenishment/warehouse-to-store/how-success-is-measured/',
+      '/allocation/initial-allocation/how-success-is-measured/',
+      '/store-clustering/store-grouping/how-success-is-measured/',
+      '/assortment/size-and-pack/how-success-is-measured/',
+      '/markdown/markdown-calendar/how-success-is-measured/',
+      '/range-plan/life-cycle-curve/how-success-is-measured/',
+    ]) {
+      expect(html, href).toContain(`href="${href}"`)
+    }
+  })
+})
+
 describe('area page', () => {
   it('an area with series lists them', () => {
     expect(read('transfer/index.html')).toContain('href="/transfer/block-transfer/"')
@@ -1746,6 +1791,7 @@ describe('site-wide promises', () => {
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',
+      'business-intelligence/algorithm-success/without-a-referee/index.html',
     ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))

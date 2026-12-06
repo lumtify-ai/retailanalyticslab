@@ -55,6 +55,7 @@ algorithm	yorum-siniflandirma	Yorum sınıflandırma	review-classification	Revie
 series	allocation/ilk-sevkiyat	İlk sevkiyat	allocation/initial-allocation	Initial allocation	
 series	assortment/beden-koli	Beden ve koli	assortment/size-and-pack	Size and pack	
 series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markdown calendar	
+series	is-zekasi/algoritma-basari	Algoritma başarısı	business-intelligence/algorithm-success	Algorithm success	
 series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
 series	is-zekasi/satis-kaybi	Satış kaybı	business-intelligence/lost-sales	Lost sales	
 series	magaza-kumeleme/magaza-gruplama	Mağaza gruplama	store-clustering/store-grouping	Store grouping	
@@ -142,3 +143,6 @@ article	range-plan/yasam-egrisi/egriyi-satistan-okumak	Eğriyi Satıştan Okumak
 article	range-plan/yasam-egrisi/neden-yanlis-okuyoruz	Neden Yanlış Okuyoruz	range-plan/life-cycle-curve/why-we-misread-the-curve	Why we misread the curve	
 article	range-plan/yasam-egrisi/egriyi-duzeltmek	Eğriyi Düzeltmek	range-plan/life-cycle-curve/correcting-the-curve	Correcting the curve	
 article	range-plan/yasam-egrisi/basari-nasil-olculur	Başarı Nasıl Ölçülür	range-plan/life-cycle-curve/how-success-is-measured	How a life-cycle curve's success is measured	
+article	is-zekasi/algoritma-basari/herkes-kazandi	Herkes Kazandı	business-intelligence/algorithm-success/everyone-won	Everyone won	
+article	is-zekasi/algoritma-basari/neye-gore-basarili	Neye Göre Başarılı	business-intelligence/algorithm-success/successful-by-what-measure	Successful by what measure?	
+article	is-zekasi/algoritma-basari/hakem-yokken	Hakem Yokken	business-intelligence/algorithm-success/without-a-referee	Without a referee	

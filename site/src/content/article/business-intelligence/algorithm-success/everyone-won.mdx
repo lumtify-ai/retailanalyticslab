@@ -1,0 +1,173 @@
+---
+title: Everyone won
+type: story
+order: 1
+summary: >-
+  At the year-end meeting everyone brings a success number from their own
+  report: full rails, transfers that sold, fast-moving stock, markdown held
+  down. Every number is right. Pars asks each of them a single question.
+author: Sabri Suyunu
+status: published
+---
+
+import Cast from '../../../../components/Cast.astro'
+import T from '../../../../components/T.astro'
+
+<Cast />
+
+I have written ten series on this site. In each of them we made a decision
+with a new method, and at the end we asked the same question: is the new
+method really better? Almost every time, what made the answer hard was not
+the method itself. It was what success was being measured against.
+
+This series takes that question on its own. The first article starts with a
+meeting.
+
+## Year end
+
+The blinds in the meeting room are down. Pars has switched the projector on
+and asked everyone for one slide: what did you do this year, and did it work?
+Banu sits at the back with a notebook.
+
+Ali goes first.
+
+"Let me start with the initial allocation," says Ali. "In the first four
+weeks of the season, customers found their size on the rail 96.47% of the
+time. Hardly an empty rail anywhere."
+
+"Nice," says Pars. "What would have happened if you had split the stock
+equally across all the stores?"
+
+Ali pauses.
+
+"I don't know. Nobody splits it equally."
+
+Lumoda is a synthetic chain and I generated its data. So we can play the same
+season again with a different decision. Had we split the same stock equally
+across the stores, the rate for the first four weeks would have been 96.13%.
+The gap is not even half a point. In the first weeks every allocation looks
+good, because the rails have just been filled. The rest of the season is what
+opens up the gap.
+
+## Full marks
+
+Ali moves on to the second slide: the end-of-season
+<T k="consolidation-transfer">broken-size transfers</T>, which gather the
+sizes left on their own in other stores into the store that sells that product
+best.
+
+"Of the sizes we sent to be consolidated, 97.8% sold at the receiving store,"
+says Ali. "I've tracked that number for two seasons now."
+
+Veli is in the second row, arms folded.
+
+"And what happened at the sending stores?" says Veli. "Wouldn't those sizes
+have sold there?"
+
+"But they sold," says Ali. "Ninety-seven per cent."
+
+"At the receiving store," says Veli.
+
+Pars says nothing and just looks at Ali. Ali's report has no sending store in
+it. What did not sell never makes it into a report.
+
+We played the same two seasons without the transfer too. The chain's total
+sales went up by only 17.8% of the units moved. Most of the sales won at the
+receiving store were lost somewhere else: at the sending store, in the outlet,
+online. Ali's number is right. It just does not say what the transfer earned.
+
+## Seven days
+
+Veli is next, with two bars on the slide.
+
+"I'm proposing we move replenishment to the model," says Veli. "Under today's
+rule, stock that leaves the warehouse sells in the store in 16.5 days on
+average. With the model, 7.2 days. The stock turns twice as fast."
+
+"Fast-moving stock is good," says Pelin.
+
+"Stock you send less of moves fast too," says Pars. "How often did customers
+find their size on the rail?"
+
+Veli looks at the slide. That line is not on it.
+
+The referee supplies that line: the hidden demand that also counts the
+customer who found the rail empty and walked away. Under today's rule
+customers find their size on 73.87% of the days they ask for it; under the
+model, on 63.21%. The model sends less stock, what it sends sells faster, and
+the rails are empty more often. Days to sale shows this arm at its best, while
+the customer gets the worst of it.
+
+"I chose the denominator," says Veli. "I only counted the units that sold."
+
+## Markdown
+
+Pelin's slide is the plainest: a single number.
+
+"This year we kept markdown to TRY 86.97 million," says Pelin. "The calendar
+Pars proposed would have marked down TRY 313.03 million. More than three and a
+half times as much."
+
+<T k="markdown">Markdown</T> cost is what the stock sold at a discount falls
+short of its list price. Every year finance wants that number to shrink.
+
+"Where is the stock that didn't sell?" says Pars.
+
+"In the warehouse," says Pelin. "It's going to the outlet."
+
+"Which line do we see it on?"
+
+There is no such line on Pelin's slide. Markdown cost sees only the stock that
+sold. The cost of the stock that did not sell is written in no markdown
+report.
+
+We played both calendars with the same stock and looked at a single measure
+that also counts the unsold stock: the net revenue taken from that stock,
+minus the cost of buying all of it. We call it season contribution. Over two
+seasons it is TRY 867.53 million under Pelin's calendar and TRY 891.16 million
+under the proposed one. The proposed calendar marks down more and earns more.
+
+## Who lost
+
+The projector's fan hums. Banu closes the notebook.
+
+"There's something I don't get," says Banu. "Everyone in this room won. So who
+lost?"
+
+Nobody answers.
+
+"Nobody lost," says Pars. "Each report keeps its own desk's number, and they
+are all right. Ali's looks at the receiving store, Veli's at the units sold,
+Pelin's at the markdown on the stock that sold. None of them shows the world
+in which the decision was not made. And none of them counts what did not
+sell."
+
+"But we can't see that world," says Ali. "A season only happens once."
+
+"True," says Pars. "That's why we have to write down what we'll look at before
+we make the decision. A measure chosen afterwards proves whoever wrote the
+report right."
+
+Pelin looks at the screen. Four slides, four successes.
+
+"Is there a way to measure this?" says Pelin.
+
+"There is," says Pars. "But first let's talk about what success means."
+
+## Definition
+
+**An algorithm's success is the difference it makes, on a measure chosen in
+advance, against the method it replaces, facing the same stock and the same
+customers.** It has three parts: what you compare it with (today's method,
+and what would have happened had the decision not been made), what you hold
+fixed (the stock, the customers) and what you look at (a single measure,
+chosen before the result). Leave one out and what you hold is a number, not
+success.
+
+Let me say why I like this subject. In almost every series, the number the
+field saw said something better than what the decision really did, or at
+least something different. Nobody does this out of bad faith. Every desk keeps
+the number for its own job, and that number makes its own job look good.
+
+In the next article we look at five questions to ask of a success number. And
+keep Ali's 97.8% in mind. 🙂
