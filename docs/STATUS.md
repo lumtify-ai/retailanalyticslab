@@ -196,15 +196,22 @@ Phase 0 (glossary):
      names P1, P2, P1-12, P2-12, P3-12, P1-14; "With / Without the referee"; Pars's
      "You're on the same side; there's nothing to fight about" (the Turkish "Siz
      kardeşsiniz" would be gendered or imply a relationship the cast pages don't state).
-   - Markdown calendar: `cases/markdown-calendar/` ported (uncommitted; package
+   - **Markdown calendar series done** (`/markdown/markdown-calendar/`, 6 articles, with
+     its demo and bridge). Code in `cases/markdown-calendar/` (package
      `markdown_calendar`, from `vakalar/markdown`; kinds `md_*`, 818 rows). Rule B
      parity: the fake report (3,703 numbers) is equal; the SMALL world's 91 runs (273
      log digests), everything learnt on 5 paths × 2 seasons, 98 measurement tables,
      23,013 JSON numbers and the SMALL report (4,139 numbers) are equal. A parity run
      found that the category → elasticity dicts came out in English alphabetical
-     order. The values were equal; the dicts are now keyed canonically. Demo JSON
-     translated. The Turkish case had no outputs here; its full run is ~6 h with a
-     ~13 GB peak and runs after size and pack.
+     order. The values were equal; the dicts are now keyed canonically. The Turkish
+     full run was made here on 2026-12-06 (10 h 10 min, peak ~12.6 GB); its
+     `senaryolar.uret()` equals the Turkish site's tracked demo file, and its report
+     (636 lines) printed without the pinned-key step. Every number of the English and
+     of the Turkish articles is in it; no stale figure. Demo JSON translated. Wording
+     for the owner: the six titles; Dungarees (Salopet Tulum, "jumpsuits" in prose)
+     and Lumberjack Shirt; markdown cost (the life-cycle series now says the same);
+     coverage rule with "cover, or weeks of supply"; oracle; salvage value; the exit;
+     sale day; "the world behind the data".
    - **Broken sizes series done**: broken-size transfer (`/transfer/broken-size-transfer/`,
      6 articles, with its demo and bridge) and broken sizes and slow-moving stock
      (`/business-intelligence/broken-sizes-and-slow-moving-stock/`, 2 concept articles).

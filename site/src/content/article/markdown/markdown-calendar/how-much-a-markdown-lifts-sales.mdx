@@ -1,0 +1,236 @@
+---
+title: How much does a markdown lift sales?
+type: technical
+order: 4
+summary: >-
+  How much does a markdown lift sales? Measuring it from past markdowns is
+  easy but misleading: markdowns land on weak products, in weeks when demand
+  is already melting away. Promotions give a cleaner measure. A calendar that
+  believes the wrong number marks down not deeper but less.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+In this article we ask how much a markdown sells, because a markdown calendar
+cannot be built without answering that. Every Monday the same sum is done for
+every product: if I take this product down one step, how many more units will
+I sell before the season closes? At the centre of the answer sits a single
+number: <T k="price-elasticity">price elasticity</T>. Measuring it looks easy.
+Measuring it wrongly is easier still.
+
+Pelin's rule never asked this question. It came down one step and saw the
+result a week later. The calendar we build in the next article, though, has
+to know the answer in advance.
+
+## Elasticity
+
+Pelin's question is a simple one.
+
+"How much does a markdown lift sales?" says Pelin. "I need a single number."
+
+"That number is called elasticity," says Pars. "It says how much sales rise
+when you bring the price down. If elasticity is zero, a markdown sells
+nothing extra. The bigger it gets, the more the same markdown sells."
+
+"Sales go up, but every jumpsuit goes for less," says Ali. "What happens to
+revenue?"
+
+"The threshold is 1," says Pars. "If elasticity is above 1, the units you
+gain from the markdown bring in more than you give away on price; revenue
+goes up. Below 1, sales go up and revenue goes down. Anyone who measures
+elasticity below 1 will choose not to mark down, even if the stock stays in
+the warehouse."
+
+"So if elasticity is high, do we mark everything down?" says Ali.
+
+"No. Marking down stock that would sell out anyway lowers revenue every time.
+Like your jumpsuit."
+
+In the world behind the data every product has a true elasticity; promotions
+and markdowns work with the same elasticity. But no table tells you what it
+is. It has to be estimated from sales. Below are three ways to do it; the
+code for all three is in the site's GitHub repository, and this article looks
+at what they find.
+
+## Past markdowns
+
+The first way is the one that occurs to Pelin.
+
+"We mark down hundreds of products every season," says Pelin. "The sales in
+the markdown weeks are there for all to see. Let's look at how much sold at
+which rate."
+
+Take all the markdown weeks and set their sales against the markdown rate,
+and the elasticity that comes out for the jumpsuit's season is far below 1.
+
+"If I believe this number," says Pelin, "markdowns are no use at all."
+
+"If you believe this number, markdowns lose you money," says Pars. "But the
+number doesn't measure the markdown. You're comparing the product that went
+to 70% with the product that stayed at 30%. The one that went to 70% was the
+one that wasn't selling in the first place; it was marked down early and deep
+because it wasn't selling. And the markdown weeks are the weeks when demand
+had already melted away. This sum can't separate the effect of the markdown
+from the weakness of the product."
+
+A more careful sum compares not products with one another but each product
+with itself: the sales of the two weeks before the price comes down a step
+against those of the two weeks after. This sum gives a number above 1. Much
+better, but still short. Markdowns land on products that are slowing down,
+and the slowdown carries on after the markdown. A sum that compares before
+with after books part of that slowdown to the price, and makes the markdown
+look weaker than it is.
+
+The two sums share the same problem. A markdown does not come from outside;
+it is decided by looking at sales. So the effect measured from markdown weeks
+carries both the markdown and the reason for the markdown. We saw a trap like
+this in the
+[Lost Sales series](/business-intelligence/lost-sales/three-methods-one-referee/);
+there it made the loss come out too small. Here we look at what it makes a
+markdown calendar do.
+
+## Promotions: a natural experiment
+
+The way out is a price cut set without looking at how the product is
+selling. At Lumoda these are the promotions: they run for a few days, in a
+group of stores. The stores the promotion does not touch become a comparison
+group of their own accord.
+
+The sum sets two questions side by side. In the promotion stores, how much
+did sales change on the promotion days, against the two weeks before? In the
+same product group, how much did they change in the stores without the
+promotion? Take the second out of the first, and the drift of the weather and
+of the season drops away; what is left is the effect of the promotion. In
+statistics this is called difference-in-differences. This sum gives a higher
+number than either of the other two.
+
+"A promotion is a markdown too, in the end," says Veli. "Why is its number
+the right one?"
+
+"A promotion doesn't come because the product isn't selling," says Pars.
+"It comes because it's on the calendar. So the difference between before and
+after comes from the price, not from the fate of the product."
+
+## Four numbers
+
+In the world behind the data we also know the true elasticity. In real life
+there is no such line; it is here only so we can see how close the
+measurements come. The methods that build the calendar cannot reach it.
+
+| Where it was measured | Elasticity |
+|---|---:|
+| Past markdowns | 0.159 |
+| Before and after a markdown | 1.207 |
+| Promotions | 1.768 |
+| True (the world behind the data) | 1.891 |
+
+The promotion number is closest to the truth, a little below it. The two
+numbers measured from markdown weeks are lower still; the first is below 1 as
+well. We will build the calendar with the elasticity measured from
+promotions. The one measured before and after a markdown we keep as a trap:
+we will run the same calendar with it too, and measure the difference.
+
+## The jumpsuit's Monday
+
+To see what these numbers make a calendar do, let us go back to Veli's
+jumpsuit. The sale is eight weeks away, and thousands of jumpsuits are still
+sitting on the rails in Anatolia. The model we build in the next article picks
+a step for every product every Monday; the only condition is that the price
+does not go back up. It reads elasticity for the jumpsuit's category; there
+the numbers are a little different, but the order is the same.
+
+With the elasticity measured from past markdowns, the model does not mark the
+jumpsuit down at all. In its eyes every markdown lowers revenue; it settles
+for the stock being left at the exit. With the elasticity measured before and
+after a markdown, it takes the jumpsuit to 50% and leaves it there for the
+rest of the season. With the promotion elasticity the model also starts at
+50%, but on one of the Mondays that follow it goes down to 70%. When the
+season closes, 1,904 jumpsuits are left in the warehouse under the calendar
+with the wrong elasticity, and 1,484 under the calendar with the promotion
+elasticity.
+
+So a wrong elasticity does not show on the first Monday. The two calendars
+start with the same decision; the gap opens up later.
+
+Something nags at Pelin.
+
+"If it thinks a markdown doesn't sell much, shouldn't it go deeper? There's
+no other way for it to clear the stock."
+
+"To clear the stock, it should," says Pars. "But the model isn't looking at
+clearing the stock, it's looking at revenue. If it believes a markdown sells
+little, a deep markdown looks like a bad deal to it: it gives away a lot on
+price and gets few units back. It finds it more profitable to leave part of
+the stock for the outlet."
+
+A note: the model's full-price forecast reads this jumpsuit's demand too low.
+But that error is not what decides; the oracle, the arm that knows the true
+demand and the true elasticity and that we run to see "what if we had
+known", also takes the jumpsuit to 50% on the same Monday.
+
+## Over the whole season
+
+The jumpsuit is one example. The real question is what happens across all the
+products. We ran the same calendar twice: once with the elasticity measured
+from promotions, once with the one measured before and after a markdown.
+Nothing else changed; the same stock, the same flow of customers.
+
+Our measure, as in the second article, is season contribution. On this
+measure both are better than Lumoda's rule. But the wrong elasticity costs
+TRY 15.26 million over the two seasons. And it costs that in the same way as
+with the jumpsuit. In the jumpsuit's season the calendar with the promotion
+elasticity marks down 208 of the 210 products; the calendar with the wrong
+elasticity only 127. It does not touch the others at all, and where it does
+mark down, it stays shallower. The weeks it starts marking down hardly
+change. What changes is reach and depth: fewer products, shallower markdowns.
+
+You can read the result in the two lines of the first article. With the
+wrong-elasticity calendar, markdown cost over the two seasons is TRY 173.22
+million lower. Dead stock, though, is 284,001 units instead of 145,028.
+
+## Not what we expected
+
+We expected the opposite. Our intuition said this: a model that thinks a
+markdown sells little will mark down deeper than it needs to, in order to
+clear the stock. On paper it looks that way too; the lower the elasticity,
+the deeper the markdown it takes to clear the stock. What we measured was the
+opposite. A wrong elasticity pushes the calendar not deeper but away from
+markdowns.
+
+"So a calendar with a low markdown cost," says Pelin, "might also be a
+calendar that got elasticity wrong."
+
+"It might," says Pars. "It looks good to finance. Bad to the warehouse."
+
+## What is hard in your data
+
+Lumoda's promotions are set in a group of stores without looking at how the
+product is performing. In most chains that is not so. Promotions too go on
+products that are not selling, in the weeks they are not selling, often
+across the whole chain at once. Then there is neither a comparison group left
+nor a price cut coming from outside; promotions give a measure as dirty as
+markdowns do. Clean promotions are rare.
+
+Promotions and markdowns get tangled up, too. The same product can be in both
+in the same week, and the sales line does not always say which of them set
+the price.
+
+A short price cut and a permanent one are not the same thing either. In this
+world the two have the same elasticity. Real customers hurry so as not to
+miss a promotion that runs for a few days; with a permanent markdown there is
+no hurry. They know the markdown calendar, and they wait. A product once seen
+at 50% looks expensive at full price. In your data, an elasticity measured
+from promotions may overstate the real effect of a markdown.
+
+The hardest part is having no referee to measure against. In this article we
+could say which of the four numbers was right, because we knew the true
+elasticity in the world behind the data. In your data that line does not
+exist. You can only tell which measurement got it wrong by thinking about
+what the measurement mixes up: why did the markdown come to this product, and
+why this week?
+
+We have elasticity. In the next article we bring it together with the melting
+away of demand and with stock, and build a markdown calendar for every
+product, week by week.

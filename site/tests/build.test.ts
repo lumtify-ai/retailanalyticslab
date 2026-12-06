@@ -891,6 +891,118 @@ describe('Size and Pack series', () => {
   })
 })
 
+describe('Markdown Calendar series', () => {
+  // The Turkish site's checks for indirim-takvimi, beyond what every published
+  // series gets elsewhere in this file.
+  const ROOT_PATH = 'markdown/markdown-calendar/'
+  const ARTICLES = [
+    'two-navy-jumpsuits',
+    'how-the-decision-is-made',
+    'the-coverage-rule',
+    'how-much-a-markdown-lifts-sales',
+    'building-the-calendar',
+    'how-success-is-measured',
+  ]
+  const linksTo = (html: string, term: string) =>
+    html.includes(`href="/glossary/#${term}"`) || html.includes(`href="/glossary/${term}/"`)
+
+  it('the story opens with the cast box, before its first heading', () => {
+    const html = read(ROOT_PATH + 'two-navy-jumpsuits/index.html')
+    expect(html).toContain('cast-box')
+    expect(html.indexOf('cast-box')).toBeLessThan(html.indexOf('<h2'))
+  })
+
+  it('the overview lists its six articles in order and links to the demo', () => {
+    const overview = read(ROOT_PATH + 'index.html')
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((p) => p > -1), 'the overview links to all six').toBe(true)
+    expect([...places].sort((a, b) => a - b), 'in reading order').toEqual(places)
+    expect(overview).toContain(`href="/${ROOT_PATH}demo/"`)
+  })
+
+  it("the glossary has the series' three terms, and the first two articles cite them", () => {
+    // On the Turkish site: markdown, fiyat-esnekligi and olu-stok, the three
+    // entries the series brought to the glossary.
+    const glossary = read('glossary/index.html')
+    const two = read(ROOT_PATH + 'two-navy-jumpsuits/index.html') + read(ROOT_PATH + 'how-the-decision-is-made/index.html')
+    for (const term of ['markdown', 'price-elasticity', 'dead-stock']) {
+      expect(glossary, term).toContain(`id="${term}"`)
+      expect(linksTo(two, term), term).toBe(true)
+    }
+  })
+
+  it('the markdown stage links to the series on the in-season map, and its page is indexed', () => {
+    const map = read('in-season/index.html')
+    expect(map).toContain('href="/markdown/"')
+    expect(map).toContain(`href="/${ROOT_PATH}"`)
+    const stage = read('markdown/index.html')
+    expect(stage).toContain(`href="/${ROOT_PATH}"`)
+    expect(stage).not.toContain(NOINDEX)
+  })
+
+  it('the dial is in the fifth article only, the bridge in the last, with the series\' own paragraphs', () => {
+    // As on the Turkish site: takvimi-kurmak embeds the series demo, and
+    // basari-nasil-olculur carries the Lumtify bridge with the series' own
+    // opening and closing paragraphs; the canonical sentence stays, the
+    // block-transfer defaults do not appear.
+    expect(read(ROOT_PATH + 'building-the-calendar/index.html')).toContain('demo-results')
+    const last = read(ROOT_PATH + 'how-success-is-measured/index.html')
+    expect(last.split('lumtify-bridge').length - 1, 'the bridge exactly once').toBe(1)
+    const start = last.indexOf('lumtify-bridge')
+    const bridge = last.slice(start, last.indexOf('</aside>', start))
+    expect(bridge).toContain('customers do not wait for the sale')
+    expect(bridge).toContain('promotions and markdowns are tangled up on the same')
+    expect(bridge).toContain('there is no referee to say whether a markdown calendar was good')
+    expect(bridge).toContain('every Monday for hundreds of options')
+    expect(bridge).toContain('business intelligence and optimisation')
+    expect(bridge).toContain('Let Us Make Trade Intelligent For You')
+    expect(bridge).toContain('your current markdown rule')
+    expect(bridge).toContain('season contribution, by measurement rather than by intuition')
+    expect(bridge).not.toContain("carrier's tariff")
+    expect(bridge).not.toContain('break-even threshold')
+    for (const slug of ARTICLES.filter((s) => s !== 'building-the-calendar')) {
+      expect(read(`${ROOT_PATH}${slug}/index.html`), slug).not.toContain('demo-results')
+    }
+    for (const slug of ARTICLES.slice(0, -1)) {
+      expect(read(`${ROOT_PATH}${slug}/index.html`), slug).not.toContain('lumtify-bridge')
+    }
+  })
+
+  it('the articles link to the series they build on, and cite their terms', () => {
+    const all = ARTICLES.map((slug) => read(`${ROOT_PATH}${slug}/index.html`)).join('')
+    for (const href of [
+      '/transfer/block-transfer/',
+      '/rpt/repeat-order/',
+      '/business-intelligence/lost-sales/',
+      '/business-intelligence/lost-sales/three-methods-one-referee/',
+      '/replenishment/warehouse-to-store/',
+      `/${ROOT_PATH}building-the-calendar/`,
+    ]) {
+      expect(all, href).toContain(`href="${href}"`)
+    }
+    for (const term of [
+      'markdown',
+      'dead-stock',
+      'price-elasticity',
+      'sell-through-rate',
+      'repeat-order',
+      'substitution',
+      'cover',
+      'life-cycle-curve',
+      'replenishment',
+    ]) {
+      expect(linksTo(all, term), term).toBe(true)
+    }
+  })
+
+  it('the series that point to the markdown calendar reach a built overview', () => {
+    // The life-cycle curve and broken-size transfer articles link here.
+    expect(existsSync(DIST + ROOT_PATH + 'index.html')).toBe(true)
+    expect(read('range-plan/life-cycle-curve/how-the-decision-is-made/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read('transfer/broken-size-transfer/how-the-decision-is-made/index.html')).toContain(`href="/${ROOT_PATH}"`)
+  })
+})
+
 describe('a published series on the map', () => {
   // On the Turkish site these were written per series (block transfer, store
   // grouping, size and pack, markdown calendar, broken-size transfer, broken
@@ -1152,6 +1264,7 @@ describe('demo', () => {
         'broken-size-transfer',
         'life-cycle-curve',
         'size-and-pack',
+        'markdown-calendar',
       ]),
     )
     expect(statSync(join(ROOT, 'src/data/scenarios/warehouse-to-store.json')).size).toBeLessThan(500 * 1024)
@@ -1418,9 +1531,16 @@ describe('demo', () => {
     expect(read('assortment/size-and-pack/index.html')).toContain('href="/assortment/size-and-pack/demo/"')
   })
 
-  // needs the markdown calendar scenario; phase 4
-  it.skip(`markdown calendar: labelled cards, one decimal for money and units, no minus zero (${NEEDS_DEMO})`, () => {
+  it('markdown calendar: labelled cards, one decimal for money and units, no minus zero, every combination ready', () => {
+    // The dial: decision rule × season, 18 combinations (the Turkish
+    // indirim-takvimi scenario, names through glossary/library.tsv). The cards
+    // (contribution gap, dead stock, markdown cost, full-price and
+    // end-of-season STR) get their labels from LABELS in Demo.astro; a missing
+    // label would show the reader 'dead_stock_k'.
+    expect(statSync(join(ROOT, 'src/data/scenarios/markdown-calendar.json')).size).toBeLessThan(500 * 1024)
     const data = readScenario('markdown-calendar')
+    expect(product(data)).toBe(18)
+    expect(Object.keys(data.results).length).toBe(18)
     const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
     expect([...measures].sort()).toEqual(['contribution_gap_mtry', 'dead_stock_k', 'end_str', 'fp_str', 'markdown_mtry'])
     const html = read('markdown/markdown-calendar/demo/index.html')
@@ -1446,6 +1566,12 @@ describe('demo', () => {
       for (const value of values) expect(value, label).toMatch(/^-?\d{1,3}(,\d{3})*\.\d$/)
     }
     expect(html).not.toContain('<dd>-0.0</dd>')
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
+    for (const legend of ['Decision rule', 'Season']) expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    for (const value of ["Lumoda's rule", 'coverage rule', 'optimisation, free', 'both seasons']) {
+      expect(html, value).toContain(`<span>${escapeHtml(value)}</span>`)
+    }
+    expect(read('markdown/markdown-calendar/index.html')).toContain('href="/markdown/markdown-calendar/demo/"')
   })
 
   it('the demo is embedded in its results article, its style compiled inside the article', () => {
@@ -1464,6 +1590,7 @@ describe('demo', () => {
       'transfer/broken-size-transfer/building-the-transfer/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
+      'markdown/markdown-calendar/building-the-calendar/index.html',
     ]) {
       const html = read(path)
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
@@ -1486,6 +1613,9 @@ describe('demo', () => {
     // Size and pack embeds its dial in its last article, which measures
     // success, as the Turkish site does (basari-nasil-olculur).
     expect(read('assortment/size-and-pack/how-success-is-measured/index.html')).toContain('data-key="2|7"')
+    // The markdown calendar embeds its dial in the fifth article, which builds
+    // the calendar, as the Turkish site does (takvimi-kurmak).
+    expect(read('markdown/markdown-calendar/building-the-calendar/index.html')).toContain('data-key="rule|total"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1598,6 +1728,7 @@ describe('site-wide promises', () => {
       'transfer/broken-size-transfer/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
+      'markdown/markdown-calendar/how-success-is-measured/index.html',
     ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))

@@ -8,7 +8,7 @@ summary: >-
   markdown calendar to every product. This series bases when and how deeply
   each product is marked down on a rule, on measurement and on optimisation,
   and compares the results with the same stock.
-demo: false
+demo: true
 ---
 
 This series builds a chain's markdown calendar from the ground up. It starts

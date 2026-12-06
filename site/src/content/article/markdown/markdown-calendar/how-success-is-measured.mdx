@@ -1,0 +1,277 @@
+---
+title: How a markdown calendar's success is measured
+type: results
+order: 6
+summary: >-
+  How do we know a markdown calendar is good? The same customers, the same
+  stock and a single measure: season contribution. The right calendar raises
+  markdown cost and lowers gross profit. The rule and the optimisation are
+  ahead of Lumoda on every flow of customers, and level with each other.
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+For five articles we have followed two navy jumpsuits. We looked at Lumoda's
+rule, built a rule that looks at stock, measured how much a markdown sells
+and built a calendar for every product. Now we add it all up.
+
+In this article we ask how we know which of two calendars is better, because
+the numbers people look at most give the wrong answer to that question. The
+markdown cost that landed in front of Pelin in the first article is one of
+them.
+
+## The referee
+
+To compare two calendars you would have to live the same season twice. In
+real life a season is lived once. At Lumoda it can be lived as many times as
+we like, because Lumoda is a synthetic chain and I generated its data.
+
+The race is set up like this. Each calendar plays the same season from the
+start. The customers who come into the stores are the same. The stock is the
+same too: both the initial allocation and the repeat orders placed with the
+supplier (<T k="repeat-order">RPT</T>) are Lumoda's in every calendar. Only
+the price changes, and what the price makes the customer do. Because the
+stock is the same, the difference between two calendars is the difference in
+the money taken from the same stock.
+
+The true demand and the true elasticity are part of the world behind the
+data. The methods that build the calendars do not see them; they learn from
+the published sales. The referee sees them.
+
+There is one more arm in the race: the oracle, the copy of the optimisation
+that knows the true demand and the true elasticity. The oracle is not the
+best calendar. It is a rough answer to the question "what would we have
+earned if we had known demand and elasticity?"; an approximation of an upper
+bound.
+
+Finally, repetition. The result of a single season might be the luck of that
+flow of customers. We ran four more flows of customers in the same world;
+with the published world, that makes five paths. On every path the methods
+learn elasticity and demand again from that path's sales.
+
+## A single measure
+
+Pelin's season-closing report started with two lines: markdown cost and dead
+stock. Finance looks at gross profit as well. This series looks at a single
+number.
+
+"What was season contribution again?" says Ali.
+
+"The net revenue taken from the same stock over the season and in the
+outlet, minus the cost of buying all of that stock," says Pars. "What sold
+and what didn't are both in the cost."
+
+Three calendars, the two seasons added together. By optimisation we mean the
+last article's free optimisation:
+
+| Two seasons | Lumoda | Coverage rule | Optimisation |
+|---|---:|---:|---:|
+| Season contribution | 867.53 | 892.44 | 891.16 |
+| Markdown cost | 86.97 | 278.92 | 313.03 |
+| Gross profit | 1,021.27 | 985.61 | 977.25 |
+| Dead stock at cost | 136.19 | 75.53 | 68.45 |
+| Full-price STR | 58.64% | 56.60% | 54.37% |
+
+TRY million; full-price STR as a percentage of supply.
+
+On the first line the rule and the optimisation are ahead of Lumoda and very
+close to each other. The other four lines, read one at a time, mislead.
+
+**Markdown cost.** <T k="markdown">Markdown</T> cost is the amount by which
+the stock sold on markdown during the season falls short of its list price.
+The optimisation takes it to more than three and a half times Lumoda's.
+
+"What I was asked to do was cut markdowns," says Pelin. "The right calendar
+makes them bigger."
+
+"Markdown cost isn't a budget," says Pars. "It's the price of the stock sold
+on markdown. Cut it, and the stock that would have sold on markdown stays in
+the warehouse."
+
+The wrong-elasticity calendar of the fourth article does exactly that: it
+marks down less, its markdown cost stays low, and it leaves far more stock in
+the warehouse. It is the calendar that looks good to finance and bad to the
+warehouse.
+
+**Gross profit.** In finance's report both good calendars appear to lose
+money. Gross profit takes off the cost of the stock sold. A good calendar
+sells more, so more cost is taken off. The cost of the stock that did not
+sell, though, never shows in gross profit at all; it sits in the warehouse as
+dead stock. Rank the calendars by gross profit and the order comes out
+almost the reverse of contribution. A chain that makes gross profit its
+target picks one of the three worst calendars in this series.
+
+**Dead stock.** <T k="dead-stock">Dead stock</T> is the symptom closest to
+contribution, because it sees the stock that did not sell. But it does not
+see at what price the stock was cleared. The coverage rule leaves more dead
+stock than the optimisation, and is still a little ahead on contribution.
+Clearing the stock is not an end in itself; stock cleared cheaply eats into
+contribution.
+
+**Full-price STR.**
+
+"What did full-price STR count?" says Veli.
+
+"The share of supply sold at full price before the first markdown," says
+Pars. "Marking down early brings it down."
+
+Both good calendars bring <T k="sell-through-rate">full-price STR</T> down,
+because they mark down early what is not selling. Make it the target and you
+put off the markdown; yet most of the gain comes from starting early.
+
+"So we look at all five lines at once," says Pelin.
+
+"You look at one," says Pars. "The others tell you where that number came
+from."
+
+On the [dial](/markdown/markdown-calendar/building-the-calendar/) in the
+fifth article you can switch between calendars and seasons and see these
+symptoms for yourself.
+
+## Five paths
+
+The table covers a single flow of customers. On all five paths the result
+points the same way.
+
+Both the coverage rule and the optimisation are ahead of Lumoda on all five
+paths. The difference between them, though, changes sign from path to path:
+on two paths the optimisation is ahead, on three the rule. The optimisation's
+median difference against the rule is TRY −0.28 million. The dead heat we saw
+in the published world is a dead heat on all five paths.
+
+The losers are the same on every path too. The optimisation that measures
+elasticity from markdowns is behind the one that measures it from promotions
+on all five paths; the median gap is TRY 15.18 million. The optimisation tied
+to Lumoda's calendar is also behind the free one on all five; the median is
+TRY 14.61 million. The flat rule that gives everyone the same 40% gets ahead
+of Lumoda on no path at all.
+
+The oracle is ahead of the optimisation on only three of the five paths.
+Knowing the true demand gains little in this world; as we saw in the last
+article, the forecast's error is not in demand but in the stock model that
+sits between demand and sales.
+
+"So the optimisation doesn't beat the rule," says Pelin.
+
+"It doesn't beat it, and it doesn't fall behind it," says Pars. "Both do the
+same thing right: marking down early what isn't selling. That's where most
+of the gain is."
+
+## What contribution does not count
+
+Season contribution counts only the test products, each season's 210
+options. A markdown's reach does not stop with them, though. When a
+marked-down product sells out early, some of the customers looking for it buy
+the product next to it; we call this <T k="substitution">substitution</T>. At
+Lumoda a marked-down product does not take its neighbour's sales directly;
+the effect comes this indirect way, and it is not small. Under the
+optimisation the revenue of the products outside the test rises by TRY 41.54
+million over the two seasons, more than the main gain. We did not add this
+difference to contribution: some of those products do not end with the
+season, and the extra units sold might have sold later anyway. There is a
+flip side too. Of the days on which a size has demand in a store, that size
+is on the rail on 49.57% under Lumoda and 44.51% under the optimisation. The
+stock sells out early; contribution goes up, and the rail empties.
+
+## Where are these measurements not enough?
+
+- **The referee is not real.** I set the true demand and the true
+  elasticity. In your chain all you will have is the season that actually
+  happened.
+- **Customers do not wait for the sale.** This world's customers do not know
+  the calendar, and do not remember the old price. In a real chain an early,
+  deep markdown can teach customers to wait.
+- **RPT is fixed.** The repeat orders are Lumoda's in every calendar. We did
+  this on purpose, to race with the same stock; the price is that we do not
+  measure what markdowns do to RPT.
+- **The price is chain-wide.** There is no separate price for Izmir 4. Price
+  by store, and transfers alongside markdowns, are outside this series.
+- **The stock model is optimistic.** The optimisation assumes that the stock
+  in the warehouse will go wherever the demand is, through
+  <T k="replenishment">replenishment</T>. The oracle believes the same model;
+  do not read the gap between Lumoda and the oracle as "everything there was
+  to gain".
+- **One world, two seasons.** The five paths change only the flow of
+  customers; the products, the buy and the stores are the same. This world
+  has a lot of stock; in a chain with little stock the real question could
+  shift from timing to depth. And the test covers only two seasons.
+
+## What is hard in your data
+
+The hardest part is having no referee. In a real chain the way to test a
+calendar is to try it on some of the products or some of the stores. But the
+price is chain-wide and products are linked to one another through
+substitution; the test group's markdowns move the comparison group's sales
+too. And the measure has to be chosen correctly: a test that looks at
+markdown cost or gross profit declares the wrong calendar the winner.
+
+Clean promotions to measure elasticity are rare too. The optimisation's whole
+depth decision rests on elasticity, and elasticity measured from markdowns
+makes the calendar shy away from markdowns. Promotions and markdowns are
+often tangled up on the same line; even telling which of them set the price
+takes work.
+
+Your customers learn your calendar; to measure that effect you would have to
+sell the same product to the same customer under two calendars. Your stock
+is also spread unevenly across your stores. Even in this world the
+bottleneck was where the stock was; in your own data it is hard to think
+about the price decision apart from transfer and replenishment decisions.
+
+## The opening question
+
+Eight weeks before the sale Veli's jumpsuit was sitting on the rails in
+Anatolia, 6,588 units of it, and the season closed with 2,944 units of dead
+stock. Pelin had two lines to go on, markdown cost and dead stock; finance
+wanted the first one cut.
+
+The optimisation takes that jumpsuit to 50% eight weeks before the sale;
+dead stock falls to 1,484 units. The coverage rule starts on the same Monday
+too, and leaves 1,514 units. Both see the same thing: at this rate, this
+jumpsuit won't sell out in the season.
+
+After six articles, this is what we have. A well-built rule that looks at
+stock beats Lumoda's rule on every path; most of the gain comes from starting
+early and from seeing the warehouse. An optimisation that measures elasticity
+from promotions is level with that rule. A wrong elasticity, and staying tied
+to Lumoda's calendar, cost it dearly. The right calendar raises markdown
+cost, lowers gross profit, cuts dead stock and empties the rail.
+
+In the first article Pars said: "A markdown isn't a rate, it's a calendar:
+which product, when, and by how much." The sentence held, but the three
+questions did not turn out to weigh the same. The most talked-about side of
+"which product", protecting good sellers from markdown, is small money. What
+is big is when you start, and how far you mark down what is not selling.
+
+I said in the first article why I like this subject: everyone argues about
+the rate, and the real decision is made in the calendar nobody argues about.
+At the end of the series let me add one thing: to argue about the calendar
+you first have to look at the right number. You cannot tell that a markdown
+calendar is good by looking at markdown cost or gross profit. You can tell by
+looking at a measure that counts what did not sell along with what did. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published.
+Lumoda's customers do not wait for the sale and do not remember the old
+price; there are clean promotions to measure elasticity, and we could race
+every calendar on the same flow of customers with the same stock. In a real
+chain promotions and markdowns are tangled up on the same line, when the
+stock in the warehouse goes to a store depends on replenishment's rules, and
+there is no referee to say whether a markdown calendar was good: a season is
+lived once. And the decision is made every Monday for hundreds of options.
+
+<Fragment slot="end">
+
+It measures elasticity from your own sales records, separating promotions
+from markdowns, builds sellable stock together with the warehouse and open
+orders, and takes your current markdown rule as the baseline against which
+the new calendar is compared with the same stock. So it tells you every
+Monday which product should go down to which step, and what that will bring
+to season contribution, by measurement rather than by intuition.
+
+</Fragment>
+
+</Lumtify>

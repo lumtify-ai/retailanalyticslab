@@ -1,0 +1,37 @@
+[project]
+name = "markdown-calendar"
+version = "0.1.0"
+description = "Markdown calendar case of the Retail Analytics Lab (v4): a weekly markdown path per option from demand's response to markdown, arms compared on the same goods in the v4 engine"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/markdown, the Initial allocation band): lightgbm's
+# 4.7.0 Windows wheel crashes in training (only Initial allocation's import needs lightgbm here);
+# scikit-learn <1.8: lightgbm 4.5 calls check_X_y(force_all_finite=...). The shared library
+# (cases/shared) brings the source connection and the clean views; Initial allocation's English case
+# (cases/initial-allocation, package `initial_allocation`) brings the engine, its recorder, schedule
+# and run cache; its engine needs the pinned generator `perakende-veri` and the glossary package
+# `retail-lab-data` (both come with data/). Setup: pip install -e ../shared, -e ../../data,
+# --no-deps -e ../initial-allocation, then -e ".[dev]" (README).
+dependencies = ["retail-analytics", "initial-allocation", "duckdb>=1.0", "pandas>=2.0,<3", "numpy>=1.26,<3",
+                "scikit-learn>=1.3,<1.8", "lightgbm>=4.3,<4.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["markdown_calendar*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+# the parity tests compare this case with the Turkish code; they skip without the parity outputs:
+# `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = [
+    "data: needs the real English v4 data (slow)",
+    "parity: compares this case's outputs with the Turkish code's outputs",
+]
+# numpy 2.5 + pandas 2.3: a "generic unit" warning inside Timedelta (not ours)
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning", "ignore:.*force_all_finite:FutureWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
