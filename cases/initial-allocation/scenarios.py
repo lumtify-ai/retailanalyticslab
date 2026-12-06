@@ -45,7 +45,7 @@ PARAMETERS = [
     {"name": "share", "label": "Share source of the initial allocation", "values": list(SHARES),
      "value_labels": {"lumoda": "plan share (Lumoda)", "equal": "equal for every store",
                       "lookalike": "the store's past share", "forecast": "LightGBM forecast"}},
-    {"name": "hold", "label": "Share held back in the DC", "values": list(HOLDS),
+    {"name": "hold", "label": "Share held back in the warehouse", "values": list(HOLDS),
      "value_labels": {str(t): f"{t}%" for t in HOLDS}},
 ]
 

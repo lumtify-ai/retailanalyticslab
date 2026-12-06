@@ -24,10 +24,10 @@ it the expert's rule.
 
 "It's simple," says Ali. "I start with the store that has sold the product
 best this season; if its missing sizes aren't in the warehouse or on the way,
-that's the receiver. I take the stock from stores whose set of the same
+that's the receiving store. I take the stock from stores whose set of the same
 product is already broken, the ones selling least first, and I never break a
-full set. A store gives once per product. If every size of the receiver can't
-be brought up to at least one, I don't touch it: the set is either completed
+full set. A store gives once per product. If every size at the receiving store
+can't be brought up to at least one, I don't touch it: the set is either completed
 or left as it is."
 
 "Best seller" is measured over four windows: sales from the start of the
@@ -37,10 +37,11 @@ days. In each window the stores are ranked within that
 equal weights. The STD shows the long run, the short windows show today. If
 the set can be completed, the sizes are filled up to the
 <T k="size-ratio">size ratio</T> quantity as far as supply allows; if need be,
-a donor gives all its stock of a size. The rule does not look at cost.
+a sending store gives all its stock of a size. The rule does not look at cost.
 
 The heart of the code is a few lines. The extract below comes from the
-working code in `cases/broken-sizes/`, simplified for a single option.
+working code in `cases/broken-sizes/`, simplified for a single option; in the
+code the sending stores are `donors` and the receiving stores `receivers`.
 
 ```python
 # broken_sizes/rule.py, rule_plan (simplified, for a single option)
@@ -73,52 +74,53 @@ all sensible choices in the field. Now let us look at what those choices do.
 
 | | Winter | Summer |
 |---|---:|---:|
-| Receivers completed in the plan | 213 | 158 |
-| Receivers skipped | 335 | 299 |
+| Receiving stores completed in the plan | 213 | 158 |
+| Receiving stores skipped | 335 | 299 |
 | Moves | 446 | 330 |
 | Units moved | 549 | 418 |
 | Routes | 312 | 241 |
 
-Two things stand out. More receivers are skipped than completed. And the
+Two things stand out. More receiving stores are skipped than completed. And the
 units moved are spread thinly across the routes: one or two units per route.
 
-## Why so many receivers are skipped
+## Why so many receiving stores are skipped
 
-"Why can't we complete so many receivers?" says Pelin. "Is there no stock?"
+"Why can't we complete so many stores?" says Pelin. "Is there no stock?"
 
 "There's stock, just not the right size," says Pars. "Let's call the stores
-that could be donors the pool. A receiver is skipped when one of its broken
+that could send the pool. A receiving store is skipped when one of its broken
 sizes is left nowhere in the pool. But that size being gone from the pool
 means it's at zero in every candidate further down the list too, because they
 are part of the pool."
 
-So in an option, once the first receiver has been skipped, no receiver after
-it can be completed. The supply of the size that would complete it has run
+So in an option, once the first receiving store has been skipped, no store
+after it can be completed. The supply of the size that would complete it has run
 out. The rule starts with the best seller and stops at the first set it cannot
-complete. Most of the skipped receivers are not stores that each had a chance
-of their own, but the ones left in the queue after that point.
+complete. Most of the skipped stores never had a chance of their own; they
+are the ones left in the queue after that point.
 
 The blush jacket shows this. On that jacket the rule completed three
-receivers; Istanbul 17 was the third. The next candidate was skipped, and so
+receiving stores; Istanbul 17 was the third. The next candidate was skipped, and so
 were the ones after it. An allocator in the field would put it as "we can't
 pull this product together any further".
 
 This is the rule's natural limit. It follows from the set condition and from
-"a donor gives once". A store can give the L and the XL at the same time, but
-in the same option it does not give again to another receiver. That choice
+"a store gives once". A store can give the L and the XL at the same time, but
+in the same option it does not give again to another receiving store. That choice
 stops a store's remaining stock being scattered in several directions; in
-return, fewer receivers are completed.
+return, fewer receiving stores are completed.
 
 ## One-unit routes
 
 In the story, five units came from five stores. That is not usual: the median
-number of donors per receiver is 1 in winter and 1.5 in summer. Yet the blush
+number of sending stores per receiving store is 1 in winter and 1.5 in
+summer. Yet the blush
 jacket is typical in one respect: the median number of units per route is 1
 in both seasons.
 
-The reason lies in how the rule is built. It picks the donor within each
+The reason lies in how the rule is built. It picks the sending store within each
 option, by that option's own score order. It does not check whether there is
-already a route between a donor and a receiver. So the lorries are not
+already a route between a sending store and a receiving store. So the lorries are not
 combined. The lorry question from the last article shows itself here; we will
 see what it costs in the sixth article.
 
@@ -129,8 +131,8 @@ broken sizes from the same day's count at Lumoda, which makes no broken-size
 transfer?
 
 On the first Monday after arrival the difference in winter is −73. At the
-donors, though, broken sizes go up: +34 in winter. That is to be expected;
-when a donor gives all its stock of a size, that size drops to zero there.
+sending stores, though, broken sizes go up: +34 in winter. That is to be
+expected; when a sending store gives all its stock of a size, that size drops to zero there.
 Because the rule protects full sets it opens no new broken pairs, but it
 widens the gap in stores whose set was already broken.
 
@@ -151,7 +153,7 @@ out of the count.
 The number the field will see is much brighter. The share of received stock
 that turns into sales is 90.7% up to the markdown in winter, and 97.1% up to
 exit. Exit is the day the stock is collected from the season's stores. These
-numbers look only at the receiver. The answer to Veli's question is not in
+numbers look only at the receiving store. The answer to Veli's question is not in
 them; the sixth article separates it out.
 
 ## The censoring trap
@@ -165,12 +167,12 @@ store whose set broke a while ago.
 The blush jacket has an example. Since the start of the season Istanbul 18 has
 sold more of that jacket than Istanbul 17. But with only the XXL left, it
 sold hardly any in the last week. Its score dropped, and the rule made it a
-donor. A rule that looked only at the last few days should be even more prone
+sending store. A rule that looked only at the last few days should be even more prone
 to this mistake.
 
 We tested it. We ran the same rule with the score built from the last 28 days
-only. What we expected did not happen. The number of receivers completed in
-the plan is almost the same. The difference in broken sizes on the last Monday
+only. What we expected did not happen. The number of receiving stores completed
+in the plan is almost the same. The difference in broken sizes on the last Monday
 before the markdown, across both seasons and the whole stock, is −59 for the
 rule that looks only at 28 days and −53 for the original rule. Taking the
 transfer cost off the revenue difference, with a medium cost assumption, both
@@ -185,10 +187,10 @@ did not try it in other demand scenarios. It is not a general verdict, but it
 says that in this run fine-tuning the score was not worth the trouble.
 
 The rule's limit is not in its score: it does not look at routes and it does
-not weigh the donor's loss. Completing the set and protecting full sets are
+not weigh the sending store's loss. Completing the set and protecting full sets are
 not limits; they are the definition of the job. In the fifth article we give
 the same two conditions to an optimisation: how much does the result change
-once routes and donors are looked at too?
+once routes and sending stores are looked at too?
 
 ## What is hard in your own data
 
@@ -199,8 +201,8 @@ report, open orders on the supply side, the STD and the last few days in the
 sales report. Without a report that brings them together, the rule gets worked
 by hand in a spreadsheet and dropped in the first busy week.
 
-Authority is a separate question. For Ali's receiver, the stock leaves Veli's
-store. The rule writes that in one line; in the field it is a conversation
+Authority is a separate question. For Ali's receiving store, the stock leaves
+Veli's store. The rule writes that in one line; in the field it is a conversation
 between two allocators. With whose approval, and off whose target?
 
 The STD misleads for products that arrive mid-season. If the same option went
@@ -210,9 +212,9 @@ it sold less. The right way is to divide sales by days in stock, but most
 systems do not have that ready.
 
 The stock record is the rule's weak spot too. The rule reads from the record
-that the size is at the donor. For a size that has gone missing an instruction
-is written, the store cannot find the stock, and the receiver's set is left
-half done. "Completed or left alone" only holds if the record is right. And
+that the size is at the sending store. For a size that has gone missing an instruction
+is written, the store cannot find the stock, and the receiving store's set is
+left half done. "Completed or left alone" only holds if the record is right. And
 the rule's snapshot is taken on one morning; by the time the instruction
 reaches the store, that size may have sold.
 

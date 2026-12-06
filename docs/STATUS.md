@@ -114,7 +114,7 @@ Phase 0 (glossary):
 
 ## Next
 
-1. Phase 4: RPT next, then the Turkish publication order.
+1. Phase 4: all ten series are ported and committed (2026-12-06).
    - **RPT series done** (`/rpt/repeat-order/`, 6 articles, published). Code in
      `cases/rpt/` (package `repeat_order`; kinds `rpt_*`, 514 rows). The English full run
      was finished (begun before rule B) and equals the Turkish run exactly: report 4,596
@@ -251,8 +251,10 @@ Phase 0 (glossary):
 3. Full CRM run from the pinned commit when ~22 GB of memory is free
    (`build_tr --crm`), then `relabel --layer crm` and the tests with
    `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
-4. Owner: GitHub remote, Cloudflare Worker and domain, Search Console, deployment.
-5. Owner to confirm: the cast's pronouns (see the decisions log).
+4. GitHub `lumtify-ai/retailanalyticslab`, private, `main` pushed (owner, 2026-12-06).
+   Made public later; Cloudflare Worker and domain, Search Console and deployment
+   follow when it goes public (owner, 2026-12-06).
+5. Wording review done (2026-12-06; see the decisions log).
 
 ## Decisions log
 
@@ -417,3 +419,32 @@ Phase 0 (glossary):
   through `analiz.py`'s `anahtar_ayni`. `analiz.py` and `rapor.py` were rerun with that
   constant set, in memory only, to this machine's allocation keys (nothing in the Turkish
   repo edited); the grid and story outputs are the run's own.
+- 2026-12-06 (owner): **the cast take they/them.** Ali, Veli, Pelin, Banu and Pars keep
+  the Turkish edition's ungendered presentation; prose may use they/them where a pronoun
+  is needed (the ported articles so far use the name or role and need no change).
+- 2026-12-06 (owner): `phases-3-4` fast-forwards into `main`; the phase branches, all
+  contained in it, are deleted. The repository goes to GitHub private now and public
+  later; deployment waits for the public switch.
+- 2026-12-06 (owner): the three Turkish-side bugs are fixed in the Turkish repo on branch
+  `fix/yeniden-uretilebilirlik` (not pushed): the allocation README's step order,
+  machine-independent identities for the pinned runs (`allocation/tasinabilir.py`; the
+  key minus the v4 file's mtime), and package data in `veri/pyproject.toml`.
+- 2026-12-06: the Turkish `main` merged `sku-rasyonalizasyonu` at 11:22, which changes
+  the generator's `v4/dunya.py` and `v4/plan.py`. Every Turkish case's run key includes
+  the v4 code, so the runs made here on 2026-12-05/06 no longer open on today's Turkish
+  `main`; their reports stay valid (they were printed before the merge). The English
+  edition pins the generator at 632d0ca and is not affected.
+- 2026-12-06 (owner): **wording review.** The owner approved RPT's titles and terms and
+  the lost-sales terms, then asked for the recommended option on the rest. Decided:
+  - **sending store / receiving store** for the two sides of a store-to-store transfer in
+    prose ("From store / To store" where a short column label is needed). "Donor" has no
+    standing in the literature (lateral transshipment and rebalancing papers say
+    sender/receiver; ERP systems write from/to store). Code names (`donors`,
+    `receivers`) stay; prose names them once where code is quoted. A site test fails on
+    "donor" anywhere outside code.
+  - initial allocation's dial says "Share held back in the warehouse", as its prose and
+    titles do ("DC" stays only in data and code names: `dc_stock`).
+  - store clustering's story: Pars's "You two are siblings" is "You two are on the same
+    side", as in size and pack (the cast pages state no relationship).
+  - every other "Wording for the owner" item above is kept as written, including all
+    titles; initial allocation's article 3 showing the generator's own rule is kept.

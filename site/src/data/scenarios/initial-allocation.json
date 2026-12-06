@@ -19,7 +19,7 @@
   },
   {
    "name": "hold",
-   "label": "Share held back in the DC",
+   "label": "Share held back in the warehouse",
    "values": [
     0,
     15,

@@ -49,7 +49,7 @@ you gain is the difference between the two chances, not the stock itself."
 Ali writes on the board:
 
 $$
-\text{net} = (p_{\text{receiver}} - p_{\text{donor}}) \times \text{gross profit} - \text{cost}
+\text{net} = (p_{\text{receiving}} - p_{\text{sending}}) \times \text{gross profit} - \text{cost}
 $$
 
 One of the three parts is certain: gross profit. The list price and cost
@@ -107,15 +107,16 @@ The same product. The same week. On one rail less than a third of what was
 sent has sold, on the other more than five-sixths.
 
 But do not read more into this table than is there: part of the gap is the
-selection rule itself. We choose donors for their high
-<T k="cover">cover</T>, that is, those with stock left over and therefore, by
-definition, a low STR; and receivers because their rail is broken or empty,
+selection rule itself. We choose sending stores for
+their high <T k="cover">cover</T>, that is, those with stock left over and
+therefore, by definition, a low STR; and receiving stores because their rail
+is broken or empty,
 that is, by definition, a high STR. So part of the table is not new
 information but the selection rule repeated in units of STR.
 
 There is a second warning too. STR is a backward-looking measure; it is the
 number Ali called cover's "sibling that looks backwards" in the second
-article. So this table does not prove that the receiver will keep selling at
+article. So this table does not prove that the receiving store will keep selling at
 the same pace over the next eight weeks; it only shows that the bet is not
 blind. The dice have been thrown many times in the past and have always
 shown the same face. We can see what they showed in the next eight weeks
@@ -125,21 +126,21 @@ too; but first let's look at what the model expected.
 
 In the objective function the model wrote down a gain for every move. From
 that gain we can work back to its assumption about how many units of the
-block will sell at the receiver: we have the units moved, the receiver's
-weekly rate of sale and the eight-week horizon. We can do the same for the
-donor. The resulting table:
+block will sell at the receiving store: we have the units moved, the
+receiving store's weekly rate of sale and the eight-week horizon. We can do
+the same for the sending store. The resulting table:
 
 | | Mean | Median |
 |---|---:|---:|
-| Sell ratio the model assumed at the receiver | **84.2%** | 100.0% |
-| Sell ratio at the donor had it stayed | 38.9% | 34.0% |
+| Sell ratio the model assumed at the receiving store | **84.2%** | 100.0% |
+| Sell ratio at the sending store had it stayed | 38.9% | 34.0% |
 
 In **370** of the 586 moves, the model assumes the block will sell
-**completely** at the receiver.
+**completely** at the receiving store.
 
 This is not a mistake but a result of the definition: the gain term in the
 third article is worked out with the `min(stock, rate × horizon)` cap, and at
-a fast-selling receiver most blocks hit the cap. Istanbul 18 was selling 33.60
+a fast-selling receiving store most blocks hit the cap. Istanbul 18 was selling 33.60
 a week of this jumper; over eight weeks that is 268.80, and in that sum 103
 jumpers clear easily.
 
@@ -159,11 +160,12 @@ there is a third voice.
 What would the stock moved really have done in the eight weeks after the
 decision? We measure it with two questions.
 
-On the receiver side the question is: does the jumper moved meet a customer
-who would otherwise walk out of the receiver without finding their size? If
+On the receiving side the question is: does the jumper moved meet a customer
+who would otherwise walk out of the receiving store without finding their
+size? If
 it does, that sale is the transfer's doing. If it does not, the transfer adds
 nothing: either that customer was finding their size anyway, or there was no
-such customer at all. Let's call this the **realised receiver ratio**: the
+such customer at all. Let's call this the **realised receiving-store ratio**: the
 share of the stock moved that covers the loss in the window, size by size.
 The loss is again estimated with the Simple method of the
 [Lost Sales series](/business-intelligence/lost-sales/) and again tested
@@ -171,23 +173,24 @@ against the true loss inside the data. This ratio counts only the eight-week
 window; stock that sells after the window, in markdown for instance, does not
 show up here.
 
-On the donor side the question is: had the stock moved stayed at the donor,
-would it have sold there too in those eight weeks? Let's call this the
-**realised donor ratio**. It is an upper bound: it counts what the donor sold
+On the sending side the question is: had the stock moved stayed at the
+sending store, would it have sold there too in those eight weeks? Let's call
+this the **realised sending-store ratio**. It is an upper bound: it counts
+what the sending store sold
 in the window, whereas some of those sales may have been made possible by
 replenishment that arrived later.
 
 | | Model assumed (mean) | Data said |
 |---|---:|---:|
-| Sell ratio at the receiver | 84.2% | **15.4%** *(13.7% by the true loss)* |
-| Sell ratio at the donor had it stayed | 38.9% | at most 10.5% |
+| Sell ratio at the receiving store | 84.2% | **15.4%** *(13.7% by the true loss)* |
+| Sell ratio at the sending store had it stayed | 38.9% | at most 10.5% |
 
-The model expected 84.2% at the receiver; the data gives 15.4%. In the
+The model expected 84.2% at the receiving store; the data gives 15.4%. In the
 model's eyes the gap between the two rails is over forty points; in the data
 it is 4.9 points.
 
 We can test Ali's sentence too. Looking move by move, the median realised
-receiver ratio is 25.6%. In 113 of the 586 moves (19.3%) the ratio is 70% or
+receiving-store ratio is 25.6%. In 113 of the 586 moves (19.3%) the ratio is 70% or
 more; counted against the true loss, in 98 moves (16.7%). By the Simple
 estimate it is 100% in 35 moves and zero in 10 (38 and 10 by the true loss);
 in those at zero, not a single unit of the stock moved meets a customer who
@@ -223,8 +226,8 @@ So I keep them apart:
 | Avoiding carry-over | **partly measured** | eight weeks visible, end of season not |
 
 The first three come out of the data. Broken sizes have a second line, and
-that line does not fit in the table: **no move in the plan makes a broken set
-a donor**. So we are not taking broken sizes from one store and carrying them
+that line does not fit in the table: **no move in the plan takes stock from a
+broken set**. So we are not taking broken sizes from one store and carrying them
 to another; those 219 pairs are a net gain, not a gross one. Lost sales
 captured sits in the measured class with a caveat: the loss is estimated, and
 here the estimate can be tested against the truth; in the field it cannot.
@@ -289,26 +292,27 @@ of the same till."
 ## Turn the dial yourself
 
 The chances are measured now, but the measurement is not a single number
-either: the receiver ratio is 15.4% by the estimate and 13.7% by the true
-loss; the donor ratio is an upper bound. So instead of giving you a single
+either: the receiving-store ratio is 15.4% by the estimate and 13.7% by the
+true loss; the sending-store ratio is an upper bound. So instead of giving you a single
 result, I give you the dial. The dial values the published greedy plan itself,
 those 586 moves and 99,029 units, with the chances you choose:
 
 <Demo series="transfer-profit" />
 
-The receiver side of the dial runs from 15% to 80%. Its left end is the world
+The receiving side of the dial runs from 15% to 80%. Its left end is the world
 we measured; from 50% up it is close to the model's world. Its right end, 80%,
 is above even the seventy per cent Ali gave as the ceiling in the field; on
 purpose. The model's 84.2% does not fit even there. The dial opens at 15% at
-the receiver, zero at the donor and the low cost package: the receiver side at
-the step closest to what was measured, the donor side at its most optimistic.
-For the cell closest to the measured point, turn the donor to 10%.
+the receiving store, zero at the sending store and the low cost package: the
+receiving side at the step closest to what was measured, the sending side at
+its most optimistic. For the cell closest to the measured point, turn the
+sending side to 10%.
 
 Of the dial's 60 cells, 55 are profitable and 5 make a loss. The most
-optimistic corner (80% at the receiver, zero at the donor, low package) leaves
-TRY 41,339,995; the worst corner (15% at the receiver, 20% at the donor, high
-package) loses TRY 7,731,760. All five loss-making cells are in the 15%
-receiver column: the column closest to where we measured.
+optimistic corner (80% at the receiving store, zero at the sending store, low
+package) leaves TRY 41,339,995; the worst corner (15% at the receiving store,
+20% at the sending store, high package) loses TRY 7,731,760. All five loss-making cells are in the 15%
+receiving-store column: the column closest to where we measured.
 
 At the measured point the table looks like this:
 
@@ -319,11 +323,12 @@ At the measured point the table looks like this:
 | high | TRY 5,046,014 | 9.4 points | TRY −2,439,877 |
 
 The transfer leaves a profit only with the low cost package. Take the
-receiver ratio by the true loss (13.7%) and even the low package's profit
+receiving-store ratio by the true loss (13.7%) and even the low package's profit
 falls to TRY 78,847: just above break-even.
 
 The nearest cell on the dial, 15/10, is not the measured point. The 15.4% at
-the receiver is rounded to 15% there, and the 10.5% at the donor to 10%. The
+the receiving store is rounded to 15% there, and the 10.5% at the sending
+store to 10%. The
 two roundings work in opposite directions; with the low package the cell shows
 TRY 1,053,813, a little above the measured point. In this plan even a
 half-point rounding moves the amount noticeably. The signs stay the same
@@ -339,28 +344,29 @@ The dial also has a **Revenue effect (TRY)** line: the same difference in
 chances multiplied by the list price instead of gross profit, that is, in the
 same units as the TRY 32,680,688 at the start. At the measured point it is
 TRY 4,279,664; not even a seventh of the figure the model printed. That figure
-came from the difference the model assumed (84.2% at the receiver against
-38.9% at the donor); this line comes from the measured difference.
+came from the difference the model assumed (84.2% at the receiving store
+against 38.9% at the sending store); this line comes from the measured difference.
 
 The weight of the distinction is carried by the dial's two break-even lines.
 The first is **Break-even gap (points)**: how many points of difference in
 chances the cost amounts to. It depends only on the cost package; turn the
 two chance dials and it does not move (the third column of the table above).
 
-The second is **Break-even receiver probability (%)**: the same threshold,
-sitting on top of the donor you choose. Keep the donor at the measured 10.5%
+The second is **Break-even probability at the receiving store (%)**: the same
+threshold, sitting on top of the sending-store chance you choose. Keep the
+sending store at the measured 10.5%
 and the bar is 13.5% with the low package, 15.9% with medium, 19.9% with high.
-Because the dial shows the bars with the donor at 10%, they sit about half a
+Because the dial shows the bars with the sending store at 10%, they sit about half a
 point below these. Ali tells the two apart like this:
 
-"The gap is the rule I keep in my head: the receiver has to be so many points
-better than the donor, and the rest is profit. The probability is whether
+"The gap is the rule I keep in my head: the receiving store has to be so many
+points better than the sending store, and the rest is profit. The probability is whether
 the guess you put on the table that day clears the bar. You learn the rule
 once; you work the bar out again at every meeting."
 
 Under the most pessimistic cost assumption the rule is 9.4 points. Let's turn
-it into a sentence for management: **the receiver should be about ten points
-better than the donor; the rest is profit.**
+it into a sentence for management: **the receiving store should be about ten
+points better than the sending store; the rest is profit.**
 
 Now let's put those ten points next to two measures. There are 55.7 points
 between the two rows of the STR table above; anyone looking at that table
@@ -368,9 +374,9 @@ would think the decision is not even close. But STR looks backwards, and part
 of its gap is the selection rule itself. The forward-looking, measured gap is
 4.9 points: it clears the low package's break-even (3.0) and falls short of
 the medium one's (5.4). Put the same thing in the language of bars: the
-receiver ratio is 15.4%, above the low package's 13.5% bar and below
-medium's 15.9%. Measured by the true loss the gap is 3.2 points (receiver
-ratio 13.7%); it only just clears the low package's. What looks like a wide
+receiving-store ratio is 15.4%, above the low package's 13.5% bar and below
+medium's 15.9%. Measured by the true loss the gap is 3.2 points
+(receiving-store ratio 13.7%); it only just clears the low package's. What looks like a wide
 margin looking back is a thin line looking forward, and this plan stands
 right on that line.
 
@@ -393,7 +399,7 @@ period's measurement this period's input. The model in this series does not
 do that; I leave it here as the next step.
 
 In your data the hard part will most likely be this measurement itself. To
-measure the receiver ratio you have to estimate the customers who walk out
+measure the receiving-store ratio you have to estimate the customers who walk out
 empty-handed. At Lumoda there is a referee to test the estimate against: the
 true loss hidden inside the synthetic data. In the field there is no such
 referee; all you have left is the estimate, and showing how good it is

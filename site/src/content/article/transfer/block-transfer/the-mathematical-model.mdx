@@ -13,8 +13,8 @@ The mathematical model is the part of most articles that readers scroll
 past. Seeing symbols, you feel like saying "you'd need to be a mathematician
 to follow this". Do not skip this one, because there is nothing new in it. In
 the previous article Ali drew a pair of scales on the whiteboard: in one pan
-the sales to be won at the receiver, in the other the sales to be lost at the
-donor plus the cost of moving. Every symbol below stands for something on
+the sales to be won at the receiving store, in the other the sales to be lost
+at the sending store plus the cost of moving. Every symbol below stands for something on
 that board. All we are doing is writing the scales in a language the solver
 can read.
 
@@ -59,28 +59,29 @@ $$
 
 Even if you look only at the 552 options on the shelves at the moment of the
 decision, it is 3,488,640. The real number of candidates in the reference
-scenario, that is with a <T k="cover">cover</T> floor of 6 weeks at the donor
-and a minimum rate of sale of 1 unit a week at the receiver: **5,369**.
+scenario, that is with a <T k="cover">cover</T> floor of 6 weeks at the sending
+store and a minimum rate of sale of 1 unit a week at the receiving store:
+**5,369**.
 
 From eleven million to five thousand. What brings it down is not the
-model's constraints but the set's definition. To be a donor there has to be
-stock, the set must not be broken (the core sizes on the rail), cover must
-clear the floor, and the rail must not be cooling. To be a receiver the set
-must be <T k="broken-size-set">broken</T> or the stock zero, and on top of
+model's constraints but the set's definition. To be a sending store there has
+to be stock, the set must not be broken (the core sizes on the rail), cover must
+clear the floor, and the rail must not be cooling. To be a receiving store the
+set must be <T k="broken-size-set">broken</T> or the stock zero, and on top of
 that the rate of sale must clear the threshold. A one-size option cannot have
-a broken set anyway (Lumoda has 211 of them); those only get into the
-receiver set once their rail is empty. And an option in the outlet line going
+a broken set anyway (Lumoda has 211 of them); those only become
+candidates to receive once their rail is empty. And an option in the outlet line going
 to a full-price store is forbidden by the trade. The second number Ali wrote
-on the board, the maximum cover at the receiver, is this set's third gate
+on the board, the maximum cover at the receiving store, is this set's third gate
 (it sells, but the stock on hand is under the ceiling); every number in this
-article came out with that gate shut, when a receiver could only be broken or
-out of stock.
+article came out with that gate shut, when a receiving store could only be broken
+or out of stock.
 
-Look once more at the "the set must not be broken" condition in the donor
-definition. It was the trap Pelin found in the second article: a broken set
+Look once more at the "the set must not be broken" condition in the
+definition of a sending store. It was the trap Pelin found in the second article: a broken set
 stops selling, its cover heads for infinity, and a model that looks at cover
-alone counts that rail as the best donor. We did not forbid this with a
-constraint. A broken rail never gets into the donor set; the solver does not
+alone counts that rail as the best sending store. We did not forbid this with a
+constraint. A broken rail never becomes a candidate to send; the solver does not
 even have to consider pulling stock from a broken set.
 
 We could have written all of this into the solver as constraints. We did
@@ -160,10 +161,10 @@ $$
 \end{aligned}
 $$
 
-In plain English, in order: *we gain as much as the receiver can sell of this
-block within the horizon; but it cannot sell more than the stock it is given,
-hence the minimum.* *When we take it from the donor, we lose what the donor
-would have sold; the minimum again, for the same reason.* *Moving costs per
+In plain English, in order: *we gain as much as the receiving store can sell
+of this block within the horizon; but it cannot sell more than the stock it is given,
+hence the minimum.* *When we take it from the sending store, we lose
+what it would have sold; the minimum again, for the same reason.* *Moving costs per
 unit.*
 
 The net weight is the difference between the two, less the cost:
@@ -196,7 +197,7 @@ $$
 Splitting the same block in two and sharing it between two stores is outside
 the scope of this version; I explain why below.
 
-**2. Receiver capacity is not exceeded.**
+**2. The receiving store's capacity is not exceeded.**
 
 $$
 \sum_{(i,o)} s_{io} \, x_{ijo} \le Q_j \qquad \forall j \in M

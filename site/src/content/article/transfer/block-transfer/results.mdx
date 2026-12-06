@@ -14,18 +14,18 @@ This series opened with a promise: **more sales with zero new product.** Not
 one carton out of the warehouse, not one penny to the factory; just moving
 what is in the wrong place to the right place. Now it is time to settle up.
 
-In the reference scenario the donor's <T k="cover">cover</T> is at least 6
-weeks; the receiver ceiling is off, meaning a receiver can only be a store
-whose rail is broken or empty; and the minimum weekly rate of sale at the
-receiver is 1 unit. At this setting the greedy plan is: **586 options,
+In the reference scenario the sending store's <T k="cover">cover</T> is at
+least 6 weeks; the ceiling on the receiving side is off, meaning a receiving
+store can only be one whose rail is broken or empty; and the minimum weekly
+rate of sale at the receiving store is 1 unit. At this setting the greedy plan is: **586 options,
 99,029 units, TRY 32.68 million** of net effect. From the same snapshot the
 solver gets 661 options, 109,100 units and TRY 35.93 million.
 
 In the demo below you can turn the dials and see for yourself how these
 numbers change with the thresholds. The two numbers Ali wrote on the board in
 the second article are two separate dials here: the minimum cover at the
-donor (6, 14, 18 or 26 weeks) and the maximum cover at the receiver (off, 3,
-6 or 14 weeks). The third dial chooses the method: greedy or the solver. The
+sending store (6, 14, 18 or 26 weeks) and the maximum cover at the receiving
+store (off, 3, 6 or 14 weeks). The third dial chooses the method: greedy or the solver. The
 demo opens on the greedy plan of the reference scenario. The number on the
 lost sales captured line is an estimate; I will explain what it means in a
 moment.
@@ -60,7 +60,7 @@ sizes are not chosen to fit the need; whatever is on Malatya's rail goes.
 The Malatya manager had a point too: 52 of these 103 jumpers would have sold
 at Malatya as well over those eight weeks. That figure is an upper bound; I
 will explain why in the next article. But the direction is clear: even a good
-transfer has a price, and the donor pays it.
+transfer has a price, and the sending store pays it.
 
 That is one jumper. In that Monday's snapshot there were **2,687**
 <T k="broken-size-set">broken</T> (store, option) pairs like it, and the
@@ -68,23 +68,24 @@ honest answer is this: the algorithm does not solve all of them.
 
 | | Greedy | Solver |
 |---|---:|---:|
-| Broken pairs addressed as receivers | 219 | **233** |
-| Moves that make a broken set a donor | 0 | 0 |
+| Broken pairs addressed on the receiving side | 219 | **233** |
+| Moves that take stock from a broken set | 0 | 0 |
 
 Two hundred and thirty-three out of two thousand six hundred and
 eighty-seven, 8.7 per cent. Why not the rest? There are four reasons, and all
 four are limits of reality, not of the maths: the option has no spare stock
-to give in any store, the receiver's rate of sale is under the threshold, the
-cost of moving eats up the gain, or the receiver has run out of room. The
+to give in any store, the receiving store's rate of sale is under the
+threshold, the cost of moving eats up the gain, or the receiving store has run
+out of room. The
 last one does not stay on paper in this data: of the blocks with a positive
-score the solver does not move, 194 do not fit in their receiver's remaining
-room. The most honest thing an algorithm can do is to separate where it
+score the solver does not move, 194 do not fit in the remaining room at their
+receiving store. The most honest thing an algorithm can do is to separate where it
 cannot solve from where it can.
 
-The second line may matter more: **no move makes a broken set a donor.** In
+The second line may matter more: **no move takes stock from a broken set.** In
 other words, the model does not just pick the problem up in one store and put
 it down in another. We did not write this into the solver as a separate
-constraint; candidate generation does not count a broken rail as a donor.
+constraint; candidate generation never counts a broken rail as a sending store.
 That is exactly the `and not d.broken` line in the fourth article's query.
 The rule sits not in the list of constraints but in the definition of the
 candidate set; the third article's thesis holds here too. It is the code
@@ -143,18 +144,18 @@ away from the rail with nothing.
 
 This result came out not in the table but on the dial. In the second article
 Ali wrote two numbers on the board instead of a single line: one the
-threshold for plenty at the donor, the other the ceiling for scarcity at the
-receiver. Running the same stock snapshot with six sets of thresholds, the
+threshold for plenty at the sending store, the other the ceiling for scarcity
+at the receiving store. Running the same stock snapshot with six sets of thresholds, the
 solver's plan changes like this:
 
 | Thresholds | Options moved | Net gain | Lost sales captured (estimate · true loss) | Solver status |
 |---|---:|---:|---:|---|
-| donor ≥ 6 weeks · receiver ceiling off | 661 | TRY 35,934,123 | 3.6% · 3.4% | within tolerance, 0.18% |
-| donor ≥ 6 weeks · receiver ≤ 3 weeks | 851 | TRY 49,627,968 | **4.2% · 3.7%** | `limit`, 1.33% |
-| donor ≥ 6 weeks · receiver ≤ 6 weeks | 895 | **TRY 59,884,561** | 3.8% · 3.4% | `limit`, 5.24% |
-| donor ≥ 14 weeks · receiver ≤ 6 weeks | 782 | TRY 57,529,813 | 3.1% · 2.7% | `limit`, 1.96% |
-| donor ≥ 18 weeks · receiver ≤ 14 weeks | 787 | TRY 58,829,811 | 2.6% · 2.3% | `limit`, 1.71% |
-| donor ≥ 26 weeks · receiver ≤ 6 weeks | 527 | TRY 41,922,719 | 2.2% · 1.9% | within tolerance, 0.36% |
+| sending store ≥ 6 weeks · receiving store ceiling off | 661 | TRY 35,934,123 | 3.6% · 3.4% | within tolerance, 0.18% |
+| sending store ≥ 6 weeks · receiving store ≤ 3 weeks | 851 | TRY 49,627,968 | **4.2% · 3.7%** | `limit`, 1.33% |
+| sending store ≥ 6 weeks · receiving store ≤ 6 weeks | 895 | **TRY 59,884,561** | 3.8% · 3.4% | `limit`, 5.24% |
+| sending store ≥ 14 weeks · receiving store ≤ 6 weeks | 782 | TRY 57,529,813 | 3.1% · 2.7% | `limit`, 1.96% |
+| sending store ≥ 18 weeks · receiving store ≤ 14 weeks | 787 | TRY 58,829,811 | 2.6% · 2.3% | `limit`, 1.71% |
+| sending store ≥ 26 weeks · receiving store ≤ 6 weeks | 527 | TRY 41,922,719 | 2.2% · 1.9% | within tolerance, 0.36% |
 
 The last column is the solver's honesty column: the percentage is how far, at
 most, the plan is from the best possible plan. In four of the six rows the
@@ -163,8 +164,8 @@ solver hit the node limit we set as a safety net and came back with the
 best plan".
 
 Now look at the first and third rows: only one dial turns between them, and
-the donor threshold stays where it is. Opening the receiver ceiling from off
-to six weeks adds 234 moves to the plan and grows net gain by
+the threshold on the sending side stays where it is. Opening the ceiling on
+the receiving side from off to six weeks adds 234 moves to the plan and grows net gain by
 TRY 23,950,438: 66.7 per cent, roughly two-thirds. In the same move, lost
 sales captured (to two decimals) goes up from 3.62% to 3.83% by the
 estimate, and down from 3.40% to 3.36% by the true loss. In other words, it
@@ -179,7 +180,7 @@ customer doesn't notice?"
 
 Ali's answer is short:
 
-"Because when the ceiling opens, the stores that join the receiver list
+"Because when the ceiling opens, the stores that join the list of receiving stores
 don't have broken sets. Their rails aren't full, but they aren't empty
 either; today the customer finds their size. The carton you send there sells
 well and grows the revenue too; that's why the scales give it a high score.
@@ -213,8 +214,9 @@ care about it. What it does not care about sometimes goes up and sometimes
 goes down; both are chance.
 
 The fourth and fifth rows of the table are the comparison we saw in the
-second article, and another face of the same lesson. Raising the donor
-threshold and loosening the receiver ceiling looks cautious on paper. In the
+second article, and another face of the same lesson. Raising the threshold
+on the sending side and loosening the ceiling on the receiving side looks
+cautious on paper. In the
 end the lorry still fills up: the 18/14 plan has five more moves than the 14/6
 plan, moves more units and earns 2.3% more. But lost sales captured falls from
 3.10% to 2.65% by the estimate, and from 2.72% to 2.31% by the true loss.
@@ -325,10 +327,10 @@ the ones often asked for, together with whether our model has them:
 
 | Constraint | What it is for | In ours |
 |---|---|---|
-| **Receiver capacity** | A store's stockroom and rails are not endless | yes |
+| **Receiving store capacity** | A store's stockroom and rails are not endless | yes |
 | **Minimum shipment** | You don't send a lorry for two units | yes |
-| **Donor floor** | Don't strip the donor: leave it at least so many weeks | no |
-| **Stock bloat ceiling** | After the move, the receiver's cover should not pass so many weeks | no |
+| **Sending store floor** | Don't strip the sending store: leave it at least so many weeks | no |
+| **Stock bloat ceiling** | After the move, the receiving store's cover should not pass so many weeks | no |
 | **Number of shipments/routes** | How many stores a store sends to at most, and receives from | no |
 | **Maximum carton / vehicle volume** | The units, weight and volume one shipment will hold | no |
 | **Shipping calendar** | Transfers only on certain days, along certain lanes | no |
@@ -339,21 +341,22 @@ the ones often asked for, together with whether our model has them:
 Three of these are skipped especially often, and when they are the plan
 cannot be carried out in the field.
 
-**Donor floor.** In our model the block is *all* of the donor's stock; the
-donor goes to zero on that option. At Lumoda this seems acceptable, because
-the donor has already cleared the cover threshold, so it is a slow-selling
+**Sending store floor.** In our model the block is *all* of the sending
+store's stock; the sending store goes to zero on that option. At Lumoda this
+seems acceptable, because the sending store has already cleared the cover
+threshold, so it is a slow-selling
 rail. But we saw it with Istanbul 18's jumper: Malatya could itself have sold
 half the block in those eight weeks. In a real chain the store manager says
 "I've got customers too", and is right: in practice a certain number of
-weeks' worth is left at the donor. That means splitting the block, and it
+weeks' worth is left at the sending store. That means splitting the block, and it
 brings the model closer to a continuous quantity decision.
 
-**Stock bloat ceiling.** The model likes moving stock to the receiver,
-because that is where the gain shows. But the receiver has a saturation point
-too: sending sixteen weeks of stock to a store that will meet eight weeks of
+**Stock bloat ceiling.** The model likes moving stock to the receiving store,
+because that is where the gain shows. But the receiving store has a saturation
+point too: sending sixteen weeks of stock to a store that will meet eight weeks of
 demand makes next week's dead stock. The capacity constraint only stops this
-roughly; the real protection is an upper limit on the receiver's cover after
-the transfer.
+roughly; the real protection is an upper limit on the receiving store's
+cover after the transfer.
 
 **Number of shipments/routes.** We counted the routes in the fifth article:
 the solver opens 318 shipments, greedy 340, and 268 of greedy's shipments are

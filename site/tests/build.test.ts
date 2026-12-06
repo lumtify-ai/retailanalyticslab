@@ -1056,7 +1056,8 @@ describe('the two broken-size series', () => {
     const start = last.indexOf('lumtify-bridge')
     const bridge = last.slice(start, last.indexOf('</aside>', start))
     expect(bridge).toContain('a missing size does not lower the sales of the remaining')
-    expect(bridge).toContain('donor')
+    expect(bridge).toContain('sending store')
+    expect(bridge).not.toContain('donor')
     expect(bridge).toContain('Let Us Make Trade Intelligent For You')
     expect(last).toContain('This world has no display effect')
     for (const slug of ARTICLES.slice(0, -1)) {
@@ -1297,7 +1298,7 @@ describe('demo', () => {
     expect(rules).toBe(product(data))
   })
 
-  it('the receiver cap shows "off" with its label, and lost sales captured is on screen', () => {
+  it('the receiving-store cap shows "off" with its label, and lost sales captured is on screen', () => {
     // A raw "0" tells the reader nothing; the first notch of the dial is the
     // published reference scenario and has a name (glossary/library.tsv:
     // kapalı → off). Why a bad combination is bad does not show in net gain; it
@@ -1393,7 +1394,7 @@ describe('demo', () => {
       expect(html, label).toContain(`<dt>${label}</dt>`)
     }
     for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
-    for (const legend of ['Share source of the initial allocation', 'Share held back in the DC']) {
+    for (const legend of ['Share source of the initial allocation', 'Share held back in the warehouse']) {
       expect(html, legend).toContain(`<legend>${legend}</legend>`)
     }
     for (const value of ['plan share (Lumoda)', 'equal for every store', 'LightGBM forecast', '0%', '15%', '30%']) {
@@ -1689,6 +1690,22 @@ describe('site-wide promises', () => {
     const relative = /\d+\s+(days?|weeks?|months?|years?)\s+ago\b/i
     const offenders = allPages()
       .filter(({ html }) => absolute.test(html) || relative.test(html))
+      .map(({ path }) => path)
+    expect(offenders).toEqual([])
+  })
+
+  it('no page says "donor" outside code', () => {
+    // Owner's decision, 2026-12-06: the two sides of a store-to-store transfer
+    // are the sending store and the receiving store (From store / To store in
+    // short labels). Code keeps its names (`donors`), so <code> and <pre> are
+    // left out; everything else a reader sees is checked.
+    const offenders = allPages()
+      .filter(({ html }) => {
+        const text = html
+          .replace(/<(script|style|pre|code)[\s>][\s\S]*?<\/\1>/g, ' ')
+          .replace(/<[^>]*>/g, ' ')
+        return /donor/i.test(text)
+      })
       .map(({ path }) => path)
     expect(offenders).toEqual([])
   })

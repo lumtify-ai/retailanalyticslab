@@ -16,7 +16,7 @@ import T from '../../../../components/T.astro'
 How many of a size would you sell in a store where it is not on the rail at
 all? That is the question of this article. The expert's rule in the last
 article did not ask it; it ranked the stores by what they had sold and made
-the best one the receiver. For ranking, that is enough. But the model we build
+the best one the receiving store. For ranking, that is enough. But the model we build
 in the next article has to know what each unit is worth. For that it needs a
 forecast: if a store had a size on the rail, how many units would it sell in
 the coming weeks? We call that the sales potential.
@@ -89,7 +89,7 @@ the products the decision can touch.
 | All cells, full-price period | 33.0% | 14.4% |
 | All cells, markdown period | 66.5% | 17.7% |
 | All cells, total | 55.7% | 16.5% |
-| The optimisation's receiver cells, total | 96.5% | 27.3% |
+| The optimisation's receiving cells, total | 96.5% | 27.3% |
 
 "So in winter we see almost twice the demand in the cells we pick," says Ali.
 
@@ -155,7 +155,7 @@ close too: 2,145 and 2,117 units in winter.
 whether this unit is worth more here or over there."
 
 There are two possible reasons; we did not measure them separately. First, the
-receiver gets at most the size ratio, that is one or two units per size. In
+receiving store gets at most the size ratio, that is one or two units per size. In
 the cells the model picks, true demand from the decision to exit is above ten
 units on average. Even if the forecast is twice that, the answer that the
 first two units will sell does not change. Second, the transfer is between
@@ -168,7 +168,7 @@ So what would spoil the decision is not the level of the forecast but how the
 cells rank against one another. Getting this close to the oracle's money
 suggests that ranking stayed largely right. The plans show it too: the
 receiving sizes the oracle and the model send stock to are almost the same.
-Where they mostly part ways is the donor and the route; about two thirds of
+Where they mostly part ways is the sending store and the route; about two thirds of
 the moves are shared.
 
 Do not generalise this to every decision; in a decision that asks about the

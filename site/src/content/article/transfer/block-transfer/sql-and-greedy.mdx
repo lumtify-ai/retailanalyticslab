@@ -133,10 +133,10 @@ order by donor, receiver, option_id
 ```
 
 Eighty-odd lines, and every one of them a business rule. In the fourth
-block, `cover >= 6` is the donor definition; in the fifth,
-`n.broken or n.stock is null` is the receiver definition; and in the sixth,
+block, `cover >= 6` defines a sending store (`donor` in the code); in the
+fifth, `n.broken or n.stock is null` defines a receiving store (`receiver`); and in the sixth,
 `o.line <> 'Outlet' or s.type = 'Outlet'` is the trade's ban. Ali's second
-number, the maximum cover at the receiver, does not appear in this query at
+number, the maximum cover at the receiving store, does not appear in this query at
 all: the third gate is shut in the reference scenario, so
 `receiver_candidate` collects only rails that are broken or out of stock. In
 the repository this logic is split across a few functions; here I have put
@@ -155,7 +155,7 @@ behind those views.
 The `and not d.broken` line in the fourth block is the code version of the
 trap Pelin caught in the second article. A broken set stops selling and its
 cover heads for infinity; delete that line and the query ranks broken rails
-as the best donors, and the scales work backwards.
+as the best sending stores, and the scales work backwards.
 
 Look once more at the second block, too: `having sum(st.units) > 0`. That
 single line is what makes the rate of sale be measured only on in-stock
@@ -266,10 +266,10 @@ the best of the moment and does not look at what that choice shuts off later.
 
 The 852 just below it is the other side of the same story. A positive
 score, a block not yet given to anyone, but not enough room left at the
-receiver: mostly because blocks chosen earlier have eaten it up, sometimes
+receiving store: mostly because blocks chosen earlier have eaten it up, sometimes
 because the store has no room at all. Capacity does not stay on paper here:
 at the moment of the decision 12 of the 80 stores have no room at all. When
-the loop meets a receiver with no room left it cannot ask "if I undid one of
+the loop meets a receiving store with no room left it cannot ask "if I undid one of
 my earlier choices, would this fit better?"; going back is not in its
 recipe.
 
@@ -285,7 +285,7 @@ plans side by side:
 
 Looking at this table, the first thing I asked was: are they moving the same
 stock? No. The two plans move 571 blocks in common, but in 193 of them the
-receiver is different. There are 15 blocks greedy moves that the solver does
+receiving store is different. There are 15 blocks greedy moves that the solver does
 not touch; and 90 blocks the solver moves that greedy does not touch,
 12,580 units in all.
 
@@ -299,12 +299,12 @@ $$
 The solver opens 22 fewer routes, and that is worth TRY 11,000. The
 remaining TRY 3,242,435 comes from which block goes where. The loop gives a
 block to its best destination when its turn comes; that choice both eats up
-that receiver's room and shuts the door on the other stores that wanted the
+that receiving store's room and shuts the door on the other stores that wanted the
 block. Blocks that come later, each with a lower score but together worth
 more, may no longer fit there; the loop cannot go back and share them out
 again. The solver weighs all the blocks and all the gaps at once. The traces
 show: when the plans are done, 270 of the blocks with a positive score do not
-fit in their receiver's remaining room under greedy, 194 under the solver. We
+fit in the remaining room at their receiving store under greedy, 194 under the solver. We
 did not measure separately how much of the difference comes from room and how
 much from blocks clashing.
 
@@ -351,8 +351,8 @@ under these conditions: if fixed costs are small (the route cost is
 negligible next to the total), if decisions constrain one another little, if
 nobody in the team can look after optimisation, and if the difference
 between "good" and "best" is too small to be worth a meeting. This week at
-Lumoda is not like that. Several stores want the same block, the receivers'
-room binds, and the gap is 9.1%: more than three million lira.
+Lumoda is not like that. Several stores want the same block, room at the
+receiving stores binds, and the gap is 9.1%: more than three million lira.
 
 But note: *we* know it is 90.9%, because we built the other one as well and
 measured it. A chain that runs only the greedy method cannot know whether its

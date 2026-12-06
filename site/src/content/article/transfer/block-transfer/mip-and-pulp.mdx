@@ -62,7 +62,7 @@ for (donor, option), group in candidates.groupby(["donor", "option_id"]):
     model += pulp.lpSum(x[i] for i in group.index) <= 1          # a block goes to one destination
 ```
 
-**Constraint 2: receiver capacity.** $\sum s_{io}x_{ijo} \le Q_j$:
+**Constraint 2: capacity at the receiving store.** $\sum s_{io}x_{ijo} \le Q_j$:
 
 ```python
 for receiver, group in candidates.groupby("receiver"):
@@ -245,7 +245,7 @@ Kayseri 1 → Izmir 1 · 17 options · 5,722 units
 ```
 
 The solver puts these seventeen blocks on a single lorry; the greedy method
-spread the same blocks across **four different receivers**: 11 of them to
+spread the same blocks across **four different receiving stores**: 11 of them to
 Izmir 1 again, the rest to Istanbul 2, Istanbul 3 and Ankara 2. Note that the
 greedy method is not doing anything wrong; it sends each block to the best
 destination left when its turn comes. Why the solver pulls those six blocks
@@ -255,7 +255,7 @@ blocks may be another. The solver never chooses any move on its own, and that
 will cause us trouble at the end of the article.
 
 There is one more result the table does not show: of the 571 blocks the two
-plans move in common, the receiver is different in 193; the solver also
+plans move in common, the receiving store is different in 193; the solver also
 places 90 blocks greedy never touched. So the solver does not just reorder
 greedy's plan on the cheap; it builds from scratch both which stock moves and
 who sends to whom.
@@ -303,10 +303,10 @@ net and came back with the `limit` flag. Those plans are somewhere between
 greedy, but we do not know where in that range the true best lies.
 
 What makes a MIP hard is more or less known; two of those things are in this
-data. The candidate set grows: as the receiver ceiling opens, rails that are
-not broken can become receivers too. Capacities bind: 12 of the 80 stores have
+data. The candidate set grows: as the ceiling on the receiving side opens, rails that are
+not broken can become receiving stores too. Capacities bind: 12 of the 80 stores have
 no room at all; of the blocks with a positive score left out of the reference
-plan, 194 do not fit in their receiver's remaining room. The more the
+plan, 194 do not fit in the remaining room at their receiving store. The more the
 constraints lock one another, the slower the ceiling comes down.
 
 In that situation the thing to do is not to throw the solution away but to
