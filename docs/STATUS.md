@@ -26,10 +26,14 @@ Phase 1 (data):
   (`veri/cikti/lumoda-v4.duckdb`, release veri-v4): all 18 tables, every row, both
   directions of EXCEPT ALL empty. So numpy 2.5.5 here versus 2.5.2 in the Turkish venv
   makes no difference to the retail layer, and numpy stays unpinned.
-- CRM: the English CRM tables are relabelled from the published Turkish CRM DuckDB,
-  not from a run in this repo, because a full CRM run needs ~22 GB free memory and the
-  machine had ~10.7 GB. No article uses the CRM layer yet; the run from the pinned
-  commit (`build_tr --crm`) and its reference check are owed before one does.
+- CRM: built here from the pinned commit on 2026-12-06 (`build_tr --crm`, 37 min, then
+  `relabel --layer crm`), so the English CRM tables now come from this repo's own run.
+  Full data test run with `LUMODA_TR_REFERENCE` set to both published Turkish
+  DuckDBs (retail and CRM): 177 passed, none skipped, 2 h 37 min (other runs shared the
+  machine). This repo's Turkish build equals the published dataset in both layers, every
+  row. The pinned install lacks the generator's review library (the generator declares
+  no package data), so `build_tr --crm` reads it from the Turkish repo at the pinned
+  commit and checks its SHA-256 (fixed on the Turkish side too, not yet pushed).
 
 Phase 3 (shared case library), `cases/shared/` (package `retail_analytics`):
 
@@ -248,9 +252,7 @@ Phase 0 (glossary):
      truth; phase 1 / phase 2; window; tail; excess; exposure; median across paths;
      matched chain; fallback levels; "dividing out the week's character"; season
      contribution; markdown cost (as in markdown calendar); level with.
-3. Full CRM run from the pinned commit when ~22 GB of memory is free
-   (`build_tr --crm`), then `relabel --layer crm` and the tests with
-   `LUMODA_TR_REFERENCE` set to the published CRM DuckDB.
+3. Full CRM run: done 2026-12-06 (see above).
 4. GitHub `lumtify-ai/retailanalyticslab`, private, `main` pushed (owner, 2026-12-06).
    Made public later; Cloudflare Worker and domain, Search Console and deployment
    follow when it goes public (owner, 2026-12-06).

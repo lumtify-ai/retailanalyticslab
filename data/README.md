@@ -37,6 +37,11 @@ python -m venv ..\.venv
   is identical row by row; every string column equals the glossary's English for the
   Turkish value, row by row; the English DuckDB holds what the Parquet files hold.
 
+The CRM layer needs the generator's review library (`yorum_kutuphanesi.jsonl`). The
+generator's packaging declares no package data, so the pinned pip install leaves it out;
+`build_tr --crm` then reads it from the Turkish repository at the pinned commit
+(`--turkish-repo`, default `C:/Claude/perakendeanalitigi`) and checks its SHA-256.
+
 Environment variables (paths separated by `;` on Windows):
 
 | Variable              | Meaning                                                            |
