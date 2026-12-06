@@ -50,6 +50,11 @@ const DECIMALS: Record<string, number> = {
   phase2_bias: 3,
   tail_mean: 3,
   contribution_mtry: 2,
+  // Narrowing the collection: the report prints the subcategory's contribution
+  // gap in million TRY with two decimals (its DEMO table; the demo values come
+  // from there, see cases/sku-rationalisation/site_demo.py). The unit cards are
+  // whole numbers.
+  subcategory_gap_mtry: 2,
 }
 
 /**

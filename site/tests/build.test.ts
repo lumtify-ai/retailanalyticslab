@@ -379,10 +379,10 @@ describe('glossary term pages', () => {
   })
 
   it('a stage page with a search title carries it in <title>; its H1 stays the name on the map', () => {
-    // On the Turkish site: RPT, replenishment and markdown. The rule is
+    // On the Turkish site: RPT, replenishment, markdown and collection. The rule is
     // generic: any area whose frontmatter has `searchTitle`.
     const withSearchTitle = areaEntries().filter((a) => typeof a.data.searchTitle === 'string')
-    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['markdown', 'replenishment', 'rpt'])
+    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'markdown', 'replenishment', 'rpt'])
     for (const { id, data } of withSearchTitle) {
       const html = read(`${id}/index.html`)
       expect(html, id).toContain(`<title>${escapeHtml(String(data.searchTitle))} · retailanalyticslab.com</title>`)
@@ -1003,6 +1003,113 @@ describe('Markdown Calendar series', () => {
   })
 })
 
+describe('Narrowing the Collection series', () => {
+  // The Turkish site's checks for koleksiyon/sku-rasyonalizasyonu, beyond what
+  // every published series gets elsewhere in this file. All six articles are
+  // published; the bridge is in the last one only (EXPECTED_BRIDGE_PAGES).
+  const ROOT_PATH = 'collection/sku-rationalisation/'
+  const CONTENT = join(ROOT, 'src', 'content')
+  const ARTICLES = [
+    'which-one-do-we-cut',
+    'cutting-the-tail',
+    'where-does-the-demand-go',
+    'carry-or-cut',
+    'how-the-decision-is-made',
+    'how-success-is-measured',
+  ]
+
+  it('the area and series pages are built, and the area page lists the series', () => {
+    const area = read('collection/index.html')
+    expect(area).toContain(`href="/${ROOT_PATH}"`)
+    expect(area).toContain('Collection development')
+    expect(area).not.toContain(NOINDEX)
+    expect(read(ROOT_PATH + 'index.html')).toContain('Narrowing the Collection')
+  })
+
+  it("the series frontmatter is tied to the map's ids", () => {
+    const series = seriesList().find((s) => s.area === 'collection' && s.series === 'sku-rationalisation')
+    expect(series).toBeDefined()
+    const data = matter(readFileSync(join(CONTENT, 'series', 'collection', 'sku-rationalisation.md'), 'utf-8')).data
+    expect(data.title).toBe('Narrowing the Collection')
+    expect(data.algorithms).toEqual(['sku-rationalisation'])
+    expect(findAlgorithm('sku-rationalisation')?.stage.slug).toBe('collection')
+  })
+
+  it('the area and series text has no year, calendar date or season code', () => {
+    for (const path of [join('area', 'collection.md'), join('series', 'collection', 'sku-rationalisation.md')]) {
+      const text = readFileSync(join(CONTENT, path), 'utf-8')
+      expect(text, path).not.toMatch(/(?:AW|SS)\d{2}/)
+      expect(text, path).not.toMatch(/(?:19|20)\d{2}/)
+    }
+  })
+
+  it('the overview lists its six articles in order and links to the demo', () => {
+    const overview = read(ROOT_PATH + 'index.html')
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((p) => p > -1), 'the overview links to all six').toBe(true)
+    expect([...places].sort((a, b) => a - b), 'in reading order').toEqual(places)
+    expect(overview).toContain(`href="/${ROOT_PATH}demo/"`)
+  })
+
+  it('glossary links: substitution, cannibalisation, option and SKU point to the series', () => {
+    // Entries with their own page (page: true) stand on the glossary index with
+    // their short definition only; the body and its links are on
+    // /glossary/<term>/.
+    const glossary = read('glossary/index.html')
+    const start = glossary.indexOf('id="substitution"')
+    expect(start).toBeGreaterThan(-1)
+    expect(glossary.slice(start, glossary.indexOf('</section>', start))).toContain(`href="/${ROOT_PATH}"`)
+    for (const id of ['cannibalisation', 'option', 'stock-keeping-unit']) {
+      expect(read(`glossary/${id}/index.html`), id).toContain(`href="/${ROOT_PATH}"`)
+    }
+  })
+
+  it('the story opens with the cast box; the dial and the bridge are in the last article only', () => {
+    const story = read(ROOT_PATH + 'which-one-do-we-cut/index.html')
+    expect(story).toContain('cast-box')
+    expect(story.indexOf('cast-box')).toBeLessThan(story.indexOf('<h2'))
+    const last = read(ROOT_PATH + 'how-success-is-measured/index.html')
+    expect(last).toContain('demo-results')
+    expect(last).toContain('data-key="rule|summer"')
+    expect(last.split('lumtify-bridge').length - 1, 'the bridge exactly once').toBe(1)
+    for (const slug of ARTICLES.slice(0, -1)) {
+      const html = read(`${ROOT_PATH}${slug}/index.html`)
+      expect(html, slug).not.toContain('demo-results')
+      expect(html, slug).not.toContain('lumtify-bridge')
+    }
+  })
+
+  it("the bridge prints the series' own opening and closing paragraphs, and the canonical sentence", () => {
+    const html = read(ROOT_PATH + 'how-success-is-measured/index.html')
+    const start = html.indexOf('lumtify-bridge')
+    const bridge = html.slice(start, html.indexOf('</aside>', start))
+    expect(bridge).toContain('option leaves no record at all')
+    expect(bridge).toContain('there is no referee to confirm the transfer')
+    expect(bridge).toContain('business intelligence and optimisation')
+    expect(bridge).toContain('Let Us Make Trade Intelligent For You')
+    expect(bridge).toContain('carry-or-cut sum')
+    expect(bridge).toContain('a figure in TRY per')
+    expect(bridge).toContain('measurement rather than by intuition')
+    expect(bridge).not.toContain("carrier's tariff")
+    expect(bridge).not.toContain('break-even threshold')
+  })
+
+  it('the articles cite their terms, and the cast take no gendered pronoun', () => {
+    const linksTo = (html: string, term: string) =>
+      html.includes(`href="/glossary/#${term}"`) || html.includes(`href="/glossary/${term}/"`)
+    const all = ARTICLES.map((slug) => read(`${ROOT_PATH}${slug}/index.html`)).join('')
+    for (const term of ['option', 'stock-keeping-unit', 'substitution', 'repeat-order', 'lost-sales']) {
+      expect(linksTo(all, term), term).toBe(true)
+    }
+    // Owner's decision, 2026-12-06: the cast take they/them; these articles
+    // need no pronoun for Banu, Pelin or Pars.
+    for (const slug of ARTICLES) {
+      const text = readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
+      expect(text.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
+    }
+  })
+})
+
 describe('a published series on the map', () => {
   // On the Turkish site these were written per series (block transfer, store
   // grouping, size and pack, markdown calendar, broken-size transfer, broken
@@ -1311,6 +1418,7 @@ describe('demo', () => {
         'life-cycle-curve',
         'size-and-pack',
         'markdown-calendar',
+        'sku-rationalisation',
       ]),
     )
     expect(statSync(join(ROOT, 'src/data/scenarios/warehouse-to-store.json')).size).toBeLessThan(500 * 1024)
@@ -1620,6 +1728,45 @@ describe('demo', () => {
     expect(read('markdown/markdown-calendar/index.html')).toContain('href="/markdown/markdown-calendar/demo/"')
   })
 
+  it('narrowing the collection: every combination ready, labelled cards and dial, two decimals, no raw key', () => {
+    // The dial: arm × season, 10 combinations (the Turkish sku-rasyonalizasyonu
+    // scenario, names through glossary/library.tsv: sr_scenario, sr_value,
+    // measure). The cards get their labels from LABELS in Demo.astro; a missing
+    // label would show the reader 'cut_plan_units'.
+    expect(statSync(join(ROOT, 'src/data/scenarios/sku-rationalisation.json')).size).toBeLessThan(500 * 1024)
+    const data = readScenario('sku-rationalisation')
+    expect(product(data)).toBe(10)
+    expect(Object.keys(data.results).length).toBe(10)
+    const measures = Object.keys(data.results[Object.keys(data.results)[0]].summary)
+    const html = read('collection/sku-rationalisation/demo/index.html')
+    for (const label of [
+      'Options cut',
+      'Options carried',
+      "Cut options' plan (units)",
+      'Demand for the cut options (units)',
+      'Demand moved to a neighbouring option (units)',
+      'Demand lost (units)',
+      'Subcategory contribution vs Lumoda (TRY m)',
+    ]) {
+      expect(html, label).toContain(`<dt>${label.replace("'", '&#39;')}</dt>`)
+    }
+    for (const measure of measures) expect(html, measure).not.toContain(`<dt>${measure}</dt>`)
+    const gaps = html
+      .split('<dt>Subcategory contribution vs Lumoda (TRY m)</dt><dd>')
+      .slice(1)
+      .map((part) => part.slice(0, part.indexOf('</dd>')))
+    expect(gaps.length).toBeGreaterThan(0)
+    for (const value of gaps) expect(value).toMatch(/^-?\d+\.\d{2}$/)
+    expect(gaps).toContain('-0.56')
+    expect(gaps).toContain('-0.25')
+    expect(html).not.toContain('<dd>-0.00</dd>')
+    for (const key of Object.keys(data.results)) expect(html, key).toContain(`data-key="${key}"`)
+    for (const legend of ['Method in the Scarf options', 'Season']) expect(html, legend).toContain(`<legend>${legend}</legend>`)
+    expect(html).toContain('winter season')
+    expect(html).not.toMatch(/(?:AW|SS)\d{2}/)
+    expect(read('collection/sku-rationalisation/index.html')).toContain('href="/collection/sku-rationalisation/demo/"')
+  })
+
   it('the demo is embedded in its results article, its style compiled inside the article', () => {
     // Design doc §5: term, cast and demo use the same pattern — one source, a
     // second view. The demo completes the pattern. Block transfer embeds its
@@ -1637,6 +1784,7 @@ describe('demo', () => {
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/building-the-calendar/index.html',
+      'collection/sku-rationalisation/how-success-is-measured/index.html',
     ]) {
       const html = read(path)
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))
@@ -1662,6 +1810,9 @@ describe('demo', () => {
     // The markdown calendar embeds its dial in the fifth article, which builds
     // the calendar, as the Turkish site does (takvimi-kurmak).
     expect(read('markdown/markdown-calendar/building-the-calendar/index.html')).toContain('data-key="rule|total"')
+    // Narrowing the collection embeds its dial in its last article, which
+    // measures success, as the Turkish site does (basari-nasil-olculur).
+    expect(read('collection/sku-rationalisation/how-success-is-measured/index.html')).toContain('data-key="lumoda|winter"')
   })
 
   it('the breadcrumb trail of a demo page starts with the phase', () => {
@@ -1792,6 +1943,7 @@ describe('site-wide promises', () => {
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',
       'business-intelligence/algorithm-success/without-a-referee/index.html',
+      'collection/sku-rationalisation/how-success-is-measured/index.html',
     ]
 
     const carriers = allPages().filter(({ html }) => html.includes('lumtify-bridge'))

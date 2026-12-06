@@ -1,0 +1,189 @@
+---
+title: Cutting the tail
+type: explainer
+order: 2
+summary: >-
+  A cutting rule much used in the trade: take out the bottom 10% by plan. We
+  play it against Lumoda's plan for two seasons, with the same customers.
+  The rule loses money: the options in the tail are small, but their demand
+  is more than twice their plan.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+In this article we test a cutting rule much used in the trade: sort the
+collection by plan and take out the bottom 10%. The question is what cutting
+the tail gains the chain, and what it costs. We race the rule against
+Lumoda's plan for two seasons, in the same collection, with the same
+customers. The short answer: it loses money. The interesting part is why.
+
+## Cutting the tail
+
+The rule looks at a single number: the option's plan quantity, that is, the
+first order the buyer places with the supplier for that option. In Lumoda's
+products that are renewed every season, the Collection line, there are 210
+<T k="option">options</T> a season. The rule sorts them by plan quantity,
+smallest first, and cuts the bottom 21. It does not touch the basics that
+stay on the rails every season, or the outlet products.
+
+The options it cuts really are small. In the winter season the 21 options
+cut are planned at 20,350 units in all, against 937,950 units for the whole
+season. In the summer season it is 20,940 units against 1,198,290. The rule
+cuts the number of options by 10%; the stock bought falls by far less.
+
+The rule's intuition is sound, too. Every option carries a load that does
+not depend on its units: a sample, a pattern, a page in the catalogue, a bin
+in the warehouse, a row in the report. An option with few units spreads that
+load over few sales. Lumoda has none of these loads; the sums in this article
+do not count that gain of a cut. I will come back to it at the end.
+
+## How we measured the cut
+
+We play the same season twice. In Lumoda's world every option is bought at
+its planned units. In the rule's world the cut options buy no stock at all,
+and the initial buy of the rest does not change; during the season the
+repeat orders follow their own rule. The customers are the same in both
+worlds.
+
+A cut option never reaches the rail. The customer who comes in for it
+behaves like a customer looking for a product that has sold out: part of
+their demand moves to a neighbouring option on the rail in the same store,
+the same subcategory and the same price segment, and the rest is lost. The
+reasoning is this: for a customer who cannot find it on the rail, a product
+that sold out and a product that never came are the same thing. How much
+moves varies by subcategory. That is the subject of the third article.
+
+We do not delete the cut option from the range altogether, and there is a
+reason for that too. At Lumoda, as the number of options in a group falls,
+each of the rest sells a little more, and that growth does not depend on
+how much the option that left was selling. Had we deleted it, the rest would
+have been credited with free sales even if we cut the best seller. The
+result would have come from an assumption in the data, not from the rule.
+
+The measure is the chain's contribution: the revenue of all the stock sold
+through the season and in the outlet, minus what that stock cost to buy,
+minus the cost of the season's stock left unsold. Unsold stock counts as a
+cost too. The results come from five separate customer streams; on each
+stream the two worlds see the same customers. The headline number is the
+median of the five streams, that is, of the five paths.
+
+## The result
+
+The rule loses money in both seasons. Over the two seasons the chain's
+contribution is TRY 14.53 million lower than with Lumoda's plan. The gaps
+for each season are in the depth table below. On none of the five paths does
+it get ahead of Lumoda.
+
+Next to the chain's contribution for a season, that is a small number. But
+the rule was applied to gain something, and it does not. Nor is the result
+chance: it goes the same way on all five customer streams.
+
+## What the plan does not know
+
+Why does so much money go with the cut options? Because being small by plan
+does not mean they will see less demand than planned.
+
+Because Lumoda is a synthetic chain, we know every option's true demand: the
+customers who found the rail empty and left are in it along with what was
+sold, and so are the markdown and outlet periods. In the published data the
+21 options cut see total demand of 2.43 times their total plan in winter and
+2.37 times in summer: for every unit to be bought, more than two units of
+demand come in. Across the whole collection, total demand is 1.73 times total
+plan in winter and 1.90 times in summer.
+
+So the tail is small, but it is also underplanned for its demand. The rule
+treats "small plan" and "weak" as the same thing. In this collection they are
+not: in the published data, demand exceeds plan for 175 of the 210 options in
+the winter season, and for 182 in the summer season. The plan is only the
+initial buy; stock can be added during the season with a
+<T k="repeat-order">repeat order</T> (RPT) placed with the supplier. For a cut
+option that road is closed too.
+
+The two options from the first article are both among the summer season's
+cut options. The black chinos' demand was more than twice their plan, the
+silk scarf's more than four times. The list had cut both as weak.
+
+Pars said as much in the first article: the plan says we will buy few, not
+that we will sell few.
+
+## Where the demand went
+
+In the rule's world, 15.47% of the demand that comes in for the cut options
+in winter, and 15.78% in summer, moves to neighbouring options; the rest is
+lost. These numbers are from the published data's path.
+
+The move also depends on the neighbourhood. A customer can only move to a
+neighbour that is on the rail; an option with few neighbours loses more of
+its demand. The rule picks options by plan and does not look at their
+groups. The scarf in the first article had a single neighbour in its group,
+and very little of its demand could move.
+
+A cut also has a gain that shows in money. Less stock is left over: on the
+published data's path, the cost of the stock left at the end of the season
+falls by TRY 0.61 million in winter and TRY 1.28 million in summer. But that
+is small next to the sales lost.
+
+## Depth
+
+What happens when the share cut changes? We also ran the same rule at 5%
+and 20%.
+
+| Share cut | Options cut, per season | Winter season | Summer season | Two seasons |
+|---|---:|---:|---:|---:|
+| 5% | 10 | −1.57 | −2.05 | −3.57 |
+| 10% | 21 | −6.84 | −7.52 | −14.53 |
+| 20% | 42 | −16.12 | −32.10 | −47.94 |
+
+The numbers are the gap in contribution against Lumoda, TRY million, the
+median of five paths. The two-season column is the median of each path's
+two-season total, not the sum of the season medians, so the figures do not
+add up exactly. None of the three depths gets ahead of Lumoda on any of the
+five paths.
+
+Every depth loses money, and the loss grows faster than the depth. When the
+number of options cut doubles, the cost more than triples. The next slice
+up also has bigger plans; the further the rule climbs from the tail, the
+more stock it cuts.
+
+## When the rule works
+
+If an option's demand exceeds the stock bought, then on the simplest sum all
+of the stock sells. Cutting it saves only the part of those sales that moves
+to a neighbour; the profit on the rest is gone. So on this sum, cutting an
+option that sees more demand than planned always loses money. A cut can only
+pay on an option whose demand will fall short of its plan: you never bought
+the stock that would not have sold.
+
+Cutting the tail works if the options in the tail really will sell less than
+planned. In Lumoda's collection such options are few, and the plan does not
+show them; the ones the rule cuts see, in total, more than twice their plan
+in demand. In the sixth article we will see that even an oracle that knows
+the true demand cuts almost no options.
+
+## What is hard in your own data
+
+In the field you can never see the demand for a cut option. Because it was
+cut, it leaves no record. The demand-to-plan ratios in this article can only
+be measured in a synthetic chain.
+
+There is one thing you can do before applying the rule: split past seasons'
+options into slices by plan quantity and divide each slice's sales by its
+plan. If the tail slice sells more against its plan than the others, the plan
+is going wrong in the tail. But beware: sales are lower than demand, because
+a product bought thin sells out sooner. The tail's sales make its demand look
+smaller than it is.
+
+The plan quantity is not just a demand forecast, either. The budget, the
+minimum order quantity, the supplier's capacity and the buyer's caution all
+go into it. The rule reads all of them as "will sell little".
+
+And the real reason for a cut is often the thing this article does not
+count: samples, design, catalogue, warehouse. These loads are real and hard
+to measure. If a cutting decision is to be made, they need a figure in TRY;
+otherwise there is nothing to set against the sales lost.
+
+The second half of Pars's sentence is still open: how much of a cut option's
+sales are won somewhere else? In the next article we try to read that from
+past sales.

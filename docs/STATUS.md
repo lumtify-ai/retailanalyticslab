@@ -118,7 +118,29 @@ Phase 0 (glossary):
 
 ## Next
 
-1. Phase 4: all ten series are ported and committed (2026-12-06).
+1. Phase 4: every Turkish series is ported and committed (2026-12-06), the last being
+   SKU rationalisation, published on the Turkish site on 2026-12-06 after PLAN was written.
+   - **SKU rationalisation series done** ("Narrowing the Collection",
+     `/collection/sku-rationalisation/`, 6 articles, with its demo and bridge; new area
+     `collection`). Code in `cases/sku-rationalisation/` (package `sku_rationalisation`,
+     from `vakalar/rasyonalizasyon`; kinds `sr_*`, 665 rows). Rule B parity: the fake
+     report (417 lines) is equal line by line; on the SMALL world the runs are equal
+     digest for digest (decision logs, every numeric column, hidden truth), and so are the
+     transfer-share inputs, the valuation tables, 60 decision records (1,800 numbers),
+     `game.json` (3,947 numbers), `analysis.json` (187), the story parts (318; the SMALL
+     world has no scene season in either edition) and the SMALL report (372 lines).
+     Money summed in DuckDB without a fixed order is compared to a millionth of a lira,
+     and a test shows nothing else needs the tolerance. No English full run. Tests:
+     268 unit (27 min) and 12 parity passed; articles 11 passed; site 430 passed. Every number
+     of the English and of the Turkish articles is in the Turkish `cikti/rapor.txt`
+     (final, no draft mark); no stale figure. Demo JSON translated from the Turkish
+     site's dial (5 arms x 2 seasons x 7 cards). Wording for the owner: the series title
+     "Narrowing the Collection"; the six titles ("Which one do we cut?", "Cutting the
+     tail", "Where does the demand go?", "Carry or cut", "How the decision to cut is
+     made", "How the success of a cut is measured"); "cut" and "carry", the carry-or-cut
+     sum; transfer share and chain share; the demand oracle and the share oracle;
+     "range review" named once as the trade's synonym. Algorithm Success still says "the
+     site's ten series", as the Turkish edition does.
    - **Algorithm Success series done** (`/business-intelligence/algorithm-success/`, 3
      articles, with its bridge), published on the Turkish site 2026-12-05 after PLAN was
      written. No case code: it sets the other series' published results side by side.
@@ -465,3 +487,7 @@ Phase 0 (glossary):
   retail build with the new pin equals the old one in all 18 tables, every row (EXCEPT
   ALL both ways); `test_glossary` 78 passed. CRM is built from the same world code and
   is not rebuilt. The review library's SHA-256 is the same at both commits.
+- 2026-12-06: SKU rationalisation ported on the recommended options (owner: take the
+  recommended option and report at the end): series title "Narrowing the Collection",
+  the six article titles above, `demo: true` as for every series with a dial, and the
+  Algorithm Success "ten series" line left as the Turkish edition has it.

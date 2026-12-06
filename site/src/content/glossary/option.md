@@ -70,3 +70,7 @@ budget means less depth in each. That balance is itself a planning decision.
 On the shop floor an option is also called a colour or a colourway.
 Retailers who call the model a style call the option a style-colour, and
 many UK retailers say option. This site uses option everywhere.
+
+When a collection is narrowed, what is taken out is usually an option too.
+What taking an option out of the collection does to sales is measured in the
+[Narrowing the Collection](/collection/sku-rationalisation/) series.

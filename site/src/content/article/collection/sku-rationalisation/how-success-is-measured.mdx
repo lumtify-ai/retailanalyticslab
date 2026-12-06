@@ -1,0 +1,210 @@
+---
+title: How the success of a cut is measured
+type: results
+order: 6
+summary: >-
+  The rule, the model and two oracles in the same collection, on five
+  customer streams. Cutting the tail loses TRY 14.53 million over two seasons
+  at the path median; the model cuts nothing. The oracle that knows demand
+  finds a small gain in winter. The prize is small; the rule's price is not.
+author: Sabri Suyunu
+status: published
+---
+
+import Demo from '../../../../components/Demo.astro'
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+Banu's question was "which one do we cut?". In this article we compare every
+method on the same measure and answer that question. We also ask: if cutting
+pays, where does the gain come from? From knowing which option will sell, or
+from knowing where the sales will go?
+
+## The referee
+
+Because Lumoda is a synthetic chain, we can play the same season with each
+method separately. The customers are the same; the only things that change
+are which options are cut and how much extra stock is bought for their
+neighbours.
+
+There are five arms. Lumoda's plan cuts no option; that is the baseline. The
+rule cuts the bottom 10% by plan. The model works out the carry sum and the
+cut sum for every option. The two oracles work out the same sum with a piece
+of the hidden truth: one knows the options' true demand, the other the true
+transfer share.
+
+The measure is the chain's contribution: the profit on the stock sold through
+the season and in the outlet, minus the cost of the season's stock left
+unsold. Every arm runs on five separate customer streams, that is, on five
+paths. The headline number is the median of the gaps path by path.
+
+## The headline
+
+In both seasons, on all five paths, the model cuts none of the 210 options.
+The arm becomes Lumoda itself; the gap between the model and Lumoda is zero
+by definition. The oracle that knows the share does not cut either; its gap
+is zero too. That leaves two arms that cut:
+
+| Arm | Options cut, winter / summer | Winter season | Summer season | Two seasons | Paths where it is ahead |
+|---|---:|---:|---:|---:|---:|
+| Rule | 21 / 21 | −6.84 | −7.52 | −14.53 | 0/5 |
+| Oracle that knows demand | 1 / 0 | +0.73 | 0.00 | +0.73 | 5/5 |
+
+The numbers are the gap in contribution against Lumoda, TRY million, the
+median of five paths. The two-season column is the median of each path's
+two-season total, not the sum of the season medians. The demand oracle cuts
+two options in winter on one of the five paths and one on the other four; the
+paths where it is ahead are for winter and for the two seasons.
+
+The rule is behind Lumoda on every path, in both seasons. The demand oracle
+is ahead on every path in winter; in summer it cuts nothing, so it has no
+gap.
+
+## Where the gain comes from
+
+The two oracles separate the source of the gain.
+
+**Knowing where the demand goes: nothing.** The oracle that knows the true
+transfer share ends up where the model does and cuts no option. In the third
+article we saw that the estimate stays far below the truth. In this
+collection that error changed no decision.
+
+**Knowing which option will sell less than its plan: a little.** The demand
+oracle's gain comes in winter only, and on most paths from a single option.
+We saw why in the fourth article: cutting an option whose demand exceeds its
+plan never pays, and in this collection the demand of most options exceeds
+their plan. In the fifth article we also saw that the option the oracle cuts
+sits not in the tail but with a plan above the average.
+
+So in this collection the prize for cutting is small. Even the oracle that
+knows the true demand cuts only one option over two seasons; two on one of
+the five paths. The rule's price, though, is far bigger than the gain the
+oracle finds: a small plan does not mean weak, and the rule cuts options that
+should not be cut.
+
+## Diagnosis
+
+The headline is a single number. To see what changes in the rule's world, we
+look at the published data's path.
+
+A cut has its gains too. The money that goes into markdowns falls by TRY
+0.67 million in winter and TRY 1.04 million in summer. The stock left at the
+end of the season falls as well. But the <T k="lost-sales">lost sales</T>
+outweigh them. The rate at which customers find what they want on the rail,
+that is, availability, falls by 1.64 points in winter and 1.36 points in
+summer, counting the cut options. The excess over the minimum order quantity
+is zero.
+
+An option-level account can also be drawn up for every cut option: the return
+on the sales that move to a neighbour, minus the option's contribution in
+Lumoda's world. It is an estimate, not a measurement. For the 21 options the
+rule cut, the accounts add up to TRY −5,801,383 in winter. On the published
+data's path the measured gap is TRY −7,686,393. The TRY −1,885,010 between
+them is the effects the option-level account does not see. In summer the
+accounts add up to TRY −6,455,653, and the measured gap is TRY −7,518,323.
+
+The option-level account measures the sales that move to a neighbour in the
+rule's world, but it looks at each option on its own: it assumes the
+neighbour's average profit and does not see how the remaining options affect
+one another. The measured gap sees all the cuts together. There is no honest
+way to split the difference between the options; that is why the headline is
+the path median of the measured gaps, not the option-level accounts.
+
+## The measurement's assumptions
+
+These results hold within a few assumptions; let us write them all down.
+
+- The transfer share is part of how the data is built: a single round, only
+  within the same store, subcategory and price segment. A real customer may
+  also go to another category, another store, or online.
+- The cut option stays in the range but buys no stock. That is why the free
+  growth of the rest when the range narrows does not enter the sums.
+- No markdown is applied to the cut option; you cannot mark down stock you
+  never carried.
+- The choice of supplier and the capacity are the same in both worlds; the
+  room a cut option frees is not spread to another option of its own accord,
+  and is open only to the extra buy the arm itself asks for.
+- Stock rejected at quality control goes back to the supplier and does not
+  count as a cost; this happens at the same rate in every arm.
+
+We did not test separately which way, or how far, each of them moves the
+result.
+
+## Turn the dial yourself
+
+The cards below show the Scarf options for every arm and season: how many
+options were cut, how much demand came in for the cut ones, how much of it
+moved to a neighbour and how far the subcategory's contribution changed
+against Lumoda.
+
+The cards are from the published data's path, not from the headline's path
+median. In the winter season Scarf has 16 Collection options; the rule cuts 4
+of them and the subcategory's contribution falls by TRY 0.56 million. In the
+summer season, though, Scarf has a single Collection option: Banu's silk
+scarf. The rule cuts it, and the subcategory's contribution falls by TRY 0.25
+million. So the summer cards are one option's story; do not read them as a
+subcategory average.
+
+<Demo series="sku-rationalisation" />
+
+## What is hard in your own data
+
+**The real gain of a cut is not here.** Lumoda has no cost for samples,
+design, catalogue or warehouse handling. This series measured the sales side
+of a cut; it did not measure the complexity side. In your chain it is often
+that side that argues for the cut. Until it is turned into a figure in TRY
+per option, it cannot be set against the sales lost.
+
+**The transfer share is hard to measure in the field.** The share read from
+stockouts stayed far below the truth in this series, and in the field there
+is no truth to test it against. The only direct route is to try the cut in
+some of the stores.
+
+**Demand is invisible, sales are visible.** You read from past sales whether
+the tail was underplanned; but a product bought thin sells out early, and its
+sales make its demand look smaller than it is.
+
+**The cut option's season is never lived.** At the end of the season you
+cannot see whether the decision was right. A season is lived once; here we
+lived it twice.
+
+## The question we started with
+
+On Banu's list the beige silk scarf was at the very bottom: a plan of 400
+units. In the published data, the summer it was carried it saw demand for
+1,609 units. In the summer it was cut, only 4.48% of the customers who came
+in for it bought another scarf. On the option-level account, cutting the
+scarf costs TRY 240,015. That is an estimate. The nearest measured number is
+in the summer card above: the contribution of the Scarf subcategory, where
+the scarf is the only option cut, falls by TRY 0.25 million.
+
+The model would have carried the scarf. So would the demand oracle. Banu
+chose the scarf for its fabric; Pelin's plan gave it a small place. Each was
+half right: the scarf was a small option, but not a weak one.
+
+In the first article I said why I like this subject: nobody writes a report
+on an option that was cut. This series wrote that report once. Banu's scarf
+deserved to come off the sample rail. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be
+published. Because Lumoda is a synthetic chain, we could live the cut
+option's season too: we saw separately the customer looking for it, the share
+that moved to a neighbour and the sales that were lost. In a real chain a cut
+option leaves no record at all, there is no referee to confirm the transfer
+share, and the samples, catalogue and warehouse costs that are the real reason
+for a cut sit in other desks' budgets.
+
+<Fragment slot="end">
+
+It measures from your collection's past seasons how far the plan goes wrong
+in the tail, estimates the transfer share from stockouts, and builds the
+carry-or-cut sum for every option with your own margins and cost prices.
+Together with you it turns the complexity cost into a figure in TRY per
+option, and tells you what a cutting decision will do to sales and profit by
+measurement rather than by intuition.
+
+</Fragment>
+
+</Lumtify>

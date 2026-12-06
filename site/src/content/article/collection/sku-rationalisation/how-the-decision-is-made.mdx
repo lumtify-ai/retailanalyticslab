@@ -1,0 +1,203 @@
+---
+title: How the decision to cut is made
+type: explainer
+order: 5
+summary: >-
+  A cutting decision is made of four questions: which option, when, who and
+  how deep. A fifth is seldom asked: what happens to the budget set aside for
+  the cut option? We set what we measured at Lumoda beside the questions that
+  need asking in the field.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+In this article we look at how the cutting decision works in the field: which
+option is cut, when, who decides, how deep the cut goes, and what happens to
+the budget set aside for the cut option. The earlier articles built the sum.
+This one asks where that sum sits inside an organisation.
+
+## Which option
+
+The rule looked at the plan: cut the ones with the smallest plan. The model
+looked at two worlds: what do I earn if I carry it, what do I earn if I cut
+it? The difference between them lies in the question itself.
+
+The option that ought to be cut is not the one with a small plan, but the one
+that will sell less than its plan. More precisely, the one where the cost of
+the stock that will not sell is bigger than the profit, net of what moves to
+a neighbour, on the stock that will. The two descriptions do not point at the
+same options.
+
+The oracle that knows demand shows this well. In the winter season, in the
+published data, it cuts a single option. That option's plan is 7,250 units;
+the Collection's average plan per option is 4,466. The option the oracle cuts
+is not in the tail but above the average. Its true demand, though, is only a
+third of its plan.
+
+So it is not the plan ranking that says which option to cut. It is the gap
+between plan and demand. Seeing that gap before the season is hard; the model
+in the fourth article could not.
+
+In the field there are a few places to look for that gap. What share of their
+plan similar options sold in past seasons. The marks store managers and the
+sales team give the product at the sample review. How the same model's other
+colours did last season. None of them is enough on its own; but each can show
+something the plan ranking does not see. We measured none of them in this
+case.
+
+## When
+
+In this case the decision day is the day the season's first order goes to the
+supplier. There are still 217 days before the season's first products reach
+the stores.
+
+Up to that day the options are on paper. The sample has been made, the price
+set, the plan written. After that day, cutting means cancelling an order that
+has been placed. That is why the natural place for a cutting decision is
+before the order.
+
+There is a softer form of cut as well. You carry the option with a small
+initial buy and watch its sales during the season. If it sells, you place a
+<T k="repeat-order">repeat order</T> (RPT) with the supplier; if it does not,
+you do not. The decision thus slides from order day into the first weeks of
+the season, and is made with the sales in view. The price is the repeat
+order's lead time, and whether the supplier will accept a small order. This
+case did not measure that route; no repeat order was placed for a cut option
+either.
+
+What is to hand on decision day? At the winter season's decision, 630
+Collection options are visible in Lumoda's history; the seasons of 420 of
+them are closed. One season is still open: last winter's stock is still
+selling. The buyer makes the decision without seeing the end of the previous
+season of the same kind.
+
+That is why the model learns the sales-to-plan ratio from closed seasons
+only. Taking an open season's sales so far for the whole season would have
+made the share of plan sold look smaller than it is.
+
+## Who
+
+In the meeting room the same decision is looked at from four places.
+
+The managing director sets the number: 10% fewer options. Banu, the buyer,
+chooses which options go, and the order is Banu's to sign. Pelin writes the
+plan: how many units for each option. Pars builds the sum.
+
+"Who's going to run this sum?" says Banu.
+
+"You are," says Pars. "But leave the number till last. The managing director
+said '10%'. The sum answers the question 'how many?' too. In this collection
+the answer is close to zero."
+
+Pelin cuts in.
+
+"Does my plan go into the sum?"
+
+"It does," says Pars. "How much is bought is your plan. How much will sell we
+read from past seasons. If the plan is wrong, the sum is wrong with it. But in
+this collection the sum lost nothing; cutting by the plan ranking did."
+
+Banu says nothing for a while.
+
+"So I tell the managing director 'we're not cutting anything'?"
+
+"Tell them this: 'What a cut would gain us is samples, catalogue, warehouse.
+What's that worth? We have the sum for the sales we'd lose.'"
+
+The lesson of the scene: if the cutting target arrives as a number of
+options, the buyer's only question is "which ones?". If the number comes out
+as the result of the decision, "how many?" has been asked as well.
+
+## How deep
+
+In the second article we ran the rule at three depths. Every depth lost
+money, and the loss grew faster than the depth: over two seasons, cutting 5%
+cost TRY 3.57 million, cutting 20% cost TRY 47.94 million. I will not repeat
+the table here.
+
+The model picks the depth itself: as many options as have a negative net
+value. In this collection that number is zero. For the oracle that knows
+demand it is one in winter (two on one of the five paths) and zero in
+summer.
+
+Setting the depth in advance means throwing away the sum's most valuable
+output. Say "10%" and you force the cut of options whose net value is
+positive.
+
+A percentage set for the whole chain does not spread evenly within the groups
+either. In the summer season the Scarf subcategory had a single Collection
+option: Banu's silk scarf. The rule cut that too. The tail is a small slice of
+the chain's list; within a subcategory it can be the whole summer
+collection.
+
+## Is the budget fixed?
+
+This question is often never asked, but it changes the value of the decision.
+
+In the measurement, the rule never buys the stock set aside for the cut
+options, and the initial buy of the rest does not change. The cut options'
+plans, 20,350 units in winter and 20,940 in summer, are not bought, and the
+budget shrinks by that much. The model and the oracles, on the other hand,
+buy extra stock for the neighbours when they cut an option, as much as the
+demand expected to move to them. The rule asks for no extra stock for any
+option.
+
+The choice of supplier and the capacity are the same in both worlds. The
+capacity a cut option frees is not spread to another option of its own
+accord; it is open only to the extra buy the arm itself asks for. The rule
+asks for no extra buy. All 470 units the demand oracle asks for in winter, in
+the published data, are met. We fixed the capacity on purpose; otherwise the
+cut would have been credited with a second gain from capacity. Some suppliers'
+capacity is full anyway: in summer, 6 of the 17 suppliers run at 99% or above.
+
+Spending the cut budget on a new option is outside this case. In the field,
+behind a request for "10% fewer options" there is often exactly that: fewer
+options bought deeper with the same money, or room for a new design. Then the
+question changes. The loss on the cut option has to be set against the return
+where the money goes.
+
+## Three common mistakes
+
+**Cutting by plan.** A small plan does not mean weak. In the second article
+the demand for the options the rule cut was, in total, more than twice their
+plan.
+
+**Counting the cut sales as all lost, or all moved to a neighbour.** The first
+makes a cut look dearer than it is, the second cheaper. The truth lies in
+between and changes from option to option: the first article's trousers and
+scarf were on the same list, but their moves were not alike.
+
+**Working options out one by one and adding them up.** Each option's sum
+assumes the neighbour's average profit and does not see how the remaining
+options affect one another. In the sixth article we look at how far that total
+strays from the measured gap.
+
+## What is hard in your own data
+
+The cutting decision is spread across many desks. The cost of samples and
+design sits in product development's budget, the catalogue in marketing's,
+warehouse handling in logistics'. To work out what a cut gains, those costs
+have to be turned into a figure in TRY per option; in most chains that number
+is in no report.
+
+The decision is one-off and cannot be undone. Changing your mind after the
+order has been placed is expensive; and after the season you cannot see
+whether the decision was right either, because the cut option's season was
+never lived.
+
+Then there is the matter of incentives. A buyer's success is usually measured
+by sales and by the stock left at the end of the season. The sales a cut
+option loses appear on no report card; the stock not left over does. So a cut
+looks better on the report card than it is: its gain is written down, its
+loss is not.
+
+There is one way to measure what a cut loses: trying it in some stores. You
+send an option to only some of the stores, and compare them with the others.
+The price is being ready to lose sales in those stores; what you get in
+return is the move itself, which can be measured in the field in no other
+way.
+
+In the last article we compare all the arms on the same measure, and come
+back to Banu's scarf.

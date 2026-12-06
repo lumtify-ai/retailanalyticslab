@@ -76,3 +76,9 @@ At the range plan stage, the same question sets the breadth of the
 collection: how many options can sit side by side without eating into each
 other's sales. The answer varies by category and should be read from past
 seasons' sales.
+
+Taking options out of a collection looks at cannibalisation from the other
+side: no new product takes their place, but the sales of the option that
+goes can move to its neighbour. The
+[Narrowing the Collection](/collection/sku-rationalisation/) series measures
+what a cut gains and what it loses from that angle.

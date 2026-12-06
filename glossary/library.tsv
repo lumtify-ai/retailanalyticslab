@@ -6123,3 +6123,675 @@ lc_mutation	sahne_yuzdelik_agirligi	scene_percentile_weight	life-cycle curve: te
 lc_mutation	sahne_yuzdelik_ustu	scene_percentile_at_or_above	life-cycle curve: tests/fake_report.py: MUTATIONS key
 lc_mutation	sahne_dalga_disinda	scene_outside_wave	life-cycle curve: tests/fake_report.py: MUTATIONS key
 lc_column	lam0	lam0	life-cycle curve: the referee's true demand rate, the generator's own name, kept
+sr_constant	OYUN_SEZONLARI	game_seasons	sku rationalisation: sabitler (in code GAME_SEASONS)
+sr_constant	KOLLAR	arms	sku rationalisation: sabitler (in code ARMS)
+sr_constant	YOLLAR	paths	sku rationalisation: sabitler (in code PATHS)
+sr_constant	KURAL_DERINLIK	rule_depth	sku rationalisation: sabitler (in code RULE_DEPTH)
+sr_constant	DERINLIK_TARAMASI	depth_sweep	sku rationalisation: sabitler (in code DEPTH_SWEEP)
+sr_constant	GECIS_EN_AZ_OLAY	transfer_min_events	sku rationalisation: sabitler (in code TRANSFER_MIN_EVENTS)
+sr_constant	TALEP_ORANI_EN_AZ	demand_ratio_min	sku rationalisation: sabitler (in code DEMAND_RATIO_MIN)
+sr_constant	MARJ_EN_AZ	margin_min	sku rationalisation: sabitler (in code MARGIN_MIN)
+sr_constant	GECMIS_GUN	history_days	sku rationalisation: kaynak (in code HISTORY_DAYS)
+sr_constant	_SIRA	rank	sku rationalisation: kaynak (in code _RANK)
+sr_constant	_ADI	name	sku rationalisation: kaynak (in code _NAME)
+sr_private	_sezon	season	sku rationalisation: kaynak (in code _season)
+sr_private	_gun	day	sku rationalisation: kaynak (in code _day)
+sr_private	_kapi	gate	sku rationalisation: kaynak (in code _gate)
+sr_function	karar_ani	decision_day	sku rationalisation: kaynak (in code decision_day)
+sr_function	adaylar	candidates	sku rationalisation: kaynak (in code candidates)
+sr_function	gecmis	history	sku rationalisation: kaynak (in code history)
+sr_function	stoksuzluk_olaylari	stockout_events	sku rationalisation: kaynak (in code stockout_events)
+sr_function	grup_durumlari	group_states	sku rationalisation: kaynak (in code group_states)
+sr_private	_gun_durumu	day_states	sku rationalisation: kaynak (in code _day_states)
+sr_function	gunluk_satis	daily_sales	sku rationalisation: kaynak (in code daily_sales)
+sr_constant	ONCE_GUN	before_days	sku rationalisation: gecis (in code BEFORE_DAYS)
+sr_constant	SONRA_GUN	after_days	sku rationalisation: gecis (in code AFTER_DAYS)
+sr_constant	ONCE_EN_AZ	before_min	sku rationalisation: gecis (in code BEFORE_MIN)
+sr_constant	SONRA_EN_AZ	after_min	sku rationalisation: gecis (in code AFTER_MIN)
+sr_constant	LAMBDA_GUN	lambda_days	sku rationalisation: gecis (in code LAMBDA_DAYS)
+sr_constant	LAMBDA_EN_AZ	lambda_min	sku rationalisation: gecis (in code LAMBDA_MIN)
+sr_constant	KARARLI_TOLERANS	stable_tolerance	sku rationalisation: gecis (in code STABLE_TOLERANCE)
+sr_constant	ORAN_SINIRI	ratio_limit	sku rationalisation: gecis (in code RATIO_LIMIT)
+sr_constant	DENGELI_BLOK	balanced_block	sku rationalisation: gecis (in code BALANCED_BLOCK)
+sr_constant	PLASEBO_ADIM	placebo_step	sku rationalisation: gecis (in code PLACEBO_STEP)
+sr_constant	PLASEBO_EN_COK	placebo_max	sku rationalisation: gecis (in code PLACEBO_MAX)
+sr_constant	TABAN_PAYI	floor_share	sku rationalisation: gecis (in code FLOOR_SHARE)
+sr_constant	SUTUNLAR	columns	sku rationalisation: gecis (in code COLUMNS)
+sr_constant	_KOD	code	sku rationalisation: gecis (in code _CODE)
+sr_constant	_YOK	none	sku rationalisation: gecis (in code _NONE)
+sr_function	gecis_payi	transfer_share	sku rationalisation: gecis (in code transfer_share)
+sr_private	_girdiler	inputs	sku rationalisation: gecis (in code _inputs)
+sr_private	_oranla	ratio	sku rationalisation: gecis (in code _ratio)
+sr_private	_egilim	trend	sku rationalisation: gecis (in code _trend)
+sr_function	tahmin	estimate	sku rationalisation: gecis (in code estimate)
+sr_function	havuzla	pool_shares	sku rationalisation: gecis (in code pool_shares)
+sr_field	g0	day0	sku rationalisation: gecis (in code day0)
+sr_field	cift	pairs	sku rationalisation: gecis (in code pairs)
+sr_field	gruplar	groups	sku rationalisation: gecis (in code groups)
+sr_field	durum	state	sku rationalisation: gecis (in code state)
+sr_field	satis_p	sales_p	sku rationalisation: gecis (in code sales_p)
+sr_field	satis_g	sales_g	sku rationalisation: gecis (in code sales_g)
+sr_field	kayip_p	lost_p	sku rationalisation: gecis (in code lost_p)
+sr_field	kayip_g	lost_g	sku rationalisation: gecis (in code lost_g)
+sr_field	kontrol_g	control_g	sku rationalisation: gecis (in code control_g)
+sr_field	magaza_g	store_g	sku rationalisation: gecis (in code store_g)
+sr_field	zincir_g	chain_g	sku rationalisation: gecis (in code chain_g)
+sr_function	olay_tablosu	event_table	sku rationalisation: gecis (in code event_table)
+sr_private	_kararli_esler	stable_peers	sku rationalisation: gecis (in code _stable_peers)
+sr_private	_dengeli_kontrol	balanced_control	sku rationalisation: gecis (in code _balanced_control)
+sr_private	_pencere	window	sku rationalisation: gecis (in code _window)
+sr_function	olcu	measures	sku rationalisation: gecis (in code measures)
+sr_function	plasebo_tablosu	placebo_table	sku rationalisation: gecis (in code placebo_table)
+sr_function	plasebo_orani	placebo_rate	sku rationalisation: gecis (in code placebo_rate)
+sr_function	plasebo_artigi	placebo_residual	sku rationalisation: gecis (in code placebo_residual)
+sr_function	kes	cut	sku rationalisation: kural (in code cut)
+sr_constant	GRUP	group	sku rationalisation: model (in code GROUP)
+sr_constant	DEGER_SUTUNLARI	value_columns	sku rationalisation: model (in code VALUE_COLUMNS)
+sr_class	Girdi	inputs	sku rationalisation: model (in code Inputs)
+sr_field	adaylar	candidates	sku rationalisation: model (in code candidates)
+sr_field	gecmis	history	sku rationalisation: model (in code history)
+sr_field	pay	share	sku rationalisation: model (in code share)
+sr_field	talep	demand	sku rationalisation: model (in code demand)
+sr_field	marj	margin	sku rationalisation: model (in code margin)
+sr_function	oran_tablosu	ratio_table	sku rationalisation: model (in code ratio_table)
+sr_function	marj_tablosu	margin_table	sku rationalisation: model (in code margin_table)
+sr_function	girdi_kur	build_inputs	sku rationalisation: model (in code build_inputs)
+sr_function	beklenen	expected	sku rationalisation: model (in code expected)
+sr_function	degerle	value	sku rationalisation: model (in code value)
+sr_function	carpan	multipliers	sku rationalisation: model (in code multipliers)
+sr_constant	URUN	product	sku rationalisation: hakem (in code PRODUCT)
+sr_function	oyun_sezonu	game_season	sku rationalisation: hakem (in code game_season)
+sr_function	urun_tablosu	product_table	sku rationalisation: hakem (in code product_table)
+sr_function	kapsam	scope	sku rationalisation: hakem (in code scope)
+sr_function	pencere	window	sku rationalisation: hakem (in code window)
+sr_function	pencerede	in_window	sku rationalisation: hakem (in code in_window)
+sr_function	lumoda_mi	is_lumoda	sku rationalisation: hakem (in code is_lumoda)
+sr_function	gercek_talep	true_demand	sku rationalisation: hakem (in code true_demand)
+sr_function	gercek_pay	true_share	sku rationalisation: hakem (in code true_share)
+sr_function	ilk_alim	initial_buy	sku rationalisation: hakem (in code initial_buy)
+sr_function	moq_fazlasi	moq_excess	sku rationalisation: hakem (in code moq_excess)
+sr_class	Kesme	cut	sku rationalisation: sarmalayici (in code Cut)
+sr_method	parametreler	parameters	sku rationalisation: sarmalayici (in code parameters)
+sr_method	_maske	mask	sku rationalisation: sarmalayici (in code _mask)
+sr_constant	PAKET_KOKU	package_root	sku rationalisation: simulasyon (in code PACKAGE_ROOT)
+sr_constant	KOSU_DIZINI	run_dir	sku rationalisation: simulasyon (in code RUN_DIR)
+sr_constant	SIMULASYON_MODULLERI	simulation_modules	sku rationalisation: simulasyon (in code SIMULATION_MODULES)
+sr_constant	KOSU_DISI	run_excluded	sku rationalisation: simulasyon (in code RUN_EXCLUDED)
+sr_constant	KESME_YUVALARI	cut_hooks	sku rationalisation: simulasyon (in code CUT_HOOKS)
+sr_constant	KESME_TURU	cut_type	sku rationalisation: simulasyon (in code CUT_TYPE)
+sr_constant	YASAK_DIZINLER	forbidden	sku rationalisation: simulasyon (in code FORBIDDEN)
+sr_function	vaka_kod_dosyalari	case_code_files	sku rationalisation: simulasyon (in code case_code_files)
+sr_function	vaka_kod_ozeti	case_code_digest	sku rationalisation: simulasyon (in code case_code_digest)
+sr_constant	_CARPANLI	multiplied	sku rationalisation: simulasyon (in code _MULTIPLIED)
+sr_function	dunya	world	sku rationalisation: simulasyon (in code world)
+sr_class	Hazirlik	prepared	sku rationalisation: simulasyon (in code Prepared)
+sr_field	ad	name	sku rationalisation: simulasyon (in code name)
+sr_field	olcek	scale	sku rationalisation: simulasyon (in code scale)
+sr_field	yol	path	sku rationalisation: simulasyon (in code path)
+sr_field	talep_tohumu	demand_seed	sku rationalisation: simulasyon (in code demand_seed)
+sr_field	carpan	multipliers	sku rationalisation: simulasyon (in code multipliers)
+sr_field	kesilen	cut	sku rationalisation: simulasyon (in code cut)
+sr_field	icerik	content	sku rationalisation: simulasyon (in code content)
+sr_field	anahtar	key	sku rationalisation: simulasyon (in code key)
+sr_private	_carpan	multipliers	sku rationalisation: simulasyon (in code _multipliers)
+sr_function	hazirla	prepare	sku rationalisation: simulasyon (in code prepare)
+sr_private	_yazilabilir	writable	sku rationalisation: simulasyon (in code _writable)
+sr_private	_kesilen_indisler	cut_indexes	sku rationalisation: simulasyon (in code _cut_indexes)
+sr_function	politikalar	policies	sku rationalisation: simulasyon (in code policies)
+sr_function	kos	run	sku rationalisation: simulasyon (in code run)
+sr_function	onbellekte_mi	in_cache	sku rationalisation: simulasyon (in code in_cache)
+sr_function	yayimlanan	published	sku rationalisation: simulasyon (in code published)
+sr_constant	GERCEK	truth	sku rationalisation: olcutler (in code TRUTH)
+sr_constant	SIPARIS_KARSILASTIR	order_compare	sku rationalisation: olcutler (in code ORDER_COMPARE)
+sr_constant	FIZIKSEL_DISI	not_physical	sku rationalisation: olcutler (in code NOT_PHYSICAL)
+sr_constant	_TOLERANS	tolerance	sku rationalisation: olcutler (in code _TOLERANCE)
+sr_private	_oran	rate	sku rationalisation: olcutler (in code _rate)
+sr_private	_satis_toplami	sales_total	sku rationalisation: olcutler (in code _sales_total)
+sr_private	_kalan_adet	leftover_units	sku rationalisation: olcutler (in code _leftover_units)
+sr_private	_kalan_dengesi	leftover_balance	sku rationalisation: olcutler (in code _leftover_balance)
+sr_private	_kesilen_kapsam	cut_scope	sku rationalisation: olcutler (in code _cut_scope)
+sr_function	katki	contribution	sku rationalisation: olcutler (in code contribution)
+sr_private	_gercek	truth	sku rationalisation: olcutler (in code _truth)
+sr_function	kesilen_tablosu	cut_table	sku rationalisation: olcutler (in code cut_table)
+sr_function	markdown_tl	markdown_try	sku rationalisation: olcutler (in code markdown_try)
+sr_private	_bulunabilirlik	availability	sku rationalisation: olcutler (in code _availability)
+sr_function	teshis	diagnosis	sku rationalisation: olcutler (in code diagnosis)
+sr_private	_yakin	close	sku rationalisation: olcutler (in code _close)
+sr_private	_parcalar_tutar	parts_sum	sku rationalisation: olcutler (in code _parts_sum)
+sr_private	_ilk_siparis	initial_orders	sku rationalisation: olcutler (in code _initial_orders)
+sr_function	korunum	conservation	sku rationalisation: olcutler (in code conservation)
+sr_function	artis	increase	sku rationalisation: olcutler (in code increase)
+sr_function	bedel	cost	sku rationalisation: olcutler (in code cost)
+sr_function	gecis_hatasi	transfer_error	sku rationalisation: olcutler (in code transfer_error)
+sr_constant	CIKTI	output	sku rationalisation: oyun (in code OUTPUT)
+sr_constant	KARAR_KOLLARI	decision_arms	sku rationalisation: oyun (in code DECISION_ARMS)
+sr_constant	DURAN_KOLLAR	stopping_arms	sku rationalisation: oyun (in code STOPPING_ARMS)
+sr_constant	BLOKLAR	blocks	sku rationalisation: oyun (in code BLOCKS)
+sr_constant	EK_DERINLIKLER	extra_depths	sku rationalisation: oyun (in code EXTRA_DEPTHS)
+sr_constant	DISK_PAYI_GB	disk_margin_gb	sku rationalisation: oyun (in code DISK_MARGIN_GB)
+sr_constant	OLCUM_SURUMU	measure_version	sku rationalisation: oyun (in code MEASURE_VERSION)
+sr_class	Durdur	stop	sku rationalisation: oyun (in code Stop)
+sr_class	Kosum	run_spec	sku rationalisation: oyun (in code RunSpec)
+sr_field	sezon	season	sku rationalisation: oyun (in code season)
+sr_field	kol	arm	sku rationalisation: oyun (in code arm)
+sr_field	derinlik	depth	sku rationalisation: oyun (in code depth)
+sr_method	etiket	label	sku rationalisation: oyun (in code label)
+sr_method	ad	name	sku rationalisation: oyun (in code name)
+sr_private	_yol_kosumlari	path_specs	sku rationalisation: oyun (in code _path_specs)
+sr_function	izgara	grid	sku rationalisation: oyun (in code grid)
+sr_class	Ortam	setup	sku rationalisation: oyun (in code Setup)
+sr_field	onbellek	cache	sku rationalisation: oyun (in code cache)
+sr_field	cikti	output	sku rationalisation: oyun (in code output)
+sr_method	yayimlanan_v4_mu	learns_from_published_v4	sku rationalisation: oyun (in code learns_from_published_v4)
+sr_private	_metin	text	sku rationalisation: oyun (in code _text)
+sr_private	_kaynak_metni	source_text	sku rationalisation: oyun (in code _source_text)
+sr_private	_saf	plain	sku rationalisation: oyun (in code _plain)
+sr_private	_parquet_yaz	write_parquet	sku rationalisation: oyun (in code _write_parquet)
+sr_private	_dizin_mb	folder_mb	sku rationalisation: oyun (in code _folder_mb)
+sr_private	_bos_disk_gb	free_disk_gb	sku rationalisation: oyun (in code _free_disk_gb)
+sr_private	_birak	release	sku rationalisation: oyun (in code _release)
+sr_class	Yol	game_path	sku rationalisation: oyun (in code GamePath)
+sr_method	lumoda_adi	lumoda_name	sku rationalisation: oyun (in code lumoda_name)
+sr_method	lumoda_hazirligi	lumoda_prepared	sku rationalisation: oyun (in code lumoda_prepared)
+sr_method	lumoda_anahtari	lumoda_key	sku rationalisation: oyun (in code lumoda_key)
+sr_method	kaynak_kimligi	source_identity	sku rationalisation: oyun (in code source_identity)
+sr_method	_veritabani	database	sku rationalisation: oyun (in code _database)
+sr_method	baglanti	connection	sku rationalisation: oyun (in code connection)
+sr_method	_girdi_yolu	input_path	sku rationalisation: oyun (in code _input_path)
+sr_method	pay	share	sku rationalisation: oyun (in code share)
+sr_method	adaylar	candidates	sku rationalisation: oyun (in code candidates)
+sr_method	girdi	inputs	sku rationalisation: oyun (in code inputs)
+sr_method	karar_yolu	decision_path	sku rationalisation: oyun (in code decision_path)
+sr_method	kayitli_karar	saved_decision	sku rationalisation: oyun (in code saved_decision)
+sr_method	karar	decision	sku rationalisation: oyun (in code decision)
+sr_method	kosu	run	sku rationalisation: oyun (in code run)
+sr_method	hazirlik	prepared	sku rationalisation: oyun (in code prepared)
+sr_function	carpan_kur	build_multipliers	sku rationalisation: oyun (in code build_multipliers)
+sr_function	degerle_ozeti	value_summary	sku rationalisation: oyun (in code value_summary)
+sr_function	carpan_ozeti	multiplier_summary	sku rationalisation: oyun (in code multiplier_summary)
+sr_private	_ilerleme	progress	sku rationalisation: oyun (in code _progress)
+sr_function	kos_kosum	run_spec	sku rationalisation: oyun (in code run_spec)
+sr_private	_liste	specs	sku rationalisation: oyun (in code _specs)
+sr_function	kos_izgara	run_grid	sku rationalisation: oyun (in code run_grid)
+sr_function	lumoda_olcumu	lumoda_measure	sku rationalisation: oyun (in code lumoda_measure)
+sr_function	kol_olcumu	arm_measure	sku rationalisation: oyun (in code arm_measure)
+sr_function	bedel_tablosu	cost_table	sku rationalisation: oyun (in code cost_table)
+sr_function	durdurmalar	stops	sku rationalisation: oyun (in code stops)
+sr_private	_guncel	current	sku rationalisation: oyun (in code _current)
+sr_function	olc	measure	sku rationalisation: oyun (in code measure)
+sr_function	yol_kaydi	path_record	sku rationalisation: oyun (in code path_record)
+sr_function	okuma_kodu	read_code	sku rationalisation: oyun (in code read_code)
+sr_function	karar_kodu	decision_code	sku rationalisation: oyun (in code decision_code)
+sr_function	olcum_kodu	measure_code	sku rationalisation: oyun (in code measure_code)
+sr_private	_ortam	setup	sku rationalisation: oyun (in code _setup)
+sr_function	arguman_cozucu	argument_parser	sku rationalisation: oyun (in code argument_parser)
+sr_constant	KURAL	rule	sku rationalisation: hikaye (in code RULE)
+sr_constant	DEMO_KOLLARI	demo_arms	sku rationalisation: hikaye (in code DEMO_ARMS)
+sr_constant	ADAY_SAYISI	candidate_count	sku rationalisation: hikaye (in code CANDIDATE_COUNT)
+sr_constant	SURUM	version	sku rationalisation: hikaye (in code VERSION)
+sr_constant	ADAY_SUTUNLARI	candidate_columns	sku rationalisation: hikaye (in code CANDIDATE_COLUMNS)
+sr_constant	YONLER	directions	sku rationalisation: hikaye (in code DIRECTIONS)
+sr_constant	_TAM	integer	sku rationalisation: hikaye (in code _INTEGER)
+sr_function	kosu_ac	open_run	sku rationalisation: hikaye (in code open_run)
+sr_class	Kaynak	source	sku rationalisation: hikaye (in code Source)
+sr_field	oyun	game	sku rationalisation: hikaye (in code game)
+sr_field	_acik	open	sku rationalisation: hikaye (in code _open)
+sr_method	kayit	record	sku rationalisation: hikaye (in code record)
+sr_method	kesilen	cut	sku rationalisation: hikaye (in code cut)
+sr_method	anahtar	key	sku rationalisation: hikaye (in code key)
+sr_function	katki_tablosu	contribution_table	sku rationalisation: hikaye (in code contribution_table)
+sr_private	_adlar	names	sku rationalisation: hikaye (in code _names)
+sr_function	option_tablosu	option_table	sku rationalisation: hikaye (in code option_table)
+sr_private	_pay	share	sku rationalisation: hikaye (in code _share)
+sr_function	havuz	pool	sku rationalisation: hikaye (in code pool)
+sr_private	_ders_maskesi	lesson_mask	sku rationalisation: hikaye (in code _lesson_mask)
+sr_function	sahne_sec	choose_scene	sku rationalisation: hikaye (in code choose_scene)
+sr_function	sahne_sezonu	scene_season	sku rationalisation: hikaye (in code scene_season)
+sr_function	collection_tabani	collection_base	sku rationalisation: hikaye (in code collection_base)
+sr_private	_satir_dict	row_dict	sku rationalisation: hikaye (in code _row_dict)
+sr_class	_Olcum	measure	sku rationalisation: hikaye (in code _Measure)
+sr_method	taban	base	sku rationalisation: hikaye (in code base)
+sr_method	kt	ct	sku rationalisation: hikaye (in code ct)
+sr_function	sahne_adaylari	scene_candidates	sku rationalisation: hikaye (in code scene_candidates)
+sr_function	demo_olcumu	demo_measure	sku rationalisation: hikaye (in code demo_measure)
+sr_function	kod_ozeti	code_digest	sku rationalisation: hikaye (in code code_digest)
+sr_function	sahne_kur	build_scene	sku rationalisation: hikaye (in code build_scene)
+sr_function	kayit	record	sku rationalisation: hikaye (in code record)
+sr_function	hikaye_kaydi	story_record	sku rationalisation: hikaye (in code story_record)
+sr_function	yaz	write	sku rationalisation: hikaye (in code write)
+sr_constant	KOK	root	sku rationalisation: analiz (in code ROOT)
+sr_constant	DOLU_ESIGI	full_threshold	sku rationalisation: analiz (in code FULL_THRESHOLD)
+sr_constant	KOD_MODULLERI	code_modules	sku rationalisation: analiz (in code CODE_MODULES)
+sr_class	Eksik	missing	sku rationalisation: analiz (in code Missing)
+sr_function	cikti_dizini	output_dir	sku rationalisation: analiz (in code output_dir)
+sr_function	hedef	target	sku rationalisation: analiz (in code target)
+sr_function	kesif_sezonu	discovery_season	sku rationalisation: analiz (in code discovery_season)
+sr_function	kapasite_teshisi	capacity_diagnosis	sku rationalisation: analiz (in code capacity_diagnosis)
+sr_function	kahin_mekanizmasi	oracle_mechanism	sku rationalisation: analiz (in code oracle_mechanism)
+sr_function	agirlikli_pay	weighted_share	sku rationalisation: analiz (in code weighted_share)
+sr_function	lumoda_adi	lumoda_name	sku rationalisation: analiz (in code lumoda_name)
+sr_function	kosu_oku	read_run	sku rationalisation: analiz (in code read_run)
+sr_function	kayip_agirligi	loss_weight	sku rationalisation: analiz (in code loss_weight)
+sr_private	_karar_kaydi	decision_record	sku rationalisation: analiz (in code _decision_record)
+sr_private	_baglanti	connection	sku rationalisation: analiz (in code _connection)
+sr_private	_kesif	discovery	sku rationalisation: analiz (in code _discovery)
+sr_private	_gecis	transfer	sku rationalisation: analiz (in code _transfer)
+sr_constant	SEZONLAR	seasons	sku rationalisation: rapor (in code SEASONS)
+sr_constant	TOPLAM	total	sku rationalisation: rapor (in code TOTAL)
+sr_constant	SEZON_ADLARI	season_names	sku rationalisation: rapor (in code SEASON_NAMES)
+sr_constant	DERINLIK_ETIKETLERI	depth_labels	sku rationalisation: rapor (in code DEPTH_LABELS)
+sr_constant	DERINLIKLER	depths	sku rationalisation: rapor (in code DEPTHS)
+sr_constant	KOL_ADLARI	arm_names	sku rationalisation: rapor (in code ARM_NAMES)
+sr_constant	KORUNUM_ALANLARI	conservation_fields	sku rationalisation: rapor (in code CONSERVATION_FIELDS)
+sr_constant	TASLAK_IMI	draft_mark	sku rationalisation: rapor (in code DRAFT_MARK)
+sr_private	_yok	none	sku rationalisation: rapor (in code _none)
+sr_private	_sifir_mi	is_zero	sku rationalisation: rapor (in code _is_zero)
+sr_function	yuv	rnd	sku rationalisation: rapor (in code rnd)
+sr_function	yd	pct	sku rationalisation: rapor (in code pct)
+sr_function	isaretli	signed	sku rationalisation: rapor (in code signed)
+sr_function	fark	diff	sku rationalisation: rapor (in code diff)
+sr_function	tek_ondalik	one_decimal	sku rationalisation: rapor (in code one_decimal)
+sr_function	fark1	diff1	sku rationalisation: rapor (in code diff1)
+sr_function	bolum	ratio	sku rationalisation: rapor (in code ratio)
+sr_function	mtl	mtry	sku rationalisation: rapor (in code mtry)
+sr_function	mtl_metni	mtry_text	sku rationalisation: rapor (in code mtry_text)
+sr_function	baslik	heading	sku rationalisation: rapor (in code heading)
+sr_function	alt	sub	sku rationalisation: rapor (in code sub)
+sr_private	_tablo	table	sku rationalisation: rapor (in code _table)
+sr_function	tamponla	buffered	sku rationalisation: rapor (in code buffered)
+sr_constant	YIL	year	sku rationalisation: rapor (in code YEAR)
+sr_function	yillar	years	sku rationalisation: rapor (in code years)
+sr_function	kosum	spec_for	sku rationalisation: rapor (in code spec_for)
+sr_private	_lumoda_anahtari	lumoda_key	sku rationalisation: rapor (in code _lumoda_key)
+sr_function	beklenen_anahtar	expected_key	sku rationalisation: rapor (in code expected_key)
+sr_private	_korunum_metni	conservation_text	sku rationalisation: rapor (in code _conservation_text)
+sr_function	gecerli_kosular	valid_runs	sku rationalisation: rapor (in code valid_runs)
+sr_class	Veri	report_data	sku rationalisation: rapor (in code ReportData)
+sr_field	analiz	analysis	sku rationalisation: rapor (in code analysis)
+sr_field	hikaye	story	sku rationalisation: rapor (in code story)
+sr_field	taslak	draft	sku rationalisation: rapor (in code draft)
+sr_field	gecerli	valid	sku rationalisation: rapor (in code valid)
+sr_field	mevcut	present	sku rationalisation: rapor (in code present)
+sr_field	eksik	missing	sku rationalisation: rapor (in code missing)
+sr_field	olcum_kodu	measure_code	sku rationalisation: rapor (in code measure_code)
+sr_field	karar_kodu	decision_code	sku rationalisation: rapor (in code decision_code)
+sr_function	kol_adi	arm_name	sku rationalisation: rapor (in code arm_name)
+sr_function	mevcut_yollar	current_paths	sku rationalisation: rapor (in code current_paths)
+sr_private	_yollar_metni	paths_text	sku rationalisation: rapor (in code _paths_text)
+sr_private	_aday	candidates	sku rationalisation: rapor (in code _candidates)
+sr_function	kesif_bolumu	discovery_section	sku rationalisation: rapor (in code discovery_section)
+sr_private	_hata	error	sku rationalisation: rapor (in code _error)
+sr_private	_hata_ozeti	error_summary	sku rationalisation: rapor (in code _error_summary)
+sr_function	gecis_bolumu	transfer_section	sku rationalisation: rapor (in code transfer_section)
+sr_function	gecis_dayanagi	transfer_basis	sku rationalisation: rapor (in code transfer_basis)
+sr_function	kesme_bolumu	cuts_section	sku rationalisation: rapor (in code cuts_section)
+sr_function	fark_serisi	gap_series	sku rationalisation: rapor (in code gap_series)
+sr_private	_bedel_denetimi	cost_check	sku rationalisation: rapor (in code _cost_check)
+sr_function	manset_blogu	headline_block	sku rationalisation: rapor (in code headline_block)
+sr_function	kesmeyen_kol	non_cutting_arm	sku rationalisation: rapor (in code non_cutting_arm)
+sr_function	manset_bolumu	headline_section	sku rationalisation: rapor (in code headline_section)
+sr_function	derinlik_bolumu	depth_section	sku rationalisation: rapor (in code depth_section)
+sr_function	kahinler_bolumu	oracles_section	sku rationalisation: rapor (in code oracles_section)
+sr_private	_teshis_satirlari	diagnosis_lines	sku rationalisation: rapor (in code _diagnosis_lines)
+sr_function	teshis_bolumu	diagnosis_section	sku rationalisation: rapor (in code diagnosis_section)
+sr_constant	ROL_ADLARI	role_names	sku rationalisation: rapor (in code ROLE_NAMES)
+sr_private	_kural_kaydi	rule_record	sku rationalisation: rapor (in code _rule_record)
+sr_private	_medyan_terimleri	median_terms	sku rationalisation: rapor (in code _median_terms)
+sr_private	_taban_medyani	base_median	sku rationalisation: rapor (in code _base_median)
+sr_private	_taban_bolumu	base_section	sku rationalisation: rapor (in code _base_section)
+sr_private	_aday_denetimi	candidate_check	sku rationalisation: rapor (in code _candidate_check)
+sr_private	_aday_tablosu	candidate_table	sku rationalisation: rapor (in code _candidate_table)
+sr_function	sahne_bolumu	scene_section	sku rationalisation: rapor (in code scene_section)
+sr_constant	DEMO_KARTLARI	demo_cards	sku rationalisation: rapor (in code DEMO_CARDS)
+sr_constant	DEMO_BASLIKLARI	demo_headers	sku rationalisation: rapor (in code DEMO_HEADERS)
+sr_function	demo_kartlari	demo_cards	sku rationalisation: rapor (in code demo_cards)
+sr_function	demo_bolumu	demo_section	sku rationalisation: rapor (in code demo_section)
+sr_constant	SINIRLAR	limits	sku rationalisation: rapor (in code LIMITS)
+sr_function	sinirlar_bolumu	limits_section	sku rationalisation: rapor (in code limits_section)
+sr_function	korunum_bolumu	conservation_section	sku rationalisation: rapor (in code conservation_section)
+sr_constant	BOLUMLER	sections	sku rationalisation: rapor (in code SECTIONS)
+sr_function	govde	body	sku rationalisation: rapor (in code body)
+sr_constant	HIKAYE	story	sku rationalisation: senaryolar (in code STORY)
+sr_constant	DIZI	series	sku rationalisation: senaryolar (in code SERIES)
+sr_constant	HEDEF	target	sku rationalisation: senaryolar (in code TARGET)
+sr_constant	BUTCE	budget	sku rationalisation: senaryolar (in code BUDGET)
+sr_constant	SEZON_KODLARI	season_codes	sku rationalisation: senaryolar (in code SEASON_CODES)
+sr_constant	SEZON_ETIKETLERI	season_labels	sku rationalisation: senaryolar (in code SEASON_LABELS)
+sr_constant	KOL_ETIKETLERI	arm_labels	sku rationalisation: senaryolar (in code ARM_LABELS)
+sr_function	parametreler	parameters	sku rationalisation: senaryolar (in code parameters)
+sr_private	_surum	version	sku rationalisation: senaryolar (in code _version)
+sr_function	uret	build	sku rationalisation: senaryolar (in code build)
+sr_function	metin	text	sku rationalisation: senaryolar (in code text)
+sr_function	oku_hikaye	read_story	sku rationalisation: senaryolar (in code read_story)
+sr_test_constant	_YOL	path	sku rationalisation: test helper, oyuncak (in code _PATH)
+sr_test_constant	_ortak	shared	sku rationalisation: test helper, oyuncak (in code _shared)
+sr_test_constant	bos	empty	sku rationalisation: test helper, oyuncak (in code empty)
+sr_test_constant	doldur	fill	sku rationalisation: test helper, oyuncak (in code fill)
+sr_test_constant	SEMA	schema	sku rationalisation: test helper, oyuncak (in code SCHEMA)
+sr_test_constant	BAS	start	sku rationalisation: test helper, oyuncak (in code START)
+sr_test_constant	SON	last	sku rationalisation: test helper, oyuncak (in code LAST)
+sr_test_constant	BEDENLER	sizes	sku rationalisation: test helper, oyuncak (in code SIZES)
+sr_test_constant	OPTIONLAR	options	sku rationalisation: test helper, oyuncak (in code OPTIONS)
+sr_test_constant	SIPARIS	order	sku rationalisation: test helper, oyuncak (in code ORDER)
+sr_test	tablolar	tables	sku rationalisation: test helper, oyuncak (in code tables)
+sr_test	baglan	connect	sku rationalisation: test helper, oyuncak (in code connect)
+sr_test_constant	BIT	end	sku rationalisation: test helper, oyuncak_kosu (in code END)
+sr_test	urun	product	sku rationalisation: test helper, oyuncak_kosu (in code product)
+sr_test	magaza	store	sku rationalisation: test helper, oyuncak_kosu (in code store)
+sr_test_constant	SATIS	sales	sku rationalisation: test helper, oyuncak_kosu (in code SALES)
+sr_test_constant	SATIS_SATIRLARI	sales_rows	sku rationalisation: test helper, oyuncak_kosu (in code SALES_ROWS)
+sr_test	satis	sales	sku rationalisation: test helper, oyuncak_kosu (in code sales)
+sr_test_constant	STOK	stock	sku rationalisation: test helper, oyuncak_kosu (in code STOCK)
+sr_test_constant	STOK_SATIRLARI	stock_rows	sku rationalisation: test helper, oyuncak_kosu (in code STOCK_ROWS)
+sr_test_constant	DEPO_SATIRLARI	dc_rows	sku rationalisation: test helper, oyuncak_kosu (in code DC_ROWS)
+sr_test_constant	SEVK	shipment	sku rationalisation: test helper, oyuncak_kosu (in code SHIPMENT)
+sr_test_constant	SEVK_SATIRLARI	shipment_rows	sku rationalisation: test helper, oyuncak_kosu (in code SHIPMENT_ROWS)
+sr_test_constant	FIYAT	price	sku rationalisation: test helper, oyuncak_kosu (in code PRICE)
+sr_test_constant	FIYAT_SATIRLARI	price_rows	sku rationalisation: test helper, oyuncak_kosu (in code PRICE_ROWS)
+sr_test_constant	KALITE	quality	sku rationalisation: test helper, oyuncak_kosu (in code QUALITY)
+sr_test_constant	SIPARIS_SATIRLARI	order_rows	sku rationalisation: test helper, oyuncak_kosu (in code ORDER_ROWS)
+sr_test_constant	GERCEK	truth	sku rationalisation: test helper, oyuncak_kosu (in code TRUTH)
+sr_test_constant	GERCEK_SATIRLARI	truth_rows	sku rationalisation: test helper, oyuncak_kosu (in code TRUTH_ROWS)
+sr_test	_gercek	truth	sku rationalisation: test helper, oyuncak_kosu (in code _truth)
+sr_test	kosu	run	sku rationalisation: test helper, oyuncak_kosu (in code run)
+sr_test	_c1_degil	not_c1	sku rationalisation: test helper, oyuncak_kosu (in code _not_c1)
+sr_test_constant	C1_KESIK_GERCEK	c1_cut_truth	sku rationalisation: test helper, oyuncak_kosu (in code C1_CUT_TRUTH)
+sr_test	kes_c1	cut_c1	sku rationalisation: test helper, oyuncak_kosu (in code cut_c1)
+sr_test_constant	BEKLENEN	expected	sku rationalisation: test helper, oyuncak_kosu (in code EXPECTED)
+sr_test_constant	OLCUM	measure	sku rationalisation: test helper, sahte_rapor (in code MEASURE)
+sr_test_constant	KARAR	decision	sku rationalisation: test helper, sahte_rapor (in code DECISION)
+sr_test_constant	ANALIZ	analysis	sku rationalisation: test helper, sahte_rapor (in code ANALYSIS)
+sr_test_constant	HIKAYE	story	sku rationalisation: test helper, sahte_rapor (in code STORY)
+sr_test_constant	ADAY	candidates	sku rationalisation: test helper, sahte_rapor (in code CANDIDATES)
+sr_test_constant	LUMODA_KATKI	lumoda_contribution	sku rationalisation: test helper, sahte_rapor (in code LUMODA_CONTRIBUTION)
+sr_test_constant	ETKI	effect	sku rationalisation: test helper, sahte_rapor (in code EFFECT)
+sr_test_constant	YOL_ADIMI	path_step	sku rationalisation: test helper, sahte_rapor (in code PATH_STEP)
+sr_test_constant	KAHIN_TALEP_KAZANCI	oracle_demand_gain	sku rationalisation: test helper, sahte_rapor (in code ORACLE_DEMAND_GAIN)
+sr_test_constant	ALT_KATEGORILER	subcategories	sku rationalisation: test helper, sahte_rapor (in code SUBCATEGORIES)
+sr_test_constant	ZINCIR	chain	sku rationalisation: test helper, sahte_rapor (in code CHAIN)
+sr_test	anahtar	key	sku rationalisation: test helper, sahte_rapor (in code key)
+sr_test	beklenen	expected	sku rationalisation: test helper, sahte_rapor (in code expected)
+sr_test	_katki	contribution	sku rationalisation: test helper, sahte_rapor (in code _contribution)
+sr_test_constant	KORUNUM	conservation	sku rationalisation: test helper, sahte_rapor (in code CONSERVATION)
+sr_test	_teshis	diagnosis	sku rationalisation: test helper, sahte_rapor (in code _diagnosis)
+sr_test	_degerle	value	sku rationalisation: test helper, sahte_rapor (in code _value)
+sr_test	_optionlar	options	sku rationalisation: test helper, sahte_rapor (in code _options)
+sr_test	_kol	arm	sku rationalisation: test helper, sahte_rapor (in code _arm)
+sr_test	_gecis_hatasi	transfer_error	sku rationalisation: test helper, sahte_rapor (in code _transfer_error)
+sr_test	oyun_kaydi	game_record	sku rationalisation: test helper, sahte_rapor (in code game_record)
+sr_test	analiz_kaydi	analysis_record	sku rationalisation: test helper, sahte_rapor (in code analysis_record)
+sr_test	_option_tablosu	option_table	sku rationalisation: test helper, sahte_rapor (in code _option_table)
+sr_test	collection_tabani	collection_base	sku rationalisation: test helper, sahte_rapor (in code collection_base)
+sr_test	hikaye_kaydi	story_record	sku rationalisation: test helper, sahte_rapor (in code story_record)
+sr_test	girdiler	inputs	sku rationalisation: test helper, sahte_rapor (in code inputs)
+sr_test	_yaz_json	write_json	sku rationalisation: test helper, sahte_rapor (in code _write_json)
+sr_test	yaz	write	sku rationalisation: test helper, sahte_rapor (in code write)
+sr_module	rasyonalizasyon	sku_rationalisation	sku rationalisation: module (the package (Turkish vakalar/rasyonalizasyon/rasyonalizasyon))
+sr_module	sabitler	constants	sku rationalisation: module
+sr_module	kaynak	source	sku rationalisation: module
+sr_module	gecis	demand_transfer	sku rationalisation: module
+sr_module	kural	rule	sku rationalisation: module
+sr_module	model	model	sku rationalisation: module
+sr_module	hakem	referee	sku rationalisation: module
+sr_module	sarmalayici	wrapper	sku rationalisation: module
+sr_module	simulasyon	simulation	sku rationalisation: module
+sr_module	olcutler	metrics	sku rationalisation: module
+sr_module	oyun	game	sku rationalisation: module
+sr_module	hikaye	story	sku rationalisation: module
+sr_module	analiz	analysis	sku rationalisation: module (root script)
+sr_module	rapor	report	sku rationalisation: module (root script)
+sr_module	senaryolar	scenarios	sku rationalisation: module (root script)
+sr_module	sayi_denetimi	number_check	sku rationalisation: module (root script)
+sr_module	sahte_rapor	fake_report	sku rationalisation: module (test helper)
+sr_module	oyuncak	toy	sku rationalisation: module (test helper)
+sr_module	oyuncak_kosu	toy_run	sku rationalisation: module (test helper)
+sr_module	test_kural	test_rule	sku rationalisation: module (test)
+sr_module	test_hakem	test_referee	sku rationalisation: module (test)
+sr_module	test_karar_ani	test_decision_moment	sku rationalisation: module (test)
+sr_module	test_kaynak	test_source	sku rationalisation: module (test)
+sr_module	test_gecis	test_demand_transfer	sku rationalisation: module (test)
+sr_module	test_model	test_model	sku rationalisation: module (test)
+sr_module	test_sarmalayici	test_wrapper	sku rationalisation: module (test)
+sr_module	test_simulasyon	test_simulation	sku rationalisation: module (test)
+sr_module	test_olcutler	test_metrics	sku rationalisation: module (test)
+sr_module	test_oyun	test_game	sku rationalisation: module (test)
+sr_module	test_hikaye	test_story	sku rationalisation: module (test)
+sr_module	test_rapor	test_report	sku rationalisation: module (test)
+sr_module	test_sizinti	test_leak	sku rationalisation: module (test)
+sr_module	test_analiz	test_analysis	sku rationalisation: module (test)
+sr_key	artan_option	options_increased	sku rationalisation: game.json and decision record key
+sr_key	artan_sayi	increased_count	sku rationalisation: game.json and decision record key
+sr_key	artis	increase	sku rationalisation: game.json and decision record key
+sr_key	beklenen_kes	expected_cut	sku rationalisation: game.json and decision record key
+sr_key	beklenen_tasi	expected_carry	sku rationalisation: game.json and decision record key
+sr_key	bulunabilirlik	availability	sku rationalisation: game.json and decision record key
+sr_key	bulunabilirlik_kalan	availability_kept	sku rationalisation: game.json and decision record key
+sr_key	carpan	multipliers	sku rationalisation: game.json and decision record key
+sr_key	carpan_en_buyuk	largest_multiplier	sku rationalisation: game.json and decision record key
+sr_key	degerle_ozeti	value_summary	sku rationalisation: game.json and decision record key
+sr_key	degerle_tablosu	value_table	sku rationalisation: game.json and decision record key
+sr_key	durdur	stop	sku rationalisation: game.json and decision record key
+sr_key	en_dusuk_net	lowest_net	sku rationalisation: game.json and decision record key
+sr_key	fark	error	sku rationalisation: game.json and decision record key
+sr_key	farklar	gaps	sku rationalisation: game.json and decision record key
+sr_key	gecis_hatasi	transfer_error	sku rationalisation: game.json and decision record key
+sr_key	ikameyle_gecen	substituted	sku rationalisation: game.json and decision record key
+sr_key	istenen_ek_adet	requested_extra_units	sku rationalisation: game.json and decision record key
+sr_key	kalan_adet	units_left	sku rationalisation: game.json and decision record key
+sr_key	kalan_alimi_azalmaz	kept_buys_not_lower	sku rationalisation: game.json and decision record key
+sr_key	kalan_alis	leftover_cost	sku rationalisation: game.json and decision record key
+sr_key	kalan_dengesi	leftover_balance	sku rationalisation: game.json and decision record key
+sr_key	katki_fark	contribution_gap	sku rationalisation: game.json and decision record key
+sr_key	katki_parcalari_toplami	contribution_parts_sum	sku rationalisation: game.json and decision record key
+sr_key	kesilen	cut	sku rationalisation: game.json and decision record key
+sr_key	kesilen_bos	cut_empty	sku rationalisation: game.json and decision record key
+sr_key	kesilen_gercek_talep	cut_true_demand	sku rationalisation: game.json and decision record key
+sr_key	kesilen_gercek_talep_lumoda	cut_true_demand_lumoda	sku rationalisation: game.json and decision record key
+sr_key	kesilen_indirimsiz	cut_not_marked_down	sku rationalisation: game.json and decision record key
+sr_key	kesilen_plan_adet	cut_plan_units	sku rationalisation: game.json and decision record key
+sr_key	kesilen_sayi	cut_count	sku rationalisation: game.json and decision record key
+sr_key	kestirim	estimate	sku rationalisation: game.json and decision record key
+sr_key	kirpilan_option	options_clipped	sku rationalisation: game.json and decision record key
+sr_key	lumoda_ile_ayni	same_as_lumoda	sku rationalisation: game.json and decision record key
+sr_key	moq_fazlasi	moq_excess	sku rationalisation: game.json and decision record key
+sr_key	net_medyan	net_median	sku rationalisation: game.json and decision record key
+sr_key	net_negatif	net_negative	sku rationalisation: game.json and decision record key
+sr_key	net_toplam	net_total	sku rationalisation: game.json and decision record key
+sr_key	olay_sayisi	event_count	sku rationalisation: game.json and decision record key
+sr_key	onde_yol	paths_ahead	sku rationalisation: game.json and decision record key
+sr_key	oteki	other	sku rationalisation: game.json and decision record key
+sr_key	oteki_sezon_alimi_ayni	other_season_buys_same	sku rationalisation: game.json and decision record key
+sr_key	oyun_sezonu	game_season	sku rationalisation: game.json and decision record key
+sr_key	pay_kaynagi	share_source	sku rationalisation: game.json and decision record key
+sr_key	satilan_adet	units_sold	sku rationalisation: game.json and decision record key
+sr_key	satilan_alis	cost_of_sold	sku rationalisation: game.json and decision record key
+sr_key	talep_dengesi	demand_balance	sku rationalisation: game.json and decision record key
+sr_key	teshis	diagnosis	sku rationalisation: game.json and decision record key
+sr_key	verilen_ek_adet	given_extra_units	sku rationalisation: game.json and decision record key
+sr_key	katki	contribution	sku rationalisation: game.json and decision record key
+sr_key	korunum	conservation	sku rationalisation: game.json and decision record key
+sr_key	markdown_tl	markdown_try	sku rationalisation: game.json and decision record key
+sr_key	ciro	revenue	sku rationalisation: game.json and decision record key
+sr_key	pencere	window	sku rationalisation: game.json and decision record key
+sr_key	kosular	runs	sku rationalisation: game.json and decision record key
+sr_key	yollar	paths	sku rationalisation: game.json and decision record key
+sr_key	bedel	cost	sku rationalisation: game.json and decision record key
+sr_key	medyan	median	sku rationalisation: game.json and decision record key
+sr_key	olcek	scale	sku rationalisation: game.json and decision record key
+sr_key	sezonlar	seasons	sku rationalisation: game.json and decision record key
+sr_key	derinlik	depth	sku rationalisation: game.json and decision record key
+sr_key	etiket	label	sku rationalisation: game.json and decision record key
+sr_key	ad	name	sku rationalisation: game.json and decision record key
+sr_key	yol	path	sku rationalisation: game.json and decision record key
+sr_key	kol	arm	sku rationalisation: game.json and decision record key
+sr_key	sezon	season	sku rationalisation: game.json and decision record key
+sr_key	talep_tohumu	demand_seed	sku rationalisation: game.json and decision record key
+sr_key	gecerli	valid	sku rationalisation: game.json and decision record key
+sr_key	olcum	measure	sku rationalisation: game.json and decision record key
+sr_story_key	alt_katki	sub_contribution	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	alt_katki_lumoda	sub_contribution_lumoda	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	ciftler	pairs	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	ders_tasiyan	lesson_carrying	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	kesilen_talep	cut_demand	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	medyan_oran	median_ratio	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	model_tasidi	model_carried	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	toplam_plan	total_plan	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	toplam_talep	total_demand	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	tablo	table	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	taban	base	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	havuz	pool	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	adaylar	candidates	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	kollar	arms	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	optionlar	options	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	sahne	scene	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	olculen_katki_farki	measured_contribution_gap	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	satirlar	rows	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	yon	direction	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	sira	rank	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	ikame_payi	substitution_share	sku rationalisation: story key (story.json, story_parts.json)
+sr_story_key	hikaye_hatasi	story_error	sku rationalisation: story key (story.json, story_parts.json)
+sr_column	ayni_grupta_kesilen	cut_in_group	sku rationalisation: column (story tables, valuation table)
+sr_column	gercek_talep	true_demand	sku rationalisation: column (story tables, valuation table)
+sr_column	grup_option	group_options	sku rationalisation: column (story tables, valuation table)
+sr_column	ikame_degeri	substitution_value	sku rationalisation: column (story tables, valuation table)
+sr_column	katki_farki	contribution_gap	sku rationalisation: column (story tables, valuation table)
+sr_column	kesilince_talep	demand_when_cut	sku rationalisation: column (story tables, valuation table)
+sr_column	komsu_adet	neighbour_units	sku rationalisation: column (story tables, valuation table)
+sr_column	komsu_marj	neighbour_margin	sku rationalisation: column (story tables, valuation table)
+sr_column	komsu_option	neighbour_options	sku rationalisation: column (story tables, valuation table)
+sr_column	lumoda_katki	lumoda_contribution	sku rationalisation: column (story tables, valuation table)
+sr_column	model_tasir	model_carries	sku rationalisation: column (story tables, valuation table)
+sr_column	plan_adet	plan_units	sku rationalisation: column (story tables, valuation table)
+sr_column	talep_plan	demand_plan	sku rationalisation: column (story tables, valuation table)
+sr_column	kes	cut	sku rationalisation: column (story tables, valuation table)
+sr_column	beklenen_tasi	expected_carry	sku rationalisation: column (story tables, valuation table)
+sr_column	beklenen_kes	expected_cut	sku rationalisation: column (story tables, valuation table)
+sr_column	kaynak	source	sku rationalisation: column (story tables, valuation table)
+sr_column	olay_sayisi	event_count	sku rationalisation: column (story tables, valuation table)
+sr_column	gun	day	sku rationalisation: column (story tables, valuation table)
+sr_column	durum	day_state	sku rationalisation: column (story tables, valuation table)
+sr_column	pay	share	sku rationalisation: column (story tables, valuation table)
+sr_analysis_key	gecis	transfer	sku rationalisation: analysis.json key
+sr_analysis_key	agirlik	weight	sku rationalisation: analysis.json key
+sr_analysis_key	gercek	truth	sku rationalisation: analysis.json key
+sr_analysis_key	kestirim	estimate	sku rationalisation: analysis.json key
+sr_analysis_key	plasebo	placebo	sku rationalisation: analysis.json key
+sr_analysis_key	plasebo_pencere	placebo_windows	sku rationalisation: analysis.json key
+sr_analysis_key	zincir	chain	sku rationalisation: analysis.json key
+sr_analysis_key	kahinler	oracles	sku rationalisation: analysis.json key
+sr_analysis_key	d_buyuk_q	d_above_q	sku rationalisation: analysis.json key
+sr_analysis_key	d_kucuk_q	d_below_q	sku rationalisation: analysis.json key
+sr_analysis_key	kahin_talep	oracle_demand	sku rationalisation: analysis.json key
+sr_analysis_key	kes	cut	sku rationalisation: analysis.json key
+sr_analysis_key	kesilen_d_kucuk_q	cut_d_below_q	sku rationalisation: analysis.json key
+sr_analysis_key	net_min_d_kucuk_q	net_min_d_below_q	sku rationalisation: analysis.json key
+sr_analysis_key	net_negatif	net_negative	sku rationalisation: analysis.json key
+sr_analysis_key	toplam_d	total_d	sku rationalisation: analysis.json key
+sr_analysis_key	toplam_q	total_q	sku rationalisation: analysis.json key
+sr_analysis_key	karar_anahtar	decision_key	sku rationalisation: analysis.json key
+sr_analysis_key	kesif	discovery	sku rationalisation: analysis.json key
+sr_analysis_key	aday	candidates	sku rationalisation: analysis.json key
+sr_analysis_key	dolu_option	full_options	sku rationalisation: analysis.json key
+sr_analysis_key	dolu_tedarikci	full_suppliers	sku rationalisation: analysis.json key
+sr_analysis_key	en_dolu	fullest	sku rationalisation: analysis.json key
+sr_analysis_key	gecmis_acik	history_open	sku rationalisation: analysis.json key
+sr_analysis_key	gecmis_kapanmis	history_closed	sku rationalisation: analysis.json key
+sr_analysis_key	gecmis_option	history_options	sku rationalisation: analysis.json key
+sr_analysis_key	gecmis_planli_kapanmis	history_planned_closed	sku rationalisation: analysis.json key
+sr_analysis_key	gecmis_sezonlar	history_seasons	sku rationalisation: analysis.json key
+sr_analysis_key	kapanmis	closed	sku rationalisation: analysis.json key
+sr_analysis_key	option	options	sku rationalisation: analysis.json key
+sr_analysis_key	ilk_alim_ayni	initial_buy_same	sku rationalisation: analysis.json key
+sr_analysis_key	kapasite_kirpilan	capacity_clipped	sku rationalisation: analysis.json key
+sr_analysis_key	karar_ani	decision_day	sku rationalisation: analysis.json key
+sr_analysis_key	karar_lansman_gun	decision_launch_days	sku rationalisation: analysis.json key
+sr_analysis_key	lansman_ilk	first_launch	sku rationalisation: analysis.json key
+sr_analysis_key	moq_option	moq_options	sku rationalisation: analysis.json key
+sr_analysis_key	oran_satis	ratio_sales	sku rationalisation: analysis.json key
+sr_analysis_key	oran_talep	ratio_demand	sku rationalisation: analysis.json key
+sr_analysis_key	plan_toplam	plan_total	sku rationalisation: analysis.json key
+sr_analysis_key	tedarikci	suppliers	sku rationalisation: analysis.json key
+sr_analysis_key	sure_sn	seconds	sku rationalisation: analysis.json key
+sr_analysis_key	olay_sayisi	event_count	sku rationalisation: analysis.json key
+sr_value	kural	rule	sku rationalisation: arm
+sr_value	kahin_talep	oracle_demand	sku rationalisation: arm
+sr_value	kahin_pay	oracle_share	sku rationalisation: arm
+sr_value	lumoda	lumoda	sku rationalisation: arm
+sr_value	model	model	sku rationalisation: arm
+sr_value	kural_d05	rule_d05	sku rationalisation: arm, depth 5%
+sr_value	kural_d20	rule_d20	sku rationalisation: arm, depth 20%
+sr_value	kis	winter	sku rationalisation: demo season
+sr_value	yaz	summer	sku rationalisation: demo season
+sr_value	gecen	moved	sku rationalisation: story direction
+sr_value	kaybolan	lost	sku rationalisation: story direction
+sr_value	zincir	chain	sku rationalisation: transfer share source
+sr_value	alt_kategori	subcategory	sku rationalisation: transfer share source
+sr_value	yayimlanan	published	sku rationalisation: analysis source
+sr_value	tam	full	sku rationalisation: scale
+sr_value	kucuk	small	sku rationalisation: scale
+sr_value	toplam	total	sku rationalisation: season total
+sr_value	stoklu	in_stock	sku rationalisation: day state
+sr_value	tukenen	sold_out	sku rationalisation: day state
+sr_value	bos	out_of_stock	sku rationalisation: day state
+sr_scenario	surum	version	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	parametreler	parameters	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	sonuclar	results	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	ad	name	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	etiket	label	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	degerler	values	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	deger_etiketleri	value_labels	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	ozet	summary	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	satirlar	rows	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	kol	arm	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_scenario	sezon	season	sku rationalisation: demo dial key (site/src/data/scenarios/sku-rationalisation.json)
+sr_report	KEŞİF	discovery	sku rationalisation: report section === DISCOVERY ===
+sr_report	GEÇİŞ	transfer	sku rationalisation: report section === TRANSFER ===
+sr_report	KESME	cuts	sku rationalisation: report section === CUTS ===
+sr_report	MANŞET	headline	sku rationalisation: report section === HEADLINE ===
+sr_report	KÂHİNLER	oracles	sku rationalisation: report section === ORACLES ===
+sr_report	TEŞHİS	diagnosis	sku rationalisation: report section === DIAGNOSIS ===
+sr_report	DERİNLİK	depth	sku rationalisation: report section === DEPTH ===
+sr_report	SAHNE	scene	sku rationalisation: report section === SCENE ===
+sr_report	DEMO	demo	sku rationalisation: report section === DEMO ===
+sr_report	SINIRLAR	limits	sku rationalisation: report section === LIMITS ===
+sr_report	KORUNUM	conservation	sku rationalisation: report section === CONSERVATION ===
+sr_report	TASLAK	draft	sku rationalisation: report draft mark DRAFT
+sr_block	yol0	path0	sku rationalisation: grid block
+sr_block	yollar	paths	sku rationalisation: grid block
+sr_block	derinlik	depth	sku rationalisation: grid block
+sr_cli	izgara	grid	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	olc	measure	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	blok	block	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	yol	path	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	durmadan	no_stop	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	zorla	force	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	olcek	scale	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	komut	command	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	taslak	draft	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	kucuk	small	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	hikayeden	from_story	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	hedef	target	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_cli	tam	full	sku rationalisation: command line (flags with hyphens: --no-stop, --from-story)
+sr_file	cikti	output	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	kosular	runs	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	kararlar	decisions	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	girdiler	inputs	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	yayimlanan	published	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	oyun	game	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	analiz	analysis	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	hikaye	story	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	rapor	report	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	ilerleme	progress	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	sku_rasyonalizasyonu	sku_rationalisation	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	hikaye_parcalari	story_parts	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	degerle	value	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	olaylar	events	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	satis	sales	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+sr_file	pay	share	sku rationalisation: output file or folder name part (sku_rationalisation: the site file sku-rationalisation.json)
+measure	kesilen_option	cut_options	sku rationalisation: demo measure
+measure	tasinan_option	carried_options	sku rationalisation: demo measure
+measure	kesilen_plan_adet	cut_plan_units	sku rationalisation: demo measure
+measure	kesilen_talep_adet	cut_demand_units	sku rationalisation: demo measure
+measure	komsuya_gecen_adet	moved_to_neighbour_units	sku rationalisation: demo measure
+measure	kaybolan_talep_adet	lost_demand_units	sku rationalisation: demo measure
+measure	alt_katki_farki_mtl	subcategory_gap_mtry	sku rationalisation: demo measure

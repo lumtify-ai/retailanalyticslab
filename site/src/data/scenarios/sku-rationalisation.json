@@ -1,0 +1,157 @@
+{
+ "version": "Turkish edition 15abbb2d82d8",
+ "parameters": [
+  {
+   "name": "arm",
+   "label": "Method in the Scarf options",
+   "values": [
+    "lumoda",
+    "rule",
+    "model",
+    "oracle_demand",
+    "oracle_share"
+   ],
+   "value_labels": {
+    "lumoda": "Lumoda's plan: cuts none",
+    "rule": "rule: cuts the bottom 10% of the chain by plan",
+    "model": "model: the carry-or-cut sum",
+    "oracle_demand": "oracle: knows the true demand",
+    "oracle_share": "oracle: knows the share that moves to a neighbour"
+   }
+  },
+  {
+   "name": "season",
+   "label": "Season",
+   "values": [
+    "winter",
+    "summer"
+   ],
+   "value_labels": {
+    "winter": "winter season",
+    "summer": "summer season"
+   }
+  }
+ ],
+ "results": {
+  "lumoda|winter": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 16,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  },
+  "lumoda|summer": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 1,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  },
+  "rule|winter": {
+   "summary": {
+    "cut_options": 4,
+    "carried_options": 12,
+    "cut_plan_units": 3840,
+    "cut_demand_units": 5984,
+    "moved_to_neighbour_units": 1319,
+    "lost_demand_units": 4665,
+    "subcategory_gap_mtry": -0.56
+   },
+   "rows": []
+  },
+  "rule|summer": {
+   "summary": {
+    "cut_options": 1,
+    "carried_options": 0,
+    "cut_plan_units": 400,
+    "cut_demand_units": 870,
+    "moved_to_neighbour_units": 39,
+    "lost_demand_units": 831,
+    "subcategory_gap_mtry": -0.25
+   },
+   "rows": []
+  },
+  "model|winter": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 16,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  },
+  "model|summer": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 1,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  },
+  "oracle_demand|winter": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 16,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  },
+  "oracle_demand|summer": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 1,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  },
+  "oracle_share|winter": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 16,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  },
+  "oracle_share|summer": {
+   "summary": {
+    "cut_options": 0,
+    "carried_options": 1,
+    "cut_plan_units": 0,
+    "cut_demand_units": 0,
+    "moved_to_neighbour_units": 0,
+    "lost_demand_units": 0,
+    "subcategory_gap_mtry": 0.0
+   },
+   "rows": []
+  }
+ }
+}

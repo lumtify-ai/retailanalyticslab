@@ -1,0 +1,37 @@
+[project]
+name = "sku-rationalisation"
+version = "0.1.0"
+description = "SKU rationalisation case of the Retail Analytics Lab (v4): which Collection options to cut before the initial order, arms compared on the same demand paths in the v4 engine"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/rasyonalizasyon, the Initial allocation band). The shared
+# library (cases/shared) brings the source connection and the clean views; Initial allocation's English case
+# (cases/initial-allocation, package `initial_allocation`) brings the engine, its recorder and run cache; the
+# Markdown calendar's English case (cases/markdown-calendar) the markdown TRY measure. The engine needs the
+# pinned generator `perakende-veri` (with `ilk_alim_carpani`) and the glossary package `retail-lab-data` (both
+# come with data/). Setup: pip install -e ../shared, -e ../../data, --no-deps -e ../initial-allocation,
+# --no-deps -e ../markdown-calendar, then --no-deps -e ".[dev]" (README).
+dependencies = ["retail-analytics", "initial-allocation", "markdown-calendar", "duckdb>=1.0", "pandas>=2.0,<3",
+                "numpy>=1.26,<3", "pyarrow>=14"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["sku_rationalisation*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+# the parity tests compare this case with the Turkish code; they skip without the parity outputs:
+# `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = [
+    "data: needs the real English v4 data (slow)",
+    "slow: a FULL run (~4 min, ~8 GB); skipped unless the -m expression names it: -m \"data and slow\"",
+    "parity: compares this case's outputs with the Turkish code's outputs",
+]
+# numpy 2.5 + pandas 2.3: a "generic unit" warning inside Timedelta (not ours)
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning", "ignore:.*force_all_finite:FutureWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

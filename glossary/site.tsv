@@ -58,6 +58,7 @@ series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markd
 series	is-zekasi/algoritma-basari	Algoritma başarısı	business-intelligence/algorithm-success	Algorithm success	
 series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
 series	is-zekasi/satis-kaybi	Satış kaybı	business-intelligence/lost-sales	Lost sales	
+series	koleksiyon/sku-rasyonalizasyonu	Koleksiyonu daraltmak	collection/sku-rationalisation	Narrowing the collection	
 series	magaza-kumeleme/magaza-gruplama	Mağaza gruplama	store-clustering/store-grouping	Store grouping	
 series	range-plan/yasam-egrisi	Yaşam eğrisi	range-plan/life-cycle-curve	Life-cycle curve	
 series	replenishment/depodan-magazaya	Depodan mağazaya	replenishment/warehouse-to-store	Warehouse to store	
@@ -146,3 +147,9 @@ article	range-plan/yasam-egrisi/basari-nasil-olculur	Başarı Nasıl Ölçülür
 article	is-zekasi/algoritma-basari/herkes-kazandi	Herkes Kazandı	business-intelligence/algorithm-success/everyone-won	Everyone won	
 article	is-zekasi/algoritma-basari/neye-gore-basarili	Neye Göre Başarılı	business-intelligence/algorithm-success/successful-by-what-measure	Successful by what measure?	
 article	is-zekasi/algoritma-basari/hakem-yokken	Hakem Yokken	business-intelligence/algorithm-success/without-a-referee	Without a referee	
+article	koleksiyon/sku-rasyonalizasyonu/hangisini-cikaralim	Hangisini Çıkaralım?	collection/sku-rationalisation/which-one-do-we-cut	Which one do we cut?	
+article	koleksiyon/sku-rasyonalizasyonu/kural-tabanli-yontem	Kural Tabanlı Yöntem	collection/sku-rationalisation/cutting-the-tail	Cutting the tail	
+article	koleksiyon/sku-rasyonalizasyonu/talep-nereye-gider	Talep Nereye Gider	collection/sku-rationalisation/where-does-the-demand-go	Where does the demand go?	
+article	koleksiyon/sku-rasyonalizasyonu/kesmenin-hesabi	Kesmenin Hesabı	collection/sku-rationalisation/carry-or-cut	Carry or cut	
+article	koleksiyon/sku-rasyonalizasyonu/karar-nasil-verilir	Bu Karar Nasıl Verilir	collection/sku-rationalisation/how-the-decision-is-made	How the decision to cut is made	
+article	koleksiyon/sku-rasyonalizasyonu/basari-nasil-olculur	Başarı Nasıl Ölçülür	collection/sku-rationalisation/how-success-is-measured	How the success of a cut is measured	

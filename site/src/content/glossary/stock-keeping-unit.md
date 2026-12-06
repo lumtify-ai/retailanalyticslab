@@ -64,3 +64,8 @@ The number of SKUs is a cost as well. Every new colour and size means one
 more bin in the warehouse, one more hanger in the store and one more row in
 the report. As the collection widens, each SKU gets less depth and the
 chance of broken sizes rises.
+
+SKU rationalisation, despite its name, is usually done at option level: we
+take a colour out of the collection, not a size. The
+[Narrowing the Collection](/collection/sku-rationalisation/) series measures
+what that decision leads to.

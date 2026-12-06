@@ -18,3 +18,8 @@ substitution cannot be told apart from a normal sale.
 Substitution also comes into play when the life cycle curve is estimated from
 sales: a neighbouring product partly takes over a product's sales in the
 weeks its shelf is empty (see product life cycle curve).
+
+How much of an option's sales would move to a neighbouring option if it were
+taken out of the collection also depends on substitution. The
+[Narrowing the Collection](/collection/sku-rationalisation/) series asks
+that question.

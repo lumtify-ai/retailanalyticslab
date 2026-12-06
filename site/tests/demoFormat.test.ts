@@ -76,6 +76,16 @@ describe('demoValue', () => {
     expect(demoValue('contribution_mtry', 12.5)).toBe('12.50')
   })
 
+  it("prints the narrowing-the-collection measures with the report's decimals", () => {
+    // The report prints the subcategory's contribution gap in million TRY with
+    // two decimals (its DEMO table) and the units as whole numbers; a value
+    // that rounds to zero shows no minus.
+    expect(demoValue('subcategory_gap_mtry', -1.5)).toBe('-1.50')
+    expect(demoValue('subcategory_gap_mtry', 0)).toBe('0.00')
+    expect(demoValue('subcategory_gap_mtry', -0.001)).toBe('0.00')
+    expect(demoValue('cut_plan_units', 4800)).toBe('4,800')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],
