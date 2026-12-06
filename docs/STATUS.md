@@ -119,6 +119,15 @@ Phase 0 (glossary):
 ## Next
 
 1. Phase 4: all ten series are ported and committed (2026-12-06).
+   - **Algorithm Success series done** (`/business-intelligence/algorithm-success/`, 3
+     articles, with its bridge), published on the Turkish site 2026-12-05 after PLAN was
+     written. No case code: it sets the other series' published results side by side.
+     The Turkish rule is kept and made stricter: every number in the series appears
+     whole in another *published* English article (`site/tests/algorithmSuccess.test.ts`;
+     a planted 0.347 fails). All 63 figures were found in the English article of the
+     series they come from; every link points to the English counterpart. Wording: the
+     three titles ("Everyone won", "Successful by what measure?", "Without a referee");
+     "Full marks"; "report cards".
    - **RPT series done** (`/rpt/repeat-order/`, 6 articles, published). Code in
      `cases/rpt/` (package `repeat_order`; kinds `rpt_*`, 514 rows). The English full run
      was finished (begun before rule B) and equals the Turkish run exactly: report 4,596
@@ -450,3 +459,9 @@ Phase 0 (glossary):
     side", as in size and pack (the cast pages state no relationship).
   - every other "Wording for the owner" item above is kept as written, including all
     titles; initial allocation's article 3 showing the generator's own rule is kept.
+- 2026-12-06: **generator re-pinned** from 632d0ca to Turkish origin/main 4514351, which
+  adds `dunya_kur(..., ilk_alim_carpani=...)` for the SKU rationalisation case (the only
+  other source changes are the Kaggle/HF packaging tools). Default output unchanged: a
+  retail build with the new pin equals the old one in all 18 tables, every row (EXCEPT
+  ALL both ways); `test_glossary` 78 passed. CRM is built from the same world code and
+  is not rebuilt. The review library's SHA-256 is the same at both commits.
