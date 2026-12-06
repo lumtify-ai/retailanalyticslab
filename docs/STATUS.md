@@ -290,9 +290,12 @@ Phase 0 (glossary):
    124 pages, the counter's Analytics Engine dataset `retaillab_counter`) and answers at
    https://retailanalyticslab.suyunu.workers.dev; every page's canonical URL is on
    retailanalyticslab.com. Left for the owner:
-   - the domain: retailanalyticslab.com is registered at Natro and uses Natro's name
-     servers, so it is not a zone in the Cloudflare account. Add the zone in Cloudflare,
-     switch the name servers at Natro, then attach the apex and www to the Worker as
+   - the domain: retailanalyticslab.com is registered at Natro. The zone was added to the
+     Cloudflare account on 2026-12-06 (Free plan; the scan found a parking A record, a
+     www CNAME to Natro's redirect and an SPF TXT, no MX). Still to do: at Natro, replace
+     ns1/ns2.natrohost.com with brenna.ns.cloudflare.com and venkat.ns.cloudflare.com
+     (DNSSEC off), wait for the zone to turn active, then remove the parking A and www
+     CNAME and attach the apex and www to the Worker as
      custom domains in the dashboard (wrangler.jsonc leaves `routes` out on purpose).
      Afterwards `workers_dev` can be turned off so only the canonical host serves.
    - Search Console: a domain property for retailanalyticslab.com (DNS TXT record in the
