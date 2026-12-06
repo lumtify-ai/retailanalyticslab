@@ -44,8 +44,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]                   # the repository
 LIBRARY = ROOT / "glossary" / "library.tsv"
 COLUMNS = ROOT / "glossary" / "columns.tsv"
-WORKING = Path(os.environ.get("LUMODA_SP_NAMES") or
-               r"C:\Users\suyun\AppData\Local\Temp\claude\92d2df4375650e54\c1cc0904-6ad2-4f12-9dfc-867daf1f32dd\scratchpad\sp")
+# optional folder of staged glossary rows (*.tsv), read before they are appended to library.tsv
+WORKING = Path(os.environ["LUMODA_SP_NAMES"]) if os.environ.get("LUMODA_SP_NAMES") else None
 
 VOLATILE = {"key", "measure_code", "lumoda_key", "engine_seconds", "run_seconds", "seconds", "peak_memory_gb",
             "measure_seconds", "description", "note", "definition", "code", "game_measure_code"}
@@ -64,7 +64,7 @@ def _rows() -> list[dict]:
     rows = []
     if LIBRARY.is_file():
         rows += list(csv.DictReader(LIBRARY.open(encoding="utf-8"), delimiter="\t"))
-    if WORKING.is_dir():
+    if WORKING is not None and WORKING.is_dir():
         for p in sorted(WORKING.glob("*.tsv")):
             if p.name in ("vocab.tsv",):
                 continue
