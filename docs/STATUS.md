@@ -328,7 +328,6 @@ Phase 0 (glossary):
      English series is built, run `npm run export-pairs` (from `site/`) and commit the
      JSON in the Turkish repo. Turkish site tests 424 passed before the merge.
 
-
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
