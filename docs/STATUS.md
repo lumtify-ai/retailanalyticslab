@@ -321,13 +321,13 @@ Phase 0 (glossary):
      pairs); noindex pages and the 404 link none. 123 pages; every Turkish URL answers
      200 live and none is noindex. Tests: `tests/editions.test.ts` and the hreflang block
      of `tests/build.test.ts` (site 437 passed).
-   - **hreflang, Turkish side: ready, not merged.** Branch `feat/ingilizce-hreflang`
-     (e31a704, on Turkish main d08d615, in the worktree `C:/Claude/pa-hreflang`, not
-     pushed): `Temel.astro` prints `tr` (self), `en` and `x-default` (the English page)
-     from `site/src/data/ingilizce.json`, which this repo writes with `npm run
-     export-pairs` after a build (only indexed English pages). Turkish site tests 424
-     passed. Waits for the owner, who is working on the Turkish site, to pick a moment;
-     after each new English series, re-run `export-pairs` there and commit the JSON.
+   - **hreflang, Turkish side: live (2026-12-07).** Owner approved; e31a704
+     fast-forwarded into Turkish `main` and pushed, the Turkish site rebuilt from GitHub
+     and serves `tr` (self), `en` and `x-default` (the English page) on every paired
+     page, from `site/src/data/ingilizce.json`. This repo writes that file: after a new
+     English series is built, run `npm run export-pairs` (from `site/`) and commit the
+     JSON in the Turkish repo. Turkish site tests 424 passed before the merge.
+
 
 ## Decisions log
 
