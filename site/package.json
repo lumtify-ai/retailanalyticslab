@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run validate && astro build",
+    "build": "npm run validate && npm run port-status -- --warn && astro build",
+    "port-status": "tsx scripts/port-status.ts",
+    "export-pairs": "tsx scripts/export-pairs.ts",
     "preview": "astro preview",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",

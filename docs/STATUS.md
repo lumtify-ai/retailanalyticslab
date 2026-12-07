@@ -305,6 +305,29 @@ Phase 0 (glossary):
      agent). Google's first read, minutes after the name-server switch, said "Couldn't
      fetch"; check again once DNS has settled and resubmit if it still says so.
 5. Wording review done (2026-12-06; see the decisions log).
+6. Keeping the two editions together (2026-12-07):
+   - **Port report.** `npm run port-status` (from `site/`) pairs every Turkish content
+     file (articles, series, areas, terms, cast, demo files) with its English file
+     through the glossary and lists what is not ported, English files whose Turkish
+     source is gone, and Turkish files committed after their English file last changed.
+     `npm run build` runs it with `--warn` (it never blocks a deploy). The Turkish repo is
+     `TR_EDITION_REPO` or `../perakendeanalitigi`. First run: 145 pairs, nothing missing,
+     nothing edited later. Demo file names are glossary rows now (`site.tsv`, kind `demo`).
+     It covers the site only: the generator (`veri/`) and the case code (`vakalar/`) are
+     not in it. The Turkish `main` moved to d08d615 on 2026-12-06/07 (logistics layer,
+     "veri v4 C"); this repo's data stays pinned at 4514351 until that is looked at.
+   - **hreflang, English side: live.** Every indexed page links itself (`en`,
+     `x-default`) and its Turkish page (`tr`), from `src/lib/editions.ts` (glossary
+     pairs); noindex pages and the 404 link none. 123 pages; every Turkish URL answers
+     200 live and none is noindex. Tests: `tests/editions.test.ts` and the hreflang block
+     of `tests/build.test.ts` (site 437 passed).
+   - **hreflang, Turkish side: ready, not merged.** Branch `feat/ingilizce-hreflang`
+     (e31a704, on Turkish main d08d615, in the worktree `C:/Claude/pa-hreflang`, not
+     pushed): `Temel.astro` prints `tr` (self), `en` and `x-default` (the English page)
+     from `site/src/data/ingilizce.json`, which this repo writes with `npm run
+     export-pairs` after a build (only indexed English pages). Turkish site tests 424
+     passed. Waits for the owner, who is working on the Turkish site, to pick a moment;
+     after each new English series, re-run `export-pairs` there and commit the JSON.
 
 ## Decisions log
 
@@ -511,3 +534,6 @@ Phase 0 (glossary):
 - 2026-12-06 (owner): repository made public, and the site deployed to Cloudflare
   Workers on the public switch, as decided earlier the same day. The custom domain and
   Search Console need the owner's registrar and Google accounts.
+- 2026-12-07: hreflang `x-default` points at the English page on both sites (the
+  international reader's version); `tr` and `en` as usual. Recommended option, taken
+  under the owner's standing instruction.

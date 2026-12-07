@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { findAlgorithm, findStage, MAP } from '../src/data/map'
+import { TURKISH_SITE, turkishPath } from '../src/lib/editions'
 import {
   activeAlgorithms,
   AREA_ROOT,
@@ -2933,5 +2934,37 @@ describe('article page side navigation', () => {
     const css = linkedCss(read('glossary/index.html'))
     expect(css).toMatch(/\.series-side-menu[^{]*\{[^}]*position:\s*sticky/)
     expect(css).toMatch(/\.in-this-article[^{]*\{[^}]*position:\s*sticky/)
+  })
+})
+
+describe('hreflang pairs with the Turkish edition', () => {
+  const ALTERNATE = /<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g
+
+  it('every indexed page names itself and its Turkish page; noindex pages and the 404 name none', () => {
+    const wrong: string[] = []
+    let paired = 0
+    for (const { path, html } of allPages()) {
+      const links = [...html.matchAll(ALTERNATE)].map((m) => [m[1], m[2]])
+      const urlPath = '/' + path.replace(/index\.html$/, '')
+      if (path === '404.html' || html.includes(NOINDEX)) {
+        if (links.length > 0) wrong.push(`${path}: hreflang on a page that is not indexed`)
+        continue
+      }
+      const tr = turkishPath(urlPath)
+      if (tr === undefined) {
+        wrong.push(`${path}: indexed page with no Turkish pair in the glossary`)
+        continue
+      }
+      const self = SITE + urlPath
+      const expected = [
+        ['en', self],
+        ['tr', TURKISH_SITE + tr],
+        ['x-default', self],
+      ]
+      if (JSON.stringify(links) !== JSON.stringify(expected)) wrong.push(`${path}: ${JSON.stringify(links)}`)
+      else paired += 1
+    }
+    expect(wrong).toEqual([])
+    expect(paired).toBeGreaterThan(100)
   })
 })

@@ -153,3 +153,13 @@ article	koleksiyon/sku-rasyonalizasyonu/talep-nereye-gider	Talep Nereye Gider	co
 article	koleksiyon/sku-rasyonalizasyonu/kesmenin-hesabi	Kesmenin Hesabı	collection/sku-rationalisation/carry-or-cut	Carry or cut	
 article	koleksiyon/sku-rasyonalizasyonu/karar-nasil-verilir	Bu Karar Nasıl Verilir	collection/sku-rationalisation/how-the-decision-is-made	How the decision to cut is made	
 article	koleksiyon/sku-rasyonalizasyonu/basari-nasil-olculur	Başarı Nasıl Ölçülür	collection/sku-rationalisation/how-success-is-measured	How the success of a cut is measured	
+demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
+demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
+demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
+demo	ilk-sevkiyat	İlk Sevkiyat demosu	initial-allocation	Initial allocation dial	
+demo	indirim-takvimi	İndirim Takvimi demosu	markdown-calendar	Markdown calendar dial	
+demo	kiriklik-transferi	Kırıklık Transferi demosu	broken-size-transfer	Broken-size transfer dial	
+demo	magaza-gruplama	Mağaza Gruplama demosu	store-grouping	Store grouping dial	
+demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU rationalisation dial	
+demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
+demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	

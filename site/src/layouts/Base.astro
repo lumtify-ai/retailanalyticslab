@@ -1,6 +1,7 @@
 ---
 // site/src/layouts/Base.astro
 import '../styles/site.css'
+import { TURKISH_SITE, turkishPath } from '../lib/editions'
 
 interface Props {
   title: string
@@ -21,6 +22,13 @@ const { title, description, structuredData, noindex = false, layout = 'reading' 
 // home page too — putting only the domain in the title did not say in the tab
 // what the site is about.
 const fullTitle = `${title} · retailanalyticslab.com`
+
+// The same page on the Turkish edition (src/lib/editions.ts), announced to
+// search engines with hreflang so each reader is shown their own language. A
+// noindex page announces no pair: it is not meant to be found at all. Google
+// honours the pair only once the Turkish page links back.
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const turkish = noindex ? undefined : turkishPath(Astro.url.pathname)
 
 const organisation = {
   '@context': 'https://schema.org',
@@ -45,7 +53,16 @@ const organisation = {
          indexed. */
       noindex && <meta name="robots" content="noindex" />
     }
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    {
+      turkish && (
+        <>
+          <link rel="alternate" hreflang="en" href={canonical} />
+          <link rel="alternate" hreflang="tr" href={new URL(turkish, TURKISH_SITE)} />
+          <link rel="alternate" hreflang="x-default" href={canonical} />
+        </>
+      )
+    }
     <script type="application/ld+json" set:html={JSON.stringify(organisation)} is:inline />
     {
       structuredData && (
