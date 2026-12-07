@@ -327,6 +327,12 @@ Phase 0 (glossary):
      page, from `site/src/data/ingilizce.json`. This repo writes that file: after a new
      English series is built, run `npm run export-pairs` (from `site/`) and commit the
      JSON in the Turkish repo. Turkish site tests 424 passed before the merge.
+   - **Turkish repo's CLAUDE.md (2026-12-07, owner asked).** The Turkish repo had no
+     CLAUDE.md; it now has one (5b13ebf on Turkish `main`, not pushed yet) carrying only
+     the working notes for this edition: `ingilizce.json` is never edited by hand, new
+     Turkish pages need nothing, renaming or unpublishing a paired page breaks the
+     Turkish build test and is fixed here (glossary, export-pairs) plus a redirect there,
+     and the data pin is raised here on purpose.
 
 ## Decisions log
 
