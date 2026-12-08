@@ -30,7 +30,7 @@ python -m venv ..\.venv
 
 The logistics layer (C: warehouse, picking, routes, network, returns; 27 tables) is
 built by the Turkish generator from the published retail and CRM files
-(`python -m perakende_veri.lojistik.uret` in the Turkish `veri/`, about two hours) and
+(`python -m perakende_veri.lojistik.uret` in the Turkish `veri/`) and
 relabelled here from that build. `build_tr` does not build it. Its ids are partly built
 on other ids (`M-T000123` → `S-D000123`, a store's pick order for a delivery); those are
 the `join` rows of `codes.tsv`.

@@ -55,6 +55,39 @@ const TABLES_B = [
   { name: 'review', rows: '~78k', description: 'Product reviews and ratings on online sales' },
 ]
 
+// Layer C: logistics (the Turkish generator's lojistik layer, "veri v4 C"), in its
+// publication order. Row counts from the English build (data/output/en/
+// lumoda-v4-logistics.duckdb), which has the Turkish build's rows exactly.
+const TABLES_C = [
+  { name: 'product_dimensions', rows: '8,506', description: 'Volume, weight, foldable and hanging, for every SKU' },
+  { name: 'carton_type', rows: '4', description: 'The four standard cartons: inner size, maximum weight, cost' },
+  { name: 'pallet_type', rows: '1', description: 'The EUR pallet: height limit, maximum weight, cartons per pallet' },
+  { name: 'delivery', rows: '17,556', description: 'One day’s goods from the DC to one store: units by shipment type, volume, weight, cartons, pallets' },
+  { name: 'store_flow', rows: '3,105', description: 'Goods leaving a store, to another store or back to the DC' },
+  { name: 'dc_zone', rows: '6', description: 'Zones of the Gebze DC: goods-in, reserve, pick, returns, dispatch, dock' },
+  { name: 'dc_location', rows: '6,240', description: 'Pick and reserve locations: aisle, bay, level, position, coordinates, capacity' },
+  { name: 'slotting', rows: '~16k', description: 'Lumoda’s slotting: the pick location of each SKU, period by period' },
+  { name: 'pick_order', rows: '~3.59 million', description: 'Pick orders: one per store delivery, one per online receipt; release and cut-off' },
+  { name: 'pick_line', rows: '~9.99 million', description: 'Lines of the pick orders, with their pick location' },
+  { name: 'picker', rows: '62', description: 'Warehouse pickers' },
+  { name: 'shift', rows: '15', description: 'Shifts by weekday: start, end, headcount' },
+  { name: 'picking_actual', rows: '~3.71 million', description: 'Every pick tour as Lumoda picks today, measured: time, lines, walking distance' },
+  { name: 'vehicle_type', rows: '3', description: 'Van, rigid and artic: capacity, cost per km, per trip and per driver hour' },
+  { name: 'part_load_tariff', rows: '5', description: 'Part-load cost per pallet by distance band' },
+  { name: 'fleet', rows: '24', description: 'Lumoda’s own vehicles' },
+  { name: 'driver_rules', rows: '1', description: 'Driving, break and rest limits' },
+  { name: 'store_receiving', rows: '84', description: 'Each store’s delivery window, unloading time, dock and largest vehicle' },
+  { name: 'node', rows: '88', description: 'The DC, the stores and the candidate facilities, with coordinates' },
+  { name: 'distance', rows: '7,744', description: 'Node to node: straight-line and road km, planned driving time' },
+  { name: 'lumoda_route', rows: '17,640', description: 'Lumoda’s route plan: which vehicle carries which delivery, in what order' },
+  { name: 'lumoda_route_stop', rows: '12,523', description: 'Every stop of those routes, measured: planned and actual arrival, waiting, lateness' },
+  { name: 'lumoda_route_cost', rows: '5,759', description: 'Every vehicle trip, measured: km, duration, cost, breaches' },
+  { name: 'candidate_facility', rows: '4', description: 'Candidate DCs and cross-docks: fixed, opening and handling cost, capacity' },
+  { name: 'trunk_tariff', rows: '3', description: 'Artic trunking cost from Gebze to each candidate' },
+  { name: 'return_arrival', rows: '~1.89 million', description: 'Every return arriving at the DC, with its time' },
+  { name: 'returns_processing_actual', rows: '~98.8k', description: 'Every returns carton as Lumoda processes returns today, measured' },
+]
+
 // Sizes from the Turkish veri/README.md "İndirme" (download) section: they are
 // the sizes of the Turkish release files linked below.
 const ASSETS_A = [
@@ -74,7 +107,8 @@ const DESCRIPTION =
   'retailanalyticslab.com: 84 stores and an online channel, 2023–2025, 8,506 ' +
   'SKUs, 18 suppliers and a warehouse of finite capacity. A CRM layer sits on ' +
   'top of the retail layer: customers, receipts, online behaviour and reviews. ' +
-  'Available as CSV, Parquet and a single-file DuckDB database.'
+  'Available as CSV, Parquet and a single-file DuckDB database. A logistics ' +
+  'layer (warehouse, picking, delivery routes, returns) is built from source.'
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -116,7 +150,7 @@ const structuredData = {
 
   <h2>Tables</h2>
   <p>
-    The data comes in two layers that share their keys (<code>product_id</code>, <code>store_id</code>, <code>promotion_id</code>);
+    The data comes in three layers that share their keys (<code>product_id</code>, <code>store_id</code>, <code>promotion_id</code>);
     for the full picture, use them together.
   </p>
   <p>
@@ -151,6 +185,37 @@ const structuredData = {
     <tbody>
       {
         TABLES_B.map((table) => (
+          <tr>
+            <td><code>{table.name}</code></td>
+            <td>{table.rows}</td>
+            <td>{table.description}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h3>Layer C: logistics</h3>
+  <p>
+    How the same goods leave the Gebze warehouse, travel to the stores and come
+    back as returns. The layer is built on the two above and changes nothing in
+    them: a delivery is the sum of the day’s shipment rows to one store, to the unit.
+    It holds the inputs (the warehouse, the vehicles, the stores’ delivery windows,
+    the distances) and Lumoda’s plans as they run today, each one measured: the
+    tables with <code>actual</code> and <code>lumoda_</code> in their name.
+  </p>
+  <p>
+    What turns a plan into the time it actually takes (traffic, unloading, picking
+    speed) is not published. A method you write is measured by the same engine as
+    Lumoda’s plans, so the only way to know how a plan performs is to measure it.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Table</th><th>Rows</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      {
+        TABLES_C.map((table) => (
           <tr>
             <td><code>{table.name}</code></td>
             <td>{table.rows}</td>
@@ -197,6 +262,9 @@ const structuredData = {
     }
   </ul>
 
+  <h3>Layer C (logistics)</h3>
+  <p>No published files yet, in either edition. The build below produces it.</p>
+
   <h2>Building it yourself</h2>
   <p>
     The generator is open and its seed is fixed: the same command always produces
@@ -212,6 +280,15 @@ python -m retail_lab_data.build_tr
 python -m retail_lab_data.build_tr --crm
 python -m retail_lab_data.relabel
 python -m retail_lab_data.relabel --layer crm</code></pre>
+  <p>
+    The logistics layer is built by the Turkish generator from its own published
+    retail and CRM files, and relabelled here from that build:
+  </p>
+  <pre><code>git clone {TR_REPO}
+cd perakendeanalitigi/veri
+python -m perakende_veri.lojistik.uret
+cd ../../retailanalyticslab/data
+python -m retail_lab_data.relabel --layer logistics --source ../../perakendeanalitigi/veri/cikti/v4_lojistik/parquet</code></pre>
 
   <p>
     How the build works and what its tests check: <a href={`${REPO}/blob/main/data/README.md`}>data/README.md</a>. The full
