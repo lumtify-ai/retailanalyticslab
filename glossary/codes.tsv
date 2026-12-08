@@ -13,3 +13,19 @@ customer_id	prefix	K	C	K0000001 → C0000001
 receipt_id	prefix	F	R	F00000001 → R00000001
 receipt_line_id	prefix	FS	RL	FS000000001 → RL000000001
 review_id	prefix	Y	RV	Y0000001 → RV0000001
+location	word	GEBZE	GEBZE	candidate facility ids (logistics layer)
+location	word	ANKARA	ANKARA	
+location	word	IZMIR	IZMIR	
+location	word	ADANA	ADANA	
+delivery_id	prefix	T	D	T000000 → D000000 (delivery)
+flow_id	prefix	A	F	A000000 → F000000 (store flow)
+dc_location_id	prefix	T	P	T01-01-1-1 → P01-01-1-1 (pick location)
+dc_location_id	prefix	R	R	R01-01-1-1 (reserve location)
+picker_id	prefix	TP	P	TP000 → P000
+vehicle_id	prefix	KTT	VAN	KTT01 → VAN01
+vehicle_id	prefix	KMY	RGD	KMY01 → RGD01
+vehicle_id	prefix	TIR	ART	TIR01 → ART01
+pick_order_id	join	M-	S-	M-<delivery_id> → S-<delivery_id> (store order)
+pick_order_id	join	O-	O-	O-<receipt_id> (online order)
+return_id	join	O-	O-	O-<receipt_line_id> (online return)
+return_id	join	K-	CS-	K-<store_id>-<yyyymmdd>-<product_id> → CS-… (closed store)

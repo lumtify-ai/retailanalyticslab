@@ -9,7 +9,7 @@ import duckdb
 
 DATA_DIR = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = DATA_DIR / "output"
-LAYERS = ("retail", "crm")
+LAYERS = ("retail", "crm", "logistics")
 
 
 def is_string(dtype: str) -> bool:

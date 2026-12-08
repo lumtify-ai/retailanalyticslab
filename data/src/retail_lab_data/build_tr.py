@@ -31,7 +31,7 @@ import pandas as pd
 OUTPUT_DIR = Path(__file__).resolve().parents[2] / "output" / "tr"
 TURKISH_REPO = Path("C:/Claude/perakendeanalitigi")
 REVIEW_LIBRARY = "veri/src/perakende_veri/v4/crm/yorum_kutuphanesi.jsonl"
-# SHA-256 of the review library (2,469,653 bytes), unchanged from 632d0ca to 4514351.
+# SHA-256 of the review library (2,469,653 bytes), unchanged from 632d0ca to ace799d.
 REVIEW_LIBRARY_SHA256 = "8f54d144c5a50065cb809addb20f2b55b21f34e7b66e67fb0e1f977052b6f217"
 
 

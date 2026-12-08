@@ -283,3 +283,31 @@ online_list	indirim	sale
 online_list	yeni_gelenler	new_in
 online_list_prefix	kategori	category	kategori:<category>:<gender> → category:<category>:<gender>
 online_list_prefix	arama	search	arama:<subcategory> → search:<subcategory>
+carton_type	Küçük	Small	
+carton_type	Orta	Medium	
+carton_type	Büyük	Large	
+carton_type	Çok Büyük	Extra Large	
+pallet_type	EUR	EUR	Euro pallet, 120 × 80 cm
+dc_zone	mal_kabul	goods_in	
+dc_zone	rezerv	reserve	
+dc_zone	toplama	pick	
+dc_zone	iade_isleme	returns	
+dc_zone	sevk_hazirlik	dispatch	
+dc_zone	rampa	dock	
+pick_order_type	magaza	store	
+pick_order_type	online	online	
+shift	sabah	morning	
+shift	ara	mid	
+shift	aksam	evening	
+vehicle_type	kamyonet	van	
+vehicle_type	kamyon	rigid	rigid truck, 18 pallets
+vehicle_type	tir	artic	articulated lorry, 33 pallets
+vehicle_type	parsiyel	part_load	only in route plans: carried by a carrier, paid per pallet
+ownership	oz	own	
+node_type	depo	dc	
+node_type	magaza	store	
+node_type	aday	candidate	
+facility_type	depo	dc	
+facility_type	aktarma	cross_dock	
+return_source	online	online	
+return_source	kapali_magaza	closed_store	a store return falling on a day the store was closed

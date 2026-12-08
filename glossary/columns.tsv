@@ -211,3 +211,238 @@ crm	yorum	urun_id	review	product_id	SKU id.
 crm	yorum	tarih	review	date	Review date.
 crm	yorum	puan	review	rating	Rating, 1–5.
 crm	yorum	metin	review	review_text	Review text (Turkish).
+logistics	urun_fizik		product_dimensions		Physical attributes of every SKU: volume, weight, foldable, hanging. Generated from subcategory and size.
+logistics	urun_fizik	urun_id	product_dimensions	product_id	SKU id.
+logistics	urun_fizik	hacim_dm3	product_dimensions	volume_dm3	Volume of one unit, dm³.
+logistics	urun_fizik	agirlik_kg	product_dimensions	weight_kg	Weight of one unit, kg.
+logistics	urun_fizik	katlanabilir	product_dimensions	is_foldable	Can be folded flat.
+logistics	urun_fizik	askili	product_dimensions	is_hanging	Shipped on a hanger (hanging garment).
+logistics	koli_tipi		carton_type		The four standard cartons: inner dimensions, maximum weight, unit cost.
+logistics	koli_tipi	koli_tipi	carton_type	carton_type	Carton size: Small, Medium, Large, Extra Large.
+logistics	koli_tipi	en_cm	carton_type	width_cm	Inner width, cm.
+logistics	koli_tipi	boy_cm	carton_type	length_cm	Inner length, cm.
+logistics	koli_tipi	yukseklik_cm	carton_type	height_cm	Inner height, cm.
+logistics	koli_tipi	hacim_dm3	carton_type	volume_dm3	Inner volume, dm³.
+logistics	koli_tipi	max_kg	carton_type	max_weight_kg	Maximum weight, kg.
+logistics	koli_tipi	birim_tl	carton_type	unit_cost_try	Cost of one carton, TRY.
+logistics	palet_tipi		pallet_type		The pallet Lumoda ships on (EUR): footprint, height limit, maximum weight, cartons per pallet.
+logistics	palet_tipi	palet_tipi	pallet_type	pallet_type	Pallet type (EUR).
+logistics	palet_tipi	en_cm	pallet_type	width_cm	Width, cm.
+logistics	palet_tipi	boy_cm	pallet_type	length_cm	Length, cm.
+logistics	palet_tipi	yukseklik_cm	pallet_type	height_cm	Maximum loaded height, cm.
+logistics	palet_tipi	max_kg	pallet_type	max_weight_kg	Maximum load, kg.
+logistics	palet_tipi	palet_basina_koli	pallet_type	cartons_per_pallet	Cartons of the reference type per pallet.
+logistics	palet_tipi	koli_tipi	pallet_type	carton_type	Reference carton type for cartons_per_pallet.
+logistics	teslimat		delivery		One day's goods from the warehouse (DC) to one store: the sum of the published shipment rows with source DC on that date and destination. Units match the shipment table exactly.
+logistics	teslimat	teslimat_id	delivery	delivery_id	Delivery id (D000000…).
+logistics	teslimat	tarih	delivery	date	Departure date.
+logistics	teslimat	varis_tarihi	delivery	arrival_date	Arrival date (the published one, or departure plus transit when not published).
+logistics	teslimat	varis_yayimli	delivery	arrival_published	False for the 14 deliveries leaving at the end of the window whose arrival the shipment table does not publish.
+logistics	teslimat	hedef	delivery	destination	Store id.
+logistics	teslimat	adet_replenishment	delivery	units_replenishment	Units shipped as replenishment.
+logistics	teslimat	adet_ilk_dagitim	delivery	units_initial_allocation	Units shipped as initial allocation.
+logistics	teslimat	adet_acilis_transferi	delivery	units_opening_transfer	Units shipped as opening transfer.
+logistics	teslimat	adet_outlet_akisi	delivery	units_outlet_transfer	Units shipped as outlet transfer.
+logistics	teslimat	adet	delivery	units	Total units.
+logistics	teslimat	satir	delivery	lines	Shipment lines (SKUs).
+logistics	teslimat	hacim_dm3	delivery	volume_dm3	Volume, dm³.
+logistics	teslimat	agirlik_kg	delivery	weight_kg	Weight, kg.
+logistics	teslimat	koli	delivery	cartons	Cartons, by Lumoda's carton-filling rule.
+logistics	teslimat	palet	delivery	pallets	Pallet equivalent.
+logistics	magaza_akisi		store_flow		Goods leaving a store (to another store or back to the DC). Not routed; shown at part-load cost only.
+logistics	magaza_akisi	akis_id	store_flow	flow_id	Flow id (F000000…).
+logistics	magaza_akisi	tarih	store_flow	date	Departure date.
+logistics	magaza_akisi	varis_tarihi	store_flow	arrival_date	Arrival date.
+logistics	magaza_akisi	kaynak	store_flow	source	Store id.
+logistics	magaza_akisi	hedef	store_flow	destination	Store id or DC.
+logistics	magaza_akisi	tip	store_flow	type	Shipment type (as in the shipment table).
+logistics	magaza_akisi	adet	store_flow	units	Units.
+logistics	magaza_akisi	hacim_dm3	store_flow	volume_dm3	Volume, dm³.
+logistics	magaza_akisi	agirlik_kg	store_flow	weight_kg	Weight, kg.
+logistics	magaza_akisi	koli	store_flow	cartons	Cartons.
+logistics	magaza_akisi	palet	store_flow	pallets	Pallet equivalent.
+logistics	magaza_akisi	km	store_flow	km	Road distance, km.
+logistics	magaza_akisi	parsiyel_tl	store_flow	part_load_cost_try	Part-load cost, TRY.
+logistics	depo_bolge		dc_zone		Zones of the Gebze warehouse as rectangles in metres: goods-in, reserve, pick, returns, dispatch, dock.
+logistics	depo_bolge	bolge	dc_zone	zone	Zone.
+logistics	depo_bolge	x0	dc_zone	x0	Left edge, m.
+logistics	depo_bolge	y0	dc_zone	y0	Bottom edge, m.
+logistics	depo_bolge	x1	dc_zone	x1	Right edge, m.
+logistics	depo_bolge	y1	dc_zone	y1	Top edge, m.
+logistics	depo_lokasyon		dc_location		Storage locations in the pick and reserve zones: aisle, bay, level, position, coordinates and capacity.
+logistics	depo_lokasyon	lokasyon_id	dc_location	location_id	Location id: P… in the pick zone, R… in reserve (aisle-bay-level-position).
+logistics	depo_lokasyon	lokasyon_no	dc_location	location_no	Location number in Lumoda's slotting order (aisle, bay front to back, level bottom up, position).
+logistics	depo_lokasyon	bolge	dc_location	zone	Zone: pick or reserve.
+logistics	depo_lokasyon	koridor	dc_location	aisle	Aisle.
+logistics	depo_lokasyon	raf	dc_location	bay	Bay.
+logistics	depo_lokasyon	seviye	dc_location	level	Level, from the floor up.
+logistics	depo_lokasyon	goz	dc_location	position	Position within the bay and level.
+logistics	depo_lokasyon	x	dc_location	x	x coordinate, m.
+logistics	depo_lokasyon	y	dc_location	y	y coordinate, m.
+logistics	depo_lokasyon	hacim_dm3	dc_location	volume_dm3	Capacity, dm³.
+logistics	yerlesim		slotting		Lumoda's slotting: which pick location holds each SKU in each period. Rebuilt at the start of each main season, in subcategory then SKU order; speed is ignored.
+logistics	yerlesim	urun_id	slotting	product_id	SKU id.
+logistics	yerlesim	gecerli_bas	slotting	valid_from	First day of the period (inclusive).
+logistics	yerlesim	gecerli_bit	slotting	valid_to	Last day of the period (inclusive).
+logistics	yerlesim	lokasyon_id	slotting	location_id	Pick location.
+logistics	toplama_emri		pick_order		Pick orders: one per store delivery and one per online receipt.
+logistics	toplama_emri	emir_id	pick_order	pick_order_id	Pick order id: S-<delivery_id> for a store, O-<receipt_id> for an online order.
+logistics	toplama_emri	tip	pick_order	type	store or online.
+logistics	toplama_emri	hedef	pick_order	destination	Store id, or ONL.
+logistics	toplama_emri	tarih	pick_order	date	Order date.
+logistics	toplama_emri	dusme_dk	pick_order	release_min	Minute the order drops into the warehouse, from the start of the date (can exceed 1440).
+logistics	toplama_emri	kesim_dk	pick_order	cutoff_min	Minute by which it must be picked, from the start of the date.
+logistics	toplama_satiri		pick_line		Lines of the pick orders.
+logistics	toplama_satiri	emir_id	pick_line	pick_order_id	Pick order id.
+logistics	toplama_satiri	urun_id	pick_line	product_id	SKU id.
+logistics	toplama_satiri	adet	pick_line	units	Units.
+logistics	toplama_satiri	lokasyon_id	pick_line	location_id	Pick location under Lumoda's slotting.
+logistics	toplayici		picker		Warehouse pickers.
+logistics	toplayici	toplayici_id	picker	picker_id	Picker id (P000…).
+logistics	toplayici	toplayici_no	picker	picker_no	Picker number.
+logistics	vardiya		shift		Shifts by weekday: start, end and headcount.
+logistics	vardiya	haftanin_gunu	shift	weekday	Day of the week (0 = Monday).
+logistics	vardiya	vardiya	shift	shift	Shift: morning, mid, evening.
+logistics	vardiya	bas_dk	shift	start_min	Start, minutes from midnight.
+logistics	vardiya	bit_dk	shift	end_min	End, minutes from midnight.
+logistics	vardiya	kisi	shift	headcount	Pickers on the shift.
+logistics	toplama_gerceklesen		picking_actual		Every pick tour as Lumoda picks today (order by order), measured: picker, start, end, lines, units, walking distance.
+logistics	toplama_gerceklesen	tarih	picking_actual	date	Picking date.
+logistics	toplama_gerceklesen	tur_no	picking_actual	tour_no	Tour number within the day.
+logistics	toplama_gerceklesen	toplayici_id	picking_actual	picker_id	Picker id.
+logistics	toplama_gerceklesen	bas_dk	picking_actual	start_min	Start, minutes from the start of the date.
+logistics	toplama_gerceklesen	bit_dk	picking_actual	end_min	End, minutes from the start of the date.
+logistics	toplama_gerceklesen	satir	picking_actual	lines	Lines picked.
+logistics	toplama_gerceklesen	adet	picking_actual	units	Units picked.
+logistics	toplama_gerceklesen	hacim_dm3	picking_actual	volume_dm3	Volume picked, dm³.
+logistics	toplama_gerceklesen	yurume_m	picking_actual	walk_m	Walking distance, m.
+logistics	toplama_gerceklesen	mesai_disi	picking_actual	is_overtime	Started at or after the end of the picker's shift.
+logistics	toplama_gerceklesen	aktif_toplayici	picking_actual	active_tours	Tours in progress in the warehouse when this one started, itself included (aisle congestion comes from this).
+logistics	arac_tipi		vehicle_type		Vehicle types: capacity, cost per km, per trip and per driver hour, speed factor, length.
+logistics	arac_tipi	arac_tipi	vehicle_type	vehicle_type	van, rigid or artic.
+logistics	arac_tipi	palet	vehicle_type	pallets	Capacity, pallets.
+logistics	arac_tipi	hacim_m3	vehicle_type	volume_m3	Capacity, m³.
+logistics	arac_tipi	agirlik_kg	vehicle_type	payload_kg	Payload, kg.
+logistics	arac_tipi	km_tl	vehicle_type	cost_per_km_try	Cost per km, TRY.
+logistics	arac_tipi	sefer_tl	vehicle_type	cost_per_trip_try	Fixed cost per trip, TRY.
+logistics	arac_tipi	surucu_saat_tl	vehicle_type	driver_cost_per_hour_try	Driver cost per hour, TRY.
+logistics	arac_tipi	hiz_carpani	vehicle_type	speed_factor	Speed relative to the rigid (1.0); driving time = planned minutes / speed factor.
+logistics	arac_tipi	boy_m	vehicle_type	length_m	Length, m.
+logistics	parsiyel_tarife		part_load_tariff		Part-load tariff for distant stores: cost per pallet by distance band.
+logistics	parsiyel_tarife	km_alt	part_load_tariff	km_from	Lower bound of the band, km.
+logistics	parsiyel_tarife	km_ust	part_load_tariff	km_to	Upper bound of the band, km.
+logistics	parsiyel_tarife	palet_tl	part_load_tariff	cost_per_pallet_try	Cost per pallet, TRY.
+logistics	filo		fleet		Lumoda's own vehicles at the Gebze DC. Routes beyond the own fleet of a type are hired.
+logistics	filo	arac_id	fleet	vehicle_id	Vehicle id (VAN01, RGD01, ART01…).
+logistics	filo	arac_tipi	fleet	vehicle_type	Vehicle type.
+logistics	filo	sahiplik	fleet	ownership	own.
+logistics	surucu_kurali		driver_rules		Driving-time rules (one row).
+logistics	surucu_kurali	kesintisiz_surus_dk	driver_rules	max_continuous_driving_min	Longest continuous driving before a break, minutes.
+logistics	surucu_kurali	mola_dk	driver_rules	break_min	Break, minutes.
+logistics	surucu_kurali	gunluk_surus_dk	driver_rules	max_daily_driving_min	Longest driving per duty, minutes.
+logistics	surucu_kurali	gunluk_dinlenme_dk	driver_rules	daily_rest_min	Daily rest, minutes.
+logistics	surucu_kurali	haftalik_surus_dk	driver_rules	max_weekly_driving_min	Longest driving per week, minutes.
+logistics	magaza_teslim		store_receiving		How each store receives: delivery window, unloading time, dock, largest vehicle allowed.
+logistics	magaza_teslim	magaza_id	store_receiving	store_id	Store id.
+logistics	magaza_teslim	pencere_bas_dk	store_receiving	window_start_min	Delivery window opens, minutes from midnight.
+logistics	magaza_teslim	pencere_bit_dk	store_receiving	window_end_min	Delivery window closes, minutes from midnight.
+logistics	magaza_teslim	bosaltma_sabit_dk	store_receiving	unload_fixed_min	Fixed unloading time per stop, minutes.
+logistics	magaza_teslim	bosaltma_palet_dk	store_receiving	unload_per_pallet_min	Unloading time per pallet, minutes.
+logistics	magaza_teslim	rampa	store_receiving	has_dock	The store has a loading dock.
+logistics	magaza_teslim	max_arac_tipi	store_receiving	max_vehicle_type	Largest vehicle the store can take.
+logistics	dugum		node		Network nodes: the Gebze DC, the stores, and the candidate facilities.
+logistics	dugum	dugum_id	node	node_id	DC, store id, or candidate facility id.
+logistics	dugum	dugum_no	node	node_no	Node number.
+logistics	dugum	tip	node	type	dc, store or candidate.
+logistics	dugum	sehir	node	city	City.
+logistics	dugum	bolge	node	region	Region.
+logistics	dugum	enlem	node	latitude	Latitude.
+logistics	dugum	boylam	node	longitude	Longitude.
+logistics	mesafe		distance		Node-to-node distances: straight line, road km and planned driving time. Road km is the great-circle distance times a regional winding factor; there is no real road network.
+logistics	mesafe	kaynak	distance	source	From node.
+logistics	mesafe	hedef	distance	destination	To node.
+logistics	mesafe	hava_km	distance	straight_km	Great-circle distance, km.
+logistics	mesafe	km	distance	road_km	Road distance, km.
+logistics	mesafe	plan_dk	distance	planned_min	Planned driving time for a rigid, minutes.
+logistics	lumoda_rota		lumoda_route		Lumoda's route plan: one vehicle per city, stores loaded in store order, a new vehicle when full; part load beyond 830 km. Part-load rows have route_no -1 and sequence 0.
+logistics	lumoda_rota	tarih	lumoda_route	date	Date.
+logistics	lumoda_rota	rota_no	lumoda_route	route_no	Route number within the day (-1 for part load).
+logistics	lumoda_rota	kaynak	lumoda_route	source	Departure node (DC).
+logistics	lumoda_rota	arac_tipi	lumoda_route	vehicle_type	Vehicle type, or part_load.
+logistics	lumoda_rota	cikis_dk	lumoda_route	departure_min	Departure, minutes from the start of the date (first row of a route).
+logistics	lumoda_rota	sira	lumoda_route	sequence	Stop order on the route, from 1.
+logistics	lumoda_rota	teslimat_id	lumoda_route	delivery_id	Delivery id.
+logistics	lumoda_rota	pay	lumoda_route	share	Share of the delivery on this vehicle (1 unless split).
+logistics	lumoda_rota_durak		lumoda_route_stop		Every stop of Lumoda's routes, measured: planned and actual arrival, handover, waiting, window and day breaches.
+logistics	lumoda_rota_durak	tarih	lumoda_route_stop	date	Route date.
+logistics	lumoda_rota_durak	rota_no	lumoda_route_stop	route_no	Route number.
+logistics	lumoda_rota_durak	sira	lumoda_route_stop	sequence	Stop order.
+logistics	lumoda_rota_durak	teslimat_id	lumoda_route_stop	delivery_id	Delivery id.
+logistics	lumoda_rota_durak	hedef	lumoda_route_stop	destination	Store id.
+logistics	lumoda_rota_durak	pay	lumoda_route_stop	share	Share of the delivery on this vehicle.
+logistics	lumoda_rota_durak	palet	lumoda_route_stop	pallets	Pallets delivered.
+logistics	lumoda_rota_durak	hedef_gun	lumoda_route_stop	target_date	Day the delivery is due (the published arrival date).
+logistics	lumoda_rota_durak	planlanan_varis_dk	lumoda_route_stop	planned_arrival_min	Planned arrival, minutes from the start of the route date.
+logistics	lumoda_rota_durak	gerceklesen_varis_dk	lumoda_route_stop	actual_arrival_min	Actual arrival, minutes from the start of the route date.
+logistics	lumoda_rota_durak	teslim_dk	lumoda_route_stop	handover_min	Start of unloading, minutes from the start of the route date.
+logistics	lumoda_rota_durak	varis_gunu	lumoda_route_stop	arrival_date	Actual delivery day.
+logistics	lumoda_rota_durak	bekleme_dk	lumoda_route_stop	wait_min	Waiting for the window to open, minutes.
+logistics	lumoda_rota_durak	gun_kaymasi	lumoda_route_stop	day_slip	Delivered after the target date.
+logistics	lumoda_rota_durak	pencere_ihlali	lumoda_route_stop	window_breach	Unloading started after the window closed.
+logistics	lumoda_rota_durak	zamaninda	lumoda_route_stop	on_time	Neither a day slip nor a window breach.
+logistics	lumoda_rota_maliyet		lumoda_route_cost		Every vehicle trip of Lumoda's routes, measured: km, duration, cost and breaches. Part load is not here (part_load_tariff).
+logistics	lumoda_rota_maliyet	tarih	lumoda_route_cost	date	Route date.
+logistics	lumoda_rota_maliyet	rota_no	lumoda_route_cost	route_no	Route number.
+logistics	lumoda_rota_maliyet	kaynak	lumoda_route_cost	source	Departure node.
+logistics	lumoda_rota_maliyet	arac_tipi	lumoda_route_cost	vehicle_type	Vehicle type.
+logistics	lumoda_rota_maliyet	cikis_dk	lumoda_route_cost	departure_min	Departure, minutes from the start of the date.
+logistics	lumoda_rota_maliyet	durak	lumoda_route_cost	stops	Stops.
+logistics	lumoda_rota_maliyet	palet	lumoda_route_cost	pallets	Pallets carried.
+logistics	lumoda_rota_maliyet	hacim_dm3	lumoda_route_cost	volume_dm3	Volume carried, dm³.
+logistics	lumoda_rota_maliyet	agirlik_kg	lumoda_route_cost	weight_kg	Weight carried, kg.
+logistics	lumoda_rota_maliyet	km	lumoda_route_cost	km	Distance including the return leg, km.
+logistics	lumoda_rota_maliyet	sure_dk	lumoda_route_cost	duration_min	Duration from departure to return, minutes.
+logistics	lumoda_rota_maliyet	bekleme_dk	lumoda_route_cost	wait_min	Waiting at stores, minutes.
+logistics	lumoda_rota_maliyet	donus_dk	lumoda_route_cost	return_min	Back at the source, minutes from the start of the date.
+logistics	lumoda_rota_maliyet	tl	lumoda_route_cost	cost_try	Trip cost, TRY.
+logistics	lumoda_rota_maliyet	kiralik	lumoda_route_cost	is_hired	A hired vehicle (beyond the own fleet of its type).
+logistics	lumoda_rota_maliyet	kapasite_ihlali	lumoda_route_cost	capacity_breach	Load above the vehicle's capacity or a store's largest vehicle.
+logistics	lumoda_rota_maliyet	surucu_ihlali	lumoda_route_cost	driver_breach	Weekly driving limit exceeded.
+logistics	lumoda_rota_maliyet	pencere_ihlali_durak	lumoda_route_cost	window_breach_stops	Stops with a window breach.
+logistics	aday_tesis		candidate_facility		Candidate DCs and cross-docks for the network question: location, annual fixed and opening cost, capacity, handling cost.
+logistics	aday_tesis	tesis_id	candidate_facility	facility_id	Facility id.
+logistics	aday_tesis	sehir	candidate_facility	city	City.
+logistics	aday_tesis	bolge	candidate_facility	region	Region.
+logistics	aday_tesis	enlem	candidate_facility	latitude	Latitude.
+logistics	aday_tesis	boylam	candidate_facility	longitude	Longitude.
+logistics	aday_tesis	tur	candidate_facility	facility_type	dc or cross_dock.
+logistics	aday_tesis	yillik_sabit_tl	candidate_facility	annual_fixed_cost_try	Annual fixed cost, TRY.
+logistics	aday_tesis	acilis_tl	candidate_facility	opening_cost_try	One-off opening cost, TRY.
+logistics	aday_tesis	kapasite_palet_hafta	candidate_facility	capacity_pallets_per_week	Capacity, pallets per week.
+logistics	aday_tesis	el_degistirme_tl_palet	candidate_facility	handling_cost_per_pallet_try	Handling cost per pallet, TRY.
+logistics	ana_hat_tarifesi		trunk_tariff		Full-artic trunking from Gebze to each candidate facility.
+logistics	ana_hat_tarifesi	tesis_id	trunk_tariff	facility_id	Facility id.
+logistics	ana_hat_tarifesi	km	trunk_tariff	km	Road distance from Gebze, km.
+logistics	ana_hat_tarifesi	tir_sefer_tl	trunk_tariff	artic_trip_cost_try	Cost of one artic trip, TRY.
+logistics	iade_gelis		return_arrival		Every return arriving at the DC: online returns (from CRM) and the few hundred units falling to a store that was closed that day.
+logistics	iade_gelis	iade_id	return_arrival	return_id	Return id: O-<receipt_line_id> online, CS-<store_id>-<yyyymmdd>-<product_id> from a closed store.
+logistics	iade_gelis	tarih	return_arrival	date	Arrival date.
+logistics	iade_gelis	gelis_dk	return_arrival	arrival_min	Arrival, minutes from midnight.
+logistics	iade_gelis	urun_id	return_arrival	product_id	SKU id.
+logistics	iade_gelis	adet	return_arrival	units	Units.
+logistics	iade_gelis	kaynak	return_arrival	source	online or closed_store.
+logistics	iade_isleme_gerceklesen		returns_processing_actual		Every returns carton as Lumoda processes returns today (arrival order, one carton size, next reserve location), measured.
+logistics	iade_isleme_gerceklesen	tarih	returns_processing_actual	date	Processing date.
+logistics	iade_isleme_gerceklesen	koli_no	returns_processing_actual	carton_no	Carton number.
+logistics	iade_isleme_gerceklesen	koli_tipi	returns_processing_actual	carton_type	Carton type.
+logistics	iade_isleme_gerceklesen	hedef_lokasyon_id	returns_processing_actual	target_location_id	Location the carton is put away to.
+logistics	iade_isleme_gerceklesen	hedef_bolge	returns_processing_actual	target_zone	Zone of that location.
+logistics	iade_isleme_gerceklesen	satir	returns_processing_actual	lines	SKUs in the carton.
+logistics	iade_isleme_gerceklesen	adet	returns_processing_actual	units	Units in the carton.
+logistics	iade_isleme_gerceklesen	hacim_dm3	returns_processing_actual	volume_dm3	Volume, dm³.
+logistics	iade_isleme_gerceklesen	agirlik	returns_processing_actual	weight_kg	Weight, kg.
+logistics	iade_isleme_gerceklesen	hacim_dolulugu	returns_processing_actual	volume_fill	Contents / usable carton volume.
+logistics	iade_isleme_gerceklesen	kapasite_ihlali	returns_processing_actual	capacity_breach	Carton over capacity.
+logistics	iade_isleme_gerceklesen	yerlestirme_m	returns_processing_actual	putaway_m	Putaway walk, m.
+logistics	iade_isleme_gerceklesen	dagitim_m	returns_processing_actual	redistribution_m	Walk from the carton's location to the SKUs' own pick locations and back, m (0 if they are all there).
+logistics	iade_isleme_gerceklesen	iscilik_sn	returns_processing_actual	labour_sec	Labour per carton, seconds.

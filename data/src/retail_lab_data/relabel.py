@@ -3,10 +3,11 @@
     python -m retail_lab_data.relabel                      # retail layer
     python -m retail_lab_data.relabel --layer crm
     python -m retail_lab_data.relabel --layer crm --source path/to/lumoda-v4-crm.duckdb
+    python -m retail_lab_data.relabel --layer logistics --source <Turkish repo>/veri/cikti/v4_lojistik/parquet
 
 Reads the Turkish tables (default: output/tr/<layer>/, written by build_tr) and
 writes output/en/<layer>/<table>.parquet plus one DuckDB file per layer
-(output/en/lumoda-v4.duckdb, output/en/lumoda-v4-crm.duckdb).
+(output/en/lumoda-v4.duckdb, -crm.duckdb, -logistics.duckdb).
 
 Only names and string values change. Every other column is copied as it is, rows
 keep their order, and the tests (tests/test_relabel.py) compare both sides.
@@ -37,7 +38,11 @@ import duckdb
 from . import glossary as gl
 from .sources import OUTPUT_DIR, ident, is_string, relation, schema, sql_str, tables_in
 
-DUCKDB_NAMES = {"retail": "lumoda-v4.duckdb", "crm": "lumoda-v4-crm.duckdb"}
+DUCKDB_NAMES = {
+    "retail": "lumoda-v4.duckdb",
+    "crm": "lumoda-v4-crm.duckdb",
+    "logistics": "lumoda-v4-logistics.duckdb",
+}
 MAPPED_FORMS = {gl.VALUE, gl.LIST, gl.NAME, gl.STORE_NAME, gl.PRODUCT_NAME, gl.ONLINE_LIST}
 UNCHANGED_FORMS = {gl.VERBATIM, gl.FREE_TEXT}
 
@@ -64,14 +69,25 @@ def id_sql(g: gl.Glossary, kind: str, x: str) -> str:
         joined = " || '-' || ".join(parts)
         pattern = sql_str(g.id_pattern(kind))
         return f"(CASE WHEN {x} IS NULL THEN NULL WHEN regexp_full_match({x}, {pattern}) THEN {joined} ELSE {fail} END)"
+    if kind == gl.STORE_RETURN:
+        joined = " || '-' || ".join([
+            id_sql(g, "store_id", f"split_part({x}, '-', 1)"),
+            f"split_part({x}, '-', 2)",
+            id_sql(g, gl.PRODUCT_ID, f"regexp_extract({x}, '^[^-]+-[^-]+-(.*)$', 1)"),
+        ])
+        pattern = sql_str(g.id_pattern(kind))
+        return f"(CASE WHEN {x} IS NULL THEN NULL WHEN regexp_full_match({x}, {pattern}) THEN {joined} ELSE {fail} END)"
 
     def branches(k: str) -> list[str]:
         out = []
         for (part, code_tr), code_en in g.codes[k].items():
             if part == "word":
                 out.append(f"WHEN {x} = {sql_str(code_tr)} THEN {sql_str(code_en)}")
+            elif part == "join":
+                rest = id_sql(g, gl.JOIN_REST[k, code_tr], f"substr({x}, {len(code_tr) + 1})")
+                out.append(f"WHEN starts_with({x}, {sql_str(code_tr)}) THEN {sql_str(code_en)} || {rest}")
             else:
-                pattern = sql_str(re.escape(code_tr) + r"\d[\d_]*")
+                pattern = sql_str(re.escape(code_tr) + gl.PREFIX_DIGITS)
                 out.append(
                     f"WHEN regexp_full_match({x}, {pattern}) "
                     f"THEN {sql_str(code_en)} || substr({x}, {len(code_tr) + 1})"

@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     # The generator is not forked: pinned to a commit of the Turkish repo.
     # Bump the commit deliberately and rerun the equality tests when it changes.
-    "perakende-veri @ git+https://github.com/lumtify-ai/perakendeanalitigi.git@451435125c8da1bb4d07f02579954d0d63d0a4cd#subdirectory=veri",
+    "perakende-veri @ git+https://github.com/lumtify-ai/perakendeanalitigi.git@ace799db5c26a6e554e00ba7b170df084263bf45#subdirectory=veri",
     "pandas>=2.2,<3",
     "pyarrow>=16",
     "duckdb>=1.0",
