@@ -333,6 +333,20 @@ Phase 0 (glossary):
      Turkish pages need nothing, renaming or unpublishing a paired page breaks the
      Turkish build test and is fixed here (glossary, export-pairs) plus a redirect there,
      and the data pin is raised here on purpose.
+7. **Logistics layer and Route Optimisation (2026-12-08, branch `logistics-layer`).** The
+   Turkish edition published its first Warehousing and Logistics series; `port-status`
+   lists 14 items (6 articles, series, demo, area page, 3 terms, 2 cast). Plan in
+   `docs/PLAN.md`. Owner: dataset first, then the series; no new tests for this work.
+   - **Done:** data pin raised 4514351 → ace799d (v4 code untouched in between, so retail
+     and CRM numbers stand; not re-run). Glossary: 27 tables, 208 columns, 13 value
+     domains, new id kinds (delivery `D`, store flow `F`, pick/reserve location `P`/`R`,
+     picker `P`, vehicles `VAN`/`RGD`/`ART`; ids built on other ids are `join` rows of
+     `codes.tsv`: `S-D000123`, `O-R…`, `O-RL…`, `CS-<store>-<yyyymmdd>-<product>`).
+     `relabel --layer logistics` from the Turkish build: all 27 tables, row counts equal,
+     `data/output/en/lumoda-v4-logistics.duckdb`. `/dataset/` shows layer C (no download
+     links: no release carries the files in either edition).
+   - **Next:** the series (glossary rows, area page, case code, map demo, 6 articles,
+     3 terms, 2 cast pages), then export-pairs. Merge and deploy need the owner.
 
 ## Decisions log
 
@@ -542,3 +556,10 @@ Phase 0 (glossary):
 - 2026-12-07: hreflang `x-default` points at the English page on both sites (the
   international reader's version); `tr` and `en` as usual. Recommended option, taken
   under the owner's standing instruction.
+- 2026-12-08: logistics names. Vehicles van / rigid / artic (UK haulage), `part_load` for
+  parsiyel; cartons Small/Medium/Large/Extra Large; zones goods_in, reserve, pick,
+  returns, dispatch, dock; location parts aisle / bay / level / position; money columns
+  end in `_try`; measured tables keep the Turkish split (`*_actual`, `lumoda_*`).
+  Routine naming, decided here.
+- 2026-12-08: the logistics layer is relabelled from the Turkish build rather than
+  rebuilt (relabelling never changes a number); `build_tr` does not build it.
