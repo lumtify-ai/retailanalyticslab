@@ -1,0 +1,43 @@
+---
+// site/src/components/DemoMap.astro
+//
+// The map of one demo result: SVG at build time, no JavaScript. If the result has
+// no map it prints nothing, so the other demos' HTML does not change. The contract
+// and the projection are in src/lib/demoMap.ts.
+
+import { MAP_HEIGHT, MAP_WIDTH, countryPath, mapPoint, mapTitle, type DemoMap } from '../lib/demoMap'
+
+interface Props {
+  map?: DemoMap
+}
+
+const { map } = Astro.props
+---
+
+{
+  map && (
+    <svg class="map" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>{mapTitle(map)}</title>
+      <path class="map-country" d={countryPath()} />
+      {map.stores.map((point) => {
+        const [x, y] = mapPoint(point)
+        return <circle class="map-store" cx={x} cy={y} r="2.5" />
+      })}
+      {map.trips.map((trip) => (
+        <polyline
+          class={trip.hired ? 'map-trip hired' : 'map-trip'}
+          points={trip.points.map((point) => mapPoint(point).join(',')).join(' ')}
+          stroke-dasharray={trip.hired ? '5 3' : undefined}
+        />
+      ))}
+      {map.part_load.map((point) => {
+        const [x, y] = mapPoint(point, 3.5)
+        return <rect class="map-part-load" x={x} y={y} width="7" height="7" />
+      })}
+      {(() => {
+        const [x, y] = mapPoint(map.dc, 5)
+        return <rect class="map-dc" x={x} y={y} width="10" height="10" />
+      })()}
+    </svg>
+  )
+}

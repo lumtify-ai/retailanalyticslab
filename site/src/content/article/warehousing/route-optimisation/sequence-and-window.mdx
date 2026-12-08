@@ -1,0 +1,210 @@
+---
+title: Sequence and window
+type: technical
+order: 3
+summary: >-
+  With the same vehicles going to the same stores, what does choosing the
+  order of the stops and the departure time to fit the delivery windows
+  gain?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+If the lorries stayed the same and took the same goods to the same stores,
+and we changed only the order in which they call at the stores and the time
+they leave the warehouse, what would we gain? This article adds the first two
+methods to Lumoda's plan. The first chooses the order of the stops again
+within each trip. The second sets the departure time to fit the stores'
+<T k="delivery-window">delivery windows</T>. Neither asks for a new lorry or
+combines two cities on one lorry. The measure is the one from the second
+article: the same Mondays, five worlds, the median, and Pars's condition.
+
+## Sequence
+
+Lumoda's lorry calls at a city's stores in store-number order. Number order
+is not road order. On a three-store trip the lorry may go to one end of the
+city, cross to the other end, and then come back to the one in the middle.
+
+The first method, the sequence method, chooses within each trip the order
+that makes the round-trip kilometres shortest. Up to eight stops it tries
+every order one by one. On a bigger trip it runs a search that reverses the
+road between two stops and checks whether that shortens it; this search is
+called 2-opt. The lorry, the stores and the load stay the same. When the
+order changes, the first store the lorry calls at can change too. Because
+Lumoda's rule works the departure out from the first store, the departure
+time shifts with it; the lorry leaves at the time that gets it to the new
+first store at six in the morning.
+
+The gain from sequence is small. In the median of the five worlds the
+kilometres fall by 0.06%: 11 km and TRY 470 per Monday. The reason is the
+size of the trips. One of Lumoda's trips calls at 2.27 stores on average. Of
+2,625 trips, 1,644 have two or more stops; the rest have no order to choose.
+A two-stop trip has only two orders. If there is little road to shorten,
+choosing the order in the best way gains little too. That the gain comes out
+small is a finding in itself: Lumoda's trips have few stops, and there is
+little room to play with the order.
+
+Sequence has a side effect. The sequence method never looks at the window,
+yet late deliveries still fall: from 560 to 515. In each of the five worlds
+it leaves fewer late than Lumoda.
+
+## Window
+
+Lumoda's lorry leaves at the time that gets it to the first store at six in
+the morning; it does not look at when the window opens. A lorry that arrives
+early waits at the door, and the waiting is written into the driver's hours.
+In the published data the lorries wait 3,284 hours in front of stores. The
+same rule also misses the window at some stores. The rule loses in two
+directions at once: early at one store, late at another.
+
+The second method, the window method, chooses the departure to fit the
+window. The idea is simple. The later the lorry leaves, the less it waits at
+the door; if it leaves too late, it misses the window. The window method
+looks for the latest departure: the latest time from which every store on
+the trip can be reached before its window closes.
+
+There is a problem. The plan is built with planned times: there is no
+traffic, and unloading takes as long as planned. A plan that aims to arrive
+just as the window closes is late at the first bit of traffic on the road.
+So we leave a gap in the plan: in the plan, the lorry must start unloading
+at every store at least a set time before the window closes. We call this
+time the safety margin. The search starts from the latest candidate and goes
+back fifteen minutes at a time:
+
+```python
+# route_optimisation/timing.py, latest_departure (simplified)
+def latest_departure(stops, margin_min, step_min=15):
+    # latest candidate: the departure that reaches the first store just as its window closes
+    departure = first_window_close(stops) - first_leg_time(stops)
+    while departure >= DC_READY_MIN:               # no leaving before the warehouse has the goods ready
+        plan = schedule(stops, departure)          # planned times, no traffic
+        if all(s.handover <= s.window_end - margin_min for s in plan.stops):
+            return departure                       # the latest departure that keeps the margin at every stop
+        departure -= step_min
+    return None                                    # no departure keeps the margin
+```
+
+If the search finds no departure, the method does not stop. It moves the
+store that breaks the margin one place forward in the order and tries again;
+the order it starts from is the sequence method's. For example, on a
+two-store trip where the second store's window closes early, making it the
+first stop may get both in time. So the method chooses the order within the
+trip along with the departure. If no order keeps the margin, it settles for
+a smaller margin. If that fails too, it takes the departure that leaves the
+fewest stops late in the plan.
+
+## How big a margin?
+
+With no margin the method builds the cheapest plan and is late very often.
+As we explained in the second article, we chose the margin on the 52 Mondays
+of the year before the Mondays we measure, and in the published world only.
+On those Mondays the window method with a margin of zero left 949
+deliveries late; Lumoda, 318. We tried nine values and took the cheapest of
+those that left no more late than Lumoda. The margin that came out is 300
+minutes: five hours. We did not change the margin again on the Mondays we
+measured.
+
+The margin has two faces. The bigger the margin, the earlier the lorry
+leaves and the better it is protected against traffic. But unloading cannot
+start before the window opens; a lorry that arrives very early still waits
+at the door. A big margin pushes the lorry's arrival towards the window's
+opening, a small one towards its closing. Which is cheaper and which is late
+less often is decided by measuring, not by working it out. That is why we
+did not choose the margin by hand; we chose it by measuring.
+
+Five hours is longer than most windows: at 47 of the 84 stores the window is
+shorter than five hours. On a trip calling at such a store, the method
+settles for the biggest margin that fits. In the plan, 917 trips keep the
+five-hour margin at all their stores. On 32 trips no margin fits; those
+lorries are late even in the plan.
+
+## What it gains
+
+Looking at the results, Levent first looks for the number of lorries.
+
+"The same lorries, the same stores," says Levent. "What did we change?"
+
+"The time," says Pars. "The lorry waits at the warehouse instead of at the
+door. The driver's hours start at departure; time spent at the warehouse
+isn't on the bill."
+
+The window method keeps Lumoda's trips: the same vehicles go to the same
+stores; what changes is the departure time and the order of the stops. On
+every trip the vehicle type, whether it is hired, and the stores are the
+same. On 939 of the 1,644 multi-stop trips the order changes. Most
+departures move to a later time; the median shift in departure is one hour.
+
+In the median of the five worlds the window method is TRY 1.27 million
+cheaper than Lumoda: 1.61%, TRY 12,048 per Monday. TRY 1.26 million of the
+difference comes from driver hours; the kilometres and the trip charges
+stay where they were. In the published data, waiting in front of stores
+falls from 3,284 hours to 571, and the time drivers spend resting on the
+road gets shorter too.
+
+Late deliveries fall as well: from 560 to 358. The on-time share rises from
+90.56% to 93.96%. In each of the five worlds the method leaves fewer late than
+Lumoda, so it passes the condition. The lorry leaves later but reaches more
+stores in time, because the window now sets the departure.
+
+## Antalya
+
+Back to the first article's lorry. Under Lumoda's rule, the lorry to Antalya
+left at nine on Tuesday morning almost every week for Monday's deliveries.
+In the published data it was late on three deliveries in ten. The drive from
+Gebze to Antalya is a little over nine hours; the driver has to rest eleven
+hours on the way. The windows in Antalya open around six in the morning and
+close at ten at the latest.
+
+The window method sends the Antalya lorry off about half an hour later. In
+the plan this looks good. In Lumoda's plan some Antalya deliveries missed the
+window even with no traffic at all; in the window method's plan none do. But
+because the lorry leaves later, the gap the deliveries have before the window
+closes narrows. In the plan, Antalya deliveries started, at the median, 163
+minutes before the window closed; with the window method they start 122
+minutes before.
+
+On the road, though, late deliveries do not fall; they rise a little: from
+131 to 142 in the median of the five worlds. In Fethiye they rise from 7 to
+13 as well. In the other cities near the nine-hour limit they fall: in Kemer
+from 40 to 26, and down in Konya and Bodrum too.
+
+The rise in Antalya is most likely down to that narrowed gap. On the road,
+traffic and unloading delay the lorry beyond the plan; the narrower the gap,
+the more likely the delay is to spill outside the window. Antalya's windows
+are shorter than five hours. There the method settles for a smaller margin
+that fits, and keeps the lorry at the warehouse until the latest time that
+margin allows. Choosing the departure to fit the window does not solve
+Antalya's problem. Just beyond Antalya is Kemer; two lorries drive down the
+same road separately. In the fourth article we try combining cities on one
+lorry.
+
+## What is hard in your data
+
+The gap between planned and actual time carries the whole weight of this
+article. The safety margin is the size of that gap. To see that gap in your
+data you need a record of when the lorry reached the store's door and when
+unloading started. In most chains that record either does not exist or is in
+the haulier's hands. Without a record the margin is chosen by guesswork, and
+the guess is either too generous or too mean.
+
+The margin needs to be chosen in one place and tested in another. We chose
+the margin in one year and measured it on the Mondays that followed. If you
+choose the margin on the weeks you measure, the result looks better than it
+is.
+
+Waiting does not show on every bill. If you pay a haulier per trip, the time
+spent at the door is not written separately on the bill, but the haulier
+builds it into the price. If you have your own drivers, it shows up as
+overtime. To know where the gain will appear, you need to read the contract.
+
+The sequence calculation rests on the distances between stores. In your data
+those distances usually come from a mapping service. The service does not
+know which roads a lorry can enter, the time restrictions in town, or the
+narrow streets.
+
+Finally, the order is not just a number. A store manager is used to the lorry
+always coming at the same time; a store with a narrow dock cannot take two
+lorries at once. A plan that changes the departure and the order changes the
+store's day as well.

@@ -6795,3 +6795,13 @@ measure	kesilen_talep_adet	cut_demand_units	sku rationalisation: demo measure
 measure	komsuya_gecen_adet	moved_to_neighbour_units	sku rationalisation: demo measure
 measure	kaybolan_talep_adet	lost_demand_units	sku rationalisation: demo measure
 measure	alt_katki_farki_mtl	subcategory_gap_mtry	sku rationalisation: demo measure
+ro_scenario	kol	arm	route optimisation: demo axis (site_demo.py)
+ro_value	lumoda	lumoda	route optimisation: demo arm key, Lumoda (K0)
+ro_value	k2	k2	route optimisation: demo arm key, window method (K2)
+ro_value	k5	k5	route optimisation: demo arm key, local search (K5)
+measure	sefer_sayisi	trips	route optimisation: demo measure
+measure	kiralik_sefer	hired_trips	route optimisation: demo measure
+measure	tasima_bin_tl	transport_ktry	route optimisation: demo measure
+measure	palet_doluluk_yuzde	pallet_fill_pct	route optimisation: demo measure
+measure	parsiyel_teslimat	part_load_deliveries	route optimisation: demo measure
+measure	gec_teslimat	late_deliveries	route optimisation: demo measure

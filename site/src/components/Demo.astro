@@ -19,6 +19,8 @@
 // field names below are the English ones the phase 4 ports must write.
 
 import { demoValue } from '../lib/demoFormat'
+import { MAP_NOTE, MAP_STYLE, type DemoMap as DemoMapData } from '../lib/demoMap'
+import DemoMap from './DemoMap.astro'
 
 interface Props {
   series: string
@@ -34,7 +36,10 @@ type ScenarioFile = {
     values: (number | string)[]
     value_labels?: Record<string, string>
   }[]
-  results: Record<string, { summary: Record<string, number>; rows: object[] }>
+  // Optional: sentences printed under the map (Route Optimisation).
+  notes?: string[]
+  // Optional map: src/lib/demoMap.ts.
+  results: Record<string, { summary: Record<string, number>; rows: object[]; map?: DemoMapData }>
 }
 
 const files = import.meta.glob<{ default: ScenarioFile }>('../data/scenarios/*.json', {
@@ -47,7 +52,7 @@ if (!file) {
   throw new Error(`No scenario file for the "${series}" series: src/data/scenarios/${series}.json`)
 }
 
-const { parameters, results } = file.default
+const { parameters, results, notes = [] } = file.default
 const combinations = Object.keys(results)
 const firstKey = combinations[0]
 const measures = Object.keys(results[firstKey].summary)
@@ -106,6 +111,12 @@ const LABELS: Record<string, string> = {
   moved_to_neighbour_units: 'Demand moved to a neighbouring option (units)',
   lost_demand_units: 'Demand lost (units)',
   subcategory_gap_mtry: "Subcategory contribution vs Lumoda (TRY m)",
+  trips: 'Trips',
+  hired_trips: 'Trips on a hired vehicle',
+  transport_ktry: 'Transport cost (TRY 000)',
+  pallet_fill_pct: "Lorries' pallet fill (%)",
+  part_load_deliveries: 'Deliveries by part-load carrier',
+  late_deliveries: 'Late deliveries',
 }
 
 /**
@@ -135,6 +146,10 @@ function hasChain(key: string): string {
     .join('')
 }
 
+const hasMap = combinations.some((key) => results[key].map)
+
+// The map style is added only to a demo that carries a map: the other demos' HTML stays
+// byte for byte the same.
 const demoStyle = [
   // The hidden attribute is not used: [hidden] { display: none } means
   // overriding the browser stylesheet, which is brittle. Hiding is done
@@ -149,6 +164,7 @@ const demoStyle = [
   '@supports not selector(:has(*)) {',
   '  .demo-results > .demo-result:first-of-type { display: block }',
   '}',
+  ...(hasMap ? MAP_STYLE : []),
 ].join('\n')
 ---
 
@@ -189,10 +205,13 @@ const demoStyle = [
               </div>
             ))}
           </dl>
+          <DemoMap map={results[key].map} />
         </div>
       ))
     }
   </div>
+
+  {hasMap && <p class="map-note">{[MAP_NOTE, ...notes].join(' ')}</p>}
 
   <p class="demo-note">Every combination came with the page; nothing is fetched from a server.</p>
 </div>

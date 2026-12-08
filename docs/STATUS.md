@@ -345,8 +345,23 @@ Phase 0 (glossary):
      `relabel --layer logistics` from the Turkish build: all 27 tables, row counts equal,
      `data/output/en/lumoda-v4-logistics.duckdb`. `/dataset/` shows layer C (no download
      links: no release carries the files in either edition).
-   - **Next:** the series (glossary rows, area page, case code, map demo, 6 articles,
-     3 terms, 2 cast pages), then export-pairs. Merge and deploy need the owner.
+   - **Series ported (site):** "Route Optimisation" under the new Warehousing and
+     logistics area (`/warehousing/route-optimisation/`): 6 articles (Levent's Monday;
+     What a trip costs; Sequence and window; Combining cities; Vehicle and load; Who
+     makes the decision), 3 terms (trip, part load, delivery window), cast Deniz and
+     Levent (no pronouns, as for the whole cast). Every article number is the Turkish
+     article's; article 6 checked number by number. The demo is a map
+     (`DemoMap.astro`, `lib/demoMap.ts`, Turkey's outline in `lib/turkeyBorder.ts`):
+     `cases/route-optimisation/site_demo.py` translates the Turkish demo file (version
+     56568d7) through `library.tsv` (`ro_scenario`, `ro_value`, `measure`) and the
+     `vehicle_type` domain, and refuses to write if any number differs. Build clean;
+     checked in the preview (demo arms switch, map draws, cast page, series page).
+     `port-status`: everything ported. `export-pairs` wrote the Turkish repo's
+     `site/src/data/ingilizce.json` (+36 lines, uncommitted there: committing and
+     pushing the Turkish repo is the owner's).
+   - **Case code:** `cases/route-optimisation/` (package `route_optimisation`) is being
+     ported from `vakalar/rota-optimizasyonu`; no new tests (owner).
+   - **Next:** merge `logistics-layer` into `main`, deploy, push: owner.
 
 ## Decisions log
 
@@ -563,3 +578,13 @@ Phase 0 (glossary):
   Routine naming, decided here.
 - 2026-12-08: the logistics layer is relabelled from the Turkish build rather than
   rebuilt (relabelling never changes a number); `build_tr` does not build it.
+- 2026-12-08: Route Optimisation names, routine: area "Warehousing and logistics"
+  (`warehousing`), series "Route Optimisation" (`route-optimisation`), the six article
+  titles above; terms "trip", "part load" ("part-load carrier" for the haulier),
+  "delivery window"; demo arms "Lumoda's plan", "Window method", "Local search" (keys
+  `lumoda`, `k2`, `k5` kept), axis "Plan built by"; demo cards Trips, Trips on a hired
+  vehicle, Transport cost (TRY 000), Lorries' pallet fill (%), Deliveries by part-load
+  carrier, Late deliveries. Prose says "lorry" for the vehicle in general and "van /
+  rigid / artic" for the types.
+- 2026-12-08 (owner): no new tests for the logistics layer and Route Optimisation;
+  `site_demo.py` checks its own numbers against the Turkish file on every write.

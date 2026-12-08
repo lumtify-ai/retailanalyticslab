@@ -54,6 +54,7 @@ algorithm	urun-siralama	Ürün sıralama algoritması	product-ranking	Product ra
 algorithm	yorum-siniflandirma	Yorum sınıflandırma	review-classification	Review classification	
 series	allocation/ilk-sevkiyat	İlk sevkiyat	allocation/initial-allocation	Initial allocation	
 series	assortment/beden-koli	Beden ve koli	assortment/size-and-pack	Size and pack	
+series	depo-lojistik/rota-optimizasyonu	Rota optimizasyonu	warehousing/route-optimisation	Route optimisation	
 series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markdown calendar	
 series	is-zekasi/algoritma-basari	Algoritma başarısı	business-intelligence/algorithm-success	Algorithm success	
 series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
@@ -153,6 +154,12 @@ article	koleksiyon/sku-rasyonalizasyonu/talep-nereye-gider	Talep Nereye Gider	co
 article	koleksiyon/sku-rasyonalizasyonu/kesmenin-hesabi	Kesmenin Hesabı	collection/sku-rationalisation/carry-or-cut	Carry or cut	
 article	koleksiyon/sku-rasyonalizasyonu/karar-nasil-verilir	Bu Karar Nasıl Verilir	collection/sku-rationalisation/how-the-decision-is-made	How the decision to cut is made	
 article	koleksiyon/sku-rasyonalizasyonu/basari-nasil-olculur	Başarı Nasıl Ölçülür	collection/sku-rationalisation/how-success-is-measured	How the success of a cut is measured	
+article	depo-lojistik/rota-optimizasyonu/leventin-pazartesisi	Levent'in Pazartesisi	warehousing/route-optimisation/levents-monday	Levent's Monday	
+article	depo-lojistik/rota-optimizasyonu/bir-seferin-maliyeti	Bir Seferin Maliyeti	warehousing/route-optimisation/what-a-trip-costs	What a trip costs	
+article	depo-lojistik/rota-optimizasyonu/sira-ve-pencere	Sıra ve Pencere	warehousing/route-optimisation/sequence-and-window	Sequence and window	
+article	depo-lojistik/rota-optimizasyonu/sehirleri-birlestirmek	Şehirleri Birleştirmek	warehousing/route-optimisation/combining-cities	Combining cities	
+article	depo-lojistik/rota-optimizasyonu/arac-ve-yukleme	Araç ve Yükleme	warehousing/route-optimisation/vehicle-and-load	Vehicle and load	
+article	depo-lojistik/rota-optimizasyonu/karari-kim-verir	Kararı Kim Verir	warehousing/route-optimisation/who-makes-the-decision	Who makes the decision	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -160,6 +167,7 @@ demo	ilk-sevkiyat	İlk Sevkiyat demosu	initial-allocation	Initial allocation dia
 demo	indirim-takvimi	İndirim Takvimi demosu	markdown-calendar	Markdown calendar dial	
 demo	kiriklik-transferi	Kırıklık Transferi demosu	broken-size-transfer	Broken-size transfer dial	
 demo	magaza-gruplama	Mağaza Gruplama demosu	store-grouping	Store grouping dial	
+demo	rota-optimizasyonu	Rota Optimizasyonu demosu	route-optimisation	Route optimisation map	
 demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU rationalisation dial	
 demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	

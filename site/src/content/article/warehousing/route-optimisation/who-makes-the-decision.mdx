@@ -1,0 +1,237 @@
+---
+title: Who makes the decision
+type: results
+order: 6
+summary: >-
+  What do the methods gain together, how much of the saving comes from
+  accepting lateness, and who should make that decision?
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+At the start of the series Levent wanted two more lorries. Through five
+articles we bought no lorries; we planned the same Mondays again, adding the
+methods one at a time, and measured them all with Pars's condition: no more
+late deliveries than Lumoda. In this article we add the last method and set
+them all side by side. What is gained by keeping the condition? How far
+would relaxing the condition a little lower the bill, and who should make
+that decision?
+
+## The last method: local search
+
+The fifth article's method ends with a plan: cities combined, vehicles
+chosen. But consolidation scans the list once and never takes back a
+decision it has made. The last method, local search, takes that plan and
+tries to improve it with small changes. It tries three kinds of move: taking
+a store off one trip and putting it anywhere on another trip, swapping one
+store each between two trips, and reversing the order of a few stops within
+a trip. Taking a distant store's goods off <T k="part-load">part load</T>
+onto a trip, or giving them back to part load, is also a move.
+
+Every move goes through consolidation's conditions: the load must fit the
+vehicle, the plan must not get riskier, the driver's driving limit must not
+be exceeded. The first move that lowers the day's bill is taken and the
+search starts again; at most twenty rounds.
+
+Local search lowers the bill by a further TRY 0.63 million compared with the
+fifth article's method. Of the series' methods, this is the cheapest plan.
+But late deliveries rise too.
+
+## The headline
+
+Set beside Lumoda, the five methods fall into two groups. The two methods
+that do not touch the lorries, sequence and window, pass Pars's condition in
+each of the five worlds. The three methods that rebuild the lorries,
+consolidation, vehicle choice and local search, do not pass in even one
+world.
+
+The cheapest of those that pass the condition is the window method. On the
+Mondays of the two years we measure, in the median of the five worlds, it is
+TRY 1.27 million cheaper than Lumoda: 1.61%, TRY 12,048 per Monday. The same
+lorries go to the same stores; only the departure time and the order of the
+stops change. Late deliveries also fall from 560 to 358. That is the
+series' headline: money gained without leaving more deliveries late than
+Lumoda in any world.
+
+Local search's gain is much bigger: 8.71% cheaper than Lumoda. But in every
+world it leaves at least 137 more deliveries late than Lumoda.
+
+"Are we going to leave the big gain and settle for the small one?" says
+Levent.
+
+"Let's first look at why it fails," says Pars. "In the year we chose its
+margin, it passed."
+
+## On time in the plan, late on the road
+
+Through the series we saw the same thing three times: a delivery the plan
+calls on time can be late on the road.
+
+The window method moves most departures to a later time and still lowers
+late deliveries overall. Antalya was the exception. The lorry left about half
+an hour later. In Lumoda's plan some Antalya deliveries missed the window
+even with no traffic at all; in the window method's plan none did. But the
+gap the deliveries had before the window closed narrowed from 163 minutes to
+122 at the median, and on the road Antalya's late deliveries rose from 131 to
+142, most likely because of that narrowed gap.
+
+In consolidation's plan not a single delivery missed its window. On the road,
+though, the late deliveries gathered in the later cities of the round. On
+single-city trips 7.6% of deliveries were late; in the second city of a
+multi-city trip 24.6%, and in the third city and beyond 49.2%. On the round
+from Kemer to Denizli and on to Fethiye, Fethiye was the third city and every
+delivery there was late. The lorry most likely carries the delay piled up at
+the earlier stops on to the next city.
+
+The third is the years. The safety margin of both consolidation and local
+search is one hour; we chose both in the year before the Mondays we measure,
+in the published world only. In the fourth article we said consolidation's
+margin held by a hair that year and then did not, and wrote that we would
+come back to it. In the published world that year, Lumoda left 318
+deliveries late, consolidation 312, local search 315. In the same world the
+next year, Lumoda 323, consolidation 332, local search 349; the year after,
+Lumoda 221, consolidation 320, local search 365. Looking at the five worlds
+one by one, consolidation's margin held in four of them in the year it was
+chosen, in only one the next year, and in none the year after. Local search's
+margin failed in one of the worlds even in the year it was chosen, and held
+in none in the two years after.
+
+We cannot show why it did not hold with a single number. What we see is
+this: the margin was chosen on a single path of one year, by a narrow edge.
+In the last year Lumoda's own late deliveries fell noticeably, while the two
+methods' late deliveries did not fall as far as Lumoda's. Because the
+condition compares with Lumoda, the bar went up.
+
+The plan builds the road with no traffic and lets unloading take as long as
+planned. The safety margin is there to cover the gap between plan and road.
+In all three cases, a margin we thought was enough was not enough on the
+road; we saw that only by measuring on the road. That is the series' one
+lesson: if the plan says a delivery is on time, the road may say something
+else.
+
+## How much cheaper does accepting lateness make it?
+
+We also ran local search with other margins on the Mondays we measure. This
+table is not a recommendation. Choosing the margin by looking at the weeks we
+measure would be tuning to the measure. The table answers a different
+question: how far does accepting a little lateness lower the bill?
+
+| Safety margin (min) | Cheaper than Lumoda | Late deliveries | Condition |
+|---:|---:|---:|---|
+| 0 | 8.99% | 1,666 | fails |
+| 60, chosen | 8.71% | 719 | fails |
+| 120 | 8.35% | 589 | fails |
+| 180 | 8.20% | 522 | passes |
+
+The late deliveries column is the median of the five worlds, as in the
+headline. As the margin grows, the bill changes little and late deliveries
+change a lot. With a margin of zero, local search builds the cheapest plan,
+but its late deliveries are far above Lumoda's. When the margin rises to
+three hours, the condition holds in every world and the method is still much
+cheaper than Lumoda.
+
+"Then let's make the margin three hours," says Levent.
+
+"We're reading this table from the weeks we measured," says Pars. "We chose
+one hour by looking at the year before, and that year it held. This table
+doesn't say three hours will hold next year."
+
+So who makes the decision? Every row of the table is a price: how far the
+bill falls if you accept so many late deliveries. Which row to choose is not
+the method's job. The method works out the bill; it does not work out the
+cost of a late delivery, because we put no TRY value on it. The store pays
+that cost: the staff waiting at the dock, the goods reaching the shelf late.
+Levent cannot value it alone either; it has to be talked through with the
+stores. That is why the series' headline comes from the method that keeps
+the condition. The bigger gain is on the table; taking it is a management
+decision.
+
+## How far from the optimum?
+
+One question remains: how close is local search's plan to the best plan? We
+looked for the best plan with a full mathematical model only on small
+pieces: twenty samples, each a single region on a single Monday, with
+between six and twelve deliveries carried on own vehicles. All the samples
+are from distant regions, the Mediterranean and the Aegean. The model found
+the best plan in all twenty. The comparison was made on the planned bill,
+with a safety margin of zero.
+
+On these small samples, local search is on average within 4.1% of the best.
+In 9 of the samples it is dearer than the best; in the rest the gap is zero.
+The gap opens widest in one sample in the Mediterranean: 21.5%. This result
+cannot be generalised to a whole Monday; we did not measure the gap on big
+days or in nearby regions.
+
+You can see an ordinary Monday side by side under Lumoda's plan, the window
+method and local search on the
+[demo page](/warehousing/route-optimisation/demo/). The window method's trips
+go to the same stores as Lumoda's; with local search there are fewer trips
+and the lorries fill up.
+
+## What is hard in your data
+
+This series' lesson was in the gap between plan and road. At Lumoda that gap
+was a draw: we drew the luck of the traffic and the unloading five times, and
+measured the same plan in five worlds. You have a single road. To see whether
+the plan's margin is enough for the road, you need a record of when the lorry
+reached the store's door, and when unloading started and finished. Traffic
+changes with the season, with holidays, with roadworks. The margin should be
+chosen from recorded arrivals and tested in the months that follow.
+
+In our data the delivery window is a hard time: unloading that starts one
+minute after closing is late. In the field the window is often flexible. One
+manager meets a lorry that arrives a little late; another has given the dock
+to a different vehicle. How far each store's window stretches is usually
+written down nowhere; it is in the driver's and the manager's heads. Before
+talking about the cost of being late, that flexibility needs to be put on
+record.
+
+Part load's delivery time is often unknown too. The part-load carrier does
+not report in how many days, or at what time, it delivers; we could not
+measure it either. To say what taking a distant store onto a trip, or giving
+it to part load, brings the store, you also need a record of part load's
+arrivals.
+
+The hardest is the decision. Putting a cost on a late delivery is not a job
+logistics can do alone. The stores and logistics need to sit at the same
+table. The table above is the price list to take to that table.
+
+## The question we started with
+
+Levent wanted two more lorries. Without buying lorries, with the same
+lorries, the bill falls and the stores get their goods in their window more
+often. Rebuilding the lorries shows a gain far above that, but it is late
+more often on the road. The table does not say whether that gain is worth
+the late deliveries; Levent will say that, together with the stores.
+
+I said in the first article why I like this subject: the transport bill
+arrives every week and nobody is surprised. In this series it was not the
+bill that surprised me but the plan. A plan that reaches every store in time
+can still be late on the road. Remember the lorry to Antalya? It is still on
+the road. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be
+published. Because Lumoda is a synthetic chain, we could live the same Monday
+on five separate roads: we drew the luck of the traffic and the unloading
+again, and measured how well the plan's margin held on the road. In a real
+chain the road is lived once, when the lorry reached the door usually stays
+in the haulier's book, and how far a delivery window stretches is written in
+no table.
+
+<Fragment slot="end">
+
+It measures the gap between plan and road from your lorries' actual arrival
+records, chooses the safety margin from those records and tests it on the
+weeks that follow, and builds the trip, sequence and departure decisions with
+your own tariff, fleet and windows. It puts what accepting lateness costs on
+your table as a price list; which row to choose you decide, together with
+your stores.
+
+</Fragment>
+
+</Lumtify>

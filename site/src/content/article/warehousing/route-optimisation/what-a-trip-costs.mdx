@@ -1,0 +1,197 @@
+---
+title: What a trip costs
+type: explainer
+order: 2
+summary: >-
+  What makes up the cost of a trip and of a part-load delivery, what does
+  Lumoda's plan cost today, and by what condition will we measure the
+  methods?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+Levent's table shows a single total every Monday: in the published data, one
+Monday's transport costs TRY 749,199 on average. Where does that money go?
+Why does one trip of a lorry cost this much, and giving one store's goods to
+a part-load carrier that much? In this article we split the bill into its
+lines, work out what Lumoda's plan costs today, and set up the measure by
+which we will weigh every method in the articles that follow.
+
+## The bill for a trip
+
+The cost of a <T k="trip">trip</T> is made up of three lines.
+
+**Trip charge.** A fixed amount paid every time the vehicle leaves the
+warehouse. It rises with the size of the vehicle. On Lumoda's 18-pallet
+rigid it is TRY 700.
+
+**Kilometres.** For every kilometre driven, the way back included. On the
+rigid, TRY 17 per kilometre.
+
+**Driver hours.** Every hour from the moment the lorry leaves the warehouse
+until it returns. On the rigid, TRY 300 an hour. The hours do not run only
+behind the wheel. They also run while the driver takes a break, waits in
+front of a store for the door to open, while the goods are unloaded, and
+while the driver rests overnight.
+
+When its own vehicles are not enough, Lumoda hires. On a hired vehicle the
+trip charge rises 1.35 times; the kilometres and driver hours stay the same.
+
+Reading this, Pars turns to Levent.
+
+"You said that if we bought two more lorries the hiring would stop. The
+difference hiring makes is only in the trip charge. It's a little over one
+thousandth of the whole bill."
+
+Some stores, though, never see a lorry. Lumoda gives those goods to a
+<T k="part-load">part-load</T> carrier and pays per pallet. The tariff is
+banded by distance from Gebze: TRY 3,000 per pallet for a store between 800
+and 1,300 km away, TRY 3,800 beyond that. Lumoda's rule gives every store
+more than 830 km away to part load. This bill has no kilometres, hours or
+trip charge. Only the number of pallets and the distance band decide it.
+
+## Lumoda's bill
+
+In the published data, the bill for the 105 Mondays splits into its lines
+like this:
+
+| Line | Share of the bill | Per Monday |
+|---|---:|---:|
+| Trip charge | 1.9% | TRY 14,443 |
+| Kilometres | 33.8% | TRY 253,178 |
+| Driver hours | 27.1% | TRY 203,347 |
+| Part load | 37.1% | TRY 278,230 |
+| Total | | TRY 749,199 |
+
+The trip charge is small. The money for carrying by lorry goes on the road:
+on kilometres and on the driver's hours. Part load on its own is the biggest
+line.
+
+Levent looks at the table for a while.
+
+"So to make a trip cheaper, the lorry has to spend fewer kilometres and
+hours on the road," says Levent.
+
+"And part load," says Pars. "But let's leave that for the end. Look at the
+hours first; there's something there your table doesn't show."
+
+Looking inside the driver hours brings a surprise. In the published data,
+the trips of the 105 Mondays take 76,820 hours in all, and 38.9% of that is
+rest. A driver may drive at most nine hours a day, and must then rest for
+eleven. A lorry that drives to a distant city and back takes that rest on
+the road: the lorry stands, and the hours run. Then there is waiting. When a
+lorry reaches a store before the door opens, it waits; across all trips that
+waiting comes to 3,284 hours.
+
+## The window and on time
+
+Every store receives goods between set hours of the day. That span is the
+store's <T k="delivery-window">delivery window</T>. At Lumoda's 84 stores
+the windows open between half past five and nine in the morning. Sorting the
+windows from shortest to longest, the middle one, the median window, is 255
+minutes: a little over four hours.
+
+If the lorry arrives before the window opens, it waits. Waiting does not
+count as late, but it goes into the driver's hours. If unloading starts
+after the window closes, the delivery is late. If the lorry reaches the
+store after the target day, it is late too.
+
+The on-time share is the part of the deliveries going by lorry that make
+their window. In the published data, 90.83% of 5,931 deliveries are on time.
+Part-load deliveries are not in this share: the carrier does not write down
+when the goods arrive, so we do not know whether that delivery was late.
+
+## Lumoda's rule
+
+Today's plan comes from a few simple rules. Every city gets a separate
+vehicle; two cities' goods never share a lorry. The lorry calls at a city's
+stores in store-number order. The departure time is worked out backwards:
+the lorry leaves at the time that gets it to the first store at six in the
+morning on the delivery day. For Monday's deliveries that time always falls
+on the next day, Tuesday.
+
+What the rule leaves out is the window. The lorry reaches the first store at
+six in the morning. If the store's window opens at nine, it waits three
+hours. If the next store's window closes early, it may not make it. Even if
+the roads flowed exactly as planned, with no traffic at all, 251 deliveries
+miss their window in Lumoda's plan.
+
+This plan's cost and its number of late deliveries are the line we will
+compare every method against. We call it the baseline. Every method in the
+articles that follow will carry the same Mondays' same goods, to the same
+stores, from the same warehouse. Only the plan changes: whether a store's
+goods go by lorry or by part load, which store goes on which vehicle and the
+type of vehicle, the order in which the lorry calls at the stores and when
+it leaves the warehouse. The stores' delivery days and windows stay where
+they are.
+
+## The measure
+
+How is a plan measured? A plan is built on paper: how long each road will
+take and how long the goods take to unload at each store are planned times.
+Real roads do not flow like that. One day there is traffic; at one store the
+unloading runs long. Lumoda's published data shows the weeks as they
+happened, but a new plan sets off at another time and meets other traffic.
+
+So we put every plan through a measurement engine. The engine takes the
+plan, adds the traffic on the road and the unloading at the store, and works
+out the actual time and cost. It draws the luck of the traffic and the
+unloading five times, building five separate worlds. The first is the
+published world: Lumoda's plan measured there gives the published data
+exactly. In the other four the stores and the roads are the same; the luck
+is different. In the code and the report these worlds are called paths.
+
+The bill for Lumoda's plan is almost the same in the five worlds. The trip
+charge, the kilometres and part load are the same in every world; only the
+driver hours move a little. Late deliveries, though, move noticeably: over
+the 105 Mondays, 544 in the best world and 582 in the worst. Someone looking
+at a single world measures luck along with the method. So we write the
+median of each number across the five worlds: we sort the five results from
+smallest to largest and take the middle one. The luckiest and the unluckiest
+world cannot pull the result their way. Lumoda's median is 560 late
+deliveries, an on-time share of 90.56%.
+
+The gain is measured in TRY. But in the first article Pars set a condition:
+no more late deliveries than Lumoda. We apply that condition strictly. A
+method must leave no more late deliveries than Lumoda in each of the five
+worlds, world by world. If it exceeds Lumoda in even one world it fails the
+condition; however cheap it is, it does not count as a win. We put no TRY
+price on being late. The late count is a separate condition.
+
+One trap also needs closing. If a store that goes by lorry is late, giving
+it to part load looks as if it lowers the late count: part load has no time,
+so that delivery is never counted late again. The on-time share rises too,
+because its denominator shrinks. So in a method that pushes a delivery
+Lumoda sends by lorry onto part load, that delivery is counted late.
+
+Finally, some methods have a setting. We choose the setting on the 52
+Mondays of the year before the Mondays we measure, and in the published
+world only. The setting never sees the 105 Mondays we measure.
+
+The baseline and the measure are ready. In the third article we start with
+the first two methods: the lorries go to the same stores, and what changes
+is the order of the stops and the departure time.
+
+## What is hard in your data
+
+Splitting the bill into its lines is the first difficulty. A haulier's
+invoice is often a single amount per trip; kilometres, hours and waiting are
+not written separately. Your own vehicles' fuel, the driver's pay and the
+wear on the vehicle are in separate ledgers too. To know what a trip costs,
+those ledgers have to be brought together.
+
+The window is the second. The window on paper and the hours in which a store
+actually takes a lorry are often not the same. In many chains, when the
+lorry reached the door and when unloading started are never recorded. With
+no record, there is no on-time share either.
+
+The time of part load is the third. The carrier delivers the goods but does
+not report the time. We counted a pushed delivery as late; in your data you
+would need to look at the store's goods-received record instead.
+
+The hardest is the single world. In real life you cannot live a week five
+times. To see what a plan does on the road, you need to build a measurement
+engine from past weeks' traffic and unloading times. Every number in this
+series rests on such an engine.

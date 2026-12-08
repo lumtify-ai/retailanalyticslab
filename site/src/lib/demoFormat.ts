@@ -55,6 +55,11 @@ const DECIMALS: Record<string, number> = {
   // from there, see cases/sku-rationalisation/site_demo.py). The unit cards are
   // whole numbers.
   subcategory_gap_mtry: 2,
+  // Route Optimisation: the report prints transport cost in thousand TRY and pallet fill in
+  // per cent, to one decimal (its DEMO table; cases/route-optimisation/site_demo.py). Counts
+  // are whole numbers.
+  transport_ktry: 1,
+  pallet_fill_pct: 1,
 }
 
 /**

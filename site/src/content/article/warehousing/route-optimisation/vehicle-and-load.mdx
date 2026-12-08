@@ -1,0 +1,201 @@
+---
+title: Vehicle and load
+type: technical
+order: 5
+summary: >-
+  What does choosing which vehicle goes, and whether a distant store's goods
+  go on a trip or with a part-load carrier, gain?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+After consolidation, two decisions are left. Which vehicle goes on the trip:
+a van, a rigid or an artic; one of Lumoda's own or a hired one? Should a
+store far from the warehouse have its goods given to a
+<T k="part-load">part-load</T> carrier, or added to one of Lumoda's trips?
+Part load is 37.1% of Lumoda's bill, the biggest line. This article asks
+whether that line can be made smaller. The method takes the fourth article's
+consolidation and adds these two decisions on top. The measure is the same
+again.
+
+## What fills up first?
+
+A lorry has three limits: how many pallets it can take, the volume of its
+body, and the weight it can carry. As the load grows, one of them fills up
+first; that limit stops the lorry. We call it the binding dimension. To
+choose which vehicle goes, you first need to know it: a bigger vehicle only
+helps if it widens the limit that binds.
+
+In Lumoda's data the answer is the same every time. In every method, on every
+trip, the pallet spaces run out first. Neither volume nor weight binds on any
+trip. In the first article Levent looked inside before the door closed and
+saw empty space behind the pallets; that space is air in the body. What fills
+the lorry is pallet spaces. The goods are packed into cartons at the
+warehouse and loaded on pallets; the pallet spaces run out before the body's
+volume fills. That is why we always count pallets when we talk about fill.
+
+With this article's method the pallet fill is 81.5%. On Lumoda's trips three
+fifths of the pallet spaces were filled; consolidation raised that to four
+fifths, and vehicle choice holds it there.
+
+## Which vehicle?
+
+Lumoda has three vehicle types: a 4-pallet van, an 18-pallet rigid and a
+33-pallet artic. The bigger vehicle is dearer on every line. Per kilometre
+the rigid costs TRY 17 and the artic TRY 25; the trip charge and driver hours
+rise with size too. The own fleet is limited. When a type's own vehicles run
+out on a day, a vehicle of that type is hired, and a hired vehicle's trip
+charge rises 1.35 times.
+
+The store has a say too: every store states the biggest vehicle it accepts.
+On every trip the method tries each type that the stores accept and that
+carries the load; for each type the window method chooses the order and the
+departure. It then does a sum per day: every trip starts with its cheapest
+type, and then, if moving a trip to another type with an own vehicle free
+lowers the day's bill, it moves it. Sending one of Lumoda's idle artics
+instead of a hired rigid comes into the sum this way.
+
+Because the pallets bind, choosing the type really means looking at the
+number of pallets. A trip of a few pallets goes on a van; send a rigid and
+you carry air in the body, and every kilometre costs more. If the pallets do
+not fit a van, a rigid; if they do not fit a rigid, an artic.
+
+The result is plain: on none of 1,932 trips does the method choose a vehicle
+bigger than the smallest type that carries the load. The difference hiring
+makes is only in the trip charge, and it is paid once per trip. The
+difference a bigger vehicle makes runs on every kilometre and every hour.
+
+"If we sent bigger vehicles, wouldn't we carry more goods on fewer trips?"
+says Levent.
+
+"Pallet spaces fill the lorry," says Pars. "A bigger vehicle is only needed
+if the pallets don't fit the smaller one. If they fit, every kilometre is
+extra money."
+
+Hired trips rise from 78 under consolidation to 98. The number of trips also
+rises a little: there are new trips carrying the distant deliveries. We are
+coming to those.
+
+## Part load or lorry?
+
+Lumoda's rule gives the goods of every store more than 830 km away to part
+load. On the Mondays we measure, 2,221 deliveries go that way. Going to
+these stores by lorry is a long road: the planned drive from Gebze to
+Erzurum is 19.9 hours. Because the driver may drive nine hours a day, the
+lorry rests two nights on the road.
+
+The part-load bill and the lorry's bill work on different logic. The
+part-load carrier charges per pallet and by distance band. The lorry puts
+every kilometre there and back, every hour, and the nights on the road on
+the bill.
+
+First the simplest question: is carrying one distant delivery on its own, on
+a separate trip, cheaper than part load? The method works this out for every
+distant delivery that fits one lorry. The planned bill of the separate trip
+is, at the median, 3.82 times part load. A separate trip is cheaper for just
+1 delivery.
+
+There is one more rule. A distant delivery that would be late even in the
+plan on a separate trip does not go on a trip of its own; because part load
+has no time, taking it on a lorry and leaving it late makes the plan risky.
+In the data this rule affected no delivery.
+
+The real chance is in consolidation. A distant delivery can be added to a
+lorry going to stores near it; the lorry is on that road anyway. The method
+puts the distant deliveries on the savings list too and combines them under
+the fourth article's conditions. On the Mondays we measure, 79 deliveries
+move from part load to a trip: the goods of Gaziantep, Malatya, Mersin and
+Adana. They go on 66 trips; 10 of these carry only distant deliveries, and
+the rest also carry stores that Lumoda sends by lorry.
+
+Levent comes back to the question from the first article.
+
+"And Erzurum?"
+
+"Erzurum's goods are still on part load," says Pars. "The bill is swollen,
+but in return you aren't paying for a lorry to Erzurum whose driver rests
+two nights on the road."
+
+## Where the gain comes from
+
+In the median of the five worlds this method is TRY 6.22 million cheaper than
+Lumoda: 7.90%. Splitting it line by line, TRY 1.85 million comes from part
+load and TRY 4.37 million from carrying by lorry. In the published data,
+29.8% of the gain is from part load.
+
+But the real comparison is with the fourth article. Consolidation on its own
+saved TRY 6.29 million. The two decisions this method adds on top hardly
+change the total. The part-load bill falls by TRY 1.85 million; the bill for
+carrying by lorry, that is, for all the trips, rises by TRY 1.92 million. In
+the end the method is TRY 0.07 million dearer than consolidation.
+
+The plan saw this a little differently. With planned times this method was
+TRY 0.15 million cheaper than consolidation. The plan builds the road with no
+traffic and lets unloading take as long as planned; the road takes that
+small gain back.
+
+Levent looks at the table for a long time.
+
+"The biggest line on the bill is part load," says Levent. "Didn't we get
+anything out of it?"
+
+"We did," says Pars. "But we paid the same money back to the lorries. Part
+load is big, and its price is fair. The carrier takes the goods for a
+distant store on the same vehicle as other companies' loads; when you go on
+your own, you pay for that vehicle's whole road."
+
+This is not a fault in the method; it is a measured result. It would have
+been possible to relax the combining conditions for distant deliveries only,
+or to choose a separate safety margin for them. Doing that by looking at the
+Mondays we measure would be tuning to the measure.
+
+## Late deliveries
+
+This method's safety margin was also chosen on the Mondays of the year
+before, and came out the same as consolidation's. Late deliveries rise from
+560 to 669; under consolidation they were 652. The method fails Pars's
+condition in every one of the five worlds; it exceeds Lumoda by at least 91
+and at most 125 deliveries.
+
+The 79 deliveries that moved onto trips are now inside this number too. On
+part load they had no time and were not counted late. Once on a lorry their
+times are measured; in the median of the five worlds 10 of them are late.
+Because we do not know whether part load was late, we cannot say whether this
+is worse or better than before.
+
+"So this method fails the condition too," says Levent.
+
+"It inherited consolidation's late deliveries," says Pars. "Vehicle choice
+and the part-load decision barely changed either the late deliveries or the
+bill. That is this article's finding: after consolidation there is no big
+money left to find in the vehicle or in part load, at least on this tariff."
+
+In the sixth article we bring all the methods together: local search, the
+distance from the optimum, and who makes the decision.
+
+## What is hard in your data
+
+This article's result depends on the tariff. A part-load tariff is
+negotiated; it gets cheaper if the carrier has return loads in the region and
+dearer if it does not. On your tariff a distant store might come out cheaper
+on a trip of your own. Rather than deciding once and leaving it, you need to
+weigh it again every time the tariff changes.
+
+Knowing the binding dimension needs a record of the load's pallets, volume
+and weight. In most chains only one of these is reliable. Pallets that cannot
+be stacked, a cold chain or hanging garments pull a lorry's real capacity
+below the number on paper.
+
+The cost of a hired vehicle is not a single multiplier either. Hire is often
+by the day or the week; the minimum hire period, the empty return and the
+waiting are charged separately. The cost of your own vehicle sits in
+depreciation and in the maintenance log.
+
+The hardest is the comparison. While a distant store is on part load, when
+the goods reached the door does not enter your records. When you take the
+store onto a trip of your own, its arrival time is measured for the first
+time; there is no before to set it against. To say whether taking it off part
+load was good or bad for the store, you first need to start recording part
+load's arrivals.

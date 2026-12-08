@@ -1,0 +1,232 @@
+---
+title: Combining cities
+type: technical
+order: 4
+summary: >-
+  How does putting nearby cities' goods on the same lorry change the trips
+  and the kilometres, and what does it do to late deliveries?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+Lumoda sends a separate vehicle to every city; two cities' goods never share
+a lorry. If we put two nearby cities' goods on one lorry, how many trips
+would be left, how far would the bill fall, and would the stores still get
+their goods in their windows? In the third article we changed the order of
+the stops and the departure time without touching the lorries. In this
+article we change the lorries themselves: we build from scratch which store's
+goods go on which lorry. The measure is the same: the same Mondays, five
+worlds, the median, and Pars's condition.
+
+## One round instead of two runs
+
+Levent opens the map from the first article again. The goods set aside on
+Monday leave Gebze the next day. Antalya's lorry and Kemer's vehicle drive
+down the same road separately.
+
+"What would we gain if we put Kemer on Antalya's lorry?" says Levent.
+
+Pars writes three distances on a sheet of paper. In the published distances,
+taking the median over the stores, Gebze to Antalya is 593 km, Gebze to Kemer
+634 km, and Antalya to Kemer 50 km.
+
+"Today one lorry comes back from Antalya to Gebze, and another vehicle drives
+down from Gebze to Kemer," says Pars. "On a single round the lorry doesn't
+come back from Antalya; it goes on to Kemer. Two long roads drop out and a
+short one comes in. The road saved is 1,177 km."
+
+This sum is called the saving. The method takes its name from it: the
+savings method, Clarke-Wright in the literature. The calculation itself is a
+single line:
+
+```python
+# route_optimisation/consolidation.py, savings (simplified)
+# the distance table is the same in both directions: km(DC, a) = km(a, DC)
+def saving(a, b):
+    # the road saved by joining a trip that ends at a to a trip that starts at b
+    return km(DC, a) + km(b, DC) - km(a, b)
+```
+
+The formula reads simply. The farther two stores are from the warehouse and
+the closer they are to each other, the more road putting them on the same
+lorry saves. Combining two stores near the warehouse saves little; both are
+reached by a short road anyway. Antalya and Kemer are the opposite: very far
+from the warehouse, very close to each other.
+
+The method first starts every delivery on a trip of its own: a separate
+vehicle for every store. Goods that Lumoda gives to part load stay on part
+load. A delivery that does not fit one lorry is first split by Lumoda's rule;
+the full lorries go on their own, and only the remainder enters the
+combining. The method then works out the saving for every pair of stores and
+sorts the pairs from largest to smallest. It scans the list once from top to
+bottom. If one trip's last stop is a and another trip's first stop is b, it
+joins the two trips end to end, provided the conditions allow it.
+
+## The conditions for combining
+
+The saving looks only at kilometres. Four conditions decide whether a
+combination is allowed.
+
+**The load must fit.** A lorry has three limits: pallet spaces, volume and
+weight. The combined trip's load must fit a vehicle that every store on the
+trip accepts. As on Lumoda's trips, the pallet spaces run out first on every
+trip here too.
+
+**The window must not break.** The window method chooses the combined trip's
+departure, with a safety margin. In the plan, the combined trip must leave
+no more stops late than its two parts together. What the condition asks is
+that combining does not make the plan riskier than its parts. For this method
+too, the margin was chosen on the Mondays of the year before.
+
+**The driving limit must not be exceeded.** The trip's planned driving must
+not go over the driver's weekly driving limit. We met the daily limit in the
+second article: after nine hours of driving the driver rests on the road, and
+the hours keep running.
+
+**The plan must get cheaper.** The combined trip's planned bill must be lower
+than the two trips' bills together. Here driver hours and the trip charge
+are weighed alongside the kilometres. A long round can save kilometres and
+keep the driver on the road for another night; this condition catches that.
+
+When the combining is done, the window method chooses the order of the stops
+and the departure of every trip once more.
+
+## What changes
+
+In the median of the five worlds, on the Mondays we measure:
+
+| | Lumoda | Consolidation |
+|---|---:|---:|
+| Trips | 2,625 | 1,913 |
+| Stops per trip | 2.27 | 3.12 |
+| Trips calling at more than one city | none | 605 |
+| Hired trips | 523 | 78 |
+| Pallet fill | 61.4% | 80.3% |
+| Late deliveries | 560 | 652 |
+
+A trip now calls at more than three stores on average, and roughly one trip
+in three goes to more than one city. What Lumoda's rule never does becomes
+consolidation's everyday work.
+
+Levent's two worries from the first article ease together: the lorries go
+fuller, and the need for hired vehicles almost disappears. That took no new
+lorries. A hired vehicle is taken when the fleet's vehicles of that type are
+all in use that day. Lumoda hired at least one vehicle on every Monday we
+measure; with consolidation a hired vehicle is needed on roughly a quarter of
+the Mondays.
+
+The bill falls by TRY 6.29 million: 7.99%. That is far more than the window
+method's gain. Most of the gain comes from kilometres and driver hours. Fewer
+trips, less road, fewer driver hours.
+
+## Late deliveries
+
+But the last line of the table goes the other way. Late deliveries rise from
+560 to 652. Consolidation fails Pars's condition in every one of the five
+worlds; it exceeds Lumoda in each world by at least 69 and at most 108
+deliveries.
+
+In the year we chose the margin, things were different. On those Mondays
+consolidation passed the condition by a hair: it left six fewer deliveries
+late than Lumoda. The same margin did not hold on the Mondays we measure. We
+will come back to this in the last article.
+
+"Are we going to give up this much saving?" says Levent.
+
+"We set the condition," says Pars. "A plan that gets cheaper but is late
+more often doesn't count as a win. Let's first look at where the late ones
+pile up."
+
+The first place to look is the plan. In consolidation's plan not a single
+delivery misses its window; the plan is built with planned times, and with
+those times it reaches every store in time. All the late deliveries are born
+on the road: in traffic, in an unloading that runs long.
+
+Delay born on the road piles up towards the end of the trip. On single-city
+trips 7.6% of deliveries are late. On a multi-city trip the rate in the first
+city is similar, 6.6%. In the second city a quarter of the deliveries are
+late; in the third city and beyond, almost half. The lorry reaches the next
+city carrying the delay that piled up in the ones before.
+
+## Antalya and Kemer
+
+Back to the pair Pars pointed to first. Consolidation puts Antalya and Kemer
+on the same lorry on only 8 of the Mondays we measure.
+
+"Their saving was big," says Levent. "Why don't they combine?"
+
+Pars opens the loads. At the median, Antalya's goods on a Monday are 16
+pallets, Kemer's 3. The biggest vehicle that can get into both cities'
+stores is the 18-pallet rigid. The two cities' loads fit one lorry on 36
+Mondays, but consolidation never puts them on the same lorry in any of those
+weeks. In all eight weeks where it does, Antalya's goods alone exceed one
+lorry. In those weeks Antalya's stores are shared between two lorries; no
+delivery is split. Kemer is added to one of those two lorries.
+
+"Why doesn't it combine them in the weeks they fit?" says Levent.
+
+"The method scans the list once," says Pars. "When a store combines with a
+partner, that trip's end changes; the next pair in line may no longer join
+end to end. The saving decides which pair comes first; the conditions decide
+which one holds."
+
+Antalya's real partner is another city. Consolidation pairs Antalya most
+often with Fethiye: on 57 trips the lorry calls first at Antalya's stores,
+then at Fethiye.
+
+The result is mixed. Kemer's late deliveries fall from 40 to 25. Antalya's
+rise from 131 to 142, to the same place as with the window method. Fethiye's
+rise from 7 to 29.
+
+"Is Antalya's delay moving on to Fethiye?" says Levent.
+
+Pars opens the trips one by one. On the trips that call at Fethiye after
+Antalya, of the 47 deliveries to Fethiye only one is late at the median.
+Fethiye's late deliveries are on another round: on the trips that leave Kemer
+for Denizli and go from there to Fethiye. On that round Fethiye is the third
+city; all 26 deliveries there are late in the median of the five worlds.
+
+Levent looks at the map for a while.
+
+"So consolidation is the step that has cut the bill most so far, but it
+doesn't solve Antalya's problem, and it adds a new one in Fethiye," says
+Levent.
+
+"And it fails the condition," says Pars. "For now, the cheapest plan we have
+is also the one that is late most often."
+
+In the fifth article we add two more decisions on top of this consolidation:
+which vehicle goes, and whether a distant store's goods go with a
+<T k="part-load">part-load</T> carrier or on a trip.
+
+## What is hard in your data
+
+The savings calculation needs the distance between every pair of stores.
+Most chains know the distance from the warehouse to the stores and have never
+measured how far the stores are from one another. Consolidation cannot start
+until that table is built. When it is built, you need to ask whether it is
+the same in both directions, and whether it was measured along roads a lorry
+can take.
+
+The biggest vehicle a store accepts is a ready-made column in our data. In
+reality that knowledge usually lives in the driver's head: which street an
+artic cannot enter, which dock a rigid cannot back onto. If consolidation does
+not know this limit, it plans lorries that are full on paper and cannot turn
+round on the road.
+
+The cost condition requires knowing what a trip costs. Until the ledgers
+from the second article are brought together, consolidation weighs the
+kilometres but cannot weigh the driver's hours or the lorry that spends the
+night on the road.
+
+Loading a multi-city trip is a job of its own. The goods of the last store to
+be visited go into the lorry first. The warehouse now prepares goods by trip
+rather than by city; the order on the dock changes.
+
+The hardest is delay piling up. On a single-city trip, a delay at one store
+stays in that city. On a multi-city trip it is carried to the next city. A
+safety margin that is enough on single-city trips may not be enough on
+multi-city ones. Only a record of the lorries' actual arrival times can tell
+how much is enough.

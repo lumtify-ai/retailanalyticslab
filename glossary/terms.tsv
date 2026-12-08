@@ -18,6 +18,7 @@ markdown	Markdown	markdown	markdown	term_en seeded from TR ingilizce field
 moq	MOQ	Minimum Order Quantity	minimum-order-quantity	term_en seeded from TR ingilizce field
 olu-stok	Ölü stok	dead stock	dead-stock	term_en seeded from TR ingilizce field
 option	Option	Option / Style-colour	option	term_en seeded from TR ingilizce field
+parsiyel	Parsiyel taşıma	Part load	part-load	US: less-than-truckload (LTL); groupage
 replenishment	Replenishment	Replenishment	replenishment	term_en: the Turkish site already uses the English term
 ros	ROS	Rate of Sale	rate-of-sale	term_en seeded from TR ingilizce field
 rpt	RPT	Repeat order	repeat-order	term_en seeded from TR ingilizce field
@@ -25,10 +26,12 @@ safety-stock	Safety stock	Safety stock	safety-stock	term_en: the Turkish site al
 sansurlu-talep	Sansürlü talep	Censored demand	censored-demand	term_en seeded from TR ingilizce field
 satis-karisimi	Satış karışımı	sales mix	sales-mix	term_en seeded from TR ingilizce field
 satis-kaybi	Satış kaybı	Lost sales	lost-sales	term_en seeded from TR ingilizce field
+sefer	Sefer	Trip	trip	one vehicle's run from the DC to its stores and back
 sku	SKU	Stock Keeping Unit	stock-keeping-unit	term_en seeded from TR ingilizce field
 std	STD	Season to date	season-to-date	term_en seeded from TR ingilizce field
 stoksuz-gun	Stoksuz gün	Stockout day	stockout-day	term_en seeded from TR ingilizce field
 str	STR	Sell-Through Rate	sell-through-rate	term_en seeded from TR ingilizce field
 tedarik-suresi	Tedarik süresi	Lead time	lead-time	term_en seeded from TR ingilizce field
 tekleme	Tekleme	Consolidation transfer	consolidation-transfer	term_en seeded from TR ingilizce field
+teslim-penceresi	Teslim penceresi	Delivery window	delivery-window	
 yasam-egrisi	Yaşam eğrisi	Product life cycle curve	life-cycle-curve	term_en seeded from TR ingilizce field

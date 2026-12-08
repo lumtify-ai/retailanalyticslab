@@ -1,6 +1,8 @@
 kind	name_tr	role_tr	name_en	role_en	note
 cast	Ali	Allocator	Ali	Allocator	Turkish names kept, owner 2026-12-04
 cast	Banu	Buyer	Banu	Buyer
+cast	Deniz	Depo müdürü	Deniz	Warehouse manager	Turkish names kept, as for the cast
+cast	Levent	Lojistik sorumlusu	Levent	Logistics manager	
 cast	Pars	Perakende analitiği uzmanı	Pars	Retail analyst
 cast	Pelin	Planner	Pelin	Planner
 cast	Veli	Allocator	Veli	Allocator
