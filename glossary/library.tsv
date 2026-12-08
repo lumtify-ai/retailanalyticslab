@@ -6805,3 +6805,704 @@ measure	tasima_bin_tl	transport_ktry	route optimisation: demo measure
 measure	palet_doluluk_yuzde	pallet_fill_pct	route optimisation: demo measure
 measure	parsiyel_teslimat	part_load_deliveries	route optimisation: demo measure
 measure	gec_teslimat	late_deliveries	route optimisation: demo measure
+ro_module	rota_opt	route_optimisation	route optimisation: the case package (cases/route-optimisation; Turkish vakalar/rota-optimizasyonu)
+ro_module	sabitler	constants	route optimisation: module
+ro_module	ayar	settings	route optimisation: module
+ro_module	girdi	inputs	route optimisation: module
+ro_module	zaman	timing	route optimisation: module
+ro_module	denetim	plan_check	route optimisation: module
+ro_module	kollar	arms	route optimisation: module
+ro_module	sira	sequence	route optimisation: module
+ro_module	pencere	window	route optimisation: module
+ro_module	birlestirme	consolidation	route optimisation: module
+ro_module	arac	vehicle	route optimisation: module
+ro_module	yerel	local_search	route optimisation: module
+ro_module	tam	exact	route optimisation: module
+ro_module	olcu	measure	route optimisation: module
+ro_module	kalibrasyon	calibration	route optimisation: module
+ro_module	kosucu	runner	route optimisation: module
+ro_module	hikaye	story	route optimisation: module
+ro_module	rapor	report	route optimisation: module
+ro_module	senaryolar	scenarios	route optimisation: module
+ro_module	sayi_denetimi	number_check	route optimisation: module
+ro_file	cikti	output	route optimisation: output
+ro_file	planlar	plans	route optimisation: output
+ro_file	olcum	measurements	route optimisation: output
+ro_file	kosu	run	route optimisation: output
+ro_block	kalibre	calibrate	route optimisation: runner block
+ro_block	manset	headline	route optimisation: runner block
+ro_block	tum157	all157	route optimisation: runner block
+ro_block	egri	curve	route optimisation: runner block
+ro_block	tam	exact	route optimisation: runner block
+ro_block	olc	measure	route optimisation: runner block
+ro_cli	isci	workers	route optimisation: runner CLI
+ro_cli	dizin	folder	route optimisation: runner CLI
+ro_cli	gunluk	log	route optimisation: runner CLI
+ro_cli	ilk	first	route optimisation: runner CLI
+ro_cli	bloklar	blocks	route optimisation: runner CLI
+ro_cli	kosu	run	route optimisation: runner CLI
+ro_cli	yazi	articles	route optimisation: runner CLI
+ro_report	kesif	discovery	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	lumoda	lumoda	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	maliyet	cost	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	parametreler	parameters	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	kalibrasyon	calibration	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	ana_tablo	main_table	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	yollar_bolumu	paths_section	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	manset	headline	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	yillar	years	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	kalemler	cost_lines	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	k1	k1	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	k2	k2	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	k3	k3	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	k4	k4	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	k5	k5	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	baglayici	binding	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	egri	curve	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	uzaklik	distance	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	sahne	scene	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	demo	demo	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	tum157	all157	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	sinirlar	limits	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_report	korunum_bolumu	conservation_section	route optimisation: report section function (rapor.BOLUMLER, in code report.SECTIONS)
+ro_arm	sira	sequence	route optimisation: arm name
+ro_arm	pencere	window	route optimisation: arm name
+ro_arm	birlestirme	consolidation	route optimisation: arm name
+ro_arm	arac	vehicle	route optimisation: arm name
+ro_arm	birlesik	combined	route optimisation: arm name
+ro_constant	KAL_YILI	calibration_year	route optimisation: sabitler (in code CALIBRATION_YEAR)
+ro_constant	MANSET_YILLARI	headline_years	route optimisation: sabitler (in code HEADLINE_YEARS)
+ro_constant	YOLLAR	paths	route optimisation: sabitler (in code PATHS)
+ro_constant	PAZARTESI	monday	route optimisation: sabitler (in code MONDAY)
+ro_constant	KOL_SIRASI	arm_order	route optimisation: sabitler (in code ARM_ORDER)
+ro_constant	DEPO	dc	route optimisation: sabitler (in code DC)
+ro_constant	PARSIYEL	part_load	route optimisation: sabitler (in code PART_LOAD)
+ro_constant	EPS	eps	route optimisation: sabitler (in code EPS)
+ro_constant	ROTA_TABLOLARI	route_tables	route optimisation: sabitler (in code ROUTE_TABLES)
+ro_constant	OKUNAN_TABLOLAR	read_tables	route optimisation: sabitler (in code READ_TABLES)
+ro_constant	YASAK_ADLAR	forbidden_names	route optimisation: sabitler (in code FORBIDDEN_NAMES)
+ro_constant	KOL_MODULLERI	arm_modules	route optimisation: sabitler (in code ARM_MODULES)
+ro_constant	OLCUM_MODULLERI	measurement_modules	route optimisation: sabitler (in code MEASUREMENT_MODULES)
+ro_constant	GUVENLIK_DK	margin_min	route optimisation: sabitler (in code MARGIN_MIN)
+ro_constant	SURUS_PAYI	driving_margin	route optimisation: sabitler (in code DRIVING_MARGIN)
+ro_constant	TAM_SAYIM_ESIGI	full_enumeration_limit	route optimisation: sabitler (in code FULL_ENUMERATION_LIMIT)
+ro_constant	TASARRUF_LAMBDA	savings_lambda	route optimisation: sabitler (in code SAVINGS_LAMBDA)
+ro_constant	YEREL_TUR	local_rounds	route optimisation: sabitler (in code LOCAL_ROUNDS)
+ro_constant	KALKIS_ADIM_DK	departure_step_min	route optimisation: sabitler (in code DEPARTURE_STEP_MIN)
+ro_constant	IZGARA_GUVENLIK_DK	grid_margin_min	route optimisation: sabitler (in code GRID_MARGIN_MIN)
+ro_constant	IZGARA_SURUS_PAYI	grid_driving_margin	route optimisation: sabitler (in code GRID_DRIVING_MARGIN)
+ro_constant	IZGARA_TASARRUF_LAMBDA	grid_savings_lambda	route optimisation: sabitler (in code GRID_SAVINGS_LAMBDA)
+ro_constant	SAHNE_YAKIN_DK	scene_near_min	route optimisation: sabitler (in code SCENE_NEAR_MIN)
+ro_constant	SAHNE_UZAK_SEHIR	scene_far_city	route optimisation: sabitler (in code SCENE_FAR_CITY)
+ro_constant	DEMO_PAZARTESI	demo_monday	route optimisation: sabitler (in code DEMO_MONDAY)
+ro_constant	PULP_EN_AZ_TESLIMAT	pulp_min_deliveries	route optimisation: sabitler (in code PULP_MIN_DELIVERIES)
+ro_constant	PULP_EN_COK_TESLIMAT	pulp_max_deliveries	route optimisation: sabitler (in code PULP_MAX_DELIVERIES)
+ro_constant	PULP_ORNEK_SAYISI	pulp_samples	route optimisation: sabitler (in code PULP_SAMPLES)
+ro_constant	PULP_TOHUM	pulp_seed	route optimisation: sabitler (in code PULP_SEED)
+ro_constant	PULP_SURE_SN	pulp_time_limit_s	route optimisation: sabitler (in code PULP_TIME_LIMIT_S)
+ro_constant	DEPO_HAZIR_DK	dc_ready_min	route optimisation: engine (the generator's rule constants) (in code DC_READY_MIN)
+ro_constant	KIRALIK_PRIM	hire_premium	route optimisation: engine (the generator's rule constants) (in code HIRE_PREMIUM)
+ro_constant	LUMODA_ILK_VARIS_DK	lumoda_first_arrival_min	route optimisation: engine (the generator's rule constants) (in code LUMODA_FIRST_ARRIVAL_MIN)
+ro_constant	PARSIYEL_ESIK_KM	part_load_threshold_km	route optimisation: engine (the generator's rule constants) (in code PART_LOAD_THRESHOLD_KM)
+ro_constant	LOJ_TOHUM	layer_seed	route optimisation: engine (the generator's rule constants) (in code LAYER_SEED)
+ro_constant	KATMAN_SURUMU	layer_version	route optimisation: engine (the generator's rule constants) (in code LAYER_VERSION)
+ro_constant	PLAN_SUTUNLARI	plan_columns	route optimisation: kollar (in code PLAN_COLUMNS)
+ro_constant	PLAN_SIRASI	plan_order	route optimisation: kollar (in code PLAN_ORDER)
+ro_constant	SEFER_SUTUNLARI	trip_columns	route optimisation: zaman (in code TRIP_COLUMNS)
+ro_constant	BOYUTLAR	dimensions	route optimisation: arac (in code DIMENSIONS)
+ro_constant	ILK	first	route optimisation: denetim (in code FIRST)
+ro_constant	TABLO_SUTUNLARI	table_columns	route optimisation: kalibrasyon (in code TABLE_COLUMNS)
+ro_constant	ROTA_SUTUNLARI	route_columns	route optimisation: tam (in code ROUTE_COLUMNS)
+ro_constant	UZAKLIK_SUTUNLARI	gap_columns	route optimisation: tam (in code GAP_COLUMNS)
+ro_constant	KOK	root	route optimisation: kosucu (in code ROOT)
+ro_constant	CIKTI	output	route optimisation: kosucu (in code OUTPUT)
+ro_constant	ISCI	workers	route optimisation: kosucu (in code WORKERS)
+ro_constant	BLOKLAR	blocks	route optimisation: kosucu (in code BLOCKS)
+ro_constant	OKUNAN	read	route optimisation: kosucu (in code READ)
+ro_constant	DEMO_KOLLARI	demo_arms	route optimisation: kosucu (in code DEMO_ARMS)
+ro_constant	PARAMETRELER	parameters	route optimisation: kosucu (in code PARAMETERS)
+ro_constant	BLOK_FONKSIYONLARI	block_functions	route optimisation: kosucu (in code BLOCK_FUNCTIONS)
+ro_constant	SURE_KALEMLERI	duration_items	route optimisation: hikaye (in code DURATION_ITEMS)
+ro_constant	KOSU	run	route optimisation: rapor (in code RUN)
+ro_constant	ADLAR	arm_names	route optimisation: rapor (in code ARM_NAMES)
+ro_constant	BOLUMLER	sections	route optimisation: rapor (in code SECTIONS)
+ro_constant	PARAMETRE_ACIKLAMA	parameter_notes	route optimisation: rapor (in code PARAMETER_NOTES)
+ro_constant	KALEMLER_ALANLARI	cost_line_fields	route optimisation: rapor (in code COST_LINE_FIELDS)
+ro_constant	ARAC	vehicle	route optimisation: rapor (in code VEHICLE)
+ro_constant	GUN_ADI	weekday	route optimisation: rapor (in code WEEKDAY)
+ro_constant	GUNLER	days	route optimisation: rapor (in code DAYS)
+ro_constant	HEDEF	target	route optimisation: senaryolar (in code TARGET)
+ro_constant	BUTCE	budget	route optimisation: senaryolar (in code BUDGET)
+ro_constant	KARTLAR	cards	route optimisation: senaryolar (in code CARDS)
+ro_constant	SIRADAN_CUMLESI	ordinary_sentence	route optimisation: senaryolar (in code ORDINARY_SENTENCE)
+ro_constant	K2_CUMLESI	k2_sentence	route optimisation: senaryolar (in code K2_SENTENCE)
+ro_constant	YAZI_DIZINI	articles	route optimisation: sayi_denetimi (in code ARTICLES)
+ro_constant	RAPOR	report	route optimisation: sayi_denetimi (in code REPORT)
+ro_constant	RAPOR_KOMUTU	report_command	route optimisation: sayi_denetimi (in code REPORT_COMMAND)
+ro_class	Ayar	settings	route optimisation: class (in code Settings)
+ro_class	KolGirdisi	arm_input	route optimisation: class (in code ArmInput)
+ro_class	Baglam	context	route optimisation: class (in code Context)
+ro_class	Cizelge	schedule	route optimisation: class (in code Schedule)
+ro_class	CizelgeOkuyucu	schedule_reader	route optimisation: class (in code ScheduleReader)
+ro_class	Kol	arm	route optimisation: class (in code Arm)
+ro_class	FonksiyonKol	function_arm	route optimisation: class (in code FunctionArm)
+ro_class	GecersizPlan	invalid_plan	route optimisation: class (in code InvalidPlan)
+ro_class	Kalkis	departure	route optimisation: class (in code Departure)
+ro_class	Rota	route	route optimisation: class (in code Route)
+ro_class	Uzak	distant	route optimisation: class (in code Distant)
+ro_class	Secenek	option	route optimisation: class (in code Option)
+ro_class	AracRotasi	vehicle_route	route optimisation: class (in code VehicleRoute)
+ro_class	Durum	state	route optimisation: class (in code State)
+ro_class	Hamle	move	route optimisation: class (in code Move)
+ro_class	Arama	search	route optimisation: class (in code Search)
+ro_class	Gun	day	route optimisation: class (in code Day)
+ro_class	TamSonuc	exact_result	route optimisation: class (in code ExactResult)
+ro_class	Kosul	condition	route optimisation: class (in code Condition)
+ro_class	KalibrasyonOrtami	calibration_setup	route optimisation: class (in code CalibrationSetup)
+ro_class	KalibrasyonSonucu	calibration_result	route optimisation: class (in code CalibrationResult)
+ro_class	Durdur	stop	route optimisation: class (in code Stop)
+ro_class	Gunluk	log	route optimisation: class (in code Log)
+ro_class	OnbellekKol	cached_arm	route optimisation: class (in code CachedArm)
+ro_class	Kosucu	runner	route optimisation: class (in code Runner)
+ro_class	Veri	data	route optimisation: class (in code Data)
+ro_class	Eksik	missing	route optimisation: class (in code Missing)
+ro_class	RotaOlcumu	route_measurement	route optimisation: class (in code RouteMeasurement)
+ro_class	LojistikVeri	logistics_data	route optimisation: class (in code LogisticsData)
+ro_class	Parca	piece	route optimisation: class (in code Piece)
+ro_class	Icerik	content	route optimisation: class (in code Content)
+ro_class	Adlar	names	route optimisation: engine (new) (in code Names)
+ro_field	guvenlik_dk	margin_min	route optimisation: Ayar
+ro_field	surus_payi	driving_margin	route optimisation: Ayar
+ro_field	tam_sayim_esigi	full_enumeration_limit	route optimisation: Ayar
+ro_field	tasarruf_lambda	savings_lambda	route optimisation: Ayar
+ro_field	yerel_tur	local_rounds	route optimisation: Ayar
+ro_field	kalkis_adim_dk	departure_step_min	route optimisation: Ayar
+ro_field	kimlik	identity	route optimisation: Ayar
+ro_field	gunler	days	route optimisation: KolGirdisi
+ro_field	cikis_dk	departure_min	route optimisation: Cizelge
+ro_field	varis_dk	arrival_min	route optimisation: Cizelge
+ro_field	teslim_bas_dk	handover_start_min	route optimisation: Cizelge
+ro_field	donus_dk	return_min	route optimisation: Cizelge
+ro_field	surus_dk	driving_min	route optimisation: Cizelge
+ro_field	ihlal	breaches	route optimisation: Cizelge
+ro_field	surus_siniri_asimi	over_driving_limit	route optimisation: Cizelge
+ro_field	sure_dk	duration_min	route optimisation: Cizelge
+ro_field	depo	dc	route optimisation: Baglam
+ro_field	plan_dk	planned_min	route optimisation: Baglam
+ro_field	pencere_bas	window_start	route optimisation: Baglam
+ro_field	pencere_bit	window_end	route optimisation: Baglam
+ro_field	bosaltma_sabit	unload_fixed	route optimisation: Baglam
+ro_field	bosaltma_palet	unload_pallet	route optimisation: Baglam
+ro_field	max_tip	max_type	route optimisation: Baglam
+ro_field	teslimat	delivery	route optimisation: Baglam
+ro_field	arac	vehicle	route optimisation: Baglam
+ro_field	tipler	types	route optimisation: Baglam
+ro_field	kural	rules	route optimisation: Baglam
+ro_field	tarife_alt	tariff_from	route optimisation: Baglam
+ro_field	tarife_tl	tariff_cost	route optimisation: Baglam
+ro_field	hedef_no	node	route optimisation: Baglam
+ro_field	hedef_rel	target_rel	route optimisation: Baglam
+ro_field	sira	rank	route optimisation: Baglam
+ro_field	kapasite	capacity	route optimisation: Baglam
+ro_field	hiz	speed	route optimisation: Baglam
+ro_field	sefer_tl	trip_cost	route optimisation: Baglam
+ro_field	km_tl	km_cost	route optimisation: Baglam
+ro_field	saat_tl	hour_cost	route optimisation: Baglam
+ro_field	oz	own	route optimisation: Baglam
+ro_departure_field	guvenlik	margin_min	route optimisation: Kalkis (in code Departure)
+ro_departure_field	ihlal0	breaches0	route optimisation: Kalkis (in code Departure)
+ro_field	duraklar	stops	route optimisation: Rota
+ro_field	paylar	shares	route optimisation: Rota
+ro_field	tl	cost	route optimisation: Rota
+ro_field	adaylar	candidates	route optimisation: Uzak
+ro_field	tek_tl	solo_cost	route optimisation: Uzak
+ro_field	parsiyel_tl	part_load_cost	route optimisation: Uzak
+ro_field	kendi_araci	own_vehicle	route optimisation: Uzak
+ro_field	kiralik	hired	route optimisation: AracRotasi
+ro_field	rotalar	routes	route optimisation: Durum
+ro_field	parsiyel	part_load	route optimisation: Durum
+ro_field	durum	state	route optimisation: Hamle
+ro_field	cikan	removed	route optimisation: Hamle
+ro_field	giren	added	route optimisation: Hamle
+ro_field	tur	rounds	route optimisation: Arama
+ro_field	hamle	moves	route optimisation: Arama
+ro_field	alt_sinir	lower_bound	route optimisation: TamSonuc
+ro_field	optimal	optimal	route optimisation: TamSonuc
+ro_field	tutan_yol	paths_held	route optimisation: Kosul
+ro_field	gecti	passed	route optimisation: Kosul
+ro_field	asim	excess	route optimisation: Kosul
+ro_field	girdi	inputs	route optimisation: KalibrasyonOrtami
+ro_field	olc0	measure0	route optimisation: KalibrasyonOrtami
+ro_field	lumoda_gec0	lumoda_late0	route optimisation: KalibrasyonOrtami
+ro_field	tablo	table	route optimisation: KalibrasyonSonucu
+ro_field	ad	name	route optimisation: Kol
+ro_field	kalibre_edilir	calibrated	route optimisation: Kol
+ro_field	fonksiyon	function	route optimisation: Kol
+ro_field	ayarlar	settings	route optimisation: Kol
+ro_frame	sefer	trips	route optimisation: RotaOlcumu (in code RouteMeasurement)
+ro_frame	durak	stops	route optimisation: RotaOlcumu (in code RouteMeasurement)
+ro_frame	parsiyel	part_load	route optimisation: RotaOlcumu (in code RouteMeasurement)
+ro_frame	ozet	summary	route optimisation: RotaOlcumu (in code RouteMeasurement)
+ro_field	veri	data	route optimisation: Kosucu
+ro_field	veri_kimligi	data_identity	route optimisation: Kosucu
+ro_field	plan_anahtari	plan_key	route optimisation: Kosucu
+ro_field	olcum_anahtari	measurement_key	route optimisation: Kosucu
+ro_field	tepe_mb	peak_mb	route optimisation: Kosucu
+ro_field	tablolar	tables	route optimisation: LojistikVeri
+ro_field	tohum	seed	route optimisation: LojistikVeri
+ro_function	pazartesiler	mondays	route optimisation: girdi
+ro_function	gun_bol	split_days	route optimisation: girdi
+ro_function	kol_girdisi	arm_input	route optimisation: girdi
+ro_function	alt	subset	route optimisation: girdi
+ro_function	baglam	context	route optimisation: zaman
+ro_function	cizelge	schedule	route optimisation: zaman
+ro_function	lumoda_kalkisi	lumoda_departure	route optimisation: zaman
+ro_function	kalkis_izgarasi	departure_grid	route optimisation: zaman
+ro_function	en_gec_kalkis	latest_departure	route optimisation: zaman
+ro_function	uygun_tipler	fitting_types	route optimisation: zaman
+ro_function	rota_tl	route_cost	route optimisation: zaman
+ro_function	plan_seferleri	plan_trips	route optimisation: zaman
+ro_function	parsiyel_tl	part_load_cost	route optimisation: zaman
+ro_function	plan_tl	plan_cost	route optimisation: zaman
+ro_function	k0_lumoda	k0_lumoda	route optimisation: kollar
+ro_function	izgara	grid	route optimisation: kollar
+ro_function	planla	plan	route optimisation: kollar
+ro_function	tur_km	tour_km	route optimisation: sira
+ro_function	tam_say	enumerate_all	route optimisation: sira
+ro_function	iki_opt	two_opt	route optimisation: sira
+ro_function	sirala	order_stops	route optimisation: sira
+ro_function	seferler	trips	route optimisation: sira
+ro_function	plan_kur	build_plan	route optimisation: sira
+ro_function	lumoda	lumoda	route optimisation: sira
+ro_function	k1_sira	k1_sequence	route optimisation: sira
+ro_function	kalkis_adaylari	departure_candidates	route optimisation: pencere
+ro_function	pay_basamaklari	margin_steps	route optimisation: pencere
+ro_function	kalkis	departure	route optimisation: pencere
+ro_function	ilk_ihlal	first_breach	route optimisation: pencere
+ro_function	sefer_tl	trip_cost	route optimisation: pencere
+ro_function	sira_anahtari	order_key	route optimisation: pencere
+ro_function	surus_siniri_icinde	within_driving_limit	route optimisation: pencere
+ro_function	one_alma_dizisi	move_forward_sequence	route optimisation: pencere
+ro_function	aday_siralar	candidate_orders	route optimisation: pencere
+ro_function	sefer_sec	choose_trip	route optimisation: pencere
+ro_function	k2_pencere	k2_window	route optimisation: pencere
+ro_function	yuk	load	route optimisation: birlestirme
+ro_function	rota_kur	build_route	route optimisation: birlestirme
+ro_function	baslangic	initial_routes	route optimisation: birlestirme
+ro_function	tasarruflar	savings	route optimisation: birlestirme
+ro_function	birlestir	merge	route optimisation: birlestirme
+ro_function	k3_birlestirme	k3_consolidation	route optimisation: birlestirme
+ro_function	kendi_araci_izinli	own_vehicle_allowed	route optimisation: arac
+ro_function	uzak_adaylar	distant_candidates	route optimisation: arac
+ro_function	tip_secenekleri	type_options	route optimisation: arac
+ro_function	filo_sec	choose_fleet	route optimisation: arac
+ro_function	gun_rotalari	day_routes	route optimisation: arac
+ro_function	gun_plani	day_plan	route optimisation: arac
+ro_function	arac_rotalari	vehicle_routes	route optimisation: arac
+ro_function	k4_arac	k4_vehicle	route optimisation: arac
+ro_function	baglayici_boyut	binding_dimension	route optimisation: arac
+ro_function	gun_ara	search_day	route optimisation: yerel
+ro_function	durum_plani	state_plan	route optimisation: yerel
+ro_function	k5_birlesik	k5_combined	route optimisation: yerel
+ro_function	basla	start	route optimisation: yerel
+ro_function	gecerli	valid	route optimisation: yerel
+ro_function	secenekler	options	route optimisation: yerel
+ro_function	en_ucuz	cheapest	route optimisation: yerel
+ro_function	alt_sinir	lower_bound	route optimisation: yerel
+ro_function	degerlendir	evaluate	route optimisation: yerel
+ro_function	hamleler	moves	route optimisation: yerel
+ro_function	ara	search	route optimisation: yerel
+ro_function	plan_denetle	check_plan	route optimisation: denetim
+ro_function	gec_kumeleri	late_sets	route optimisation: olcu
+ro_function	gec_sayisi	late_count	route optimisation: olcu
+ro_function	olc_gec	measure_late	route optimisation: olcu
+ro_function	yollarda	on_paths	route optimisation: olcu
+ro_function	kosul	condition	route optimisation: olcu
+ro_function	secim	choose	route optimisation: kalibrasyon
+ro_function	kalibre	calibrate	route optimisation: kalibrasyon
+ro_function	parcalar	pieces	route optimisation: tam
+ro_function	rotalari_say	enumerate_routes	route optimisation: tam
+ro_function	tam_coz	solve_exact	route optimisation: tam
+ro_function	ornekler	samples	route optimisation: tam
+ro_function	uzaklik	optimality_gap	route optimisation: tam
+ro_function	kol_kod_ozeti	arm_code_identity	route optimisation: kosucu
+ro_function	olcum_kod_ozeti	measurement_code_identity	route optimisation: kosucu
+ro_function	kal_kod_ozeti	calibration_code_identity	route optimisation: kosucu
+ro_function	tam_kod_ozeti	exact_code_identity	route optimisation: kosucu
+ro_function	kosu_kod_ozeti	run_code_identity	route optimisation: kosucu
+ro_function	meta_sha	data_identity	route optimisation: kosucu
+ro_function	anahtarlar	keys	route optimisation: kosucu
+ro_function	gun_kimligi	day_id	route optimisation: kosucu
+ro_function	rota_verisi	route_data	route optimisation: kosucu
+ro_function	gun_kumeleri	day_sets	route optimisation: kosucu
+ro_function	tepe_bellek_mb	peak_memory_mb	route optimisation: kosucu
+ro_function	olcum_ozeti	measurement_summary	route optimisation: kosucu
+ro_function	hazirla	prepare	route optimisation: kosucu
+ro_function	plan_yolu	plan_path	route optimisation: kosucu
+ro_function	lumoda_olcumu	lumoda_measurement	route optimisation: kosucu
+ro_function	olc	measure	route optimisation: kosucu
+ro_function	kalibrasyon_ortami	calibration_setup	route optimisation: kosucu
+ro_function	blok_kalibre	block_calibrate	route optimisation: kosucu
+ro_function	kal_json	calibration_json	route optimisation: kosucu
+ro_function	kalibrasyon_ayarlari	calibration_settings	route optimisation: kosucu
+ro_function	egri_ayarlari	curve_settings	route optimisation: kosucu
+ro_function	blok_manset	block_headline	route optimisation: kosucu
+ro_function	blok_tum157	block_all157	route optimisation: kosucu
+ro_function	blok_egri	block_curve	route optimisation: kosucu
+ro_function	blok_tam	block_exact	route optimisation: kosucu
+ro_function	tam_json	exact_json	route optimisation: kosucu
+ro_function	demo	demo	route optimisation: kosucu
+ro_function	korunum	conservation	route optimisation: kosucu
+ro_function	yillar	years	route optimisation: kosucu
+ro_function	blok_olc	block_measure	route optimisation: kosucu
+ro_function	kos	run	route optimisation: kosucu
+ro_function	main	main	route optimisation: kosucu
+ro_function	sinirdaki_sehirler	cities_at_limit	route optimisation: hikaye
+ro_function	sahne	scene	route optimisation: hikaye
+ro_function	maliyet	costs	route optimisation: hikaye
+ro_function	pencere	window	route optimisation: hikaye
+ro_function	birlestirme	consolidation	route optimisation: hikaye
+ro_function	arac	vehicle	route optimisation: hikaye
+ro_function	yuv	rnd	route optimisation: rapor
+ro_function	yd	pct	route optimisation: rapor
+ro_function	isaretli	signed	route optimisation: rapor
+ro_function	mtl	mtry	route optimisation: rapor
+ro_function	mtl_fark	mtry_gap	route optimisation: rapor
+ro_function	yuzde	percent	route optimisation: rapor
+ro_function	baslik	heading	route optimisation: rapor
+ro_function	tablo	table	route optimisation: rapor
+ro_function	tarih	date	route optimisation: rapor
+ro_function	tamponla	buffered	route optimisation: rapor
+ro_function	med	med	route optimisation: rapor
+ro_function	farklar	gaps	route optimisation: rapor
+ro_function	fark_medyani	gap_median	route optimisation: rapor
+ro_function	fark_yuzdesi	gap_pct	route optimisation: rapor
+ro_function	ihlaller	breaches	route optimisation: rapor
+ro_function	oku	read	route optimisation: rapor
+ro_function	manset_kolu	headline_arm	route optimisation: rapor
+ro_function	gecersiz	invalid	route optimisation: rapor
+ro_function	yil_kollari	year_arms	route optimisation: rapor
+ro_function	yillar_toplanir	years_add_up	route optimisation: rapor
+ro_function	saat	clock	route optimisation: rapor
+ro_function	gun_saat	day_clock	route optimisation: rapor
+ro_function	govde	body	route optimisation: rapor
+ro_function	ozet	summary	route optimisation: senaryolar
+ro_function	harita	map_	route optimisation: senaryolar
+ro_function	sonuclar	results	route optimisation: senaryolar
+ro_function	aciklama	notes	route optimisation: senaryolar
+ro_function	uret	build	route optimisation: senaryolar
+ro_function	metin	text	route optimisation: senaryolar
+ro_function	yaz	write	route optimisation: senaryolar
+ro_function	rota_olc	measure_routes	route optimisation: engine (new)
+ro_function	rota_olc_cekirdek	planned_routes	route optimisation: engine (new)
+ro_private	_surus	drive	route optimisation: private helper
+ro_private	_surus_suresi	driving_time	route optimisation: private helper
+ro_private	_ilk_bacak	first_leg	route optimisation: private helper
+ro_private	_dugumler	nodes	route optimisation: private helper
+ro_private	_tek_gun	one_day	route optimisation: private helper
+ro_private	_lumoda_parsiyel	lumoda_part_load	route optimisation: private helper
+ro_private	_cbc_ozeti	cbc_summary	route optimisation: private helper
+ro_private	_bolge	region	route optimisation: private helper
+ro_private	_kurulur	buildable	route optimisation: private helper
+ro_private	_rotalar	routes	route optimisation: private helper
+ro_private	_gunun	of_day	route optimisation: private helper
+ro_private	_gun_teslimatlari	day_deliveries	route optimisation: private helper
+ro_private	_tur_alt_siniri	tour_lower_bound	route optimisation: private helper
+ro_private	_iyilestirir	improves	route optimisation: private helper
+ro_private	_plan	plan	route optimisation: private helper
+ro_private	_sha	sha	route optimisation: private helper
+ro_private	_kaynak	source	route optimisation: private helper
+ro_private	_gunler	days	route optimisation: private helper
+ro_private	_sessiz	quiet	route optimisation: private helper
+ro_private	_isci_baslat	start_worker	route optimisation: private helper
+ro_private	_yaz_atomik_parquet	write_parquet_atomic	route optimisation: private helper
+ro_private	_yaz_atomik_json	write_json_atomic	route optimisation: private helper
+ro_private	_json_varsayilan	json_default	route optimisation: private helper
+ro_private	_plan_isi	plan_job	route optimisation: private helper
+ro_private	_ayar_json	settings_json	route optimisation: private helper
+ro_private	_ayar	settings	route optimisation: private helper
+ro_private	_ihlalli	with_breaches	route optimisation: private helper
+ro_private	_olc_kollar	measure_arms	route optimisation: private helper
+ro_private	_json_oku	read_json	route optimisation: private helper
+ro_private	_gunluk_tl	daily_cost	route optimisation: private helper
+ro_private	_sayilar	counts	route optimisation: private helper
+ro_private	_en_sik	most_common	route optimisation: private helper
+ro_private	_sehir_olgulari	city_facts	route optimisation: private helper
+ro_private	_sure_saat	duration_h	route optimisation: private helper
+ro_private	_planlanan	planned	route optimisation: private helper
+ro_private	_seferler	trips	route optimisation: private helper
+ro_private	_en_sik_saat	most_common_hour	route optimisation: private helper
+ro_private	_medyan	median	route optimisation: private helper
+ro_private	_kiralik	hired	route optimisation: private helper
+ro_private	_rotali	routed	route optimisation: private helper
+ro_private	_gec_kimlikleri	late_ids	route optimisation: private helper
+ro_private	_sehre_gore	by_city	route optimisation: private helper
+ro_private	_simetrik	symmetric	route optimisation: private helper
+ro_private	_cift	pair	route optimisation: private helper
+ro_private	_yok	none	route optimisation: private helper
+ro_private	_sifir_mi	is_zero	route optimisation: private helper
+ro_private	_lumoda_satiri	lumoda_row	route optimisation: private helper
+ro_private	_med_ozet	median_summary	route optimisation: private helper
+ro_private	_deger	value	route optimisation: private helper
+ro_private	_olculen_fark	measured_gap	route optimisation: private helper
+ro_private	_ayni_toplam	same_sum	route optimisation: private helper
+ro_private	_nokta	point	route optimisation: private helper
+ro_private	_sefer_kumesi	trip_set	route optimisation: private helper
+ro_private	_surum	version	route optimisation: private helper
+ro_key	anahtarlar	keys	route optimisation: run.json / calibration.json / exact.json
+ro_key	kol_kod	arm_code	route optimisation: run.json / calibration.json / exact.json
+ro_key	olcum_kod	measurement_code	route optimisation: run.json / calibration.json / exact.json
+ro_key	kosu_kod	run_code	route optimisation: run.json / calibration.json / exact.json
+ro_key	kal_kod	calibration_code	route optimisation: run.json / calibration.json / exact.json
+ro_key	veri	data	route optimisation: run.json / calibration.json / exact.json
+ro_key	parametreler	parameters	route optimisation: run.json / calibration.json / exact.json
+ro_key	gunler	days	route optimisation: run.json / calibration.json / exact.json
+ro_key	manset	headline	route optimisation: run.json / calibration.json / exact.json
+ro_key	kalibrasyon	calibration	route optimisation: run.json / calibration.json / exact.json
+ro_key	ayarlar	settings	route optimisation: run.json / calibration.json / exact.json
+ro_key	kal_yol0	calibration_path0	route optimisation: run.json / calibration.json / exact.json
+ro_key	tum157	all157	route optimisation: run.json / calibration.json / exact.json
+ro_key	egri	curve	route optimisation: run.json / calibration.json / exact.json
+ro_key	yillar	years	route optimisation: run.json / calibration.json / exact.json
+ro_key	tam	exact	route optimisation: run.json / calibration.json / exact.json
+ro_key	sahne	scene	route optimisation: run.json / calibration.json / exact.json
+ro_key	maliyet	costs	route optimisation: run.json / calibration.json / exact.json
+ro_key	demo	demo	route optimisation: run.json / calibration.json / exact.json
+ro_key	korunum	conservation	route optimisation: run.json / calibration.json / exact.json
+ro_key	plan_dosyasi	plan_files	route optimisation: run.json / calibration.json / exact.json
+ro_key	anahtar	key	route optimisation: run.json / calibration.json / exact.json
+ro_key	lumoda_gec0	lumoda_late0	route optimisation: run.json / calibration.json / exact.json
+ro_key	kollar	arms	route optimisation: run.json / calibration.json / exact.json
+ro_key	ayar	setting	route optimisation: run.json / calibration.json / exact.json
+ro_key	gecti	passed	route optimisation: run.json / calibration.json / exact.json
+ro_key	tablo	table	route optimisation: run.json / calibration.json / exact.json
+ro_key	kalibre_edilir	calibrated	route optimisation: run.json / calibration.json / exact.json
+ro_key	tam_kod	exact_code	route optimisation: run.json / calibration.json / exact.json
+ro_key	kume	sets	route optimisation: run.json / calibration.json / exact.json
+ro_key	aralikta	in_range	route optimisation: run.json / calibration.json / exact.json
+ro_key	aralikta_bolge	in_range_region	route optimisation: run.json / calibration.json / exact.json
+ro_key	kurulabilir	buildable	route optimisation: run.json / calibration.json / exact.json
+ro_key	secilen	chosen	route optimisation: run.json / calibration.json / exact.json
+ro_key	satirlar	rows	route optimisation: run.json / calibration.json / exact.json
+ro_key	k0_yol0_yayimlanan	k0_path0_published	route optimisation: run.json / calibration.json / exact.json
+ro_key	k0_gec_yayimlanan	k0_late_published	route optimisation: run.json / calibration.json / exact.json
+ro_key	k0_gec_olculen	k0_late_measured	route optimisation: run.json / calibration.json / exact.json
+ro_day_set	kal	calibration	route optimisation: runner.day_sets
+ro_day_set	manset	headline	route optimisation: runner.day_sets
+ro_day_set	tum	all	route optimisation: runner.day_sets
+ro_year_key	tur	kind	route optimisation: run.json years (runner.years)
+ro_year_key	gun	days	route optimisation: run.json years (runner.years)
+ro_year_key	kal	calibration	route optimisation: run.json years (runner.years)
+ro_year_key	manset	headline	route optimisation: run.json years (runner.years)
+ro_demo_key	gun	day	route optimisation: run.json demo (runner.demo)
+ro_demo_key	konum	location	route optimisation: run.json demo (runner.demo)
+ro_demo_key	sira	rank	route optimisation: run.json demo (runner.demo)
+ro_demo_key	medyan_sira	median_rank	route optimisation: run.json demo (runner.demo)
+ro_demo_key	gun_tl	day_cost_try	route optimisation: run.json demo (runner.demo)
+ro_demo_key	medyan_tl	median_cost_try	route optimisation: run.json demo (runner.demo)
+ro_demo_key	gun_sayisi	day_count	route optimisation: run.json demo (runner.demo)
+ro_demo_key	magazalar	stores	route optimisation: run.json demo (runner.demo)
+ro_demo_key	seferler	trips	route optimisation: run.json demo (runner.demo)
+ro_demo_key	sehirler	cities	route optimisation: run.json demo (runner.demo)
+ro_demo_key	parsiyel_sehir	part_load_cities	route optimisation: run.json demo (runner.demo)
+ro_demo_key	parsiyel_magazalar	part_load_stores	route optimisation: run.json demo (runner.demo)
+ro_story_key	yakin_sehirler	near_cities	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	pazartesi	mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	tek_seferli_pazartesi	one_trip_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	gec_pazartesi	late_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_saat	departure_hour	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_saat_sefer	departure_hour_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	dinlenen_sefer	rested_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	varis_gunu	arrival_day	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	varis_gunu_teslimat	arrival_day_deliveries	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	pencere_bas_dk	window_start_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	pencere_bit_dk	window_end_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	sefer_pazartesi	trips_per_monday	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_dk_en_erken	departure_min_earliest	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_dk_en_gec	departure_min_latest	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ertesi_gun_kalkan	next_day_departures	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_dilim	departure_band	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	cok_sehirli_sefer	multi_city_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kiralik_sefer	hired_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kiralik_kume	hired_sets	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kiralik_kume_filo_dolu	hired_sets_fleet_full	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	gunluk_dinlenme_dk	daily_rest_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzak_surus_dk	far_driving_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzak_rotali_teslimat	far_routed_deliveries	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	parsiyel_en_yakin_km	part_load_nearest_km	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	rotali_en_uzak_km	routed_farthest_km	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	parsiyel_tarife	part_load_tariff	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	sinir_dk	limit_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	sehir	city	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	surus_dk	driving_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzak_sehir	far_city	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzak_parsiyel_tl	far_part_load_try	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzak_parsiyel_tl_pazartesi	far_part_load_try_per_monday	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzak_parsiyel_teslimat	far_part_load_deliveries	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzak_parsiyel_palet	far_part_load_pallets	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	parsiyel_tl	part_load_try	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	tarife	tariff	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	oz_arac	own_vehicles	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kiralik_prim	hire_premium	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	parsiyel_esik_km	part_load_threshold_km	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	sure_saat	duration_h	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kural	rule	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	sira_artan	sequence_ascending	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ilk_varis_dk	first_arrival_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ilk_varis_kural	first_arrival_by_rule	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	plan_gec_teslimat	plan_late_deliveries	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	plan_gec_sefer	plan_late_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	pencere	window	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	acilis_dk	opening_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kapanis_dk	closing_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	uzunluk_dk	length_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	lumoda_sefer	lumoda_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ayni_kume	same_set	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ayni_tip	same_type	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ayni_kiralik	same_hired	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	cok_durakli	multi_stop	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	sira_degisen	order_changed	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_gec	departure_later	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_erken	departure_earlier	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_ayni	departure_same	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_fark_medyan_dk	departure_diff_median_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	guvenlik_dk	margin_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	pay_kovasi	margin_bucket	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	pencere_paydan_kisa	windows_shorter_than_margin	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	magaza	stores	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalkis_kayma_medyan_dk	departure_shift_median_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	cok_sehirli_teslimat	multi_city_deliveries	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	gec_cok_sehirli	late_multi_city	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	haftalik_surus_dk	weekly_driving_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	plan_gec	plan_late	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kiralik_pazartesi	hired_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	konum	position	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	cift	pair	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ortak	shared	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	once	before	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	turlar	tours	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	tek	single	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	komsu	neighbour	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	km_depo_sehir	km_dc_city	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	km_komsu_depo	km_neighbour_dc	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	km_arasi	km_between	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	mesafe_simetrik	distance_symmetric	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	palet_sehir_medyan	pallets_city_median	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	palet_komsu_medyan	pallets_neighbour_median	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kapasite_palet	capacity_pallets	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ikisi_pazartesi	both_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	sigan_pazartesi	fitting_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ortak_sefer	shared_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ortak_pazartesi	shared_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ortak_sigan_pazartesi	shared_fitting_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ortak_sehir_asan_pazartesi	shared_city_over_mondays	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ortak_sehir_bolunen	shared_city_split	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	ortak_sehir_sefer	shared_city_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	lumoda_parsiyel	lumoda_part_load	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	aday	candidates	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	oran_medyan	ratio_median	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	tek_ucuz	alone_cheaper	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	tek_ucuz_planda_gec	alone_cheaper_late_in_plan	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kendi_araca	to_own_vehicle	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kendi_araca_sehir	to_own_vehicle_city	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kendi_araca_sefer	to_own_vehicle_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	yalniz_uzak_sefer	only_distant_trips	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kendi_araca_gec	to_own_vehicle_late	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	tip_buyuk	larger_type	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	planlanan	planned	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	rotali	routed	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	toplam	total	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_story_key	kalan_dk	margin_left_min	route optimisation: story (scene, costs, k2, k3, k4; costs' dinlenmeli_sefer is also rested_trips)
+ro_summary	km	km	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	sure_saat	duration_h	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	tl	cost_try	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	tl_rota	cost_routed_try	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	tl_parsiyel	cost_part_load_try	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	rota	trips	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	kiralik_rota	hired_trips	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	teslimat	deliveries	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	parsiyel_teslimat	part_load_deliveries	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	pencere_ihlali	window_breaches	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	kapasite_ihlali	capacity_breaches	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	surucu_ihlali	driver_breaches	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	gun_kayan	day_slips	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	zamaninda_pay	on_time_share	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	hacim_dolulugu	volume_fill	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	hacim_dolulugu_oz	volume_fill_own	route optimisation: engine summary (RotaOlcumu.ozet)
+ro_summary	gec	late	route optimisation: measure / runner.measurement_summary
+ro_summary	gec_rotali	late_routed	route optimisation: measure / runner.measurement_summary
+ro_summary	itilen	pushed	route optimisation: measure / runner.measurement_summary
+ro_summary	gun	days	route optimisation: measure / runner.measurement_summary
+ro_summary	durak_satiri	stop_rows	route optimisation: measure / runner.measurement_summary
+ro_summary	rota_2_durak	trips_2_stops	route optimisation: measure / runner.measurement_summary
+ro_summary	rota_3_durak	trips_3_stops	route optimisation: measure / runner.measurement_summary
+ro_summary	tl_sefer_bedeli	cost_trip_charge_try	route optimisation: measure / runner.measurement_summary
+ro_summary	tl_kiralik_primi	cost_hire_premium_try	route optimisation: measure / runner.measurement_summary
+ro_summary	tl_km	cost_km_try	route optimisation: measure / runner.measurement_summary
+ro_summary	tl_surucu	cost_driver_try	route optimisation: measure / runner.measurement_summary
+ro_summary	baglayici_palet	binding_pallets	route optimisation: measure / runner.measurement_summary
+ro_summary	baglayici_hacim	binding_volume	route optimisation: measure / runner.measurement_summary
+ro_summary	baglayici_agirlik	binding_weight	route optimisation: measure / runner.measurement_summary
+ro_summary	doluluk_palet	fill_pallets	route optimisation: measure / runner.measurement_summary
+ro_summary	doluluk_hacim	fill_volume	route optimisation: measure / runner.measurement_summary
+ro_summary	doluluk_agirlik	fill_weight	route optimisation: measure / runner.measurement_summary
+ro_engine_column	surus_dk	driving_min	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	mola_dk	break_min	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	dinlenme_dk	rest_min	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	bosaltma_dk	unload_min	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	hedef	destination	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	kaynak	source	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	pay	share	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	palet	pallets	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	tl	cost_try	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	teslimat_id	delivery_id	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	tarih	date	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_engine_column	km	km	route optimisation: engine trip/stop/part-load frames, columns the published tables do not carry
+ro_column	uyeler	members	route optimisation: the case's own frames and tables
+ro_column	sira	order	route optimisation: the case's own frames and tables
+ro_column	paylar	shares	route optimisation: the case's own frames and tables
+ro_column	arac_tipi	vehicle_type	route optimisation: the case's own frames and tables
+ro_column	cikis_dk	departure_min	route optimisation: the case's own frames and tables
+ro_column	tl	cost	route optimisation: the case's own frames and tables
+ro_column	ornek	sample	route optimisation: the case's own frames and tables
+ro_column	n	n	route optimisation: the case's own frames and tables
+ro_column	k5_tl	k5_cost	route optimisation: the case's own frames and tables
+ro_column	tam_tl	exact_cost	route optimisation: the case's own frames and tables
+ro_column	alt_sinir	lower_bound	route optimisation: the case's own frames and tables
+ro_column	optimal	optimal	route optimisation: the case's own frames and tables
+ro_column	fark_yuzde	gap_pct	route optimisation: the case's own frames and tables
+ro_column	sure_sn	time_s	route optimisation: the case's own frames and tables
+ro_column	kimlik	identity	route optimisation: the case's own frames and tables
+ro_column	guvenlik_dk	margin_min	route optimisation: the case's own frames and tables
+ro_column	surus_payi	driving_margin	route optimisation: the case's own frames and tables
+ro_column	tasarruf_lambda	savings_lambda	route optimisation: the case's own frames and tables
+ro_column	tl_rota	cost_routed_try	route optimisation: the case's own frames and tables
+ro_column	tl_parsiyel	cost_part_load_try	route optimisation: the case's own frames and tables
+ro_column	rota	trips	route optimisation: the case's own frames and tables
+ro_column	kiralik_rota	hired_trips	route optimisation: the case's own frames and tables
+ro_column	gec	late	route optimisation: the case's own frames and tables
+ro_column	gec_rotali	late_routed	route optimisation: the case's own frames and tables
+ro_column	itilen	pushed	route optimisation: the case's own frames and tables
+ro_column	kapasite_ihlali	capacity_breaches	route optimisation: the case's own frames and tables
+ro_column	surucu_ihlali	driver_breaches	route optimisation: the case's own frames and tables
+ro_column	aday	candidate	route optimisation: the case's own frames and tables
+ro_column	yol	path	route optimisation: the case's own frames and tables
+ro_column	bolge	region	route optimisation: the case's own frames and tables
+ro_column	sinir_dk	limit_min	route optimisation: the case's own frames and tables
+ro_column	uzaklik_dk	distance_min	route optimisation: the case's own frames and tables
+ro_column	yakin	near	route optimisation: the case's own frames and tables
+ro_trip_column	tarih	date	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	rota_no	route_no	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	kaynak	source	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	arac_tipi	vehicle_type	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	cikis_dk	departure_min	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	durak	stops	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	km	km	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	surus_dk	driving_min	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	donus_dk	return_min	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	sure_dk	duration_min	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	ihlal	breaches	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	kiralik	is_hired	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_trip_column	tl	cost_try	route optimisation: zaman.SEFER_SUTUNLARI (in code timing.TRIP_COLUMNS)
+ro_value	yok	none	route optimisation: values the case writes
+ro_value	tek	single	route optimisation: values the case writes

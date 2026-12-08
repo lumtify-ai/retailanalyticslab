@@ -359,8 +359,14 @@ Phase 0 (glossary):
      `port-status`: everything ported. `export-pairs` wrote the Turkish repo's
      `site/src/data/ingilizce.json` (+36 lines, uncommitted there: committing and
      pushing the Turkish repo is the owner's).
-   - **Case code:** `cases/route-optimisation/` (package `route_optimisation`) is being
-     ported from `vakalar/rota-optimizasyonu`; no new tests (owner).
+   - **Case code:** `cases/route-optimisation/` (package `route_optimisation`, 19
+     modules plus `report.py`, `scenarios.py`, `number_check.py`) ported from
+     `vakalar/rota-optimizasyonu`; no tests ported (owner). Only `engine.py` touches the
+     Turkish engine (`perakende_veri.lojistik`); the arms read the English layer. Smoke
+     parity on path 0, 2024-01-01: every arm K0–K5 gives the same plans and the same
+     summary as the Turkish code after translation (K0 TRY 619,963.31 / 4 late … K5
+     560,051.39 / 9), and the exact model agrees on three 5-delivery Mediterranean
+     samples. No full run (rule B: the articles' numbers are the Turkish report's).
    - **Next:** merge `logistics-layer` into `main`, deploy, push: owner.
 
 ## Decisions log
@@ -573,7 +579,7 @@ Phase 0 (glossary):
   under the owner's standing instruction.
 - 2026-12-08: logistics names. Vehicles van / rigid / artic (UK haulage), `part_load` for
   parsiyel; cartons Small/Medium/Large/Extra Large; zones goods_in, reserve, pick,
-  returns, dispatch, dock; location parts aisle / bay / level / position; money columns
+  returns, dispatch, dock; location parts aisle / bay / level / slot; money columns
   end in `_try`; measured tables keep the Turkish split (`*_actual`, `lumoda_*`).
   Routine naming, decided here.
 - 2026-12-08: the logistics layer is relabelled from the Turkish build rather than
@@ -586,5 +592,14 @@ Phase 0 (glossary):
   vehicle, Transport cost (TRY 000), Lorries' pallet fill (%), Deliveries by part-load
   carrier, Late deliveries. Prose says "lorry" for the vehicle in general and "van /
   rigid / artic" for the types.
+- 2026-12-08: logistics column names made consistent (found by `test_glossary`):
+  `lumoda_route_stop.varis_gunu` → `actual_arrival_date` (it had taken
+  `arrival_date`, the delivery table's published date), `dc_location.goz` → `slot`
+  (CRM's `sira` is already `position`), `returns_processing_actual.agirlik` →
+  `weight` (`weight_kg` is `agirlik_kg`). The logistics layer was relabelled again.
+  Four Turkish column names keep two English names because they mean two things
+  (`bolge` region/zone, `sira` position/sequence, `agirlik_kg` weight_kg/payload_kg,
+  `km` km/road_km); the test lists them. The Kaggle schema test compares retail and
+  CRM only, as the logistics layer is not on Kaggle.
 - 2026-12-08 (owner): no new tests for the logistics layer and Route Optimisation;
   `site_demo.py` checks its own numbers against the Turkish file on every write.

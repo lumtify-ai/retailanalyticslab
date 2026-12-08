@@ -1,0 +1,19 @@
+[project]
+name = "route-optimisation"
+version = "0.1.0"
+description = "Route optimisation case of the Retail Analytics Lab: carrying the same Monday deliveries more cheaply (K0-K5 on the logistics layer)"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/rota-optimizasyonu). The shared library (cases/shared) brings
+# the canonical order and the number check; the measurement engine is the pinned generator `perakende-veri`
+# (perakende_veri.lojistik, read only; reached only through route_optimisation/engine.py) and the glossary
+# package `retail-lab-data`, both from data/. No OR-Tools and no ready VRP solver; PuLP/CBC only for the exact
+# model on small samples. Setup: pip install -e ../shared, -e ../../data, then --no-deps -e . (README).
+dependencies = ["retail-analytics", "duckdb>=1.0", "pandas>=2.2,<3", "numpy>=1.26,<3", "pyarrow>=16",
+                "pulp==3.3.2"]
+
+[tool.setuptools.packages.find]
+include = ["route_optimisation*"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
