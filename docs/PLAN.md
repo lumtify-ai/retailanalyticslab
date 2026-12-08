@@ -38,6 +38,45 @@ kumeleme, markdown, blok-transfer, kiriklik, yasam-egrisi, yok-satma.
 5. **Data packages.** Decide whether the Kaggle and Hugging Face packages switch to the
    English dataset (they already carry English descriptions over Turkish columns).
 
+## Logistics layer and Route Optimisation (2026-12-08)
+
+The Turkish edition published its first Warehousing and Logistics series, Rota
+Optimizasyonu (6 articles, a map demo, 3 terms, 2 new cast members). It runs on a
+new data layer: **layer C, logistics** (Turkish `veri/src/perakende_veri/lojistik/`,
+"veri v4 C", merged at d08d615): 27 tables, 208 columns, ~19.4 M rows, built from the
+v4 retail and CRM tables without changing them (the Turkish
+`test_v4_koduna_dokunulmadi`). The Turkish site's dataset page does not list it yet and
+no release carries its files; the full Turkish build sits in
+`veri/cikti/v4_lojistik/` (DuckDB, Parquet, CSV).
+
+Owner, 2026-12-08: translate the new dataset first and add it to this site, then port
+the series; **no new tests** for this work (no parity test for the case code, no
+article-number test). Numbers still come from the Turkish report
+(`vakalar/rota-optimizasyonu/cikti/rapor.txt`).
+
+1. **Pin.** Raise `data/` from 4514351 to the Turkish main that carries the layer and
+   the case. The v4 retail and CRM code is untouched since, so their numbers stay; not
+   re-run.
+2. **Glossary.** `columns.tsv` rows for layer `logistics` (table and column names, the
+   descriptions translated from the layer's README); `values.tsv` and
+   `value_columns.tsv` for its categories (vehicle types, carton sizes, warehouse
+   zones, shifts, flow types, return sources, facility kinds); `codes.tsv` for its new
+   id prefixes (delivery, pick slot, pick order, picker, vehicle, flow).
+3. **Data.** `relabel --layer logistics` from the Turkish build (no 2-hour rebuild:
+   relabelling never changes a number) → `output/en/logistics/*.parquet` and
+   `output/en/lumoda-v4-logistics.duckdb`; `build_tr --logistics` for a rebuild from
+   source.
+4. **Dataset page.** Layer C on `/dataset/`: what it is, its tables with row counts,
+   how to build it. No download links until a release carries the files (the Turkish
+   page has none either; publishing is the owner's call).
+5. **Series.** Glossary rows first (`site.tsv`, `terms.tsv`, `names.tsv`), then the
+   warehousing area page, the case code (`vakalar/rota-optimizasyonu` →
+   `cases/route-optimisation`), the map demo and its component, the six articles, the
+   three terms and the two cast pages.
+6. **Editions.** `npm run export-pairs` into the Turkish repo; CLAUDE.md asks every
+   session to start with `npm run port-status`, so a new Turkish series is noticed
+   without the owner saying so.
+
 ## Open decisions (owner)
 
 Recommendation listed first in each.

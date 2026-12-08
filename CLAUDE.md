@@ -5,7 +5,8 @@ retailanalyticslab.com. Everything is translated: articles, code, identifiers, d
 (table, column and category names), people, terms and URLs.
 
 Read `docs/STATUS.md` first in every session; `docs/PLAN.md` holds the phases and the
-open decisions.
+open decisions. Then run `npm run port-status` in `site/` and tell the owner what the
+Turkish edition has that this one does not yet.
 
 ## Language
 
