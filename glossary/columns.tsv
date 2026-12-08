@@ -276,7 +276,7 @@ logistics	depo_lokasyon	bolge	dc_location	zone	Zone: pick or reserve.
 logistics	depo_lokasyon	koridor	dc_location	aisle	Aisle.
 logistics	depo_lokasyon	raf	dc_location	bay	Bay.
 logistics	depo_lokasyon	seviye	dc_location	level	Level, from the floor up.
-logistics	depo_lokasyon	goz	dc_location	position	Position within the bay and level.
+logistics	depo_lokasyon	goz	dc_location	slot	Slot within the bay and level.
 logistics	depo_lokasyon	x	dc_location	x	x coordinate, m.
 logistics	depo_lokasyon	y	dc_location	y	y coordinate, m.
 logistics	depo_lokasyon	hacim_dm3	dc_location	volume_dm3	Capacity, dm³.
@@ -385,7 +385,7 @@ logistics	lumoda_rota_durak	hedef_gun	lumoda_route_stop	target_date	Day the deli
 logistics	lumoda_rota_durak	planlanan_varis_dk	lumoda_route_stop	planned_arrival_min	Planned arrival, minutes from the start of the route date.
 logistics	lumoda_rota_durak	gerceklesen_varis_dk	lumoda_route_stop	actual_arrival_min	Actual arrival, minutes from the start of the route date.
 logistics	lumoda_rota_durak	teslim_dk	lumoda_route_stop	handover_min	Start of unloading, minutes from the start of the route date.
-logistics	lumoda_rota_durak	varis_gunu	lumoda_route_stop	arrival_date	Actual delivery day.
+logistics	lumoda_rota_durak	varis_gunu	lumoda_route_stop	actual_arrival_date	Actual delivery day.
 logistics	lumoda_rota_durak	bekleme_dk	lumoda_route_stop	wait_min	Waiting for the window to open, minutes.
 logistics	lumoda_rota_durak	gun_kaymasi	lumoda_route_stop	day_slip	Delivered after the target date.
 logistics	lumoda_rota_durak	pencere_ihlali	lumoda_route_stop	window_breach	Unloading started after the window closed.
@@ -440,7 +440,7 @@ logistics	iade_isleme_gerceklesen	hedef_bolge	returns_processing_actual	target_z
 logistics	iade_isleme_gerceklesen	satir	returns_processing_actual	lines	SKUs in the carton.
 logistics	iade_isleme_gerceklesen	adet	returns_processing_actual	units	Units in the carton.
 logistics	iade_isleme_gerceklesen	hacim_dm3	returns_processing_actual	volume_dm3	Volume, dm³.
-logistics	iade_isleme_gerceklesen	agirlik	returns_processing_actual	weight_kg	Weight, kg.
+logistics	iade_isleme_gerceklesen	agirlik	returns_processing_actual	weight	Weight, kg.
 logistics	iade_isleme_gerceklesen	hacim_dolulugu	returns_processing_actual	volume_fill	Contents / usable carton volume.
 logistics	iade_isleme_gerceklesen	kapasite_ihlali	returns_processing_actual	capacity_breach	Carton over capacity.
 logistics	iade_isleme_gerceklesen	yerlestirme_m	returns_processing_actual	putaway_m	Putaway walk, m.

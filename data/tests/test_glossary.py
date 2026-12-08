@@ -92,10 +92,32 @@ def test_tables_one_to_one():
     one_to_one(G.tables.items(), "table")
 
 
+# Turkish column names that mean different things in different tables of the logistics
+# layer, each with the English names it may take (2026-12-08). Every other Turkish column
+# name has one English name in every table.
+COLUMN_HOMONYMS = {
+    "bolge": {"region", "zone"},            # a store's or node's region; a DC zone
+    "sira": {"position", "sequence"},       # a place in a list; a stop's order on a route
+    "agirlik_kg": {"weight_kg", "payload_kg"},  # a load's weight; a vehicle's payload
+    "km": {"km", "road_km"},                # a trip's km; the distance table's road km
+}
+
+
 def test_columns_one_to_one_across_all_tables():
-    # Same Turkish column name → same English name in every table, and no English
-    # column name serves two Turkish ones.
-    one_to_one(((c, en) for (_, c), en in G.columns.items()), "column")
+    # Same Turkish column name → same English name in every table (but for the homonyms
+    # above), and no English column name serves two Turkish ones.
+    pairs = [(c, en) for (_, c), en in G.columns.items()]
+    homonyms = defaultdict(set)
+    for c, en in pairs:
+        if c in COLUMN_HOMONYMS:
+            homonyms[c].add(en)
+    assert dict(homonyms) == COLUMN_HOMONYMS
+    one_to_one(((c, en) for c, en in pairs if c not in COLUMN_HOMONYMS), "column")
+    tr_of = defaultdict(set)
+    for c, en in pairs:
+        tr_of[en].add(c)
+    shared = {en: sorted(tr) for en, tr in tr_of.items() if len(tr) > 1}
+    assert not shared, f"column: English name given to several Turkish names: {shared}"
 
 
 def test_values_one_to_one_per_domain():
@@ -216,9 +238,13 @@ def test_templates_translate_examples():
 def test_schema_equals_pinned_generator():
     from perakende_veri.kaggle.sutunlar import TABLOLAR
 
+    # The Kaggle schema covers the retail and CRM layers; the logistics layer is not
+    # published there.
+    layer = {r["table_tr"]: r["layer"] for r in G.rows("columns.tsv")}
+    kaggle_tables = {t for t in G.tables if layer[t] != "logistics"}
     published = {(t, c) for t, (_, _, cols) in TABLOLAR.items() for c in cols}
-    assert set(TABLOLAR) == set(G.tables)
-    assert published == set(G.columns)
+    assert set(TABLOLAR) == kaggle_tables
+    assert published == {k for k in G.columns if k[0] in kaggle_tables}
 
 
 def generator_domains():
