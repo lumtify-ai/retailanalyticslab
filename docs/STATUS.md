@@ -357,8 +357,8 @@ Phase 0 (glossary):
      `vehicle_type` domain, and refuses to write if any number differs. Build clean;
      checked in the preview (demo arms switch, map draws, cast page, series page).
      `port-status`: everything ported. `export-pairs` wrote the Turkish repo's
-     `site/src/data/ingilizce.json` (+36 lines, uncommitted there: committing and
-     pushing the Turkish repo is the owner's).
+     `site/src/data/ingilizce.json` (132 pairs); owner approved, committed and pushed
+     on Turkish `main` as cc8be4d after the Turkish site tests passed (439).
    - **Case code:** `cases/route-optimisation/` (package `route_optimisation`, 19
      modules plus `report.py`, `scenarios.py`, `number_check.py`) ported from
      `vakalar/rota-optimizasyonu`; no tests ported (owner). Only `engine.py` touches the
@@ -367,7 +367,9 @@ Phase 0 (glossary):
      summary as the Turkish code after translation (K0 TRY 619,963.31 / 4 late … K5
      560,051.39 / 9), and the exact model agrees on three 5-delivery Mediterranean
      samples. No full run (rule B: the articles' numbers are the Turkish report's).
-   - **Next:** merge `logistics-layer` into `main`, deploy, push: owner.
+   - **Live (2026-12-08, owner approved):** `logistics-layer` fast-forwarded into
+     `main` (3ec09c7), deployed to Cloudflare Workers, pushed. The new pages answer 200
+     on retailanalyticslab.com.
 
 ## Decisions log
 
