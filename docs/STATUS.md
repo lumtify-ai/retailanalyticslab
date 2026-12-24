@@ -371,6 +371,35 @@ Phase 0 (glossary):
      `main` (3ec09c7), deployed to Cloudflare Workers, pushed. The new pages answer 200
      on retailanalyticslab.com.
 
+8. **Warehouse Picking (2026-12-24, branch `warehouse-picking`).** The Turkish edition
+   published the second Warehousing and Logistics series (main 86699f3); `port-status`
+   listed 8 items: 6 articles, series page, demo.
+   - **Pin raised ace799d → 86699f3.** In the installed generator only
+     `lojistik/toplama.py` differs: three optional inputs of the picking engine (sorting
+     time, a tour's release moment, priority). The published tables did not change: the
+     new engine, given Lumoda's plan on path 0, gives all 3,710,322 published tours
+     exactly (198,443.73 hours). `test_relabel.py -k logistics`: 81 passed, 1 skipped.
+     Retail and CRM not re-run (their code is untouched).
+   - **Case code:** `cases/warehouse-picking/` (package `warehouse_picking`, 22 modules
+     ported plus `engine.py`, the only one that imports the Turkish engine; `report.py`,
+     `scenarios.py`, `number_check.py`, `site_demo.py`). No full English run.
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 19 passed, about a minute): toy
+     tables, the plan of every arm with every setting of its grid, measurements on two
+     paths, every JSON file of the whole runner, both reports line by line, the demo.
+   - **Series:** `/warehousing/warehouse-picking/`: Deniz's morning; How long a tour
+     takes; Sequence and batching; Nearby slots; The cutoff time; How many orders to wait
+     for. `tests/test_articles.py`: every number of every article is in the Turkish
+     `rapor.txt`, and each article has exactly the numbers of its Turkish twin. No stale
+     Turkish figure was found.
+   - **Demo:** the warehouse plan (`WarehousePlan.astro`, `lib/warehousePlan.ts`);
+     `site_demo.py` translates the Turkish file and refuses to write if a number differs.
+   - Site: 141 pages, 446 tests passed, 1 skipped. Demo, an article and the series page
+     checked in the preview (dark and light, desktop and mobile). `export-pairs`: 140
+     pairs, 8 of them new; the Turkish site's tests pass with the file (448). Committed in
+     the Turkish repo, not pushed.
+   - **Open:** merge, push and deployment of both repositories wait for the owner. Deploy
+     this site first: the Turkish pages link to the new English ones.
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -605,3 +634,26 @@ Phase 0 (glossary):
   CRM only, as the logistics layer is not on Kaggle.
 - 2026-12-08 (owner): no new tests for the logistics layer and Route Optimisation;
   `site_demo.py` checks its own numbers against the Turkish file on every write.
+- 2026-12-24: Warehouse Picking names, routine: series "Warehouse Picking"
+  (`warehouse-picking`), the six article titles above. Terms: pick tour ("tour"),
+  sorting time, wave, cutoff time, slot, batching ("batch"). They are rows of `terms.tsv`
+  with **no glossary page**, as the Turkish edition has none for them; the articles
+  define them where they first appear. Prose says "world" where the code and report say
+  "path", and "calibration year" for the year the settings were chosen in.
+- 2026-12-24: three measures that sound alike get three names, in `terms.tsv`: "hours of
+  tours started after the last shift" (falls), "hours worked after the last shift"
+  (rises), "hours past the picker's own shift". They are never shortened to one
+  "overtime" figure.
+- 2026-12-24: Warehouse Picking claims kept as strong as the Turkish ones and no
+  stronger: most of the saving (84.8%) is the full cart and the cutoff schedule, not
+  proximity; the recommended simple arrangement (−37.1%) and the earliest-cutoff rule are
+  said to have been measured after the two years' result was seen; the 10 sec of sorting
+  time is called an assumption. Site tests hold the first two sentences in place.
+- 2026-12-24: the arms rank orders released at the same minute with stores first
+  (`inputs.id_rank`). The Turkish ids sort that way (`M-` before `O-`), the English
+  prefixes the other way round, and the queue would have differed.
+- 2026-12-24: this series does get tests (the owner asked for parity and a check of every
+  number); the Turkish case's own unit tests are not ported, as parity covers the code.
+- 2026-12-24: `build.test.ts`: the lists of Lumtify bridge pages and of search titles
+  lacked Route Optimisation and the warehousing area (two tests failing since
+  that port); both added.
