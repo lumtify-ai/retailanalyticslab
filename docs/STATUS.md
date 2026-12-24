@@ -433,7 +433,12 @@ Phase 0 (glossary):
      14 seconds, not 19 (Turkish fix 827c4eb).
    - Site: 149 pages, 459 tests passed, 1 skipped. Demo, an article and the series page
      checked in the preview (desktop and mobile). `export-pairs`: 148 pairs, 8 of them new.
-   - **Not merged, pushed or deployed** (owner's decision).
+   - **Live (2026-12-24, owner approved):** `warehouse-slotting` fast-forwarded into `main`
+     (e07d446), pushed, deployed to Cloudflare Workers; then the Turkish `main` pushed
+     (94961a4), which its Workers Build published. The eight new pages answer 200 and each
+     links to its Turkish page and back. For a few minutes after the deploy some of them
+     answered 404 and older pages showed their old text; wait before reading that as a
+     failed deploy.
 
 ## Decisions log
 
