@@ -1,0 +1,214 @@
+---
+title: Best sellers to the door
+type: technical
+order: 3
+summary: >-
+  How many hours does it save to put a product that is wanted a lot in a slot
+  near the dispatch area, and is it the same one by one and with a full cart?
+author: Sabri Suyunu
+status: published
+---
+
+How many hours does it save to put a product that is wanted a lot next to the
+dispatch area? This was Deniz's first idea, and at first sight there is
+nothing in it to object to. The door in the title is the dispatch area, the
+place where goods leave the warehouse. In this article we measure the idea
+twice. Once with one-by-one picking, a separate tour for every online order.
+Once with a full cart, up to twenty orders picked on the same tour. The same
+slotting saves very different amounts under the two methods.
+
+## The rule
+
+The rule has two lists. The first is the products, with the one expected to be
+wanted most at the top. The second is the slots, the places on the shelves,
+with the one nearest the dispatch area at the top. The first product goes to
+the first slot, the second product to the second.
+
+```python
+# warehouse_slotting/arms.py, _from_scratch (simplified)
+def near_slotting(products, slots):
+    products = sorted(products, key=lambda p: -p.expected_lines)
+    slots = sorted(slots, key=lambda x: x.round_trip_m)
+    return dict(zip(products, slots))     # one slot for each product
+```
+
+Why this sequence? The picker goes most often to the product that is wanted
+most, and that is where a short walk helps most. If every product has a single
+slot and the expected demand turns out right, this is the arrangement that
+makes the distance to the slots of all the lines, added up, as small as it can
+be.
+
+The expected demand comes from the last two weeks. We look at how many pick
+lines a day the product brought, and multiply that by the days left in the
+season. A line is a single product in an order; goods going to the stores
+count too. A new product has no history. For it we use how similar products
+launched the season before were wanted.
+
+This forecast is rough. We chose how many weeks to look back by which window
+predicted the next four weeks with the smallest error. Two weeks came out; and
+even its error was 35.6% of the lines. At the start of a season, when
+predicting months ahead, looking at a longer history gave a smaller error, but
+because we had written the rule down in advance we did not change it. In the
+fifth article we will look at what a better forecast would add.
+
+All the slots in a bay are equally far from the dispatch area. The rule does
+not choose between them; the product stays on whichever level it happens to
+fall. We did this on purpose: in this article we want to see what distance
+gives on its own. We will add height in the fourth article.
+
+Under this rule the T-shirt of the first article comes much closer to the
+dispatch area. At Lumoda the walk to its slot and back was 63.6 metres; to its
+new slot it is 21.2 metres. It also comes down from the top level to the
+second, but that is just chance. Another best seller may go up to the top
+level under the same rule.
+
+The slotting is built from scratch at the start of every season, as at Lumoda.
+During the season no product changes place. The real difference from Lumoda is
+the sequence in which the products are laid out.
+
+## The result
+
+Building the slotting does not involve asking how the orders will be picked.
+So under both methods every product stands in the same slot, and the products
+moved are the same too. The hours of two years:
+
+| Method and slotting | Picking | Moving | Total |
+|---|---:|---:|---:|
+| One by one, Lumoda | 136,365 | 200.0 | 136,565 |
+| One by one, near | 97,210 | 316.1 | 97,526 |
+| Full cart, Lumoda | 85,765 | 200.0 | 85,965 |
+| Full cart, near | 79,722 | 316.1 | 80,038 |
+
+With the moving taken off, the near slotting saves 39,039 hours when picking
+one by one. That is 28.6% of Lumoda's hours. With a full cart the saving is
+5,927 hours, or 6.9%. The two savings are not added together; a warehouse sees
+one or the other.
+
+The result points the same way in each of the two years and in all five
+worlds. Five worlds means measuring the same days five times with different
+luck; the table has the result in the middle. The condition holds too. Late
+online orders fall from 19,443 to 3,930 when picking one by one, and from
+2,781 to 1,146 with a full cart. Late store orders fall under both methods as
+well. When the tours get shorter, the next job most probably starts earlier.
+The hours worked after the last shift has ended also fall: a lot when picking
+one by one, a little with a full cart.
+
+Deniz looks at the first two rows of the table.
+
+"Close to thirty per cent," says Deniz. "Where's my red pen?"
+
+"Those rows aren't yours," says Pars. "You pick with full carts."
+
+Deniz goes down to the two rows below.
+
+"Seven per cent?"
+
+"Seven per cent."
+
+"So I'd have saved more if I'd stayed with the old way."
+
+"From the slotting, yes. But look at the third row. Even with Lumoda's
+slotting, the full cart takes fewer hours than one-by-one picking with the
+near slotting."
+
+We will come back to which of them to fix first in the last article.
+
+## Where does the difference come from?
+
+The near slotting really does bring the products that are wanted closer. The
+walk to a line's slot and back is 66.0 metres on average at Lumoda, 38.2 here.
+These two numbers are the same under both methods, because the slots are the
+same.
+
+The distance the picker walks is not the same. When picking one by one, 34.2
+metres were walked per line on average; now it is 19.9. With a full cart it
+was 8.8 metres, and now it is 6.6. The cart had already divided the walk
+between more than twenty lines. There was little walking left to shorten.
+
+Nor does the distance walked with a full cart shrink as much as the slots have
+come closer. Under both methods the slots came closer by a little over two
+fifths. When picking one by one the walk fell in the same proportion; with a
+full cart it fell by only a quarter.
+
+Picture a tour. When a picker sets out with a single order and its product
+comes closer, the tour gets shorter too. With a full cart, all the slots
+together decide the length of the tour. Even if the T-shirt comes next to the
+dispatch area, as long as the cart needs another product from a far slot, the
+picker still goes there.
+
+Under both methods about seven tenths of the picking saving comes directly
+from walking less. The rest comes from congestion, the time added by sharing
+the warehouse at the same moment. In a crowd every hour of work gets a little
+longer. As a proportion that has not fallen; its total shrank because there is
+less work. The search time hardly changes. As the rule does not look at the
+level, that is to be expected.
+
+Do not conclude from this that distance does not matter with a full cart. With
+a full cart, 49.3% of the saving of the best slotting we tried in this series
+comes from this step; almost all the rest comes from the levels of the shelf,
+the subject of the fourth article. When picking one by one, the share of this
+step is 89.8%.
+
+For your own warehouse you can read it like this. If you pick orders one by
+one and your products are not laid out by how much they are wanted, distance
+is the first place to look in the slotting. If you pick with full carts,
+distance still saves, but in our warehouse it is only about half of the job.
+As you hand out the near slots you need to look at the level of the shelf too.
+
+## The crowd the measurement does not see
+
+Bringing together the products that are wanted a lot has a price: the pickers
+gather there as well. At Lumoda 14.1% of all lines are taken from the busiest
+aisle. Under the near slotting it is 18.0%. If the lines were spread evenly
+over the aisles, each would get 6.3%.
+
+Our measurement engine counts the crowd over the whole warehouse. It does not
+know that two carts wait for each other in the same aisle. In this respect the
+savings above are optimistic. About three tenths of the saving came from
+congestion that falls along with the work. If the crowd were counted aisle by
+aisle, that part could come out smaller. How much smaller, this measurement
+cannot tell us.
+
+## How many products in one night?
+
+Moving looks small in the table. Over two years it is 116 hours more than
+Lumoda, little next to the saving. But it is not spread evenly. On the first
+night, when the warehouse changes over to the new arrangement, 2,159 products
+change places, and that is 94 hours of work. We did not work out how many
+people would do it; we only counted the hours.
+
+What is more, close to half of the products moved that night are not expected
+to be wanted at all before the season ends. The changeover is made with six
+weeks of the season to go, and many products on the list are no longer wanted.
+Because the rule lays the shelves out from scratch, they change places too.
+Some of them make room for products that are wanted a lot. But do they all
+need to be moved? In the fifth article we will try a rule that moves only the
+products worth moving.
+
+## What is hard in your data
+
+The first difficulty is what to count. The sales report gives units; what
+tires the picker is lines. A product that goes to a store forty units at a
+time is one line, a product that goes to forty different customers is forty
+lines. Do the ranking from the pick lists, not from the sales report.
+
+New products are hard too. Our similar products had last season on record. In
+your case someone may have to say what similar means: the same category, the
+same price, the same campaign? At the start of the season part of your shelves
+will be filled according to that answer.
+
+A product that has run out of stock is the third difficulty. If it was not in
+the warehouse for the last two weeks, it looks as if nobody wanted it, and it
+goes to the farthest slot. When the goods arrive, everybody walks there. Look
+at the products at the bottom of the list once more, this time next to their
+stock.
+
+In our warehouse all the slots are the same size and every product stands in a
+single slot. In yours, a bay for coats may not be the same as a bay for belts.
+If the nearest slot is too small for the product, it has to be refilled more
+often during the day. The walking done to refill the slots is not in our
+hours; it should be in yours.
+
+The crowd in the aisles does not show in a report either. In the first week of
+the new slotting, stand at the head of the aisle nearest the dispatch area and
+count how many times the carts wait for each other.

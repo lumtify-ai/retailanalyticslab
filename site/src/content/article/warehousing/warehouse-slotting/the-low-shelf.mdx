@@ -1,0 +1,202 @@
+---
+title: The low shelf
+type: technical
+order: 4
+summary: >-
+  What changes, one by one and with a full cart, when the rule also looks at
+  the level of the shelf, and what does it save to put only the inside of each
+  bay in order?
+author: Sabri Suyunu
+status: published
+---
+
+What do we gain if a product that is wanted a lot not only stands near the
+dispatch area but on a low level of the shelf as well? The dispatch area is
+where goods leave the warehouse. The picker starts each tour there and comes
+back there. In the third article we put the products that are wanted a lot in
+the slots, the places on the shelf, nearest to it. That rule did not look at
+which level a slot was on. In this article the level comes into the
+calculation too.
+
+## Near but high
+
+Under the near slotting, the level a product landed on was left to chance. So
+for a quarter of the products they took, the pickers were still reaching up to
+the top level. Yet in the second article we had found this in the warehouse's
+records: finding the right slot takes ten seconds longer on the top level than
+on the floor level.
+
+Ten seconds sounds like little. But it is paid again on every line, for every
+product in the order. And picking more orders on the same tour does not make
+it any smaller. In one-by-one picking there is a separate tour for every
+online order; this is how Deniz's warehouse used to work. With a full cart, up
+to twenty orders go on the same cart. All the lines of those orders share the
+walk; each line pays for its own search.
+
+## Counting the walk and the search together
+
+The rule in the third article ranked the slots by distance. The new rule ranks
+them by cost. The cost is the line's share of the walk plus the search time on
+that level. The product expected to be wanted most goes to the cheapest slot,
+the second to the next one.
+
+```python
+# warehouse_slotting/arms.py, _s2 (simplified)
+def near_and_low(products, slots, walk_share):
+    products = sorted(products, key=lambda p: -p.expected_lines)
+    slots = sorted(slots, key=lambda x: slot_cost(x, walk_share))
+    return dict(zip(products, slots))     # one slot for each product
+```
+
+We chose the share of the walk in the second article. When picking one by one
+we charge a line half of the walk to its slot and back, with a full cart a
+fifth. With a different share, the ranking of the slots changes too. So the
+two methods now have two separate slottings.
+
+Suppose two slots are left for a product. One is near but on the top level,
+the other farther away but on the floor. The slot on the floor saves ten
+seconds on every line and in return makes the picker walk a little more. With
+a full cart only a small part of that extra walk is charged to the line, so
+the rule can go quite far for the sake of a low slot. When picking one by one
+the same walk is expensive, and the rule stays nearer.
+
+The T-shirt of the first article shows it clearly. The near slotting had put
+it on the second level, with a walk of 21.2 metres to its slot and back. The
+new slotting for one-by-one picking keeps it at that same distance, again on
+the second level. The one for the full cart brings it down to the floor level,
+but the walk there and back goes up to 27.2 metres.
+
+"The walk is six metres longer," says Deniz.
+
+"All the lines on the cart share those six metres," says Pars. "Nobody was
+sharing the reach."
+
+"If we asked the pickers, that's the one they'd choose."
+
+## Which level do the lines come from?
+
+When the slotting changes, so does the place the picker reaches to. The table
+below has the share of the lines taken from each level. The first column is
+the average length of the walk to a line's slot and back:
+
+| Slotting | Round trip (m) | Floor level | Second level | Third level | Top level |
+|---|---:|---:|---:|---:|---:|
+| Near | 38.2 | 24.9% | 25.0% | 25.1% | 25.1% |
+| Near and low, one by one | 39.6 | 39.0% | 29.9% | 19.8% | 11.3% |
+| Near and low, full cart | 43.8 | 54.8% | 31.7% | 11.3% | 2.2% |
+
+With a full cart, more than half of the lines are now taken from the floor
+level. Only products that are hardly wanted are left on the top level. The
+price of this is in the first column: the slots are a little farther away than
+under the near slotting. Even so, they are far below the 66.0 metres of
+Lumoda's slotting.
+
+Looking at the level has one more benefit. In the third article, bringing
+together the products that are wanted a lot had raised the share of the
+busiest aisle. There are low slots in every aisle. With a full cart the
+products that are wanted a lot spread over more aisles, and that share comes
+close to Lumoda's. When picking one by one the fall is smaller.
+
+## How many hours?
+
+Looking at the level as well adds 2,956 hours to the saving of the near
+slotting when picking one by one. That is 2.2% of Lumoda's two-year hours.
+With a full cart it adds 5,708 hours, or 6.6%. Under the same method, nearness
+had saved 5,927 hours. So with a full cart the low shelf counts for almost as
+much as nearness.
+
+The two steps together come to 41,994 hours when picking one by one and 11,611
+hours with a full cart. The hours of moving the products to their new slots
+have been taken off these savings. Over two years the moving takes 316.1 hours
+when picking one by one and 318.6 hours with a full cart. Under the near
+slotting it was about the same. As the shelves are being laid out from scratch
+anyway, putting a product in a low slot makes no extra work.
+
+The additional saving is there in each of the two years. To see how much is
+luck, we live the same days five times, each time with different luck; we call
+these five worlds. The saving comes out in all five.
+
+Our condition on late work holds too: in no world do late online orders or
+late store orders exceed those under Lumoda's slotting. To be late is to miss
+the latest moment the goods have to be picked in order to leave. A store order
+is the picking list of goods going to one store. With a full cart there are
+slightly more late online orders than under the near slotting, but fewer than
+half as many as at Lumoda.
+
+## What the walk gives back
+
+Because the low slot is a little farther away, the picker walks more than
+under the near slotting. When picking one by one, the search gets 3,046 hours
+shorter while the walking gets 1,677 hours longer. With a full cart, the
+search gets 5,728 hours shorter and the walking 2,828 hours longer. About half
+of what is gained in the search is given back on the way. To the half that
+remains is added the fall in the hours lost to congestion. Congestion is the
+time that sharing the warehouse at the same moment adds to the work.
+
+The proportion is similar under the two methods, but with a full cart both
+numbers are large. There the rule brings many more lines down.
+
+## If only the level changes
+
+To see what height does on its own, we built one more slotting. In it every
+product stays in the aisle and the bay where Lumoda put it. It changes places
+only among the eight slots of the same bay: the ones wanted a lot go down, the
+ones wanted little go up. Because the picker still goes to the same bay, the
+walking stays almost the same.
+
+This small change saves 4,271 hours when picking one by one and 4,074 hours
+with a full cart. The moving takes 272.9 hours under both methods and has been
+taken off the saving. The part that comes from the search is almost equal
+under the two methods: 2,517 and 2,522 hours. That is to be expected. The same
+lines are picked under both methods, and each line pays for its own search.
+Almost all the rest of the saving comes from less congestion.
+
+This is good news for warehouses that cannot change the aisle their products
+are in. Let the categories stay where they are and put only the inside of each
+bay in order; even that saves.
+
+## Distance or height?
+
+We split the saving of the best slotting we tried in this series into its
+steps. When picking one by one, 89.8% of the saving comes from nearness and
+6.8% from the low shelf. With a full cart the shares are 49.3% and 47.5%. The
+job is split almost half and half.
+
+The shares also depend on the sequence in which we take the steps. We added
+nearness first and the level after it. When picking one by one, putting only
+the inside of each bay in order had saved more than adding the level on top of
+nearness. That is because a product that stays in its bay needs no extra walk
+for a low slot.
+
+If you pick your orders one by one, look at distance first; the low shelf is a
+small addition on top. If you pick with full carts, work out the two together
+from the start.
+
+Up to here we laid out all the shelves again at the start of every season. In
+the fifth article we look at whether that is necessary.
+
+## What is hard in your data
+
+In our warehouse the easiest level is the floor level. In yours it may not be.
+Bending down takes time too, and it is tiring; in many warehouses the most
+comfortable slot is between the waist and the shoulder. Do not take the
+ranking of the levels from us; test it on your own shelves.
+
+For some products the level is not yours to choose. A heavy case stands at the
+bottom for safety, and breakable goods perhaps always on the same shelf. If
+the calculation does not know this, it may send the heavy case up. Set aside
+from the start the products that cannot change place.
+
+The low slots may not be free either. In many warehouses the floor level holds
+reserve stock or pallets. Then the real decision is whether to move the
+reserve stock.
+
+If the only way to the upper level is a single ladder, part of the time in the
+records is waiting for the ladder. Once the products that are wanted a lot
+come down, that waiting changes too, and the seconds you found from the old
+records no longer hold.
+
+The last difficulty is picking that is mixed. In the same warehouse one order
+may be picked on its own and twenty together. How much of the walk you charge
+to a line depends on that mix. In a campaign week the carts fill up and the
+share falls.

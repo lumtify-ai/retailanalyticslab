@@ -3,7 +3,9 @@
 //
 // The warehouse plan of one demo result: SVG at build time, no JavaScript. If the result has
 // no plan it prints nothing, so the other demos' HTML does not change. The contract, the
-// scale and the text are in src/lib/warehousePlan.ts.
+// scale and the text are in src/lib/warehousePlan.ts. If the plan carries levels too (Warehouse
+// Slotting), the levels are printed first and the tours are written shorter (six results on one
+// page); the HTML of a plan without them does not change.
 
 import {
   pathPoints,
@@ -11,10 +13,13 @@ import {
   planSize,
   planTitle,
   shelfPath,
+  slotMarks,
   slotPath,
   tourOpacity,
+  tourPath,
   type Plan,
 } from '../lib/warehousePlan'
+import ShelfLevels from './ShelfLevels.astro'
 
 interface Props {
   plan?: Plan
@@ -32,17 +37,34 @@ const [dispatchX, dispatchY] = plan ? planPoint(plan, plan.dispatch).map(Number)
     <>
       <p class="plan-method">{plan.method}</p>
       {plan.condition && <p class="plan-condition">{plan.condition}</p>}
+      {plan.levels && plan.shading && (
+        <ShelfLevels levels={plan.levels} shading={plan.shading} aisles={plan.aisles.length} bays={plan.bays.length} />
+      )}
       <svg class="plan" viewBox={`0 0 ${size.width} ${size.height}`} role="img" xmlns="http://www.w3.org/2000/svg">
         <title>{planTitle(plan, orders)}</title>
         <path class="plan-shelf" d={shelfPath(plan)} />
         <path class="plan-divider" d={slotPath(plan)} />
-        {plan.tours.map((tour) => (
-          <polyline class="plan-tour" points={pathPoints(plan, tour.path)} opacity={tourOpacity(plan.tours.length)} />
-        ))}
-        {plan.tours.flatMap((tour) => tour.slots).map((slot) => {
-          const [x, y] = planPoint(plan, slot)
-          return <circle class="plan-slot" cx={x} cy={y} r="3" />
-        })}
+        {plan.levels ? (
+          <>
+            <g class="plan-tour" stroke-opacity={tourOpacity(plan.tours.length)}>
+              {plan.tours.map((tour) => (
+                <path d={tourPath(plan, tour.path)} />
+              ))}
+            </g>
+            <path class="plan-slots" d={slotMarks(plan)} />
+            <path class="plan-slots inner" d={slotMarks(plan)} />
+          </>
+        ) : (
+          <>
+            {plan.tours.map((tour) => (
+              <polyline class="plan-tour" points={pathPoints(plan, tour.path)} opacity={tourOpacity(plan.tours.length)} />
+            ))}
+            {plan.tours.flatMap((tour) => tour.slots).map((slot) => {
+              const [x, y] = planPoint(plan, slot)
+              return <circle class="plan-slot" cx={x} cy={y} r="3" />
+            })}
+          </>
+        )}
         <polyline class="plan-example" points={pathPoints(plan, example.path)} />
         {example.slots.map((slot) => {
           const [x, y] = planPoint(plan, slot)

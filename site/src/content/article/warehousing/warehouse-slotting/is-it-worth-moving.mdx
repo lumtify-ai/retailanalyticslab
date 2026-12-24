@@ -1,0 +1,208 @@
+---
+title: Is it worth moving?
+type: technical
+order: 5
+summary: >-
+  When is the time it takes to move a product to a new slot worth the hours it
+  will save? What changes if a move takes longer than expected?
+author: Sabri Suyunu
+status: published
+---
+
+Moving a product to a better slot is work too. When are the hours it will save
+worth that work? A slot is the product's place on the shelf. In the last two
+articles we laid out all the shelves again at the start of every season and
+took the hours of moving off the saving. Now we look at the moving itself:
+which product should stay where it is, is it worth moving during the season as
+well, and does Lumoda lay out its shelves every season for nothing?
+
+## Six lines of work
+
+For each move we count two minutes, and add the walk between the two slots.
+The two minutes are an assumption; they were not measured in a warehouse.
+
+Take the T-shirt of the first article. A line is a single product in an order;
+a full cart means picking up to twenty orders on the same tour. While the
+T-shirt is in its slot on the top level, each of its lines costs 27.7 seconds
+with a full cart. In the floor-level slot nearest the dispatch area, the place
+where goods leave the warehouse, the cost would be 7.6 seconds. The difference
+is twenty seconds. If that slot were empty, a two-minute move would be paid
+back in six lines, with another line or two for the walk. The T-shirt is
+wanted about thirty times a day, so the move pays for itself before the first
+day is over.
+
+For a product that will be wanted twice before the end of the season, the same
+move is a loss.
+
+Our rule does this sum for every product:
+
+```python
+# warehouse_slotting/worthwhile.py, _gain (simplified: the target slot is empty)
+def gain(product, old, new, walk_share):
+    # seconds per line
+    difference = slot_cost(old, walk_share) - slot_cost(new, walk_share)
+    return product.expected_lines * difference - TWO_MINUTES - walk(old, new)
+```
+
+If the target slot is taken, the two products swap places. One of them first
+waits in an empty slot, which means another two minutes. The rule starts with
+the change that gains most, and stops when no change that still gains is left.
+
+## Moving only what is worth it
+
+On the first night, when it changed over from Lumoda's arrangement to its own,
+the slotting of the fourth article moved more than two thousand products. When
+we move only what is worth moving, that number falls to 1,106 in one-by-one
+picking, where every order is picked on its own tour, and to 891 with a full
+cart. We had asked in the third article; it turns out they do not all need to
+be moved.
+
+But the total hours did not change as much as we expected. The table shows how
+much three changes add to the hours of two years or take off them; a minus is
+a saving. We compared the first with the slotting of the fourth article, the
+second with the slotting that moves only what is worth it, and the third with
+Lumoda:
+
+| Change | Method | Picking | Moving | Total |
+|---|---|---:|---:|---:|
+| Move only what is worth it | One by one | +139 | −77 | +62 |
+| | Full cart | +29 | −113 | −84 |
+| Move every week as well | One by one | −2,271 | +721 | −1,551 |
+| | Full cart | −714 | +411 | −303 |
+| Never move | One by one | −2,603 | −200 | −2,803 |
+| | Full cart | +639 | −200 | +439 |
+
+We measure the same days five times with different luck and write the result
+in the middle. We call these five measurements five worlds. Because the middle
+result is taken separately in each column, you may see rows that are an hour
+or two out.
+
+In the first two rows, what is gained on moving is given back in picking: part
+of it with a full cart, more than all of it when picking one by one. What
+remains is a small loss when picking one by one and a small saving with a full
+cart. Next to a job of tens of thousands of hours, both are close to zero.
+
+One of the reasons may be the rule itself. The rule prices every move on its
+own. If it shifts a product twice in the same night it counts two moves,
+whereas in the warehouse the product is taken to its final place once. The
+rule sees its own moving as more expensive than it is, and may be passing over
+some moves that would be worth it. So do not read these two rows as the exact
+value of leaving a product where it is when moving it is not worth it.
+
+## Every week during the season
+
+The slotting we set at the start of the season rests on the forecast of that
+day. As the weeks go by a new product comes to the fore and another quietens
+down, but their slots stay the same. We ran the same rule during the season
+too, one night a week, looking at the demand expected over the next four
+weeks. When picking one by one it makes about a hundred and fifty moves a
+week, with a full cart about ninety.
+
+The result is in the middle two rows of the table. What is gained in picking
+is more than what is spent on moving. That is so in all five worlds and in
+each of the two years. Still, the saving is small, and smaller again with a
+full cart.
+
+We chose how often to move on the few months before the two years we measure.
+Once a week was the most frequent interval we tried, and it was the one
+chosen. Moving more often may be better still; we did not test it.
+
+## If two minutes is wrong
+
+"My team can't move a product in two minutes," says Deniz. "There's the label,
+there's the count."
+
+"Let's say three minutes," says Pars. "With a full cart, the saving from
+moving every week falls from 303 hours to 120."
+
+"And if I say five?"
+
+"Then moving every week is a loss."
+
+We worked out the same moves with other times. The saving from moving every
+week is gone once a move takes more than 6.8 minutes when picking one by one,
+and more than 3.7 minutes with a full cart. The second is quite close to the
+two minutes we assumed. Before you start moving every week, get the stopwatch
+out.
+
+The main saving of the slotting depends on this far less. Even if a move took
+ten minutes, the slotting that moves every week takes 40,713 hours fewer than
+Lumoda when picking one by one, and 10,489 fewer with a full cart. The hours
+of moving have been taken off these numbers.
+
+## Does Lumoda do it for nothing?
+
+At the start of every season Lumoda lays its shelves out again by category and
+product code. As it does not look at which product is wanted a lot, this
+moving, which takes 200 hours over two years, may be for nothing. We tried it:
+the products stayed where they were, and new arrivals went into the empty
+slots in Lumoda's sequence.
+
+When picking one by one it really does seem to be for nothing. Never moving
+saves the hours of moving and shortens the picking as well. Spending those
+nights on bringing the products that are wanted a lot forward and down saves
+many times more than that. With a full cart it was the other way round. The
+pickers walked more, and the total rose, if only a little. We did not measure
+the reason separately.
+
+With a full cart our condition broke as well. In no world was more work to be
+late than at Lumoda, yet in four of the five worlds late store orders rose. A
+store order is the picking list of goods going to one store. In one of the
+worlds the online orders that missed the time they had to leave rose too. The
+increase is small, eleven orders at most on the store side. But we cannot tell
+a warehouse that picks with full carts "leave it, don't lay anything out at
+all".
+
+## If we had known the demand in advance
+
+When we build the slotting we forecast how much a product will be wanted. What
+would change if the forecast were perfect? To measure that we built a slotting
+that knows the season's real lines from the start. Nobody can do this in real
+life. Compared with the near and low slotting it saves another 2,337 hours
+when picking one by one and 1,080 hours with a full cart. Its moving is almost
+the same. Next to the whole saving of the slotting against Lumoda, it is a
+small addition.
+
+Part of this addition may come from our own choice, too. We look at the last
+two weeks, because that window predicted the next four weeks best. At the
+start of a season, when predicting months ahead, looking at a longer history
+gave a smaller error. Because we had written the rule down in advance we did
+not change it. Perhaps changing only that would close some of the gap.
+
+## The saving comes from picking
+
+Leaving aside the slotting that knows the future, the best of what we have
+tried so far under both methods is the one that moves every week. It takes
+43,467 hours fewer than Lumoda when picking one by one, and 11,997 fewer with
+a full cart. To do this it makes 19,696 and 12,710 moves over two years, which
+comes to 959.8 and 616.9 hours. Lumoda made only 5,161 moves.
+
+So the best slotting moves far more than Lumoda does. All of the saving comes
+from shorter picking. Do not make fewer moves a target in itself. For every
+move, ask whether the hours it will save are more than the hours it takes.
+
+In the last article we try one more idea: putting products that are wanted
+together side by side. Then we turn to the question that has been waiting
+since the start of the series. Should a warehouse first fix the way it picks,
+or its slotting?
+
+## What is hard in your data
+
+The address of a product that is moved has to change in the system the same
+night. If the first tour of the morning goes to the old address, the picker is
+left standing in front of an empty slot. Start with a small list, and look at
+the tours of those products the next morning.
+
+In our warehouse about a quarter of the slots were empty even in the busiest
+season. In a full warehouse almost every move becomes a swap, and finding an
+empty slot to park a product in is a job of its own. Do this sum with your own
+occupancy.
+
+If you have no night team, products are moved in the daytime and get in the
+pickers' way. Our measurement does not see this; it takes the moving to be
+finished overnight.
+
+The hardest part is how much longer a product will be wanted. The planning
+team knows which product goes on markdown next week or comes off the shelf;
+the warehouse mostly does not. If that list does not reach the warehouse, you
+will move last week's star to the best slot just as it is fading.

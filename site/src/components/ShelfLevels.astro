@@ -1,0 +1,68 @@
+---
+// site/src/components/ShelfLevels.astro
+//
+// The four levels of the shelf, the top one first: each a small plan that looks down on the
+// warehouse, the slots shaded by how much the product was wanted. SVG at build time, no
+// JavaScript. The drawing and the text are in src/lib/shelfLevels.ts; only a warehouse plan
+// that carries levels (Warehouse Slotting) prints it.
+
+import {
+  classRange,
+  keyTitle,
+  levelBox,
+  levelCaption,
+  levelDividers,
+  levelGround,
+  levelName,
+  levelPath,
+  levelTitle,
+  type Level,
+  type Shading,
+} from '../lib/shelfLevels'
+
+interface Props {
+  levels: Level[]
+  shading: Shading
+  aisles: number
+  bays: number
+}
+
+const { levels, shading, aisles, bays } = Astro.props
+const ground = levelGround(aisles, bays)
+const dividers = levelDividers(aisles, bays)
+const shades = shading.thresholds.map((_, i) => i + 1)
+---
+
+<p class="level-key">
+  <span>{keyTitle(shading)}</span>
+  {
+    shades.map((shade) => (
+      <span>
+        <svg viewBox="0 0 5 9" aria-hidden="true"><path class={`level-${shade}`} d="M2.5 0V9" /></svg>
+        {classRange(shading, shade)}
+      </span>
+    ))
+  }
+</p>
+<div class="levels">
+  {
+    levels
+      .map((level, position) => (
+        <figure class="level">
+          <figcaption>
+            <strong>{levelName(position)}</strong>{` ${levelCaption(level)}`}
+          </figcaption>
+          <svg viewBox={levelBox(aisles, bays)} role="img" xmlns="http://www.w3.org/2000/svg">
+            <title>{levelTitle(position, level, shading)}</title>
+            <path class="level-shelf" d={ground.d} stroke-width={ground.width} />
+            {shades.map((shade) => (
+              <path class={`level-${shade}`} d={levelPath(level.classes, bays, shade)} />
+            ))}
+            <path class="level-divider" d={dividers.d} stroke-width={dividers.width} />
+            <rect class="level-dispatch" x={aisles * 6 - 3} y={bays * 5 + 4} width="6" height="6" />
+          </svg>
+        </figure>
+      ))
+      .reverse()
+  }
+</div>

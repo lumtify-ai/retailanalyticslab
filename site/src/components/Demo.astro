@@ -21,6 +21,7 @@
 import { demoValue } from '../lib/demoFormat'
 import { MAP_NOTE, MAP_STYLE, type DemoMap as DemoMapData } from '../lib/demoMap'
 import { PLAN_STYLE, planNote, type Plan } from '../lib/warehousePlan'
+import { LEVEL_STYLE } from '../lib/shelfLevels'
 import DemoMap from './DemoMap.astro'
 import WarehousePlan from './WarehousePlan.astro'
 
@@ -176,6 +177,7 @@ const demoStyle = [
   '}',
   ...(hasMap ? MAP_STYLE : []),
   ...(plan ? PLAN_STYLE : []),
+  ...(plan?.levels ? LEVEL_STYLE : []),
 ].join('\n')
 ---
 
@@ -225,7 +227,9 @@ const demoStyle = [
 
   {hasMap && <p class="map-note">{[MAP_NOTE, ...notes].join(' ')}</p>}
 
-  {plan && <p class="plan-note">{[...notes, planNote(plan)].join(' ')}</p>}
+  {plan?.levels && notes.map((paragraph) => <p class="plan-note">{paragraph}</p>)}
+
+  {plan && <p class="plan-note">{[...(plan.levels ? [] : notes), planNote(plan)].join(' ')}</p>}
 
   <p class="demo-note">Every combination came with the page; nothing is fetched from a server.</p>
 </div>

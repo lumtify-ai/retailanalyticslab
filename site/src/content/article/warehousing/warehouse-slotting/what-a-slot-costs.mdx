@@ -1,0 +1,208 @@
+---
+title: What a slot costs
+type: explainer
+order: 2
+summary: >-
+  How many seconds does it cost per line to keep a product in a far slot or a
+  high one, and how do we find that out from the warehouse's own records?
+author: Sabri Suyunu
+status: published
+---
+
+Keep a product in a given place in the warehouse, and how many seconds does
+that cost each time the product is wanted? We call the product's place on the
+shelf its slot. In the first article a T-shirt that is wanted a lot stood in a
+slot on the top level, and Deniz wanted to bring it next to the dispatch area.
+In this article we put a price on every slot. Then we look at the slotting
+Lumoda has today, and explain the measure by which we will compare the new
+ones.
+
+## Walk and search
+
+The cost of a slot has two parts. The picker walks from the dispatch area to
+the slot and back. In front of the shelf, the picker then finds the right slot
+and reaches for the product. The first part depends on how far away the slot
+is, the second on how high. Taking the product and putting it on the cart
+takes time too, but the same time in every slot. So we leave it out of the
+cost.
+
+Lumoda's warehouse has 3,328 slots: 16 aisles, 26 bays in each aisle, four
+levels in each bay, two slots on each level. The walk from the dispatch area
+to the nearest slot and back is 18.4 metres, to the farthest 130.4 metres.
+
+The map of the warehouse is enough to work out the walk. The search time, on
+the other hand, is not written anywhere in the records. In the Warehouse
+Picking series we chose it ourselves for the measurement; in a real warehouse
+nobody hands you that number. Here we do not look at the number we chose, and
+try to find it from the records alone.
+
+## Finding the search time in the records
+
+The warehouse's records say how many minutes each tour took, how many metres
+were walked and how many units were taken. They do not say how many seconds
+were spent searching on which level. We can also work out which slots a tour
+visited, from the picking rule of those days. That is enough.
+
+Think of two tours. The same distance was walked and the same number of units
+taken. The products of one are on the floor level, those of the other on the
+top level. If the second tour took longer, the difference most probably comes
+from the height. Two tours as alike as that are hard to find. A method called
+regression makes the same comparison with thousands of tours at once. It
+splits the time of every tour between three things: the metres walked, the
+units taken, and the lines taken from each level. A line is a single product
+in an order. The method looks for the split that best fits the times of all
+the tours.
+
+We did this with 58,091 tours. All of them were picked before the two years on
+which we will compare the slottings. Because everyone slows down in a crowd,
+we took only tours that started when there were few people in the warehouse.
+The search for a line came out at 3.6 seconds on the floor level, 5.9 on the
+second, 9.6 on the third and 13.7 on the top level. So finding the product on
+the top level takes almost four times as long as finding it on the floor
+level. The times we had chosen were 4 seconds on the floor level and 14 on the
+top; what we found from the records came out close to them. Walking takes a
+little over a second per metre.
+
+Do not carry these seconds over to your own warehouse. Lumoda is a fictional
+chain, and its warehouse records are generated records. The height of your
+shelves, your labels and your ladders are different. You can use the method;
+the seconds you have to find from your own tours.
+
+## How many lines share the walk?
+
+If the picker goes to a slot for a single product, that product pays for the
+whole walk. If there are other products on the same tour, the walk is divided
+between them. A picker who takes a T-shirt and a belt from the same bay has
+walked there once, not twice. So the cost of a slot depends on how the orders
+are picked. There are two methods in this series:
+
+- **One by one:** every online order is picked on its own tour. This was the
+  old arrangement in Deniz's warehouse, and the records we have come from it.
+  With the store goods counted in, a tour has 2.6 lines on average.
+- **Full cart:** up to twenty online orders go on one cart, in the sequence
+  they arrive. This is what we suggested setting up first at the end of the
+  [Warehouse Picking](/warehousing/warehouse-picking/) series. If little time
+  is left before the cutoff, the latest moment the order has to be picked, it
+  does not wait and goes out on its own. Together with the store goods, a tour
+  has 23.0 lines on average.
+
+We compared two lengths under Lumoda's slotting. One is the walk to a line's
+slot and back. The other is the distance the picker really walks per line.
+When picking one by one, the distance walked is 51.9% of the round trip. With
+a full cart it is 13.3%. The search, on the other hand, is not divided.
+However many orders there are on the cart, every line has its own search.
+
+Even one-by-one picking does not make a line pay for the whole walk. Many
+online orders have more than one product on them, and the store goods are
+picked from long lists. Only tours of a single line pay for the whole walk.
+
+The cost calculation is this idea in short:
+
+```python
+# warehouse_slotting/cost.py, slot_cost (simplified)
+def slot_cost(slot, walk_share):
+    walk = slot.round_trip_m * SEC_PER_METRE
+    return walk_share * walk + SEARCH_SEC[slot.level]     # seconds per line
+```
+
+The share of the walk we put into the calculation is not the share we
+measured. We chose it as a setting. We tried eight different shares on a
+period of a little over four months before the two years we compare on. Among
+those that did not make more work late, we took the one with the fewest hours.
+It came out at 50% for one-by-one picking and 20% for the full cart. The first
+is close to the measured share. The second is larger than it; we did not
+measure separately why.
+
+This is what a line costs in seconds in the nearest and the farthest bay, on
+the floor level and on the top level:
+
+| Slot | Tour of a single line | One by one | Full cart |
+|---|---:|---:|---:|
+| Nearest, floor level | 23.8 | 13.7 | 7.6 |
+| Nearest, top level | 33.9 | 23.8 | 17.7 |
+| Farthest, floor level | 147.2 | 75.4 | 32.3 |
+| Farthest, top level | 157.3 | 85.5 | 42.4 |
+
+The first column is a line that pays for the whole walk; the other two are
+worked out with the shares we chose. In every column of the table the top
+level adds ten seconds. What the farthest slot adds gets smaller from left to
+right: about a minute when picking one by one, about twenty-five seconds with
+a full cart. So as the cart fills, the cost of distance falls and the cost of
+height stays the same.
+
+This table shows only the slots at the extremes. We cannot read from it how
+many hours a slotting will save; that has to be measured.
+
+## Lumoda's slotting
+
+Lumoda lays its products out on the shelves afresh at the start of every
+season. The sequence is by category and product code. The rule looks neither
+at how much a product is wanted nor at what the slot costs.
+
+Yet products are not wanted equally. Every season, more than seven tenths of
+the lines come from a fifth of the products. At Lumoda the lines of these
+much-wanted products are spread more or less evenly over the four levels. The
+walk to a line's slot and back is 66.0 metres on average. The slots next to
+the dispatch area and the low levels are not kept for the products that need
+them most.
+
+## The measure
+
+We measure every slotting on the 729 days of two years. The orders, the shifts
+and the pickers stay the same; only the products' slots change. The time of
+the tours is worked out by the measurement engine from the Warehouse Picking
+series, a program that lives the warehouse's days again on a computer. To see
+how much of the pickers' speed and of the searches is luck, the engine lives
+the same days five times. We call these five worlds, and we write the result
+in the middle.
+
+To the picking hours we add one more thing: moving the products to their new
+slots. For each move we count two minutes plus the walk between the two slots.
+The moving is done at night and does not slow the pickers down.
+
+"You assumed those two minutes as well, didn't you?" says Deniz.
+
+"I did," says Pars. "The records don't say how long it takes to move a
+product. We'll look at what changes if it's wrong in the fifth article."
+
+Lumoda pays this cost too, because it lays the shelves out again at the start
+of every season. Over two years it makes 5,161 moves, which comes to 200
+hours. Every slotting we try starts from the arrangement Lumoda has today, and
+also pays for the hours of changing over to its own on the first night.
+
+Picking and moving together, Lumoda's slotting takes 136,565 hours when
+picking one by one and 85,965 hours with a full cart. We will compare each
+slotting with Lumoda under the same picking method. We will not add the
+savings of the two methods together, because a warehouse does not pick the same
+order with both methods at once.
+
+The condition is the same as in Warehouse Picking too: no more work may be
+late. A store order is the picking list of goods going to one store. In each
+of the five worlds, neither late store orders nor late online orders may
+exceed those under Lumoda's slotting. A slotting that saves hours but makes
+more work late does not count as a win.
+
+In the third article we try the first slotting: putting the product that is
+wanted a lot in the slot nearest the dispatch area.
+
+## What is hard in your data
+
+In most warehouses nobody has measured what the height of a shelf costs. Our
+method needs to know the time of every tour, its walk and the slots it
+visited. If your handheld terminal holds only the time of each scan, the walk
+and the search run into each other. In that case a few days with a stopwatch
+are the shorter way.
+
+Slot addresses are not always reliable either. A product may have been put in
+another slot while the record stayed at the old address. Tours like that make
+the search time look longer than it is.
+
+Crowding is another trap. If the products that are wanted a lot are always on
+the same level, and those aisles are always full, you will put the slowness of
+the crowd down to the height. That is why it matters to start with tours from
+quiet hours.
+
+As for the time a move takes, you have most probably never recorded it. On the
+next night you change the slotting, note how many products were moved in how
+many hours. Two minutes is our assumption; your own number will come out of
+that night.

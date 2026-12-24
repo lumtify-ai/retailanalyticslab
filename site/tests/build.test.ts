@@ -9,6 +9,7 @@
 // analytics?" article names) are written but skipped, each with its reason.
 // Un-skip them as the series are ported.
 import { execSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -411,6 +412,14 @@ describe('glossary', () => {
     const page = read('glossary/broken-size-set/index.html')
     expect(page).toContain('net broken-size rate')
     expect(page).toContain('gross broken-size rate')
+  })
+
+  it('the warehouse terms are in the glossary: slot and slotting, without pages of their own', () => {
+    const html = read('glossary/index.html')
+    for (const term of ['slot', 'slotting']) {
+      expect(html, term).toContain(`id="${term}"`)
+      expect(existsSync(DIST + `glossary/${term}/index.html`), term).toBe(false)
+    }
   })
 
   it('the glossary is marked as a DefinedTermSet', () => {
@@ -1210,7 +1219,9 @@ describe('the Warehouse Picking series', () => {
     expect(drawn.map(({ path }) => path).sort()).toEqual([
       'warehousing/route-optimisation/demo/index.html',
       'warehousing/warehouse-picking/demo/index.html',
+      'warehousing/warehouse-slotting/demo/index.html',
     ])
+    expect(read('warehousing/warehouse-slotting/demo/index.html')).not.toContain('map-')
     expect(read('warehousing/route-optimisation/demo/index.html')).not.toContain('plan-')
     expect(demo()).not.toContain('map-')
   })
@@ -1223,6 +1234,133 @@ describe('the Warehouse Picking series', () => {
     expect(cutoff).toContain('We noticed this after we had seen the result of the two years')
     expect(cutoff).toContain('hours of the tours that start after the last shift has ended')
     expect(cutoff).toContain('Hours worked after the last shift')
+  })
+})
+
+describe('the Warehouse Slotting series', () => {
+  const ROOT_PATH = 'warehousing/warehouse-slotting/'
+  const ARTICLES = [
+    'the-t-shirt-on-the-top-shelf',
+    'what-a-slot-costs',
+    'best-sellers-to-the-door',
+    'the-low-shelf',
+    'is-it-worth-moving',
+    'which-first',
+  ]
+  const demo = () => read(`${ROOT_PATH}demo/index.html`)
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'")
+  const count = (part: string, pattern: RegExp) => (part.match(pattern) ?? []).length
+
+  /** The HTML of one demo result. */
+  function result(html: string, key: string): string {
+    const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+    expect(start, key).toBeGreaterThan(-1)
+    const next = html.indexOf('<div class="demo-result"', start + 1)
+    return html.slice(start, next > -1 ? next : html.indexOf('<p class="plan-note">', start))
+  }
+
+  it('the overview lists the six articles in order and links to the demo; the stage lists the series', () => {
+    const overview = read(`${ROOT_PATH}index.html`)
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((place) => place > -1)).toBe(true)
+    expect([...places].sort((a, b) => a - b)).toEqual(places)
+    expect(overview).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(read('warehousing/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+  })
+
+  it('the series page opens with a question, names Deniz and Pars, and gives away no result', () => {
+    const { content, data } = matter(readFileSync(join(__dirname, '../src/content/series/warehousing/warehouse-slotting.md'), 'utf-8'))
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    expect(content).toContain('Deniz')
+    expect(content).toContain('Pars')
+    expect(content + data.summary).not.toMatch(/\d/)
+  })
+
+  it('demo: two methods by three slottings, cards and sentences from the scenario file; no script, no arm code', async () => {
+    const { default: data } = await import('../src/data/scenarios/warehouse-slotting.json')
+    const html = demo()
+    const [method, slotting] = data.parameters
+    expect([method.values.length, slotting.values.length]).toEqual([2, 3])
+    expect(Object.keys(data.results)).toEqual(method.values.flatMap((m) => slotting.values.map((s) => `${m}|${s}`)))
+    for (const p of data.parameters) {
+      for (const label of Object.values(p.value_labels)) expect(html).toContain(`<span>${label}</span>`)
+    }
+    const fixed = (x: number, n: number) => x.toLocaleString('en-GB', { minimumFractionDigits: n, maximumFractionDigits: n })
+    for (const [key, { summary, plan }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      const cards = [
+        ['Tours', fixed(summary.tour_count, 0)],
+        ['Orders picked', fixed(summary.orders_picked, 0)],
+        ['Distance walked (m)', fixed(summary.metres_walked, 1)],
+        ['Picking time (min)', fixed(summary.picking_minutes, 1)],
+        ['Time per order (min)', fixed(summary.minutes_per_order, 2)],
+        ['Late orders', fixed(summary.late_orders, 0)],
+      ]
+      for (const [label, value] of cards) expect(part, `${key}: ${label}`).toContain(`<dt>${label}</dt><dd>${value}</dd>`)
+      expect(count(part, /<dt>/g), key).toBe(cards.length)
+      expect(plain(part), key).toContain(plan.method)
+      // Whether the condition held is written under the cards; Lumoda is the yardstick itself, so not there.
+      if (key.endsWith('|lumoda')) expect(part).not.toContain('plan-condition')
+      else expect(plain(part), key).toContain(plan.condition)
+    }
+    expect(count(html, /<p class="plan-note">/g)).toBe(data.notes.length + 1)
+    const note = plain(html.slice(html.indexOf('<p class="plan-note">')))
+    for (const paragraph of data.notes) expect(note).toContain(paragraph)
+    // The difference of one hour is not the saving, and the two methods are not to be compared with each other.
+    for (const words of ['the example of a single hour', 'Do not read the difference here as the saving', 'compare the slottings within the same method', 'are not the same']) {
+      expect(note).toContain(words)
+    }
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html)).not.toMatch(/\bS[0-5]\b/)
+  })
+
+  it('demo: within a method the three slottings have the same tours and orders; near and low walks more than near and takes less time', async () => {
+    const { default: data } = await import('../src/data/scenarios/warehouse-slotting.json')
+    for (const m of ['one-by-one', 'full-cart'] as const) {
+      const [lumoda, near, low] = (['lumoda', 'near', 'near-and-low'] as const).map((s) => data.results[`${m}|${s}`])
+      for (const x of [near, low]) {
+        expect([x.summary.tour_count, x.summary.orders_picked], m).toEqual([lumoda.summary.tour_count, lumoda.summary.orders_picked])
+      }
+      expect(low.summary.metres_walked, m).toBeGreaterThan(near.summary.metres_walked)
+      expect(low.summary.picking_minutes, m).toBeLessThan(near.summary.picking_minutes)
+      expect(low.plan.method, m).toContain('the walk is longer than with the near slotting')
+    }
+  })
+
+  it('demo plans: four levels and one plan of the tours per result, each with a title; the slots of a class are one path', async () => {
+    const { default: data } = await import('../src/data/scenarios/warehouse-slotting.json')
+    const html = demo()
+    for (const [key, { summary, plan }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      const titles = [...part.matchAll(/<svg[^>]*role="img"[^>]*>\s*<title>([^<]+)<\/title>/g)].map(([, title]) => title)
+      expect(titles.length, key).toBe(5)
+      // No picture without a title, apart from the small samples of the key.
+      expect(count(part, /<svg\b/g) - count(part, /<svg[^>]*aria-hidden="true"/g), key).toBe(5)
+      const counted = (x: number, one: string) => `${x.toLocaleString('en-GB')} ${x === 1 ? one : `${one}s`}`
+      expect(titles[4], key).toContain(`${counted(summary.tour_count, 'tour')} and ${counted(summary.orders_picked, 'order')}`)
+      const tours = part.match(/<g class="plan-tour"[^>]*>([\s\S]*?)<\/g>/)![1]
+      expect(count(tours, /<path d="M/g), key).toBe(summary.tour_count)
+      expect(count(part, /<polyline class="plan-example"/g), key).toBe(1)
+      // The levels run from the top down; the lines taken are written outside the picture.
+      const captions = [...part.matchAll(/<figcaption>([\s\S]*?)<\/figcaption>/g)].map(([, x]) => plain(x).replace(/\s+/g, ' ').trim())
+      const expected = ['Floor level', 'Second level', 'Third level', 'Top level'].map(
+        (name, i) => `${name} ${counted(plan.levels[i].lines, 'line')} taken in this hour`,
+      )
+      expect(captions, key).toEqual(expected.reverse())
+      for (const shade of [1, 2, 3]) expect(count(part, new RegExp(`<path class="level-${shade}"`, 'g')), key).toBe(5) // four levels and the key
+    }
+    // Six results hold close to 20 thousand slots and more than 300 tours; an element each would make it a megabyte.
+    expect(Buffer.byteLength(html)).toBeLessThan(150 * 1024)
+  })
+
+  it('the HTML of the Warehouse Picking demo did not change with the drawing this series added', () => {
+    // The digest is from the build before the levels were added. If the Warehouse Picking demo is changed on purpose, renew it here.
+    const html = read('warehousing/warehouse-picking/demo/index.html')
+    const start = html.indexOf('<div class="demo" id="demo-warehouse-picking"')
+    const part = html.slice(start, html.indexOf('</main>', start))
+    expect(createHash('sha256').update(part).digest('hex')).toBe('ba9c9c2565cbfe944cf54ba8bec7c4f73251e51d7a7a02c8e849ee4f7adb7114')
   })
 })
 
@@ -2057,6 +2195,7 @@ describe('site-wide promises', () => {
       'transfer/broken-size-transfer/how-success-is-measured/index.html',
     'warehousing/route-optimisation/who-makes-the-decision/index.html',
     'warehousing/warehouse-picking/how-many-orders-to-wait-for/index.html',
+    'warehousing/warehouse-slotting/which-first/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

@@ -1,6 +1,6 @@
 // site/tests/warehousePlan.test.ts
 import { describe, expect, it } from 'vitest'
-import { planNote, planTitle, tourOpacity, type Plan } from '../src/lib/warehousePlan'
+import { pathPoints, planNote, planTitle, slotMarks, tourOpacity, tourPath, type Plan } from '../src/lib/warehousePlan'
 
 describe('warehouse plan', () => {
   it('draws each tour stronger when there are few, and leaves the overlap readable when there are many', () => {
@@ -20,5 +20,27 @@ describe('warehouse plan', () => {
   it('counts one tour and one order in the singular', () => {
     expect(planTitle({ tours: [{}] } as unknown as Plan, 1)).toContain('1 tour and 1 order on')
     expect(planTitle({ tours: [{}, {}] } as unknown as Plan, 1250)).toContain('2 tours and 1,250 orders on')
+  })
+
+  it('with level plans the plan of the tours is "the large plan" and the crowd in the time is named; without them the text is the old one', () => {
+    const plan = { aisles: [1.5, 4.5] } as Plan
+    expect(planNote(plan)).toMatch(/^The plan looks/)
+    expect(planNote(plan)).not.toContain('crowded')
+    const withLevels = planNote({ ...plan, levels: [] })
+    expect(withLevels).toMatch(/^The large plan looks/)
+    expect(withLevels).toContain('when the warehouse is crowded is in it too. A late order')
+  })
+
+  it('a tour written short passes the same corners, and a slot is drawn once', () => {
+    const plan = { aisles: [1.5, 4.5], bays: [0.7, 2.1], size: 2.8, tours: [{ slots: [[1.5, 0.7], [4.5, 2.1]] }, { slots: [[1.5, 0.7]] }] } as Plan
+    const path = [[3, -7], [3, 0], [1.5, 0], [1.5, 0.7], [1.5, 0], [3, 0], [3, -7]]
+    let [x, y] = [NaN, NaN]
+    const corners = [...tourPath(plan, path).matchAll(/M([\d.]+) ([\d.]+)|H([\d.]+)|V([\d.]+)/g)].map(([, mx, my, h, v]) => {
+      ;[x, y] = mx ? [Number(mx), Number(my)] : [h ? Number(h) : x, v ? Number(v) : y]
+      return [x, y]
+    })
+    expect(corners).toEqual(pathPoints(plan, path).split(' ').map((n) => n.split(',').map(Number)))
+    expect(() => tourPath(plan, [[0, 0], [1, 1]])).toThrow('cuts a corner')
+    expect(slotMarks(plan).match(/M/g)).toHaveLength(2)
   })
 })

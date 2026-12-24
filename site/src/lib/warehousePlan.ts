@@ -1,12 +1,14 @@
 // site/src/lib/warehousePlan.ts
 //
-// The demo's warehouse plan (Warehouse Picking): its contract, scale and text. Drawn in
-// src/components/WarehousePlan.astro at build time; no JavaScript. The file it draws is
-// written by cases/warehouse-picking/site_demo.py: the length of every path drawn is the
+// The demo's warehouse plan (Warehouse Picking, Warehouse Slotting): its contract, scale and
+// text. Drawn in src/components/WarehousePlan.astro at build time; no JavaScript. The file it
+// draws is written by the site_demo.py of the two cases: the length of every path drawn is the
 // distance measured.
 //
 // Tailwind scans this file too: a new utility class name here would change the site CSS and
 // every page that links it (see demoMap.ts).
+
+import type { Level, Shading } from './shelfLevels'
 
 /** A warehouse coordinate in metres: [x, y]. y = 0 is the front cross aisle; the dispatch area is in front of it (y < 0). */
 export type Position = number[]
@@ -23,6 +25,9 @@ export type Plan = {
   tours: { path: Position[]; slots: Position[] }[]
   /** Index of the highlighted tour: the one of middle length. */
   example: number
+  /** Only in the Warehouse Slotting demo: the levels of the shelf, from the floor up, and the shading of the slots (src/lib/shelfLevels.ts). */
+  levels?: Level[]
+  shading?: Shading
 }
 
 const UNIT = 12.5 // one metre
@@ -81,6 +86,28 @@ export function pathPoints(plan: Plan, path: Position[]): string {
   return path.map((point) => planPoint(plan, point).join(',')).join(' ')
 }
 
+/**
+ * The path of a tour as a <path>: a tour walks only along aisles and cross aisles, so every corner
+ * is a single number. It keeps the page small in a demo with many results (Warehouse Slotting).
+ */
+export function tourPath(plan: Plan, path: Position[]): string {
+  const [[x0, y0], ...rest] = path.map((point) => planPoint(plan, point).map(Number))
+  let [x, y] = [x0, y0]
+  let d = `M${x} ${y}`
+  for (const [x1, y1] of rest) {
+    if (x1 !== x && y1 !== y) throw new Error(`the tour cuts a corner: ${x} ${y} → ${x1} ${y1}`)
+    d += x1 === x ? `V${y1}` : `H${x1}`
+    ;[x, y] = [x1, y1]
+  }
+  return d
+}
+
+/** Where all the tours stop, without repeats, one path: lines of zero length with round ends. */
+export function slotMarks(plan: Plan): string {
+  const points = plan.tours.flatMap((tour) => tour.slots).map((slot) => planPoint(plan, slot).map(Number))
+  return [...new Set(points.map(([x, y]) => `M${x} ${y}h0`))].join('')
+}
+
 const number = (x: number) => x.toLocaleString('en-GB')
 const counted = (x: number, one: string) => `${number(x)} ${x === 1 ? one : `${one}s`}`
 
@@ -93,14 +120,19 @@ export function planTitle(plan: Plan, orders: number): string {
   )
 }
 
-/** The note under the plan, after the sentences of the scenario file. */
+/**
+ * The note under the plan, after the sentences of the scenario file. In a demo that carries level
+ * plans the plan of the tours is "the large plan" (four small ones stand above it), and the note
+ * also says that the time holds the slowing down in a crowd.
+ */
 export function planNote(plan: Plan): string {
   return (
-    `The plan looks down on the warehouse: ${plan.aisles.length} aisles with the shelves between them. Each dot is a product's place on the shelf, its slot. ` +
+    `${plan.levels ? 'The large plan' : 'The plan'} looks down on the warehouse: ${plan.aisles.length} aisles with the shelves between them. Each dot is a product's place on the shelf, its slot. ` +
     'Each wide pale line is a tour: the picker leaves the dispatch area, takes the goods from the slots and returns to the same place. ' +
     'The more tours pass the same spot, the stronger the line; when there are few tours in all, each line is drawn stronger. ' +
     'The thin sharp line is an example tour: the one in the middle when the tours are ranked by length (the shorter of the two if there are two in the middle). ' +
-    'The time covers walking, finding the slot, taking the goods and sorting the orders of the batch. ' +
+    'The time covers walking, finding the slot, taking the goods and sorting the orders of the batch' +
+    (plan.levels ? '; everyone slowing down when the warehouse is crowded is in it too. ' : '. ') +
     'A late order is one that missed its cutoff time, the latest moment it had to be picked to leave that day.'
   )
 }
