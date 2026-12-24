@@ -1,0 +1,27 @@
+[project]
+name = "warehouse-picking"
+version = "0.1.0"
+description = "Warehouse picking case of the Retail Analytics Lab: picking the same orders in fewer picker hours (K0-K5 on the logistics layer)"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/depo-toplama). The shared library (cases/shared) brings the number
+# check; the measurement engine is the pinned generator `perakende-veri` (perakende_veri.lojistik, read only; reached
+# only through warehouse_picking/engine.py) and the glossary package `retail-lab-data`, both from data/. No ready
+# batching or routing solver; PuLP/CBC only for the exact solution on small pools. Setup: README.
+dependencies = ["retail-analytics", "duckdb>=1.0", "pandas>=2.2,<3", "numpy>=1.26,<3", "pyarrow>=16",
+                "pulp==3.3.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["warehouse_picking*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+# the parity tests run the Turkish case next to this repo on the same toy world: `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = ["parity: compares this case with the Turkish code on the toy world"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
