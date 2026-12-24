@@ -55,6 +55,7 @@ algorithm	yorum-siniflandirma	Yorum sınıflandırma	review-classification	Revie
 series	allocation/ilk-sevkiyat	İlk sevkiyat	allocation/initial-allocation	Initial allocation	
 series	assortment/beden-koli	Beden ve koli	assortment/size-and-pack	Size and pack	
 series	depo-lojistik/rota-optimizasyonu	Rota optimizasyonu	warehousing/route-optimisation	Route optimisation	
+series	depo-lojistik/depo-toplama	Depo Toplama	warehousing/warehouse-picking	Warehouse picking	
 series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markdown calendar	
 series	is-zekasi/algoritma-basari	Algoritma başarısı	business-intelligence/algorithm-success	Algorithm success	
 series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
@@ -160,6 +161,12 @@ article	depo-lojistik/rota-optimizasyonu/sira-ve-pencere	Sıra ve Pencere	wareho
 article	depo-lojistik/rota-optimizasyonu/sehirleri-birlestirmek	Şehirleri Birleştirmek	warehousing/route-optimisation/combining-cities	Combining cities	
 article	depo-lojistik/rota-optimizasyonu/arac-ve-yukleme	Araç ve Yükleme	warehousing/route-optimisation/vehicle-and-load	Vehicle and load	
 article	depo-lojistik/rota-optimizasyonu/karari-kim-verir	Kararı Kim Verir	warehousing/route-optimisation/who-makes-the-decision	Who makes the decision	
+article	depo-lojistik/depo-toplama/denizin-sabahi	Deniz'in Sabahı	warehousing/warehouse-picking/denizs-morning	Deniz's morning	
+article	depo-lojistik/depo-toplama/bir-turun-suresi	Bir Turun Süresi	warehousing/warehouse-picking/how-long-a-tour-takes	How long a tour takes	
+article	depo-lojistik/depo-toplama/sira-ve-gruplama	Sıra ve Gruplama	warehousing/warehouse-picking/sequence-and-batching	Sequence and batching	
+article	depo-lojistik/depo-toplama/yakin-gozler	Yakın Gözler	warehousing/warehouse-picking/nearby-slots	Nearby slots	
+article	depo-lojistik/depo-toplama/kesim-saati	Kesim Saati	warehousing/warehouse-picking/the-cutoff-time	The cutoff time	
+article	depo-lojistik/depo-toplama/kac-siparis-beklemeli	Kaç Sipariş Beklemeli	warehousing/warehouse-picking/how-many-orders-to-wait-for	How many orders to wait for	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -168,6 +175,7 @@ demo	indirim-takvimi	İndirim Takvimi demosu	markdown-calendar	Markdown calendar
 demo	kiriklik-transferi	Kırıklık Transferi demosu	broken-size-transfer	Broken-size transfer dial	
 demo	magaza-gruplama	Mağaza Gruplama demosu	store-grouping	Store grouping dial	
 demo	rota-optimizasyonu	Rota Optimizasyonu demosu	route-optimisation	Route optimisation map	
+demo	depo-toplama	Depo Toplama demosu	warehouse-picking	Warehouse picking plan	
 demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU rationalisation dial	
 demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	

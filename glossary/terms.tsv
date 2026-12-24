@@ -35,3 +35,12 @@ tedarik-suresi	Tedarik süresi	Lead time	lead-time	term_en seeded from TR ingili
 tekleme	Tekleme	Consolidation transfer	consolidation-transfer	term_en seeded from TR ingilizce field
 teslim-penceresi	Teslim penceresi	Delivery window	delivery-window	
 yasam-egrisi	Yaşam eğrisi	Product life cycle curve	life-cycle-curve	term_en seeded from TR ingilizce field
+toplama-turu	Toplama turu	Pick tour	pick-tour	defined in the Warehouse Picking articles; no glossary page in either edition; in the text: tour
+ayirma	Ayırma	Sorting time	sorting-time	defined in the Warehouse Picking articles; no glossary page in either edition; splitting a batch's goods back into orders; an assumption (10 sec per line)
+dalga	Dalga	Wave	wave	defined in the Warehouse Picking articles; no glossary page in either edition
+kesim-saati	Kesim saati	Cutoff time	cutoff-time	defined in the Warehouse Picking articles; no glossary page in either edition
+goz	Göz	Slot	slot	defined in the Warehouse Picking articles; no glossary page in either edition; a product's place on the shelf (also: pick location, bin)
+gruplama	Gruplama	Batching	batching	defined in the Warehouse Picking articles; no glossary page in either edition; a batch is the orders picked on one tour
+son-vardiyadan-sonra-baslayan	Son vardiyadan sonra başlayan tur saati	Hours of tours started after the last shift	started-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; not the same measure as the next row
+son-vardiyadan-sonra-calisilan	Son vardiyadan sonra çalışılan saat	Hours worked after the last shift	worked-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; includes tours that start before the shift ends and run over
+vardiya-asimi	Toplayıcının kendi vardiyasını aşan saat	Hours past the picker's own shift	past-own-shift-hours	defined in the Warehouse Picking articles; no glossary page in either edition
