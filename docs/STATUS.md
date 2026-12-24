@@ -405,6 +405,36 @@ Phase 0 (glossary):
      authentication error, wrangler is signed in to another Cloudflare account and the
      owner has to run `npx wrangler login`.
 
+9. **Warehouse Slotting (2026-12-24, branch `warehouse-slotting`).** The Turkish edition
+   published the third Warehousing and Logistics series (main 6247cfc); `port-status`
+   listed 10 items: 6 articles, series page, demo, and the glossary pages "göz" and
+   "slotting". It also listed one page as newer in Turkish (below).
+   - **Pin unchanged (86699f3).** Nothing under the Turkish `veri/` differs between it and
+     6247cfc.
+   - **Case code:** `cases/warehouse-slotting/` (package `warehouse_slotting`, 17 modules
+     ported plus `engine.py`; `report.py`, `scenarios.py`, `number_check.py`,
+     `site_demo.py`). It uses `warehouse_picking` as it is. No full English run.
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 13 passed, a little over a minute):
+     toy tables, every slotting of the run, expected lines and past tours, moving hours,
+     every JSON file of the runner, both reports, the demo.
+   - **On the full layer, once, by hand:** the search times, W, and all 62 slottings
+     of the Turkish run (48 of the calibration, 14 of the headline) were built with the
+     English arms on `data/output/en/logistics/`: every row, every moving night and every
+     decision is equal. The picking hours were not measured again.
+   - **Series:** `/warehousing/warehouse-slotting/`: The T-shirt on the top shelf; What a
+     slot costs; Best sellers to the door; The low shelf; Is it worth moving?; Which first?
+     `tests/test_articles.py`: every number of every article is in the Turkish `rapor.txt`,
+     and each article has exactly the numbers of its Turkish twin. No stale Turkish figure
+     was found.
+   - **Demo:** four small plans, one per shelf level, above the plan of the tours
+     (`ShelfLevels.astro`, `lib/shelfLevels.ts`). The HTML of the Warehouse Picking demo did
+     not change; a test holds its digest.
+   - **Warehouse Picking, second article:** the search on the highest level is about
+     14 seconds, not 19 (Turkish fix 827c4eb).
+   - Site: 149 pages, 459 tests passed, 1 skipped. Demo, an article and the series page
+     checked in the preview (desktop and mobile). `export-pairs`: 148 pairs, 8 of them new.
+   - **Not merged, pushed or deployed** (owner's decision).
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -662,3 +692,16 @@ Phase 0 (glossary):
 - 2026-12-24: `build.test.ts`: the lists of Lumtify bridge pages and of search titles
   lacked Route Optimisation and the warehousing area (two tests failing since
   that port); both added.
+- 2026-12-24: Warehouse Slotting names, routine: series "Warehouse Slotting"
+  (`warehouse-slotting`), the six article titles above. The map's algorithm keeps its name
+  "Warehouse layout optimisation" (`warehouse-layout`). "Slotting" is both the decision and
+  one arrangement of the warehouse ("the near slotting"); "slot" and "slotting" now have
+  glossary entries, without pages of their own, as in Turkish. Levels: floor, second,
+  third, top. Arms S0–S5 and methods O (one by one) and F (full cart) in code and report
+  only.
+- 2026-12-24: products with equal expected lines are placed by product code in the Turkish
+  edition's order (`slotting.product_order`); in the order of the English codes other
+  products would have got the slot. The toy warehouse cannot show it, so
+  `tests/test_canonical_order.py` does.
+- 2026-12-24: the demo's captions put a space after the level's name, which the Turkish
+  component lacks ("Yer katıbu saatte" to a screen reader; the margin hides it on screen).
