@@ -383,7 +383,7 @@ describe('glossary term pages', () => {
     // On the Turkish site: RPT, replenishment, markdown and collection. The rule is
     // generic: any area whose frontmatter has `searchTitle`.
     const withSearchTitle = areaEntries().filter((a) => typeof a.data.searchTitle === 'string')
-    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'markdown', 'replenishment', 'rpt'])
+    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'markdown', 'replenishment', 'rpt', 'warehousing'])
     for (const { id, data } of withSearchTitle) {
       const html = read(`${id}/index.html`)
       expect(html, id).toContain(`<title>${escapeHtml(String(data.searchTitle))} · retailanalyticslab.com</title>`)
@@ -1108,6 +1108,121 @@ describe('Narrowing the Collection series', () => {
       const text = readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
       expect(text.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
     }
+  })
+})
+
+describe('the Warehouse Picking series', () => {
+  const ROOT_PATH = 'warehousing/warehouse-picking/'
+  const ARTICLES = [
+    'denizs-morning',
+    'how-long-a-tour-takes',
+    'sequence-and-batching',
+    'nearby-slots',
+    'the-cutoff-time',
+    'how-many-orders-to-wait-for',
+  ]
+  const demo = () => read(`${ROOT_PATH}demo/index.html`)
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'")
+
+  /** The HTML of one demo result. */
+  function result(html: string, key: string): string {
+    const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+    expect(start, key).toBeGreaterThan(-1)
+    const next = html.indexOf('<div class="demo-result"', start + 1)
+    return html.slice(start, next > -1 ? next : html.indexOf('<p class="plan-note">', start))
+  }
+
+  it('the overview lists the six articles in order and links to the demo; the stage lists the series', () => {
+    const overview = read(`${ROOT_PATH}index.html`)
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((place) => place > -1)).toBe(true)
+    expect([...places].sort((a, b) => a - b)).toEqual(places)
+    expect(overview).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(read('warehousing/index.html')).toContain(`href="/${ROOT_PATH}"`)
+  })
+
+  it('demo: the cards and texts of the three methods come from the scenario file; no script, no raw key', async () => {
+    const { default: data } = await import('../src/data/scenarios/warehouse-picking.json')
+    const html = demo()
+    const [parameter] = data.parameters
+    expect(Object.keys(data.results)).toEqual(parameter.values)
+    expect(parameter.values.length).toBe(3)
+    for (const label of Object.values(parameter.value_labels)) expect(html).toContain(`<span>${label}</span>`)
+    const fixed = (x: number, n: number) => x.toLocaleString('en-GB', { minimumFractionDigits: n, maximumFractionDigits: n })
+    for (const [key, { summary, plan }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      for (const [label, value] of [
+        ['Tours', fixed(summary.tour_count, 0)],
+        ['Orders picked', fixed(summary.orders_picked, 0)],
+        ['Distance walked (m)', fixed(summary.metres_walked, 1)],
+        ['Picking time (min)', fixed(summary.picking_minutes, 1)],
+        ['Walking per order (m)', fixed(summary.metres_per_order, 1)],
+        ['Time per order (min)', fixed(summary.minutes_per_order, 2)],
+        ['Late orders', fixed(summary.late_orders, 0)],
+      ]) {
+        expect(part, `${key}: ${label}`).toContain(`<dt>${label}</dt><dd>${value}</dd>`)
+      }
+      expect((part.match(/<dt>/g) ?? []).length, key).toBe(7)
+      expect(plain(part), key).toContain(plan.method)
+      // Whether the condition held is written under the cards; Lumoda is the yardstick itself, so not there.
+      if (key === 'one-by-one') {
+        expect(plan.condition).toBeNull()
+        expect(part).not.toContain('plan-condition')
+      } else {
+        expect(plain(part), key).toContain(plan.condition)
+      }
+    }
+    const note = plain(html.slice(html.indexOf('<p class="plan-note">')))
+    for (const sentence of data.notes) expect(note).toContain(sentence)
+    // The saving is not put down to proximity.
+    expect(note).toContain('comes not from proximity but from full carts and the cutoff schedule')
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html)).not.toMatch(/\bK[0-5]\b/)
+  })
+
+  it('warehouse plan: one SVG per result, 16 aisles, a line per tour, one example tour, all inside the drawing', async () => {
+    const { default: data } = await import('../src/data/scenarios/warehouse-picking.json')
+    const html = demo()
+    const count = (part: string, pattern: RegExp) => (part.match(pattern) ?? []).length
+    for (const [key, { summary, plan }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      expect(count(part, /<svg\b/g), key).toBe(1)
+      expect(part, key).toMatch(/<svg[^>]*role="img"/)
+      const title = part.match(/<svg[^>]*>\s*<title>([^<]+)<\/title>/)![1]
+      expect(title, key).toContain(`${summary.tour_count} tours and ${summary.orders_picked} orders`)
+      expect(plan.aisles.length, key).toBe(16)
+      expect(count(part, /<polyline class="plan-tour"/g), key).toBe(summary.tour_count)
+      expect(count(part, /<polyline class="plan-example"/g), key).toBe(1)
+      expect(count(part, /class="plan-slot"/g), key).toBe(plan.tours.reduce((n, t) => n + t.slots.length, 0))
+      const [, width, height] = part.match(/viewBox="0 0 (\d+) (\d+)"/)!.map(Number)
+      for (const [, points] of part.matchAll(/points="([^"]+)"/g)) {
+        for (const point of points.split(' ')) {
+          const [x, y] = point.split(',').map(Number)
+          expect(x >= 0 && x <= width && y >= 0 && y <= height, `${key}: ${point}`).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('the map and the warehouse plan are only on their own demo pages', () => {
+    const drawn = allPages().filter(({ path, html }) => path.endsWith('/demo/index.html') && /<svg\b/.test(html))
+    expect(drawn.map(({ path }) => path).sort()).toEqual([
+      'warehousing/route-optimisation/demo/index.html',
+      'warehousing/warehouse-picking/demo/index.html',
+    ])
+    expect(read('warehousing/route-optimisation/demo/index.html')).not.toContain('plan-')
+    expect(demo()).not.toContain('map-')
+  })
+
+  it('says what was measured after the result was seen, and keeps the two after-shift measures apart', () => {
+    const last = plain(read(`${ROOT_PATH}how-many-orders-to-wait-for/index.html`)).replace(/\s+/g, ' ')
+    expect(last).toContain('This too we measured after we had seen the result of the two years')
+    expect(last).toContain('84.8% of the saving comes from the full cart and the cutoff schedule')
+    const cutoff = plain(read(`${ROOT_PATH}the-cutoff-time/index.html`)).replace(/\s+/g, ' ')
+    expect(cutoff).toContain('We noticed this after we had seen the result of the two years')
+    expect(cutoff).toContain('hours of the tours that start after the last shift has ended')
+    expect(cutoff).toContain('Hours worked after the last shift')
   })
 })
 
@@ -1940,6 +2055,8 @@ describe('site-wide promises', () => {
       'store-clustering/store-grouping/how-success-is-measured/index.html',
       'allocation/initial-allocation/how-success-is-measured/index.html',
       'transfer/broken-size-transfer/how-success-is-measured/index.html',
+    'warehousing/route-optimisation/who-makes-the-decision/index.html',
+    'warehousing/warehouse-picking/how-many-orders-to-wait-for/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

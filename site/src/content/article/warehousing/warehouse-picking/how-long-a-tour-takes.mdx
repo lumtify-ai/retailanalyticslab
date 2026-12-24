@@ -1,0 +1,196 @@
+---
+title: How long a tour takes
+type: explainer
+order: 2
+summary: >-
+  What parts make up the time of a pick tour, how many hours does Lumoda's
+  arrangement take today, and by what measure will we compare the methods?
+author: Sabri Suyunu
+status: published
+---
+
+Where do the pickers' hours go in a warehouse? A picker takes a cart, walks
+to the slot where the product lies, takes it and returns to the dispatch
+area; we call this a pick tour. In Lumoda's warehouse these tours take 187.1
+hours a day on average. In this article we split those hours into their
+parts, work out the total of today's arrangement, and set up the measure by
+which we will weigh every method in the articles that follow.
+
+## Four parts
+
+A tour has one or more lines. A line is a single product in an order: an
+order for two of the same T-shirt and a belt is two lines. The time of a tour
+is made up of four parts. Because Lumoda is a fictional chain, these times
+were not measured in a warehouse; they were chosen. We state three of them
+openly as assumptions.
+
+**Walking.** From the dispatch area to the first slot, from slot to slot, and
+from the last slot back to the dispatch area. Our first assumption is here:
+the picker walks 1 metre a second.
+
+**Search and picking.** In front of the shelf the picker first finds the
+right slot, then takes the product. How long the search takes depends on the
+height of the slot: about 4 seconds on the lowest level, about 19 seconds on
+the highest. Our second assumption is for the taking: 2 seconds per unit.
+
+**Sorting.** If there is more than one order on the same cart, someone has to
+sort out which product belongs to which order. At Lumoda this time is zero
+today, because every tour holds a single order. For the methods that combine
+orders we add 10 seconds per line. That is the third assumption.
+
+**Congestion.** The aisles are shared. The more people are on a tour at the
+same time, the slower everyone gets. We call this extra time, which comes on
+top of the first three parts, congestion. We calculate it from the number of
+people on a tour in the whole warehouse. Two carts entering the same aisle do
+not slow each other down any further; in a real warehouse they would.
+
+Think of the fourth aisle in the first article. A picker walked 50.8 metres
+for a single product. At our speed that is a little over fifty seconds.
+Finding the slot is a few seconds, taking the product two. The rest is
+congestion and that person's speed that day; the tour ends up somewhere
+between a minute and a minute and a half. Most of the time passes without
+touching the product.
+
+Deniz stops at the last of the three assumptions.
+
+"Where did you find ten seconds?"
+
+"I didn't find it, I assumed it," says Pars. "Orders aren't combined in your
+warehouse, so there is no sorting to measure. We'll look at what happens if
+it's wrong in the last article: we'll measure the same tours again with other
+times."
+
+## Lumoda's hours
+
+There is no combining in Lumoda's rule. Every online order is picked on its
+own tour. A store order is picked on its own too; if it does not fit the
+cart, the same picker makes several tours back to back. The order of arrival
+decides what is picked first.
+
+Over two years this arrangement takes 136,365 picker hours:
+
+| Part | Hours | Share |
+|---|---:|---:|
+| Walking | 66,460 | 48.8% |
+| Search and picking | 28,306 | 20.8% |
+| Sorting | 0 | 0% |
+| Congestion | 41,574 | 30.4% |
+
+Deniz looks first at the congestion in the table, Pars at the first line.
+Close to half of the hours are walking. The picker spends more than twice as
+long on the way as on finding and taking the product.
+
+Most of the walking is caused by the online orders. An online tour is 90.2
+metres on average, a store tour 102.0 metres; there is no great difference
+between them. The difference is on the cart. An online tour is made for 1.78
+lines on average, so 50.8 metres are walked per line. On a store tour the
+same distance is divided over a large number of lines and falls to 3.9 metres
+per line. That is why there is little walking to save on store tours. We do
+not combine store orders in this series; the saving we are looking for is in
+the online orders. And that is where 71.6% of the hours are.
+
+Congestion, on the other hand, is largely a Monday matter. In the published
+data an average of 29.6 people are on a tour when a tour starts on a Monday,
+and 10.8 on the other days. On Mondays a little over an hour of congestion
+comes on top of every hour of work. On the other days the extra is about a
+fifth of an hour.
+
+## The cutoff time
+
+How long a tour takes is one half of the matter. The other half is when it
+ends. We call the latest moment an order has to be picked in order to leave
+its cutoff time. Store orders drop onto the list at six in the morning and
+their cutoff is six in the evening. An online order that drops before four in
+the afternoon has its cutoff at four the same day. One that drops after four
+has it at four the next day.
+
+Most online orders drop after four; the busiest hours are between eight and
+ten in the evening. So most of the orders have a long time ahead of them. The
+same cannot be said of an order that drops shortly before the cutoff: one
+that drops at a minute to four has only a minute.
+
+If the last product of an order reaches the dispatch area after the cutoff,
+that order is late. In two years Lumoda leaves 561 of 11,774 store orders and
+19,443 of 2,497,586 online orders late. On the online side that is less than
+one per cent.
+
+## The measure
+
+These hours and these late counts are the line against which we will compare
+every method in the articles that follow. We call it the baseline. On the 729
+days of the same two years, every method picks the same orders from the same
+slots with the same shifts. Only the tours change: which orders together, in
+what sequence, when.
+
+We cannot know on paper how many hours a new arrangement will take. A picker
+is fast one day and slow the next; in one slot the product is found at once,
+in another it has to be looked for. So we put every arrangement through a
+measurement engine. The engine takes the tours, adds the pickers' speed, the
+search times and the congestion, and works out when each tour starts and
+ends. It draws the luck of the speeds and the searches five times; that is,
+it makes us live the same days in five separate worlds. The first is the
+published world: measure Lumoda's arrangement there and you get the published
+data. In the other four the orders and the slots are the same and the luck is
+different. In the code and the report these worlds are called paths.
+
+Lumoda's late online orders are 17,304 in the best world and 21,695 in the
+worst. Someone who looks at a single world measures luck along with the
+method. So for every number we write the median over the five worlds: we rank
+the five results from smallest to largest and take the middle one. Lumoda's
+totals above are medians too. Because the median of each part is taken
+separately, the parts in the table do not quite add up to the total.
+
+For every method we will look at two things: the picker hours and the work
+that is late. Looking at the hours alone misleads. Collecting orders for a
+long time and picking them with full carts cuts the walking, but the cutoff
+may pass in the meantime. Looking at the late count alone is not enough
+either; Deniz's question is about hours. We apply the condition Pars set in
+the first article strictly. In each of the five worlds a method may leave
+neither more store orders nor more online orders late than Lumoda does in
+that world. More of one cannot be made up by less of the other.
+
+Some methods have a setting; for example, how many orders go on a cart. We
+choose the setting in the year before the two years we measure, and in the
+published world only. We will call that year the calibration year. When we
+choose the setting we do not look at the result of the two years we measure.
+
+## The time that is not in the hours
+
+This measure has a gap; let us say so from the start. The hours add up only
+the time of the tours. The time a picker stands waiting until the next tour
+is ready is not in them.
+
+That matters for methods that make orders wait. Delaying tours can lower the
+number of people on a tour at the same time, and with it the congestion; then
+the hours fall without any less work being done. So for every method we will
+split the saving in two: how much comes from less work, and how much from
+less congestion.
+
+One more thing: the shifts and the number of people never change in this
+series. Hours saved are not money by themselves. We leave that question to
+the last article.
+
+The baseline and the measure are ready. In the third article we try the first
+two methods: changing the sequence in which the slots are visited, and
+batching the orders in the sequence they arrive.
+
+## What is hard in your data
+
+The parts of a tour are the first difficulty. A handheld terminal usually
+records only the moment a product was scanned. How much of the time between
+two scans was walking, how much was searching, how much was waiting in the
+aisle, the record does not tell. To split it you need a map of the slots and
+a few days with a stopwatch.
+
+Sorting time is the second. If you pick orders one by one today, this time is
+not in your data at all. Any number you write down without a small trial is
+an assumption, like ours.
+
+The cutoff time is the third. The time in the contract and the time the
+carrier's vehicle really leaves may not be the same. Which one you use
+changes the late count.
+
+Idle waiting does not enter the record either. If a picker is not showing on
+the terminal, there is no telling whether they are on a break, waiting for
+work or sweeping the aisle. To say that an arrangement with lower hours
+really cut the work, you need to know this too.

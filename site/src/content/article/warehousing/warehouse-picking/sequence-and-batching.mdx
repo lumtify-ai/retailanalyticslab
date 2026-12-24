@@ -1,0 +1,215 @@
+---
+title: Sequence and batching
+type: technical
+order: 3
+summary: >-
+  How many hours are saved by visiting a tour's slots on the shortest walk and
+  picking the online orders in threes as they arrive, and how many orders does
+  the waiting make late?
+author: Sabri Suyunu
+status: published
+---
+
+Could a picker walk less for the same orders? This article adds the first two
+methods to Lumoda's arrangement. The first does not touch the tours; it only
+changes the sequence in which the slots are visited within each tour. The
+second splits the online orders into small batches in the sequence they
+arrive and picks each batch on a single tour. The measure is the one from the
+second article: the same two years, five worlds, the median. The condition is
+the same too: no more late work than Lumoda.
+
+## Sequence
+
+Lumoda's picker walks the aisles in turn from one end to the other: into the
+first aisle from the front, through the next from back to front, and so on,
+snaking along. The rule is easy to learn, but it does not always give the
+shortest walk. Taking an aisle's slots from the other end sometimes shortens
+it.
+
+The first method finds the shortest walk of every tour. On a general map that
+is a hard question; as the number of stops grows, the sequences to try
+multiply quickly. The layout of the warehouse makes it easier. The aisles are
+parallel and connected only at their two ends. In a warehouse like that the
+shortest tour can be calculated exactly, not estimated. So the result of this
+method is all the walking that can be saved by changing the sequence alone.
+
+That saving is very small. Walking falls by 1.24%, picker hours by 0.94%. The
+reason is how short the online tours are: there are 1.78 lines on an online
+tour on average. Close to half of the orders have a single line; on a tour
+with one slot there is no sequence to choose. On a tour with two slots,
+turning the sequence round does not change the walk either; the same path is
+walked backwards. For the sequence to matter there have to be more slots on
+the tour.
+
+The sequence method makes nobody wait, so it has no price. Late online orders
+fall from 19,443 to 17,873 and the condition holds in all five worlds. The
+method stays switched on from here: the tours below are walked on the
+shortest path too.
+
+## Batching
+
+If there are few slots on a tour, the answer is plain: put more orders on it.
+The simplest rule is to line up the orders as they come in and to send off a
+cart for every three of them. The first order arrives and waits. The second
+arrives and waits. When the third arrives the batch closes; when its turn
+comes, a picker collects all three at once. If the cart is full before the
+third order, the batch closes early. In the two years we measure that never
+happened; online orders are small, and three always fitted the cart. The rule
+is still there in the code:
+
+```python
+# warehouse_picking/batching.py, _arrival_batches (simplified)
+def arrival_batches(orders, n, cart_dm3):
+    batches, open_batch, filled = [], [], 0.0
+    for o in orders:                          # in the sequence they arrive
+        if o.volume > cart_dm3:
+            batches.append([o])               # does not fit on its own: separate, no waiting
+            continue
+        if open_batch and filled + o.volume > cart_dm3:
+            batches.append(open_batch)        # did not fit: the batch closes, o opens the next
+            open_batch, filled = [], 0.0
+        open_batch.append(o)
+        filled += o.volume
+        if len(open_batch) == n:
+            batches.append(open_batch)        # the nth order is in: the cart can go
+            open_batch, filled = [], 0.0
+    return batches, open_batch                # what is still open waits for the next order
+```
+
+The rule is simple on purpose. It does not look at which aisle the orders are
+in, and it does not know the cutoff time. It does not touch the store orders;
+their tours are the ones Lumoda makes.
+
+This time the result is large. The number of tours falls from 2,591,222 to
+926,165, picker hours from 136,365 to 116,186. The reduction is 14.8%.
+
+The saving comes from walking. For three orders the picker leaves the
+dispatch area once instead of three times; the distance walked shrinks by
+about two fifths. In hours, walking falls by 26,477. In return a new job
+appears: sorting the products of the three orders from one another. On the
+assumption of ten seconds per line this takes 12,498 hours and takes back
+close to half of what the walking saved. If sorting takes longer the saving
+shrinks; we will look for the limit in the last article.
+
+Congestion falls too. At first glance Deniz puts this down to the number of
+people in the aisles.
+
+"There are fewer tours," says Deniz. "The aisles must have emptied."
+
+"They emptied a little," says Pars. "Averaged over every hour, day and night,
+the people on a tour went from 7.8 to 6.6. But that isn't where the saving
+comes from. The congestion that comes on top of an hour of work has stayed
+the same overall. What fell is the work itself. With fewer hours of work, the
+total congestion on top of them falls too."
+
+Of the saving, 69.8% comes directly from less work. The rest is that work's
+share of the congestion. So with this method the saving is not the result of
+holding orders back to thin out the aisles.
+
+The time the pickers stand waiting between two tours, on the other hand, goes
+up. Because the roster stays the same, some of the hours saved on the tours
+turn into idle waiting. As we said in the second article, this time is not in
+the picker hours.
+
+## Why three?
+
+It could have been five or twenty instead of three. As the batch grows there
+are fewer tours, but the order that came first waits longer for the last one.
+Between three and four in the afternoon, the last hour before the cutoff,
+108.6 orders drop a day on average. In that hour the first order of a batch
+of three waits about a minute; that of a batch of twenty, up to ten. In the
+middle of the day orders are sparse and the waiting is longer.
+
+We chose the batch size in the calibration year, that is, in the year before
+the two years we measure and in the published world only. We tried seven
+sizes; five of them are in the table:
+
+| Orders in a batch | Hours in the calibration year | Late online orders |
+|---|---:|---:|
+| Lumoda, one by one | 60,754 | 5,886 |
+| 2 | 57,086 | 5,768 |
+| 3 | 51,670 | 5,514 |
+| 5 | 46,267 | 5,952 |
+| 10 | 40,809 | 9,232 |
+| 20 | 36,656 | 15,772 |
+
+The price of waiting is in this table. As the batch grows the hours fall at
+every step. Late online orders fall up to three, and then rise. The batch of
+twenty spends the fewest hours and leaves more than twice as many orders late
+as Lumoda.
+
+We had written the rule for choosing before we saw the results. Because luck
+can be different in other years, we had asked for a margin: in the
+calibration year both late store orders and late online orders should be at
+most 80 per cent of Lumoda's, and among the sizes that manage this, the one
+with the fewest hours should be chosen. In counting the hours we weighted the
+tours that start after the last shift has ended one and a half times. No size
+could keep the margin. Even with the batch of three, late online orders are
+only a little below Lumoda's. The rule had an answer for that case as well:
+take the size that lowers the late counts the most against Lumoda. On store
+orders every size is better than Lumoda; what decides is the online orders.
+There the rule picks the lowest count, and that belongs to the batch of
+three.
+
+Deniz points at the batch of five in the table.
+
+"This one takes far fewer hours. And its late count is close to Lumoda's."
+
+"Close, but above it," says Pars. "If we loosen the condition once we've seen
+the result, it stops being a condition."
+
+The method went into the two years we measure with batches of three, and the
+setting was not changed again.
+
+## What the waiting makes late
+
+In the two years we measure, batches of three keep the condition in each of
+the five worlds. Late online orders fall from 19,443 to 14,024, late store
+orders from 561 to 410. That a method which makes orders wait should make
+fewer of them late looks odd at first.
+
+Split the late orders by how long before the cutoff they dropped, and two
+separate effects appear. Among those that drop ten minutes or less before the
+cutoff, the late count rises. These orders have little time as it is; waiting
+for the batch to fill takes some of it away. Among those that drop earlier,
+the late count falls. What made those late was, most probably, the queue in
+front of them. With less work in total the queue melts faster. The hours of
+the tours that start after the last shift has ended also fall by more than
+half.
+
+With batches of three the second effect weighs more. The calibration year's
+table shows that waiting takes over as the batch grows. The rule holds an
+order that arrives five minutes before the cutoff in the same way as one that
+arrives at eight in the evening. Putting that right is the business of the
+fifth article.
+
+First let us look at another gap. The sequence of arrival does not look at
+the aisle. The products of three orders that arrive one after another may be
+in three separate corners of the warehouse; the picker still walks to all of
+them. In the first article we saw 22 single-product orders picked from a few
+bays of the fourth aisle within the same hour of one evening. Under this rule
+each of them still falls on a separate cart, because orders from other aisles
+come in between. In the fourth article we try putting slots close to one
+another on the same cart.
+
+## What is hard in your data
+
+To calculate the shortest walk you need a map of the slots: which slot is in
+which aisle, and where along it. In many warehouses a slot has a code but no
+position. The sequence of the codes and the sequence of the walk are often
+not the same either.
+
+The moment an order drops is the second difficulty. To measure the price of
+waiting you need to know the minute at which the order reached the warehouse.
+If orders come down into the system in bulk on the hour, the sequence of
+arrival is lost from the record.
+
+The batch size has to be chosen in one period and tested in another. Our
+margin did not hold in the calibration year, and the condition held all the
+same in the two years after it. Yours could go the other way. If you measure
+in the weeks in which you made the choice, you will never see it.
+
+The last difficulty is the cart itself. To carry three orders on the same
+cart without mixing them up you need a cart with compartments or a tote per
+order. Without these, sorting may take longer than we assumed and take back
+part of the saving.

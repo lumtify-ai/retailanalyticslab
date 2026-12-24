@@ -1,0 +1,123 @@
+// site/src/lib/warehousePlan.ts
+//
+// The demo's warehouse plan (Warehouse Picking): its contract, scale and text. Drawn in
+// src/components/WarehousePlan.astro at build time; no JavaScript. The file it draws is
+// written by cases/warehouse-picking/site_demo.py: the length of every path drawn is the
+// distance measured.
+//
+// Tailwind scans this file too: a new utility class name here would change the site CSS and
+// every page that links it (see demoMap.ts).
+
+/** A warehouse coordinate in metres: [x, y]. y = 0 is the front cross aisle; the dispatch area is in front of it (y < 0). */
+export type Position = number[]
+
+export type Plan = {
+  /** What the method does, in a sentence or two. */
+  method: string
+  /** Whether it met the condition; null for Lumoda itself. */
+  condition: string | null
+  aisles: number[]
+  bays: number[]
+  size: number
+  dispatch: Position
+  tours: { path: Position[]; slots: Position[] }[]
+  /** Index of the highlighted tour: the one of middle length. */
+  example: number
+}
+
+const UNIT = 12.5 // one metre
+const SIDE = 1.4 // margin outside the shelf block, metres
+const BOTTOM = 2.2
+const HALF_AISLE = 0.62 // half of the gap people walk in, metres
+
+/** Width of the shelf block, metres: the margin left of the first aisle is there on the right too. */
+function planBreadth({ aisles }: Plan): number {
+  return aisles[aisles.length - 1] + aisles[0]
+}
+
+export function planSize(plan: Plan): { width: number; height: number } {
+  return {
+    width: Math.round((planBreadth(plan) + 2 * SIDE) * UNIT),
+    height: Math.round((plan.size - plan.dispatch[1] + SIDE + BOTTOM) * UNIT),
+  }
+}
+
+/** SVG coordinates of a position, to one decimal: dispatch at the bottom, the back cross aisle at the top. */
+export function planPoint(plan: Plan, [x, y]: Position): [string, string] {
+  return [((x + SIDE) * UNIT).toFixed(1), ((plan.size + SIDE - y) * UNIT).toFixed(1)]
+}
+
+/** The shelf blocks between the aisles, one path. */
+export function shelfPath(plan: Plan): string {
+  const { aisles, bays, size } = plan
+  const left = [0, ...aisles.map((x) => x + HALF_AISLE)]
+  const right = [...aisles.map((x) => x - HALF_AISLE), planBreadth(plan)]
+  const bottom = bays[0]
+  return left
+    .map((x, i) => {
+      const [x0, y0] = planPoint(plan, [x, size - bottom])
+      const [x1, y1] = planPoint(plan, [right[i], bottom])
+      return `M${x0} ${y0}H${x1}V${y1}H${x0}Z`
+    })
+    .join('')
+}
+
+/** The thin lines that divide the shelves into slots, one path. */
+export function slotPath(plan: Plan): string {
+  const [x0] = planPoint(plan, [0, 0])
+  const [x1] = planPoint(plan, [planBreadth(plan), 0])
+  return plan.bays
+    .slice(1, -1)
+    .map((y) => `M${x0} ${planPoint(plan, [0, y])[1]}H${x1}`)
+    .join('')
+}
+
+/** Opacity of a tour's line: .4 with few tours (three at most), .16 with ten or more. */
+export function tourOpacity(tours: number): number {
+  return Math.max(0.16, Math.min(0.4, Number((1.6 / tours).toFixed(2))))
+}
+
+export function pathPoints(plan: Plan, path: Position[]): string {
+  return path.map((point) => planPoint(plan, point).join(',')).join(' ')
+}
+
+const number = (x: number) => x.toLocaleString('en-GB')
+const counted = (x: number, one: string) => `${number(x)} ${x === 1 ? one : `${one}s`}`
+
+/** The SVG's <title>. */
+export function planTitle(plan: Plan, orders: number): string {
+  return (
+    `${counted(plan.tours.length, 'tour')} and ${counted(orders, 'order')} on the warehouse plan. ` +
+    'The wide pale lines are the paths walked on all the tours, the dots are the slots the goods were taken from, ' +
+    'and the thin sharp line is an example tour.'
+  )
+}
+
+/** The note under the plan, after the sentences of the scenario file. */
+export function planNote(plan: Plan): string {
+  return (
+    `The plan looks down on the warehouse: ${plan.aisles.length} aisles with the shelves between them. Each dot is a product's place on the shelf, its slot. ` +
+    'Each wide pale line is a tour: the picker leaves the dispatch area, takes the goods from the slots and returns to the same place. ' +
+    'The more tours pass the same spot, the stronger the line; when there are few tours in all, each line is drawn stronger. ' +
+    'The thin sharp line is an example tour: the one in the middle when the tours are ranked by length (the shorter of the two if there are two in the middle). ' +
+    'The time covers walking, finding the slot, taking the goods and sorting the orders of the batch. ' +
+    'A late order is one that missed its cutoff time, the latest moment it had to be picked to leave that day.'
+  )
+}
+
+/** Added to the demo's <style> block only in a demo that carries a plan. */
+export const PLAN_STYLE = [
+  '.demo .plan { display: block; width: 100%; max-width: 38rem; height: auto; margin: 1.1rem auto 0;',
+  '  background: var(--bg); box-shadow: inset 0 0 0 1px var(--rule); border-radius: .4rem }',
+  '.plan-shelf { fill: var(--muted); fill-opacity: .16 }',
+  '.plan-divider { fill: none; stroke: var(--bg); stroke-width: 1 }',
+  '.plan-tour { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linejoin: round }',
+  '.plan-slot { fill: var(--bg); stroke: var(--strong); stroke-width: 1.3 }',
+  '.plan-example { fill: none; stroke: var(--strong); stroke-width: 2.5; stroke-linejoin: round }',
+  '.plan-example-slot { fill: var(--strong) }',
+  '.plan-dispatch { fill: var(--strong) }',
+  '.plan-text { fill: var(--strong); font-family: var(--font-ui); font-size: 22px }',
+  '.demo .plan-method, .demo .plan-condition { font-size: .875rem; line-height: 1.55; margin: 1rem 0 0 }',
+  '.demo .plan-condition { margin-top: .5rem; padding-left: .75rem; border-left: 3px solid var(--accent-rule) }',
+  '.plan-note { color: var(--muted); font-size: .75rem; margin: .8rem 0 0 }',
+]

@@ -1,0 +1,279 @@
+---
+title: How many orders to wait for
+type: results
+order: 6
+summary: >-
+  What do the methods save together, where does most of the saving come from, how
+  many orders should a cart wait for, and when do the hours saved turn into money?
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+
+How many orders should a cart wait for before it sets off? At the start of
+the series Deniz wanted more pickers. Pars suggested first measuring how the
+tours are built, and set a condition: no more late work than in Lumoda's
+arrangement today. Since then we have been measuring the same two years, the
+same orders and the same pickers again and again with different tours. In
+this article we add the last step, read the result, and look at what it
+depends on most.
+
+## The last step
+
+In the fifth article the online orders were picked wave by wave: an order
+that came in waited for a while, and among those waiting, the ones with slots
+close to one another went on the same cart. This joining has a habit. Once it
+has put two orders side by side it does not part them again, even if a better
+partner turns up later.
+
+The last step reopens those decisions. It looks at two carts of the same
+wave: if we moved an order from one to the other, or swapped two orders,
+would the total time get shorter? If it does, the step makes the change,
+until there is nothing left to improve or it has gone through everything ten
+times.
+
+It brings little: picker hours fall by a little under one per cent. Was a
+large saving left behind, then? We tested that on two hundred small samples.
+Each had between six and ten orders, and at most four went on a cart. At that
+size the best split can be found exactly. The planned time of our method was
+0.8% longer than the best on average. Real waves are more crowded; we did not
+measure the gap there.
+
+## The result
+
+The final arrangement has four parts: the shortest sequence of visits, waves
+that choose nearby slots while filling the cart with up to twenty orders, the
+cutoff time, and this last step. The third article's batches of three are not
+in it; the waves took their place. Over two years this arrangement brings
+136,365 picker hours down to 78,742. The reduction is 42.3%. The condition
+holds in each of the five worlds: late online orders fall from 19,443 to
+14,189, late store orders from 561 to 142.
+
+A little over three quarters of the saving is directly less work. The pickers
+walk far less; in return they spend time sorting the orders from one another.
+The remaining share comes from congestion, the time added by sharing the
+warehouse at the same moment.
+
+The result has a known flaw. Over the two years together the condition holds,
+but look at the first year on its own and it holds in only one of the five
+worlds. We saw the reason in the fifth article: the rule by which a free
+picker chooses the next job leaves the online orders behind on the busy
+Mondays when the work does not fit. The simple rule that puts the earliest
+cutoff first brings late online orders down to 2,644 with the same tours and
+keeps the condition in each of the two years. Because we tried it after we
+had seen the result of the two years, we did not add it to the numbers above.
+
+## Where does most of the saving come from?
+
+In the final arrangement the carts are full and the slots are close. To tell
+apart what each of them brings we made a measurement in between, without
+choosing any setting for it. We left the waves, the cutoff time and the
+priority rule exactly as they were; only, we filled the carts without looking
+at the slots, in the sequence of arrival, with up to twenty orders.
+
+This arrangement takes 87,503 hours, 35.8% fewer than Lumoda. So 84.8% of the
+saving comes from the full cart and the cutoff schedule; choosing nearby
+slots and the last step together add the rest. In the fourth article the
+difference made by proximity was smaller, but there the carts filled in the
+sequence of arrival were always filled to twenty whatever the time; here a
+cart leaves with what it has when the wave closes. Over the two years
+together the condition holds in all five worlds here too, but look at the
+first year on its own and it holds in none.
+
+Then we put the same tours in the order of the simple rule: earliest cutoff
+first. This time the condition holds in all five worlds in each of the two
+years. Picker hours are 37.1% fewer than Lumoda's, late online orders 2,781.
+This too we measured after we had seen the result of the two years, so it is
+not the main result of the series.
+
+In practice, set up these three first: the full cart, the cutoff schedule and
+the simple priority rule. None of them needs you to know which slots are
+close to one another. But in the measurement the tours were still walked on
+the shortest path, and that sequence does need a map of the slots. Set up
+proximity as the second step.
+
+The price of these three is in overtime. The hours worked after the last
+shift has ended are 5,891 at Lumoda and 9,490 here. The time by which the
+pickers go past their own shifts also rises, from 12,198 hours to 12,640.
+Once you have set it up, measure both on your own days.
+
+And a warning. Lumoda picks every online order on its own. If you already
+pick your orders in batches today, your saving will not be this large.
+
+## If sorting takes longer
+
+In the second article Deniz asked: where did you find ten seconds? We had not
+found it. We had said, let sorting the orders on the same cart from one
+another take 10 seconds per line. Now we measure the same tours again with
+other times:
+
+| Sorting per line (sec) | Hours against Lumoda | Worlds in which the condition holds |
+|---:|---:|---:|
+| 10, our assumption | −42.3% | 5 |
+| 15 | −36.4% | 3 |
+| 20 | −30.5% | 0 |
+
+Keep one thing in mind when you read the table. We built the tours for ten
+seconds and changed only the measurement. Had we known from the start that
+sorting would take long, we would have built other tours.
+
+The saving in hours is robust. Even if sorting takes twice as long as we
+assumed, more than two thirds of the saving stays. For the difference to
+vanish it takes 45.5 seconds per line. The third article's batches of three
+are not that robust; their saving is gone before half that time. Both pay
+almost the same price in sorting, but in return the batches of three shorten
+the walking less.
+
+The condition is not as robust. When sorting takes one and a half times as
+long as we assumed, it fails in two of the worlds; at twice as long, in all
+of them. So before you trust this result, the first thing to measure is the
+sorting. A few pickers, a cart with compartments and a stopwatch are enough.
+
+The other assumption was the number of orders on the cart: at most 20. When
+we lower the limit to 10 and build the tours again, the saving in hours falls
+by a few points and the condition holds in only three worlds. At fifteen it
+holds in all five. As the cart gets smaller, too, it is the condition that
+breaks first, and most of the saving in hours stays.
+
+## Are the hours saved money?
+
+Deniz does the sum straight away.
+
+"79 hours a day. How many people is that?"
+
+"With today's shifts, nobody," says Pars.
+
+In the arrangement we measured, the shifts and the number of people stayed
+the same. When the hours spent on tours fall, the picker waits for the next
+tour. The time spent idle between tours was 44,988 hours at Lumoda; in the
+new arrangement it is 82,786. As long as the hours on the payroll do not
+change, most of the time saved turns into idle waiting in the warehouse.
+
+Night work does not fall by itself either. In the final arrangement the hours
+worked after the last shift has ended rise to 7,562; the increase comes from
+the first year, and the second year stays almost the same. Most of these
+hours come from the last wave of the evening: the wave closes a minute before
+the shift ends, and its tours are left for after the shift. The simple
+priority rule does not change this either.
+
+If we also count the morning shift's work that runs over into the afternoon,
+the time by which the pickers go past their own shifts falls to 9,462 hours
+in the final arrangement. But it rises a little in the first year, and all of
+the fall comes from the second. Do not write a smaller overtime bill into the
+plan from the start.
+
+Whether the hours saved become money depends on the shift plan. It takes a
+decision about when the evening shift and the last wave end, about not hiring
+extra pickers in the season, or about giving the freed hours to other work.
+Care is needed here: on the busiest Mondays the work does not fit before four
+even with today's roster. Cutting the number of people by the same proportion
+every day could make those days worse still. How many people are needed on
+which day and at what hour is a separate question, and we did not solve it in
+this series.
+
+Some things were left out of the calculation. We did not measure packing,
+loading the lorries or returns. When picking speeds up, orders arrive at the
+packing bench in waves, all together. If the bench is not ready for that, the
+queue has only moved.
+
+## How many orders to wait for?
+
+Looking for a single number turns out to have been the wrong start. A cart
+should wait not for a certain number of orders but for a certain time.
+
+If less than an hour is left before the cutoff, do not wait at all; let the
+order go out on its own. If there is time, let the orders collect, and at set
+intervals load whatever has collected by then onto carts. If you have a map
+of the slots, bring the nearby ones together as you load. The interval we
+chose is one hour in the daytime and two hours in the evening. The time we
+set apart before the cutoff was also one hour, but in the calibration year
+half an hour gave almost the same result.
+
+"And if the cart is only half full when the wave closes?" says Deniz.
+
+"It goes out half full," says Pars. "We don't hold it for another wave just
+to fill it."
+
+At Lumoda the carrier's vehicle comes once a day, at the cutoff. Even if an
+order that arrives at eight in the evening were picked at once, it would wait
+for that vehicle until four the next day. So as long as an order makes its
+cutoff, its waiting in a wave changes nothing for the customer. If your
+carrier comes several times a day, you cannot say the same.
+
+The carts that come out of this arrangement are interesting too. A little
+over half of the online tours are completely full, that is, with twenty
+orders; most of the rest have a single order. There is little in between. Of
+the orders, 91.9% are picked on a full cart. The short answer is this: an
+order that has time should wait for its wave, and an order that has none
+should not wait at all.
+
+You can see one hour of an ordinary day side by side, with Lumoda's
+arrangement, with batches in the sequence of arrival and with this final
+arrangement, on the [demo page](/warehousing/warehouse-picking/demo/).
+
+## What is hard in your data
+
+We have already spoken of sorting time; if you pick one by one today it is
+not in your data, and a trial is how you measure it. Do not run the trial
+only on a quiet day. Sorting a cart of twenty orders in a busy hour may take
+longer.
+
+Seeing the waiting is the second difficulty. Our measurement writes the time
+a picker stands idle separately. In a warehouse that time is usually not
+written down anywhere. If the hours spent on tours have fallen and the
+payroll has not changed, the reason is most probably there.
+
+In most warehouses separate teams pick the store goods and the online orders.
+Then an hour freed in one team does not pass to the other by itself. In ours
+everybody could do both jobs; if that is not so in yours, work out the saving
+team by team.
+
+The last difficulty is the trial itself. You cannot run the two arrangements
+side by side on the same day; they share the same aisles and the same
+pickers. You have to compare weeks, and weeks are not alike. Compare a Monday
+with a Monday, and a campaign week with a campaign week.
+
+## The question we started with
+
+Deniz wanted a few more pickers for the morning. On the Monday we followed,
+with the same roster and the new tours, picker hours fall by close to a
+quarter. The first tour for the store goods leaves not at six minutes to
+eight but at six in the morning. In return the online orders left from the
+night wait: the tour of the last of them starts not at six minutes to eight
+but at nineteen minutes past eleven. The number of late online orders that
+day is again one.
+
+As for the fourth aisle: a separate tour had been made that evening for each
+of the 22 single-product orders wanted from the same few bays. In the new
+arrangement, four tours are made.
+
+"So we weren't short of people after all," says Deniz.
+
+"Not on that day," says Pars. "We still need to talk about the busiest
+Mondays."
+
+Deniz adds a note at the bottom of the list: measure the sorting. Then goes
+out into the aisle. In front of the fourth bay stands a cart, a full one this
+time. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published.
+Because Lumoda is a synthetic chain, we could measure the same two years in
+five separate worlds and change the sorting time as we liked. In a real
+warehouse the map of the slots is incomplete, the orders' cutoffs differ from
+one another, and you learn how many seconds sorting takes only by measuring
+it on the floor.
+
+<Fragment slot="end">
+
+It builds your tours again with your own slot map, order times and cutoffs,
+takes sorting time into account as measured in your warehouse, and shows the
+result together with the work that is late. It also writes down on which day
+and in which shift the hours saved come free; what becomes of those hours is
+for you to decide.
+
+</Fragment>
+
+</Lumtify>

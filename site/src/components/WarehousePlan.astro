@@ -1,0 +1,56 @@
+---
+// site/src/components/WarehousePlan.astro
+//
+// The warehouse plan of one demo result: SVG at build time, no JavaScript. If the result has
+// no plan it prints nothing, so the other demos' HTML does not change. The contract, the
+// scale and the text are in src/lib/warehousePlan.ts.
+
+import {
+  pathPoints,
+  planPoint,
+  planSize,
+  planTitle,
+  shelfPath,
+  slotPath,
+  tourOpacity,
+  type Plan,
+} from '../lib/warehousePlan'
+
+interface Props {
+  plan?: Plan
+  orders: number
+}
+
+const { plan, orders } = Astro.props
+const size = plan && planSize(plan)
+const example = plan?.tours[plan.example]
+const [dispatchX, dispatchY] = plan ? planPoint(plan, plan.dispatch).map(Number) : [0, 0]
+---
+
+{
+  plan && size && example && (
+    <>
+      <p class="plan-method">{plan.method}</p>
+      {plan.condition && <p class="plan-condition">{plan.condition}</p>}
+      <svg class="plan" viewBox={`0 0 ${size.width} ${size.height}`} role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>{planTitle(plan, orders)}</title>
+        <path class="plan-shelf" d={shelfPath(plan)} />
+        <path class="plan-divider" d={slotPath(plan)} />
+        {plan.tours.map((tour) => (
+          <polyline class="plan-tour" points={pathPoints(plan, tour.path)} opacity={tourOpacity(plan.tours.length)} />
+        ))}
+        {plan.tours.flatMap((tour) => tour.slots).map((slot) => {
+          const [x, y] = planPoint(plan, slot)
+          return <circle class="plan-slot" cx={x} cy={y} r="3" />
+        })}
+        <polyline class="plan-example" points={pathPoints(plan, example.path)} />
+        {example.slots.map((slot) => {
+          const [x, y] = planPoint(plan, slot)
+          return <circle class="plan-example-slot" cx={x} cy={y} r="5" />
+        })}
+        <rect class="plan-dispatch" x={dispatchX - 9} y={dispatchY - 9} width="18" height="18" />
+        <text class="plan-text" x={dispatchX + 20} y={dispatchY + 8}>Dispatch area</text>
+      </svg>
+    </>
+  )
+}

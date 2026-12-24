@@ -60,6 +60,12 @@ const DECIMALS: Record<string, number> = {
   // are whole numbers.
   transport_ktry: 1,
   pallet_fill_pct: 1,
+  // Warehouse Picking: the report prints metres and minutes to one decimal and minutes per order
+  // to two (its DEMO table; cases/warehouse-picking/site_demo.py). Tours and orders are whole numbers.
+  metres_walked: 1,
+  picking_minutes: 1,
+  metres_per_order: 1,
+  minutes_per_order: 2,
 }
 
 /**

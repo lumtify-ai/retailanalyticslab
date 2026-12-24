@@ -86,6 +86,17 @@ describe('demoValue', () => {
     expect(demoValue('cut_plan_units', 4800)).toBe('4,800')
   })
 
+  it("prints the Warehouse Picking cards with the report's decimals", () => {
+    // Report, DEMO table: metres, minutes and metres per order to one decimal; tours and orders whole.
+    expect(demoValue('metres_walked', 4520)).toBe('4,520.0')
+    expect(demoValue('picking_minutes', 118)).toBe('118.0')
+    expect(demoValue('metres_per_order', 13.7)).toBe('13.7')
+    expect(demoValue('minutes_per_order', 2.5)).toBe('2.50')
+    expect(demoValue('tour_count', 47)).toBe('47')
+    expect(demoValue('orders_picked', 1250)).toBe('1,250')
+    expect(demoValue('late_orders', 0)).toBe('0')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],

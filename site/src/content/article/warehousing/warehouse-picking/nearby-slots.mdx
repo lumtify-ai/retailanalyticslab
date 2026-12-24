@@ -1,0 +1,231 @@
+---
+title: Nearby slots
+type: technical
+order: 4
+summary: >-
+  What does choosing orders by the place of their slots add to filling the cart
+  in the sequence they arrive, and how many orders does it make late?
+author: Sabri Suyunu
+status: published
+---
+
+Which orders should go on the same cart? In the third article we filled the
+cart in the sequence of arrival: three online orders in a row made a tour. In
+this article we choose the orders by the place of their slots, and we put up
+to twenty orders on a cart. Picker hours fall a great deal, but only a small
+part of that comes from proximity; most of it comes from the cart being full.
+What is more, the method cannot keep the condition of the series: it leaves
+far more orders late than Lumoda.
+
+## What the sequence of arrival cannot see
+
+One evening in the first article, 22 orders were picked from a few bays close
+together in the fourth aisle. All of them had a single product, all had
+arrived within the same hour, and Lumoda had made a separate tour for each.
+Batching in threes does nothing for these orders that evening. Orders from
+other aisles come in between, and the 22 orders are again scattered over 22
+separate carts.
+
+The sequence of arrival does not know where the slots are. To put two slots
+side by side on the same cart you have to let the orders collect a little,
+and then look at the waiting ones together.
+
+## Which two should join?
+
+The method divides the day into intervals of 15 minutes. The orders that
+arrive in an interval wait for its end. We call what has collected at that
+moment a wave. When the wave closes, the orders are dealt out to carts and
+the tours are given to the pickers.
+
+The dealing starts from separate tours: every order on a cart of its own.
+Then the method asks the same question of every pair: if these two were
+picked on a single tour, how many seconds would we save? The pair that saves
+the most joins, and the question is asked again.
+
+```python
+# warehouse_picking/proximity.py, batch_pool (simplified)
+def saving(a, b):                     # a and b: a batch of orders each
+    walk = walking(a) + walking(b) - walking(a | b)
+    return walk / SPEED - extra_sorting(a, b)
+
+while True:
+    a, b = pair_that_saves_most(batches)     # of those that fit the cart and the limit
+    if saving(a, b) <= 0:
+        break
+    join(batches, a, b)
+```
+
+Take two orders that drop into the same bay in the fourth aisle. Each is a
+tour of 50.8 metres on its own. The two together are a tour of the same
+length, because the picker goes there once. The walk of one tour is saved,
+about fifty seconds. In return the two products have to be sorted; at 10
+seconds per line, 20 seconds. That leaves a net saving of about thirty
+seconds, and the orders join. If the slots are far apart, the walk saved is
+shorter. If it does not cover the sorting, the method does not join those
+two.
+
+Always taking the pair that saves the most is a simple way, not a perfect
+one. Two orders that join early are never parted again; even if a better
+partner turns up later, they stay where they are. We will look at how much
+this costs in the last article.
+
+The cart has two limits. One is its volume. The other is the number of
+orders: we said at most 20 orders on a tour. This is our assumption as well,
+and we will look at its effect on the result in the last article.
+
+That evening, with this method, the 22 orders come down to six tours. They do
+not all meet on a single cart: the orders fall into separate waves, and those
+in the same wave sometimes fit another cart better. Even so, someone goes to
+the same few bays six times, not twenty-two.
+
+## The best-looking number
+
+In the two years we measure, the result looks brilliant at first sight.
+Picker hours fall from 136,365 to 79,012. The reduction is 42.1%; with
+batching in threes it was 14.8%. The walking is less than a fifth of
+Lumoda's. An online tour carries 16.21 orders on average.
+
+Before you count this as a success for proximity, notice one thing. On the
+way here from batches of three we changed two things at once: we chose the
+orders by their slots, and we also put far more orders on the cart. We can
+see what each of them brought in the calibration year, the year before the
+two years we measure. The third article's table had carts filled twenty at a
+time without looking at the slots at all; that year they took 36,656 hours.
+The method of this article takes 35,557 hours in the same year. The
+difference between them is only 3%.
+
+So the leap comes from putting far more orders on the cart. Proximity adds a
+few points on top of that.
+
+The reason a full cart saves so much is in the sorting. We count sorting per
+line; a line asks for the same time on a cart of three orders as on a cart of
+twenty. The price in sorting that we paid when we moved to batches of three
+hardly changes here. Walking, on the other hand, goes on falling, because the
+way from the dispatch area to the aisle is divided not by three orders but by
+many more.
+
+Close to three quarters of the saving comes directly from less work, the rest
+from congestion. The store side looks good too: late store orders fall from
+561 to 152.
+
+Deniz wants to put this method at the top of the list.
+
+"Two fifths of the hours are gone," says Deniz. "Let's start this tomorrow."
+
+"Look at the late online orders as well," says Pars.
+
+At Lumoda 19,443 orders missed their cutoff. With this method, 43,899.
+
+"What if we set off what we won on the store side against that?"
+
+"That isn't how we set the condition. More of one can't be made up by less of
+the other."
+
+The condition asks for no more late work than Lumoda in each of the five
+worlds. This method does not pass in any of them, and the gap is not a hair's
+breadth: in every world there are at least 23,224 more late orders. Batches
+of three saved fewer hours, but kept the condition in all five worlds.
+Between the two, the series would choose the batches of three. The method
+that has spent the fewest hours so far is out as soon as the condition is
+asked for.
+
+## Who is late?
+
+Most of the late orders are those that drop half an hour or less before the
+cutoff. The reason is in how the method is built. The waves close at the same
+interval from morning to night and do not know when the cutoff is. Think of
+an order that arrives at ten minutes to four in the afternoon. The wave it is
+in closes at exactly four. The order has missed its cutoff before anyone has
+taken a step towards it. For almost all the orders that arrive in the last
+quarter of an hour it is the same: the method makes them late with its own
+hands.
+
+One that arrives at twenty to four is a little luckier. Its wave closes at a
+quarter to four. But after that a picker has to come free, and the cart has
+to visit all its slots and return to the dispatch area. In Lumoda's
+arrangement this order would join the queue the moment it arrived.
+
+Among those that drop between half an hour and four hours before the cutoff
+we see the opposite: there, fewer orders are late than at Lumoda.
+
+Among those that drop earlier still, the count passes Lumoda's again. These
+are orders that arrived more than four hours before the cutoff, with plenty
+of time. A wait of a quarter of an hour does not make them late on its own.
+We did not measure the reason separately for this arrangement. In the
+arrangement of the fifth article their number grows further; the reason there
+we will see there.
+
+## Would waiting longer help?
+
+It is natural to think: if the wave is longer, more orders collect, it is
+easier to find ones close to each other, and the hours fall further. We chose
+the length of the interval in the calibration year and tried four lengths. We
+have put the third article's batches of twenty in the table as well:
+
+| Wave (minutes) | Hours in the calibration year | Late online orders |
+|---|---:|---:|
+| Lumoda, no wave | 60,754 | 5,886 |
+| Twenties as they arrive, no wave | 36,656 | 15,772 |
+| 15 | 35,557 | 17,839 |
+| 30 | 34,909 | 19,952 |
+| 60 | 34,944 | 35,509 |
+| 120 | 34,752 | 61,794 |
+
+As the wave gets longer the column of hours hardly moves. The wave becomes
+eight times as long and the hours do not fall by even three per cent. Late
+orders, on the other hand, rise at every step and end up at more than three
+times as many. In the third article's table waiting at least bought
+something: as the batch grew, the hours fell. Here, anything beyond a quarter
+of an hour saves almost no hours and only makes orders late.
+
+The walking does in fact go on shrinking. When the wave goes from a quarter
+of an hour to two hours, the hours spent walking fall by about a quarter. But
+with this method walking is by now a small part of the hours, not even a
+sixth. A quarter of a small part is not many hours in total. And congestion
+takes back close to half of the work saved: as the wave gets longer, the
+congestion that comes on top of the tours rises.
+
+"So waiting is pointless?" says Deniz.
+
+"Not waiting a little," says Pars. "If orders don't collect at all we can't
+fill the cart. But it's the full cart that takes away most of the walking,
+and a quarter of an hour is enough for that. After that there is little
+walking left to cut, and congestion goes up."
+
+Our rule for choosing was the same as in the third article: in the
+calibration year late work should be at most 80 per cent of Lumoda's; if that
+cannot be had, take the one that makes the least late against Lumoda. No
+length managed it. The rule chose the shortest wave, and even that one left
+about three times as many orders late as Lumoda in the calibration year. So
+the result of the two years we measure was no surprise.
+
+We are not throwing this method away all the same. The full cart takes away
+the greater part of the walking, and proximity adds a little on top. What is
+missing is a sense of time: which order can wait and which cannot. In the
+fifth article we teach the waves the cutoff time.
+
+## What is hard in your data
+
+To measure proximity an address is not enough; you need the walk. Two slots
+may stand back to back on the map, but if there is a shelf between them the
+picker goes round by the end of the aisle. In our warehouse the aisles are
+parallel and all the crossings are at the two ends. If yours has a middle
+cross aisle, a mezzanine or one-way aisles, the calculation has to be built
+for that.
+
+The places of the slots do not stay fixed either. The season changes, a
+product moves to another shelf. If the address record runs a week behind, the
+method puts slots that are no longer close on the same cart.
+
+The wave asks something of the warehouse software too: to let orders collect
+and to bring out a new list every quarter of an hour. If your software gives
+every order to a picker the moment it arrives, that has to change first.
+
+How many orders a cart can carry without mixing them up has to be tried on
+the floor as well. We said 20. Because most of the saving came from the full
+cart, if your number is smaller, so is your saving.
+
+The easiest thing to miss is the second column. At the end of a trial week
+everyone sees the picker hours. The orders that missed their cutoff are in
+another report, in front of another team. Do not judge this method before you
+have put the two numbers on the same page.
