@@ -39,7 +39,8 @@ toplama-turu	Toplama turu	Pick tour	pick-tour	defined in the Warehouse Picking a
 ayirma	Ayırma	Sorting time	sorting-time	defined in the Warehouse Picking articles; no glossary page in either edition; splitting a batch's goods back into orders; an assumption (10 sec per line)
 dalga	Dalga	Wave	wave	defined in the Warehouse Picking articles; no glossary page in either edition
 kesim-saati	Kesim saati	Cutoff time	cutoff-time	defined in the Warehouse Picking articles; no glossary page in either edition
-goz	Göz	Slot	slot	defined in the Warehouse Picking articles; no glossary page in either edition; a product's place on the shelf (also: pick location, bin)
+goz	Göz	Slot	slot	a product's place on the shelf (also: pick location, storage location, bin); first defined in the Warehouse Picking articles, a glossary page since Warehouse Slotting
+slotting	Slotting (depo yerleşimi)	Slotting	slotting	the decision which product stands in which slot; a slotting is also one such arrangement of the whole warehouse
 gruplama	Gruplama	Batching	batching	defined in the Warehouse Picking articles; no glossary page in either edition; a batch is the orders picked on one tour
 son-vardiyadan-sonra-baslayan	Son vardiyadan sonra başlayan tur saati	Hours of tours started after the last shift	started-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; not the same measure as the next row
 son-vardiyadan-sonra-calisilan	Son vardiyadan sonra çalışılan saat	Hours worked after the last shift	worked-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; includes tours that start before the shift ends and run over

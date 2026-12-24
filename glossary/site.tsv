@@ -56,6 +56,7 @@ series	allocation/ilk-sevkiyat	İlk sevkiyat	allocation/initial-allocation	Initi
 series	assortment/beden-koli	Beden ve koli	assortment/size-and-pack	Size and pack	
 series	depo-lojistik/rota-optimizasyonu	Rota optimizasyonu	warehousing/route-optimisation	Route optimisation	
 series	depo-lojistik/depo-toplama	Depo Toplama	warehousing/warehouse-picking	Warehouse picking	
+series	depo-lojistik/depo-yerlesimi	Depo Yerleşimi	warehousing/warehouse-slotting	Warehouse slotting	
 series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markdown calendar	
 series	is-zekasi/algoritma-basari	Algoritma başarısı	business-intelligence/algorithm-success	Algorithm success	
 series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
@@ -167,6 +168,12 @@ article	depo-lojistik/depo-toplama/sira-ve-gruplama	Sıra ve Gruplama	warehousin
 article	depo-lojistik/depo-toplama/yakin-gozler	Yakın Gözler	warehousing/warehouse-picking/nearby-slots	Nearby slots	
 article	depo-lojistik/depo-toplama/kesim-saati	Kesim Saati	warehousing/warehouse-picking/the-cutoff-time	The cutoff time	
 article	depo-lojistik/depo-toplama/kac-siparis-beklemeli	Kaç Sipariş Beklemeli	warehousing/warehouse-picking/how-many-orders-to-wait-for	How many orders to wait for	
+article	depo-lojistik/depo-yerlesimi/en-ust-raftaki-tisort	En Üst Raftaki Tişört	warehousing/warehouse-slotting/the-t-shirt-on-the-top-shelf	The T-shirt on the top shelf	
+article	depo-lojistik/depo-yerlesimi/bir-goz-kaca-mal-olur	Bir Göz Kaça Mal Olur?	warehousing/warehouse-slotting/what-a-slot-costs	What a slot costs	
+article	depo-lojistik/depo-yerlesimi/cok-satan-kapiya	Çok Satan Kapıya	warehousing/warehouse-slotting/best-sellers-to-the-door	Best sellers to the door	
+article	depo-lojistik/depo-yerlesimi/alcak-raf	Alçak Raf	warehousing/warehouse-slotting/the-low-shelf	The low shelf	
+article	depo-lojistik/depo-yerlesimi/tasimaya-deger-mi	Taşımaya Değer mi?	warehousing/warehouse-slotting/is-it-worth-moving	Is it worth moving?	
+article	depo-lojistik/depo-yerlesimi/hangisi-once	Hangisi Önce?	warehousing/warehouse-slotting/which-first	Which first?	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -176,6 +183,7 @@ demo	kiriklik-transferi	Kırıklık Transferi demosu	broken-size-transfer	Broken
 demo	magaza-gruplama	Mağaza Gruplama demosu	store-grouping	Store grouping dial	
 demo	rota-optimizasyonu	Rota Optimizasyonu demosu	route-optimisation	Route optimisation map	
 demo	depo-toplama	Depo Toplama demosu	warehouse-picking	Warehouse picking plan	
+demo	depo-yerlesimi	Depo Yerleşimi demosu	warehouse-slotting	Warehouse slotting plan	
 demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU rationalisation dial	
 demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	

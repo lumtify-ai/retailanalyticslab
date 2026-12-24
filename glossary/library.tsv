@@ -8302,3 +8302,506 @@ wp_plan_key	turlar	tours	warehouse picking: the plan drawn in the demo
 wp_plan_key	yol	path	warehouse picking: the plan drawn in the demo
 wp_plan_key	gozler	slots	warehouse picking: the plan drawn in the demo
 wp_plan_key	ornek	example	warehouse picking: the plan drawn in the demo
+ws_module	sabitler	constants	warehouse slotting: module
+ws_module	mesafe	distance	warehouse slotting: module
+ws_module	bedel	cost	warehouse slotting: module
+ws_module	dizilis	slotting	warehouse slotting: module
+ws_module	gecmis	history	warehouse slotting: module
+ws_module	beklenen	expected	warehouse slotting: module
+ws_module	arama	search	warehouse slotting: module
+ws_module	birlikte	together	warehouse slotting: module
+ws_module	degeni	worthwhile	warehouse slotting: module
+ws_module	tasima	moving	warehouse slotting: module
+ws_module	kollar	arms	warehouse slotting: module
+ws_module	yan	side	warehouse slotting: module
+ws_module	parca	chunk	warehouse slotting: module
+ws_module	olcu	measure	warehouse slotting: module
+ws_module	kalibrasyon	calibration	warehouse slotting: module
+ws_module	hikaye	story	warehouse slotting: module
+ws_module	kosucu	runner	warehouse slotting: module
+ws_module	rapor	report	warehouse slotting: module
+ws_module	senaryolar	scenarios	warehouse slotting: module
+ws_constant	GECMIS	history	warehouse slotting: sabitler (in code HISTORY)
+ws_constant	KAL	cal	warehouse slotting: sabitler (in code CAL)
+ws_constant	MANSET	headline	warehouse slotting: sabitler (in code HEADLINE)
+ws_constant	YOLLAR	paths	warehouse slotting: sabitler (in code PATHS)
+ws_constant	YONTEMLER	methods	warehouse slotting: sabitler (in code METHODS)
+ws_constant	D_AYAR	f_setting	warehouse slotting: sabitler (in code F_SETTING)
+ws_constant	YAYIMLANAN_SAAT	published_hours	warehouse slotting: sabitler (in code PUBLISHED_HOURS)
+ws_constant	TASIMA_DK	move_min	warehouse slotting: sabitler (in code MOVE_MIN)
+ws_constant	TASIMA_IZGARA	move_grid	warehouse slotting: sabitler (in code MOVE_GRID)
+ws_constant	MAL_ONCE_GUN	stock_lead_days	warehouse slotting: sabitler (in code STOCK_LEAD_DAYS)
+ws_constant	KOL_SIRASI	arm_order	warehouse slotting: sabitler (in code ARM_ORDER)
+ws_constant	KARSILASTIRMA	comparison	warehouse slotting: sabitler (in code COMPARISON)
+ws_constant	ALFA_IZGARA	alpha_grid	warehouse slotting: sabitler (in code ALPHA_GRID)
+ws_constant	P_IZGARA	p_grid	warehouse slotting: sabitler (in code P_GRID)
+ws_constant	H_IZGARA	h_grid	warehouse slotting: sabitler (in code H_GRID)
+ws_constant	BIRLIKTE_EN_COK	max_swaps	warehouse slotting: sabitler (in code MAX_SWAPS)
+ws_constant	YERLESIM_MODULLERI	slotting_modules	warehouse slotting: sabitler (in code SLOTTING_MODULES)
+ws_constant	OLCUM_MODULLERI	measure_modules	warehouse slotting: sabitler (in code MEASURE_MODULES)
+ws_constant	AYNI_KORIDOR_M	same_aisle_m	warehouse slotting: mesafe (in code SAME_AISLE_M)
+ws_constant	KARISIK_TOHUM	shuffle_seed	warehouse slotting: bedel (in code SHUFFLE_SEED)
+ws_constant	HANE	digits	warehouse slotting: bedel (in code DIGITS)
+ws_constant	SUTUNLAR	columns	warehouse slotting: arama (in code COLUMNS)
+ws_constant	BIR_GUN	one_day	warehouse slotting: dizilis (in code ONE_DAY)
+ws_constant	ARALIK_BASLARI	period_starts	warehouse slotting: dizilis (in code PERIOD_STARTS)
+ws_constant	GUN_TAVANI	day_ceiling	warehouse slotting: dizilis (in code DAY_CEILING)
+ws_constant	URUN_SUTUNLARI	product_columns	warehouse slotting: gecmis (in code PRODUCT_COLUMNS)
+ws_constant	DEVAMLI	continuity	warehouse slotting: gecmis (in code CONTINUITY)
+ws_constant	TUR_BLOK_GUN	tour_block_days	warehouse slotting: gecmis (in code TOUR_BLOCK_DAYS)
+ws_constant	GECMIS_GUN	history_days	warehouse slotting: beklenen (in code HISTORY_DAYS)
+ws_constant	YAS_BAS	age_start	warehouse slotting: beklenen (in code AGE_START)
+ws_constant	HUCRE_EN_AZ	cell_least	warehouse slotting: beklenen (in code CELL_LEAST)
+ws_constant	KUYRUK_GUN	tail_days	warehouse slotting: beklenen (in code TAIL_DAYS)
+ws_constant	W_IZGARA	w_grid	warehouse slotting: beklenen (in code W_GRID)
+ws_constant	W_UFUK	w_horizon	warehouse slotting: beklenen (in code W_HORIZON)
+ws_constant	YOK	never	warehouse slotting: beklenen (in code NEVER)
+ws_constant	TABLO	table	warehouse slotting: arama (in code TABLE)
+ws_constant	AKTIF_UST	active_limit	warehouse slotting: arama (in code ACTIVE_LIMIT)
+ws_constant	SEVIYELER	levels	warehouse slotting: arama (in code LEVELS)
+ws_constant	BLOK_SATIR	block_rows	warehouse slotting: birlikte (in code BLOCK_ROWS)
+ws_constant	AGIRLIK_ADIMI	weight_step	warehouse slotting: birlikte (in code WEIGHT_STEP)
+ws_constant	TASIMA_SN	move_sec	warehouse slotting: degeni (in code MOVE_SEC)
+ws_constant	KOLLAR	arms	warehouse slotting: kollar (in code ARMS)
+ws_constant	Y5_SINIRSIZ	s5_unlimited	warehouse slotting: kollar (in code S5_UNLIMITED)
+ws_constant	TASIYAN	moving	warehouse slotting: kollar (in code MOVING)
+ws_constant	SINIFLAR	classes	warehouse slotting: olcu (in code CLASSES)
+ws_constant	TISORT	tshirt	warehouse slotting: hikaye (in code TSHIRT)
+ws_constant	UST_SEVIYE	top_level	warehouse slotting: hikaye (in code TOP_LEVEL)
+ws_constant	ILK_PAY	top_share	warehouse slotting: hikaye (in code TOP_SHARE)
+ws_constant	AD_SUTUNLARI	name_columns	warehouse slotting: hikaye (in code NAME_COLUMNS)
+ws_constant	DEMO_KOLLARI	demo_arms	warehouse slotting: hikaye (in code DEMO_ARMS)
+ws_constant	DEMO_SAATLERI	demo_hours	warehouse slotting: hikaye (in code DEMO_HOURS)
+ws_constant	CIKTI	output	warehouse slotting: kosucu (in code OUTPUT)
+ws_constant	ISCI	workers	warehouse slotting: kosucu (in code WORKERS)
+ws_constant	BAGLAM_ISCI	context_workers	warehouse slotting: kosucu (in code CONTEXT_WORKERS)
+ws_constant	PENCERELER	windows	warehouse slotting: kosucu (in code WINDOWS)
+ws_constant	KOL	arm	warehouse slotting: kosucu (in code ARM)
+ws_constant	SINIRSIZ	unlimited	warehouse slotting: kosucu (in code UNLIMITED)
+ws_constant	OKUNAN	fields_read	warehouse slotting: kosucu (in code FIELDS_READ)
+ws_constant	YONTEM_OKUYAN	method_readers	warehouse slotting: kosucu (in code METHOD_READERS)
+ws_constant	KOSU_MODULLERI	run_modules	warehouse slotting: kosucu (in code RUN_MODULES)
+ws_constant	PARAMETRELER	parameters	warehouse slotting: kosucu (in code PARAMETERS)
+ws_constant	BLOKLAR	blocks	warehouse slotting: kosucu (in code BLOCKS)
+ws_scenario	YONTEMLER	methods	warehouse slotting: senaryolar (in code METHODS)
+ws_scenario	CIKTI	output	warehouse slotting: senaryolar (in code OUTPUT)
+ws_scenario	KOK	root	warehouse slotting: senaryolar (in code ROOT)
+ws_scenario	BUTCE	budget	warehouse slotting: senaryolar (in code BUDGET)
+ws_scenario	ALANLAR	fields	warehouse slotting: senaryolar (in code FIELDS)
+ws_scenario	METRE_PAYI	metre_tolerance	warehouse slotting: senaryolar (in code METRE_TOLERANCE)
+ws_scenario	KAT	level_count	warehouse slotting: senaryolar (in code LEVEL_COUNT)
+ws_scenario	KAT_GOZU	level_slots	warehouse slotting: senaryolar (in code LEVEL_SLOTS)
+ws_scenario	ESIKLER	thresholds	warehouse slotting: senaryolar (in code THRESHOLDS)
+ws_scenario	YERLESIMLER	slottings	warehouse slotting: senaryolar (in code SLOTTINGS)
+ws_scenario	SAYI_ADI	number_words	warehouse slotting: senaryolar (in code NUMBER_WORDS)
+ws_scenario	KOSUL_TUTTU	condition_held	warehouse slotting: senaryolar (in code CONDITION_HELD)
+ws_scenario	KOSUL_TUTMADI	condition_failed	warehouse slotting: senaryolar (in code CONDITION_FAILED)
+ws_scenario	main	main	warehouse slotting: senaryolar
+ws_scenario	ozet	summary	warehouse slotting: senaryolar
+ws_scenario	yol	path	warehouse slotting: senaryolar
+ws_scenario	katlar	levels	warehouse slotting: senaryolar
+ws_scenario	plan	plan	warehouse slotting: senaryolar
+ws_scenario	uzayan_yol	longer_walk	warehouse slotting: senaryolar
+ws_scenario	denetle	check_demo	warehouse slotting: senaryolar
+ws_scenario	aciklama	notes	warehouse slotting: senaryolar
+ws_scenario	uret	build	warehouse slotting: senaryolar
+ws_scenario	metin	text	warehouse slotting: senaryolar
+ws_scenario	yaz	write	warehouse slotting: senaryolar
+ws_scenario	_yuv	rnd	warehouse slotting: senaryolar (in code _rnd)
+ws_scenario	_boy	length	warehouse slotting: senaryolar (in code _length)
+ws_scenario	_surum	version	warehouse slotting: senaryolar (in code _version)
+ws_report	KOLLAR	arms	warehouse slotting: rapor (in code ARMS)
+ws_report	KOSU	run	warehouse slotting: rapor (in code RUN)
+ws_report	MERDIVEN	ladder	warehouse slotting: rapor (in code LADDER)
+ws_report	KARSILASTIRMA	comparison	warehouse slotting: rapor (in code COMPARISON)
+ws_report	ADLAR	names	warehouse slotting: rapor (in code NAMES)
+ws_report	YONTEM	method	warehouse slotting: rapor (in code METHOD)
+ws_report	SAAT	hours	warehouse slotting: rapor (in code HOURS)
+ws_report	IS	work	warehouse slotting: rapor (in code WORK)
+ws_report	GEC_M	late_s	warehouse slotting: rapor (in code LATE_S)
+ws_report	GEC_O	late_o	warehouse slotting: rapor (in code LATE_O)
+ws_report	YOL_SAYISI	path_words	warehouse slotting: rapor (in code PATH_WORDS)
+ws_report	GUN_ADI	days	warehouse slotting: rapor (in code DAYS)
+ws_report	DOLUM_ESIGI	refill_limit	warehouse slotting: rapor (in code REFILL_LIMIT)
+ws_report	Alan	field	warehouse slotting: rapor (in code Field)
+ws_report	orta	mid	warehouse slotting: rapor
+ws_report	PARCALAR	parts	warehouse slotting: rapor (in code PARTS)
+ws_report	ANA_BASLIK	main_headers	warehouse slotting: rapor (in code MAIN_HEADERS)
+ws_report	BASAMAKLAR	steps	warehouse slotting: rapor (in code STEPS)
+ws_report	BASAMAK_SOZU	step_words	warehouse slotting: rapor (in code STEP_WORDS)
+ws_report	BOLUMLER	sections	warehouse slotting: rapor (in code SECTIONS)
+ws_report	goz_bedeli	slot_cost	warehouse slotting: rapor
+ws_report	lumoda	lumoda	warehouse slotting: rapor
+ws_report	tablo	table	warehouse slotting: rapor
+ws_report	dolum	refills	warehouse slotting: rapor
+ws_report	sahne	scene	warehouse slotting: rapor
+ws_report	demo	demo	warehouse slotting: rapor
+ws_report	main	main	warehouse slotting: rapor
+ws_report	s	s	warehouse slotting: rapor
+ws_report	yd	pct	warehouse slotting: rapor
+ws_report	isaretli	signed	warehouse slotting: rapor
+ws_report	iyd	signed_pct	warehouse slotting: rapor
+ws_report	tarih	dated	warehouse slotting: rapor
+ws_report	baslik	heading	warehouse slotting: rapor
+ws_report	alt	subheading	warehouse slotting: rapor
+ws_report	sikisiklik	congestion	warehouse slotting: rapor
+ws_report	alan_farki	field_gap	warehouse slotting: rapor
+ws_report	saat_farki	hours_gap	warehouse slotting: rapor
+ws_report	oran	ratio	warehouse slotting: rapor
+ws_report	kosulu	condition_of	warehouse slotting: rapor
+ws_report	kosul_metni	condition_text	warehouse slotting: rapor
+ws_report	yon	direction	warehouse slotting: rapor
+ws_report	fark_metni	gap_text	warehouse slotting: rapor
+ws_report	yol_yol	by_path	warehouse slotting: rapor
+ws_report	parca_metni	parts_text	warehouse slotting: rapor
+ws_report	oku	read	warehouse slotting: rapor
+ws_report	yontemler	methods	warehouse slotting: rapor
+ws_report	kesif	discovery	warehouse slotting: rapor
+ws_report	olculen_pay	measured_share	warehouse slotting: rapor
+ws_report	parametreler	parameters	warehouse slotting: rapor
+ws_report	kalibrasyon	calibration	warehouse slotting: rapor
+ws_report	ana_satiri	main_row	warehouse slotting: rapor
+ws_report	ana_tablo	main_table	warehouse slotting: rapor
+ws_report	yollar	paths	warehouse slotting: rapor
+ws_report	manset	headline	warehouse slotting: rapor
+ws_report	yillar	years	warehouse slotting: rapor
+ws_report	mesafe_yukseklik	distance_or_height	warehouse slotting: rapor
+ws_report	duyarlilik	sensitivity	warehouse slotting: rapor
+ws_report	tasima_bolumu	moving_nights	warehouse slotting: rapor
+ws_report	koridor	aisles	warehouse slotting: rapor
+ws_report	dolum_payi	refill_share	warehouse slotting: rapor
+ws_report	vardiya	after_shift	warehouse slotting: rapor
+ws_report	hangisi_once	which_first	warehouse slotting: rapor
+ws_report	sinirlar	limits	warehouse slotting: rapor
+ws_report	denetimler	checks	warehouse slotting: rapor
+ws_report	korunum	conservation	warehouse slotting: rapor
+ws_report	_yok	none	warehouse slotting: rapor (in code _none)
+ws_report	_sifir_mi	is_zero	warehouse slotting: rapor (in code _is_zero)
+ws_report	_deger	value	warehouse slotting: rapor (in code _value)
+ws_report	_h	h	warehouse slotting: rapor (in code _h)
+ws_report	_sik_sinanmadi	not_tried_more_often	warehouse slotting: rapor (in code _not_tried_more_often)
+ws_report	_yer	place	warehouse slotting: rapor (in code _place)
+ws_report	_yakin	near	warehouse slotting: rapor (in code _near)
+ws_report	_secim_tutar	choice_holds	warehouse slotting: rapor (in code _choice_holds)
+ws_report	Eksik	missing	warehouse slotting: rapor (in code Missing)
+ws_report	Olcum	measured	warehouse slotting: rapor (in code Measured)
+ws_report	Veri	data	warehouse slotting: rapor (in code Data)
+ws_function	goz_arasi_m	between_m	warehouse slotting: mesafe
+ws_function	gidis_donus_m	round_trip_m	warehouse slotting: mesafe
+ws_function	goz_bedeli	slot_cost	warehouse slotting: bedel
+ws_function	karisik_sira	shuffled_rank	warehouse slotting: bedel
+ws_function	ucuzdan	cheapest_first	warehouse slotting: bedel
+ws_function	lumoda	lumoda	warehouse slotting: dizilis
+ws_function	ozet	digest	warehouse slotting: dizilis
+ws_function	denetle	validate	warehouse slotting: dizilis
+ws_function	uygula	apply	warehouse slotting: dizilis
+ws_function	gunluk_satir	daily_lines	warehouse slotting: gecmis
+ws_function	turlar	tours	warehouse slotting: gecmis
+ws_function	urun_oku	read_products	warehouse slotting: gecmis
+ws_function	urunler	products	warehouse slotting: gecmis
+ws_function	beklenen	expected	warehouse slotting: beklenen
+ws_function	w_sec	choose_w	warehouse slotting: beklenen
+ws_function	turlari_oku	read_tours	warehouse slotting: arama
+ws_function	kestir	estimate	warehouse slotting: arama
+ws_function	cift_agirligi	pair_weight	warehouse slotting: birlikte
+ws_function	takaslar	swaps	warehouse slotting: birlikte
+ws_function	yan_yana	side_by_side	warehouse slotting: birlikte
+ws_function	uzakliklar	distances	warehouse slotting: degeni
+ws_function	hareketler	moves	warehouse slotting: degeni
+ws_function	iyilestir	improve	warehouse slotting: degeni
+ws_function	malli	stocked	warehouse slotting: tasima
+ws_function	gece	night	warehouse slotting: tasima
+ws_function	geceler	nights	warehouse slotting: tasima
+ws_function	saat	hours	warehouse slotting: tasima
+ws_function	baglam	context	warehouse slotting: kollar
+ws_function	tablo	table	warehouse slotting: kalibrasyon
+ws_function	coktan	most_first	warehouse slotting: kollar
+ws_function	yerlestir	place	warehouse slotting: kollar
+ws_function	bos	empty	warehouse slotting: kollar
+ws_function	lumoda_sirasi	lumoda_order	warehouse slotting: kollar
+ws_function	sezon_ici	in_season	warehouse slotting: kollar
+ws_function	koridor_payi	aisle_share	warehouse slotting: yan
+ws_function	goz_satiri	slot_lines	warehouse slotting: yan
+ws_function	dolum	refills	warehouse slotting: yan
+ws_function	yontem_kolu	method_arm	warehouse slotting: parca
+ws_function	olc_parca	measure_chunk	warehouse slotting: parca
+ws_function	parca_ozeti	chunk_digest	warehouse slotting: parca
+ws_function	gece_kayitlari	night_records	warehouse slotting: olcu
+ws_function	gece_tablosu	night_table	warehouse slotting: olcu
+ws_function	toplam	total	warehouse slotting: olcu
+ws_function	toplamlar	totals	warehouse slotting: olcu
+ws_function	fark	gap	warehouse slotting: olcu
+ws_function	medyan	median	warehouse slotting: olcu (in code median_)
+ws_function	manset_kolu	headline_arm	warehouse slotting: olcu
+ws_function	basabas	break_even	warehouse slotting: olcu
+ws_function	pencere_gunluk	window_daily	warehouse slotting: olcu
+ws_function	tahmin_hatasi	forecast_error	warehouse slotting: olcu
+ws_function	secim	choice	warehouse slotting: kalibrasyon
+ws_function	kenarda	at_the_edge	warehouse slotting: kalibrasyon
+ws_function	urun_adlari	product_names	warehouse slotting: hikaye
+ws_function	donemler	periods	warehouse slotting: hikaye
+ws_function	depo	dc	warehouse slotting: hikaye
+ws_function	dagilim	spread	warehouse slotting: hikaye
+ws_function	gecis	transition	warehouse slotting: hikaye
+ws_function	sahne	scene	warehouse slotting: hikaye
+ws_function	gun_saatleri	day_hours	warehouse slotting: hikaye
+ws_function	goz_satirlari	slot_line_counts	warehouse slotting: hikaye
+ws_function	demo_gunu	demo_day	warehouse slotting: hikaye
+ws_function	demo	demo	warehouse slotting: hikaye
+ws_function	anahtarlar	keys	warehouse slotting: kosucu
+ws_function	butun_oku	read_all	warehouse slotting: kosucu
+ws_function	kestirim_isi	estimate_job	warehouse slotting: kosucu
+ws_function	hiz_isi	rate_job	warehouse slotting: kosucu
+ws_function	baglam_isi	context_job	warehouse slotting: kosucu
+ws_function	yerlesim_isi	slotting_job	warehouse slotting: kosucu
+ws_function	parca_isi	chunk_job	warehouse slotting: kosucu
+ws_function	yan_isi	side_job	warehouse slotting: kosucu
+ws_function	hikaye_isi	story_job	warehouse slotting: kosucu
+ws_function	blok_arama	block_search	warehouse slotting: kosucu
+ws_function	blok_kalibre	block_calibrate	warehouse slotting: kosucu
+ws_function	blok_manset	block_headline	warehouse slotting: kosucu
+ws_function	blok_olc	block_measure	warehouse slotting: kosucu
+ws_function	main	main	warehouse slotting: kosucu
+ws_private	_ornek	sample	warehouse slotting: dizilis (in code _sample)
+ws_private	_yer	position	warehouse slotting: dizilis (in code _position)
+ws_private	_gun_no	day_no	warehouse slotting: dizilis (in code _day_no)
+ws_private	_goz_gunu	slot_day	warehouse slotting: dizilis (in code _slot_day)
+ws_private	_plan	plan	warehouse slotting: gecmis (in code _plan)
+ws_private	_Profil	profile	warehouse slotting: beklenen (in code _Profile)
+ws_private	_kaynak	source	warehouse slotting: beklenen (in code _source)
+ws_private	_gecmiste	in_history	warehouse slotting: arama (in code _in_history)
+ws_private	_plan_turlari	plan_tours	warehouse slotting: arama (in code _plan_tours)
+ws_private	_Seviye	level	warehouse slotting: birlikte (in code _Level)
+ws_private	_sure	duration	warehouse slotting: degeni (in code _duration)
+ws_private	_kazanc	gain	warehouse slotting: degeni (in code _gain)
+ws_private	_yer_denetle	validate	warehouse slotting: degeni (in code _validate)
+ws_private	_yurut	run	warehouse slotting: degeni (in code _run)
+ws_private	_kapali_zincir	closed_loops	warehouse slotting: tasima (in code _closed_loops)
+ws_private	_gunun	of_day	warehouse slotting: tasima (in code _of_day)
+ws_private	_bastan	from_scratch	warehouse slotting: kollar (in code _from_scratch)
+ws_private	_y0	s0	warehouse slotting: kollar (in code _s0)
+ws_private	_y1	s1	warehouse slotting: kollar (in code _s1)
+ws_private	_y2	s2	warehouse slotting: kollar (in code _s2)
+ws_private	_bilen	foresight	warehouse slotting: kollar (in code _foresight)
+ws_private	_tasimasiz	no_moves	warehouse slotting: kollar (in code _no_moves)
+ws_private	_yalniz_seviye	level_only	warehouse slotting: kollar (in code _level_only)
+ws_private	_degeni	worthwhile	warehouse slotting: kollar (in code _worthwhile)
+ws_private	_y3	s3	warehouse slotting: kollar (in code _s3)
+ws_private	_y4	s4	warehouse slotting: kollar (in code _s4)
+ws_private	_y5	s5	warehouse slotting: kollar (in code _s5)
+ws_private	_y5_sinirsiz	s5_unlimited	warehouse slotting: kollar (in code _s5_unlimited)
+ws_private	_gozlu	with_slot	warehouse slotting: yan (in code _with_slot)
+ws_private	_orta	middle	warehouse slotting: yan (in code _middle)
+ws_private	_gun	day	warehouse slotting: hikaye (in code _day)
+ws_private	_gozler	slots	warehouse slotting: hikaye (in code _slots)
+ws_private	_satir	lines	warehouse slotting: hikaye (in code _lines)
+ws_private	_ilk_pay	top_share	warehouse slotting: hikaye (in code _top_share)
+ws_private	_goz_kaydi	slot_record	warehouse slotting: hikaye (in code _slot_record)
+ws_private	_ayrintili	detailed	warehouse slotting: hikaye (in code _detailed)
+ws_private	_turlar	tours	warehouse slotting: hikaye (in code _tours)
+ws_private	_yerine	in_place	warehouse slotting: kosucu (in code _in_place)
+ws_private	_hata_kayitlari	error_records	warehouse slotting: kosucu (in code _error_records)
+ws_private	_baglam	context	warehouse slotting: kosucu (in code _context)
+ws_private	_karar_saat	decision_hours	warehouse slotting: kosucu (in code _decision_hours)
+ws_private	_olcu_satiri	measure_row	warehouse slotting: kosucu (in code _measure_row)
+ws_private	_manset_isleri	headline_jobs	warehouse slotting: kosucu (in code _headline_jobs)
+ws_private	_yayimlanan	published	warehouse slotting: kosucu (in code _published)
+ws_private	_yayim_denetle	check_published	warehouse slotting: kosucu (in code _check_published)
+ws_private	_kol_kaydi	arm_record	warehouse slotting: kosucu (in code _arm_record)
+ws_class	Gunluk	daily	warehouse slotting: gecmis (in code Daily)
+ws_class	Turlar	tours	warehouse slotting: gecmis (in code Tours)
+ws_class	Kestirim	estimate	warehouse slotting: arama (in code Estimate)
+ws_class	Takas	swap	warehouse slotting: birlikte (in code Swap)
+ws_class	Hareket	move	warehouse slotting: degeni (in code Move)
+ws_class	Gece	night	warehouse slotting: tasima (in code Night)
+ws_class	YerlesimAyari	slotting_setting	warehouse slotting: kollar (in code SlottingSetting)
+ws_class	Baglam	context	warehouse slotting: kollar (in code Context)
+ws_class	Karar	decision	warehouse slotting: kollar (in code Decision)
+ws_class	Kol	arm	warehouse slotting: kollar (in code Arm)
+ws_class	Sonuc	result	warehouse slotting: olcu (in code Result)
+ws_class	Is	job	warehouse slotting: kosucu (in code Job)
+ws_class	Kosucu	runner	warehouse slotting: kosucu (in code Runner)
+ws_method	once	before	warehouse slotting: Gunluk
+ws_method	yer	position	warehouse slotting: Gunluk
+ws_method	satir_ilk_gun	first_line_day	warehouse slotting: Gunluk
+ws_method	gunluk_hacim	daily_volume	warehouse slotting: Gunluk
+ws_method	arasi	between	warehouse slotting: Turlar
+ws_method	yerler	positions	warehouse slotting: _Profil
+ws_method	toplam	total	warehouse slotting: _Profil
+ws_method	_bloklar	blocks	warehouse slotting: _Seviye (in code _blocks)
+ws_method	ekle	add	warehouse slotting: _Seviye
+ws_method	yenile	renew	warehouse slotting: _Seviye
+ws_method	en_iyi	best	warehouse slotting: _Seviye
+ws_method	kimlik	identity	warehouse slotting: YerlesimAyari
+ws_method	beklenen	expected	warehouse slotting: Baglam
+ws_method	gecmis_turlar	past_tours	warehouse slotting: Baglam
+ws_method	gercek	actual	warehouse slotting: Baglam
+ws_method	okunan_yontem	method_read	warehouse slotting: Is
+ws_method	yerlesim	slotting	warehouse slotting: Is
+ws_method	_bugunku_kod	code_now	warehouse slotting: Kosucu (in code _code_now)
+ws_method	tazelik	fresh	warehouse slotting: Kosucu
+ws_method	_kos	run	warehouse slotting: Kosucu (in code _run)
+ws_method	_olcum	measurement	warehouse slotting: Kosucu (in code _measurement)
+ws_method	_kunye	record	warehouse slotting: Kosucu (in code _record)
+ws_method	_baglam_yolu	context_file	warehouse slotting: Kosucu (in code _context_file)
+ws_method	_parca_dizini	chunk_folder	warehouse slotting: Kosucu (in code _chunk_folder)
+ws_method	_json_anahtari	json_key	warehouse slotting: Kosucu (in code _json_key)
+ws_method	_json	json	warehouse slotting: Kosucu (in code _json)
+ws_method	_json_yaz	write_json	warehouse slotting: Kosucu (in code _write_json)
+ws_method	kestirim	estimate	warehouse slotting: Kosucu
+ws_method	kalibrasyon	calibration	warehouse slotting: Kosucu
+ws_method	ayarlar	settings	warehouse slotting: Kosucu
+ws_method	yerlestir	build	warehouse slotting: Kosucu
+ws_method	_gun	days	warehouse slotting: Kosucu (in code _days)
+ws_method	hazirla	prepare	warehouse slotting: Kosucu
+ws_method	satirlar	lines	warehouse slotting: Kosucu
+ws_method	_parcalar	parts	warehouse slotting: Kosucu (in code _parts)
+ws_method	_butunluk	integrity	warehouse slotting: Kosucu (in code _integrity)
+ws_method	sonuc	result	warehouse slotting: Kosucu
+ws_report_method	toplam	total	warehouse slotting: Olcum
+ws_report_method	geceler	nights	warehouse slotting: Olcum
+ws_report_method	tasima	moving	warehouse slotting: Olcum
+ws_report_method	al	get	warehouse slotting: Olcum
+ws_report_method	med	med	warehouse slotting: Olcum
+ws_report_method	calisma	working	warehouse slotting: Olcum
+ws_field	urun	product	warehouse slotting: Takas
+ws_field	gunler	days	warehouse slotting: Gunluk
+ws_field	satir	lines	warehouse slotting: Gunluk
+ws_field	hacim	volume	warehouse slotting: Gunluk
+ws_field	ilk	first	warehouse slotting: Gunluk
+ws_field	kes	cuts	warehouse slotting: Turlar
+ws_field	tur	tour	warehouse slotting: Kestirim
+ws_field	urun_no	product_no	warehouse slotting: Turlar
+ws_field	hucre	cell	warehouse slotting: _Profil
+ws_field	birikim	cumulative	warehouse slotting: _Profil
+ws_field	kuyruk	tail	warehouse slotting: _Profil
+ws_field	seviye_sn	level_sec	warehouse slotting: Kestirim
+ws_field	yurume_sn_m	walk_sec_m	warehouse slotting: Kestirim
+ws_field	adet_sn	unit_sec	warehouse slotting: Kestirim
+ws_field	r2	r2	warehouse slotting: Kestirim
+ws_field	oteki	other	warehouse slotting: Takas
+ws_field	kazanc	gain	warehouse slotting: Takas
+ws_field	sure	duration	warehouse slotting: Takas
+ws_field	goz	slot	warehouse slotting: Hareket
+ws_field	alfa	alpha	warehouse slotting: YerlesimAyari
+ws_field	p	p	warehouse slotting: YerlesimAyari
+ws_field	h	h	warehouse slotting: YerlesimAyari
+ws_field	pencere	window	warehouse slotting: Baglam
+ws_field	araliklar	ranges	warehouse slotting: Baglam
+ws_field	listeler	listings	warehouse slotting: Baglam
+ws_field	gunluk	daily	warehouse slotting: Baglam
+ws_field	lokasyon	location	warehouse slotting: Baglam
+ws_field	lumoda	lumoda	warehouse slotting: Baglam
+ws_field	onceki	previous	warehouse slotting: Baglam
+ws_field	kestirim	estimate	warehouse slotting: Baglam
+ws_field	w	w	warehouse slotting: Baglam
+ws_field	yontem	method	warehouse slotting: Baglam
+ws_field	son_okunan	last_read	warehouse slotting: Baglam
+ws_field	turlar	tours	warehouse slotting: Baglam
+ws_field	tarih	date	warehouse slotting: Karar
+ws_field	hareket	moves	warehouse slotting: Karar
+ws_field	hareket_sn	move_sec	warehouse slotting: Karar
+ws_field	takas	swaps	warehouse slotting: Karar
+ws_field	takas_sn	swap_sec	warehouse slotting: Karar
+ws_field	ad	name	warehouse slotting: Kol
+ws_field	kur	build	warehouse slotting: Kol
+ws_field	kirilim	breakdown	warehouse slotting: Sonuc
+ws_field	calisma	working	warehouse slotting: Sonuc
+ws_field	geceler	nights	warehouse slotting: Sonuc
+ws_field	karar	decisions	warehouse slotting: Sonuc
+ws_field	ozet	digest	warehouse slotting: Sonuc
+ws_field	kol	arm	warehouse slotting: Is
+ws_field	ayar	setting	warehouse slotting: Is
+ws_night_field	urun	products	warehouse slotting: Gece
+ws_night_field	zincir	loops	warehouse slotting: Gece
+ws_night_field	yurume_m	walk_m	warehouse slotting: Gece
+ws_key	pazartesi	mondays	warehouse slotting: run.json and frame names
+ws_key	mutlak	absolute	warehouse slotting: run.json and frame names
+ws_key	gercek	actual	warehouse slotting: run.json and frame names
+ws_key	hata	error	warehouse slotting: run.json and frame names
+ws_key	urun	products	warehouse slotting: run.json and frame names
+ws_key	zincir	loops	warehouse slotting: run.json and frame names
+ws_key	gecis	transition	warehouse slotting: run.json and frame names
+ws_key	sira	rank	warehouse slotting: run.json and frame names
+ws_key	en_yogun	busiest	warehouse slotting: run.json and frame names
+ws_key	en_yogun_uc	busiest_three	warehouse slotting: run.json and frame names
+ws_key	dolum	refills	warehouse slotting: run.json and frame names
+ws_key	beklenen	expected	warehouse slotting: run.json and frame names
+ws_key	toplama_saat	picking_hours	warehouse slotting: run.json and frame names
+ws_key	tasima_saat	moving_hours	warehouse slotting: run.json and frame names
+ws_key	donemler	periods	warehouse slotting: run.json and frame names
+ws_key	gun	days	warehouse slotting: run.json and frame names
+ws_key	liste	listed	warehouse slotting: run.json and frame names
+ws_key	beklenmeyen	not_expected	warehouse slotting: run.json and frame names
+ws_key	tasinan	moved	warehouse slotting: run.json and frame names
+ws_key	tasinan_beklenmeyen	moved_not_expected	warehouse slotting: run.json and frame names
+ws_key	goz_duzeni	slot_layout	warehouse slotting: run.json and frame names
+ws_key	hafta	weeks	warehouse slotting: run.json and frame names
+ws_key	gun_sayisi	day_count	warehouse slotting: run.json and frame names
+ws_key	gun_saat	day_hours	warehouse slotting: run.json and frame names
+ws_key	medyan_saat	median_hours	warehouse slotting: run.json and frame names
+ws_key	online_dusen	online_released	warehouse slotting: run.json and frame names
+ws_key	online_toplanan	online_picked	warehouse slotting: run.json and frame names
+ws_key	saatlik	hourly	warehouse slotting: run.json and frame names
+ws_key	sinif	class	warehouse slotting: run.json and frame names
+ws_key	w_tablo	w_table	warehouse slotting: run.json and frame names
+ws_key	sezon_basi	season_start	warehouse slotting: run.json and frame names
+ws_key	dort_hafta	four_weeks	warehouse slotting: run.json and frame names
+ws_key	ozet	digest	warehouse slotting: run.json and frame names
+ws_key	geceler	nights	warehouse slotting: run.json and frame names
+ws_key	karar	decisions	warehouse slotting: run.json and frame names
+ws_key	saatler_toplami	total_of_the_days	warehouse slotting: run.json and frame names
+ws_key	kestirim	estimate	warehouse slotting: run.json and frame names
+ws_key	secilen	chosen	warehouse slotting: run.json and frame names
+ws_key	seviye_sn	level_sec	warehouse slotting: run.json and frame names
+ws_key	hareket_sn	move_sec	warehouse slotting: run.json and frame names
+ws_key	takas_sn	swap_sec	warehouse slotting: run.json and frame names
+ws_key	gece	night_count	warehouse slotting: run.json and frame names
+ws_key	karar_saat	decision_hours	warehouse slotting: run.json and frame names
+ws_key	takas	swaps	warehouse slotting: run.json and frame names
+ws_key	en_cok_takas	most_swaps	warehouse slotting: run.json and frame names
+ws_key	alfa	alpha	warehouse slotting: run.json and frame names
+ws_key	kenarda	at_the_edge	warehouse slotting: run.json and frame names
+ws_key	ph	ph	warehouse slotting: run.json and frame names
+ws_key	bilgi	info	warehouse slotting: run.json and frame names
+ws_key	satirlar	lines	warehouse slotting: run.json and frame names
+ws_key	tuttu	held	warehouse slotting: run.json and frame names
+ws_dc_key	seviyede_goz	slots_per_level	warehouse slotting: the warehouse in run.json
+ws_dc_key	gidis_donus_m	round_trip_m	warehouse slotting: the warehouse in run.json
+ws_dc_key	en_az	shortest	warehouse slotting: the warehouse in run.json
+ws_dc_key	medyan	median	warehouse slotting: the warehouse in run.json
+ws_dc_key	en_cok	longest	warehouse slotting: the warehouse in run.json
+ws_dc_key	goz	slots	warehouse slotting: the warehouse in run.json
+ws_dc_key	koridor	aisles	warehouse slotting: the warehouse in run.json
+ws_dc_key	raf	bays	warehouse slotting: the warehouse in run.json
+ws_dc_key	seviye	levels	warehouse slotting: the warehouse in run.json
+ws_demo_key	saat	hour	warehouse slotting: demo.json
+ws_value	T	o	warehouse slotting: picking method (in code O)
+ws_value	D	f	warehouse slotting: picking method (in code F)
+ws_value	Y0	s0	warehouse slotting: arm (in code S0)
+ws_value	Y1	s1	warehouse slotting: arm (in code S1)
+ws_value	Y2	s2	warehouse slotting: arm (in code S2)
+ws_value	Y3	s3	warehouse slotting: arm (in code S3)
+ws_value	Y4	s4	warehouse slotting: arm (in code S4)
+ws_value	Y5	s5	warehouse slotting: arm (in code S5)
+ws_value	Y5_sinirsiz	s5_unlimited	warehouse slotting: arm (in code S5_unlimited)
+ws_value	tasimasiz	no_moves	warehouse slotting: arm
+ws_value	yalniz_seviye	level_only	warehouse slotting: arm
+ws_value	bilen	foresight	warehouse slotting: arm
+ws_value	gecmisli	with_history	warehouse slotting: class of products in the forecast error
+ws_value	yeni	new	warehouse slotting: class of products in the forecast error
+ws_value	obur	other	warehouse slotting: class of products in the forecast error
+ws_value	dolu-araba	full_cart	warehouse slotting: demo parameter value (in code full-cart)
+ws_value	lumoda	lumoda	warehouse slotting: demo parameter value
+ws_value	yakin	near	warehouse slotting: demo parameter value
+ws_value	yakin-alcak	near_and_low	warehouse slotting: demo parameter value (in code near-and-low)
+ws_block	arama	search	warehouse slotting: runner block
+ws_block	kalibre	calibrate	warehouse slotting: runner block
+ws_block	manset	headline	warehouse slotting: runner block
+ws_block	olc	measure	warehouse slotting: runner block
+ws_plan_key	katlar	levels	warehouse slotting: the shelf levels drawn in the demo
+ws_plan_key	satir	lines	warehouse slotting: the shelf levels drawn in the demo
+ws_plan_key	siniflar	classes	warehouse slotting: the shelf levels drawn in the demo
+ws_plan_key	boya	shading	warehouse slotting: the shelf levels drawn in the demo
+ws_plan_key	hafta	weeks	warehouse slotting: the shelf levels drawn in the demo
+ws_plan_key	esikler	thresholds	warehouse slotting: the shelf levels drawn in the demo
