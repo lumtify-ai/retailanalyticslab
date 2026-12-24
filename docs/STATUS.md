@@ -395,10 +395,15 @@ Phase 0 (glossary):
      `site_demo.py` translates the Turkish file and refuses to write if a number differs.
    - Site: 141 pages, 446 tests passed, 1 skipped. Demo, an article and the series page
      checked in the preview (dark and light, desktop and mobile). `export-pairs`: 140
-     pairs, 8 of them new; the Turkish site's tests pass with the file (448). Committed in
-     the Turkish repo, not pushed.
-   - **Open:** merge, push and deployment of both repositories wait for the owner. Deploy
-     this site first: the Turkish pages link to the new English ones.
+     pairs, 8 of them new; the Turkish site's tests pass with the file (448).
+   - **Live (2026-12-24, owner approved):** `warehouse-picking` fast-forwarded into `main`
+     (e0f6f49), pushed, deployed to Cloudflare Workers; then the Turkish `main` pushed
+     (aa2a5dd), which its Workers Build published. The eight new pages answer 200 and
+     each links to its Turkish page and back.
+   - **Deploying this site:** a push does not publish it; run `npx wrangler deploy` from
+     `site/`. Run `npx wrangler deployments list` first: if it fails with an
+     authentication error, wrangler is signed in to another Cloudflare account and the
+     owner has to run `npx wrangler login`.
 
 ## Decisions log
 
