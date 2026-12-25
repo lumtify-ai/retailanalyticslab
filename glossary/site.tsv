@@ -57,6 +57,7 @@ series	assortment/beden-koli	Beden ve koli	assortment/size-and-pack	Size and pac
 series	depo-lojistik/rota-optimizasyonu	Rota optimizasyonu	warehousing/route-optimisation	Route optimisation	
 series	depo-lojistik/depo-toplama	Depo Toplama	warehousing/warehouse-picking	Warehouse picking	
 series	depo-lojistik/depo-yerlesimi	Depo Yerleşimi	warehousing/warehouse-slotting	Warehouse slotting	
+series	depo-lojistik/iade-kolileme	İade Kolileme	warehousing/returns-consolidation	Returns consolidation	
 series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markdown calendar	
 series	is-zekasi/algoritma-basari	Algoritma başarısı	business-intelligence/algorithm-success	Algorithm success	
 series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
@@ -174,6 +175,11 @@ article	depo-lojistik/depo-yerlesimi/cok-satan-kapiya	Çok Satan Kapıya	warehou
 article	depo-lojistik/depo-yerlesimi/alcak-raf	Alçak Raf	warehousing/warehouse-slotting/the-low-shelf	The low shelf	
 article	depo-lojistik/depo-yerlesimi/tasimaya-deger-mi	Taşımaya Değer mi?	warehousing/warehouse-slotting/is-it-worth-moving	Is it worth moving?	
 article	depo-lojistik/depo-yerlesimi/hangisi-once	Hangisi Önce?	warehousing/warehouse-slotting/which-first	Which first?	
+article	depo-lojistik/iade-kolileme/dolu-koli-bos-araba	Dolu Koli, Boş Araba	warehousing/returns-consolidation/full-carton-empty-cart	Full carton, empty cart	
+article	depo-lojistik/iade-kolileme/bir-iadenin-donus-yolu	Bir İadenin Dönüş Yolu	warehousing/returns-consolidation/a-returns-way-back	A return's way back	
+article	depo-lojistik/iade-kolileme/arabayi-doldurmak	Arabayı Doldurmak	warehousing/returns-consolidation/filling-the-cart	Filling the cart	
+article	depo-lojistik/iade-kolileme/masada-mi-rafta-mi	Masada mı, Rafta mı?	warehousing/returns-consolidation/at-the-desk-or-at-the-shelf	At the desk or at the shelf?	
+article	depo-lojistik/iade-kolileme/once-araba-sonra-koli	Önce Araba, Sonra Koli	warehousing/returns-consolidation/cart-first-then-carton	Cart first, then carton	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -184,6 +190,7 @@ demo	magaza-gruplama	Mağaza Gruplama demosu	store-grouping	Store grouping dial
 demo	rota-optimizasyonu	Rota Optimizasyonu demosu	route-optimisation	Route optimisation map	
 demo	depo-toplama	Depo Toplama demosu	warehouse-picking	Warehouse picking plan	
 demo	depo-yerlesimi	Depo Yerleşimi demosu	warehouse-slotting	Warehouse slotting plan	
+demo	iade-kolileme	İade Kolileme demosu	returns-consolidation	Returns consolidation plan	
 demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU rationalisation dial	
 demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	

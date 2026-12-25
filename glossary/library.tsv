@@ -8805,3 +8805,520 @@ ws_plan_key	siniflar	classes	warehouse slotting: the shelf levels drawn in the d
 ws_plan_key	boya	shading	warehouse slotting: the shelf levels drawn in the demo
 ws_plan_key	hafta	weeks	warehouse slotting: the shelf levels drawn in the demo
 ws_plan_key	esikler	thresholds	warehouse slotting: the shelf levels drawn in the demo
+rc_module	sabitler	constants	returns consolidation: module
+rc_module	girdi	inputs	returns consolidation: module
+rc_module	doldur	filling	returns consolidation: module
+rc_module	bolge	zoning	returns consolidation: module
+rc_module	yuruyus	walking	returns consolidation: module
+rc_module	kollar	arms	returns consolidation: module
+rc_module	olcu	measure	returns consolidation: module
+rc_module	secim	selection	returns consolidation: module
+rc_module	isler	jobs	returns consolidation: module
+rc_module	kosucu	runner	returns consolidation: module
+rc_module	yerlesim_y2	slotting_s2	returns consolidation: module
+rc_module	hikaye	story	returns consolidation: module
+rc_module	rapor	report	returns consolidation: module
+rc_module	senaryolar	scenarios	returns consolidation: module
+rc_arm	I0	r0	returns consolidation: arm (in code R0)
+rc_arm	I1	r1	returns consolidation: arm (in code R1)
+rc_arm	I2	r2	returns consolidation: arm (in code R2)
+rc_arm	I3	r3	returns consolidation: arm (in code R3)
+rc_arm	I4	r4	returns consolidation: arm (in code R4)
+rc_arm	I2_gun	r2_day	returns consolidation: arm (in code R2_day)
+rc_arm	I4_gun	r4_day	returns consolidation: arm (in code R4_day)
+rc_arm	I2_arabasiz	r2_no_cart	returns consolidation: arm (in code R2_no_cart)
+rc_arm	I4_arabasiz	r4_no_cart	returns consolidation: arm (in code R4_no_cart)
+rc_arm	I0_buyuk	r0_large	returns consolidation: arm (in code R0_large)
+rc_arm	I1_buyuk	r1_large	returns consolidation: arm (in code R1_large)
+rc_arm	I2_buyuk	r2_large	returns consolidation: arm (in code R2_large)
+rc_arm	I3_buyuk	r3_large	returns consolidation: arm (in code R3_large)
+rc_arm	I4_buyuk	r4_large	returns consolidation: arm (in code R4_large)
+rc_arm	I0_cok_buyuk	r0_extra_large	returns consolidation: arm (in code R0_extra_large)
+rc_arm	ikisi	both	returns consolidation: arm
+rc_arm	yogunluk	density	returns consolidation: arm
+rc_arm	sirali	in_order	returns consolidation: arm
+rc_value	yok	none	returns consolidation: what an arm decides
+rc_value	koridor	aisle	returns consolidation: what an arm decides
+rc_value	yogunluk	density	returns consolidation: what an arm decides
+rc_value	sirali	in_order	returns consolidation: what an arm decides
+rc_value	gun	day	returns consolidation: what an arm decides
+rc_value	parti	batch	returns consolidation: what an arm decides
+rc_value	orta	medium	returns consolidation: demo parameter value
+rc_value	buyuk	large	returns consolidation: demo parameter value
+rc_constant	YOLLAR	paths	returns consolidation: sabitler (in code PATHS)
+rc_constant	KAL	cal	returns consolidation: sabitler (in code CAL)
+rc_constant	MANSET	headline	returns consolidation: sabitler (in code HEADLINE)
+rc_constant	K_IZGARA	k_grid	returns consolidation: sabitler (in code K_GRID)
+rc_constant	K_DUYARLILIK	k_sensitivity	returns consolidation: sabitler (in code K_SENSITIVITY)
+rc_constant	K_Y2	k_s2	returns consolidation: sabitler (in code K_S2)
+rc_constant	YOGUNLUK_GUN	density_days	returns consolidation: sabitler (in code DENSITY_DAYS)
+rc_constant	AYIRMA_SN	sorting_sec	returns consolidation: sabitler (in code SORTING_SEC)
+rc_constant	ARAMA_SN	searching_sec	returns consolidation: sabitler (in code SEARCHING_SEC)
+rc_constant	ARTAN_AYIRMA	growing_sorting	returns consolidation: sabitler (in code GROWING_SORTING)
+rc_constant	KAPAMA_DOGRUDAN_SN	direct_closing_sec	returns consolidation: sabitler (in code DIRECT_CLOSING_SEC)
+rc_constant	DURAK_SN	stop_sec	returns consolidation: sabitler (in code STOP_SEC)
+rc_constant	BERABERE_PAY	tie_share	returns consolidation: sabitler (in code TIE_SHARE)
+rc_constant	IADE_NOKTASI	returns_point	returns consolidation: sabitler (in code RETURNS_POINT)
+rc_constant	PLAN_SUTUNLARI	plan_columns	returns consolidation: sabitler (in code PLAN_COLUMNS)
+rc_constant	EPS	eps	returns consolidation: sabitler (in code EPS)
+rc_constant	KOL_MODULLERI	arm_modules	returns consolidation: sabitler (in code ARM_MODULES)
+rc_constant	OLCUM_MODULLERI	measure_modules	returns consolidation: sabitler (in code MEASURE_MODULES)
+rc_constant	SUTUNLAR	columns	returns consolidation: girdi (in code COLUMNS)
+rc_constant	PARTI_KATI	batch_factor	returns consolidation: doldur (in code BATCH_FACTOR)
+rc_constant	ESIT_M	equal_m	returns consolidation: yuruyus (in code EQUAL_M)
+rc_constant	_NOKTA	points	returns consolidation: yuruyus (in code _POINTS)
+rc_constant	MASA	desk	returns consolidation: yuruyus (in code DESK)
+rc_constant	KOLLAR	arms	returns consolidation: kollar (in code ARMS)
+rc_constant	ADAYLAR	candidates	returns consolidation: olcu (in code CANDIDATES)
+rc_constant	CAPA_M	anchor_m	returns consolidation: olcu (in code ANCHOR_M)
+rc_constant	KOL_ADAYLARI	arm_candidates	returns consolidation: secim (in code ARM_CANDIDATES)
+rc_constant	PAY_NEDENI	share_reason	returns consolidation: secim (in code SHARE_REASON)
+rc_constant	PENCERELER	windows	returns consolidation: isler (in code WINDOWS)
+rc_constant	TABLOLAR	tables	returns consolidation: isler (in code TABLES)
+rc_constant	CIKTI	output	returns consolidation: kosucu (in code OUTPUT)
+rc_constant	ISCI	workers	returns consolidation: kosucu (in code WORKERS)
+rc_constant	MERDIVEN	ladder	returns consolidation: kosucu (in code LADDER)
+rc_constant	BUYUK	large	returns consolidation: kosucu (in code LARGE)
+rc_constant	PARAMETRELER	parameters	returns consolidation: kosucu (in code PARAMETERS)
+rc_constant	Yer	place	returns consolidation: kosucu (in code Place)
+rc_constant	BLOKLAR	blocks	returns consolidation: kosucu (in code BLOCKS)
+rc_constant	W	w	returns consolidation: yerlesim_y2 (in code W)
+rc_constant	ALFA	alpha	returns consolidation: yerlesim_y2 (in code ALPHA)
+rc_constant	YONTEM	method	returns consolidation: yerlesim_y2 (in code METHOD)
+rc_constant	OZET_KOLLARI	summary_arms	returns consolidation: hikaye (in code SUMMARY_ARMS)
+rc_constant	SAHNE_KOLLARI	scene_arms	returns consolidation: hikaye (in code SCENE_ARMS)
+rc_constant	DEMO_KOLLARI	demo_arms	returns consolidation: hikaye (in code DEMO_ARMS)
+rc_constant	Gidis	walked	returns consolidation: hikaye (in code Walked)
+rc_class	Girdi	inputs	returns consolidation: girdi (in code Inputs)
+rc_class	Goz	slot	returns consolidation: yuruyus (in code Slot)
+rc_class	Tur	tour	returns consolidation: yuruyus (in code Tour)
+rc_class	Mesafe	distance	returns consolidation: yuruyus (in code Distance)
+rc_class	Kol	arm	returns consolidation: kollar (in code Arm)
+rc_class	Koli	carton	returns consolidation: kollar (in code Carton)
+rc_class	TurKaydi	trip	returns consolidation: kollar (in code Trip)
+rc_class	Bilesen	components	returns consolidation: olcu (in code Components)
+rc_class	Olcum	measurement	returns consolidation: olcu (in code Measurement)
+rc_class	Kosucu	runner	returns consolidation: kosucu (in code Runner)
+rc_function	hazirla	prepare	returns consolidation: girdi
+rc_function	grup_kodu	group_code	returns consolidation: doldur
+rc_function	doldur	fill	returns consolidation: doldur
+rc_function	koridor	by_aisle	returns consolidation: bolge
+rc_function	yogunluk	by_density	returns consolidation: bolge
+rc_function	s_sirasi	s_order	returns consolidation: yuruyus
+rc_function	tur	tour	returns consolidation: yuruyus
+rc_function	plan	plan	returns consolidation: kollar
+rc_function	araba_kapasitesi	cart_capacity	returns consolidation: kollar
+rc_function	turlar	trips	returns consolidation: kollar
+rc_function	olc	measure	returns consolidation: olcu
+rc_function	isleme_yollar	processing_by_path	returns consolidation: olcu
+rc_function	toplam	total	returns consolidation: olcu
+rc_function	toplam_ayirma_haric	total_without_sorting	returns consolidation: olcu
+rc_function	basabas	break_even	returns consolidation: olcu
+rc_function	bulma_basabas	finding_break_even	returns consolidation: olcu
+rc_function	harita	seconds_map	returns consolidation: olcu
+rc_function	k_sec	choose_k	returns consolidation: secim
+rc_function	kol_sec	choose_arm	returns consolidation: secim
+rc_function	artan_ayirma_sn	growing_sorting_sec	returns consolidation: secim
+rc_function	duyarliliklar	sensitivities	returns consolidation: secim
+rc_function	berabere	tie	returns consolidation: secim
+rc_function	oku	read	returns consolidation: isler
+rc_function	olcum_isi	measurement_job	returns consolidation: isler
+rc_function	isleme_isi	processing_job	returns consolidation: isler
+rc_function	y2_isi	s2_job	returns consolidation: isler
+rc_function	anahtarlar	keys	returns consolidation: kosucu
+rc_function	yayimlanan	published	returns consolidation: kosucu
+rc_function	blok_kalibre	block_calibrate	returns consolidation: kosucu
+rc_function	blok_manset	block_headline	returns consolidation: kosucu
+rc_function	blok_yerlesim	block_slotting	returns consolidation: kosucu
+rc_function	tam_haftalar	full_weeks	returns consolidation: kosucu
+rc_function	blok_olc	block_measure	returns consolidation: kosucu
+rc_function	main	main	returns consolidation: kosucu
+rc_function	kur	build	returns consolidation: yerlesim_y2
+rc_function	uzat	extend	returns consolidation: yerlesim_y2
+rc_function	koliler	cartons	returns consolidation: hikaye
+rc_function	masa_rezerv_m	desk_reserve_m	returns consolidation: hikaye
+rc_function	ozet	summary	returns consolidation: hikaye
+rc_function	kesif	discovery	returns consolidation: hikaye
+rc_function	sahne	scene	returns consolidation: hikaye
+rc_function	demo	demo	returns consolidation: hikaye
+rc_function	ozet_isi	summary_job	returns consolidation: hikaye
+rc_function	sahne_isi	scene_job	returns consolidation: hikaye
+rc_private	_ornek	sample	returns consolidation: girdi (in code _sample)
+rc_private	_rezerv	reserve	returns consolidation: doldur (in code _reserve)
+rc_private	_m	m	returns consolidation: yuruyus (in code _m)
+rc_private	_uzunluk	length	returns consolidation: yuruyus (in code _length)
+rc_private	_bolgeler	zones	returns consolidation: kollar (in code _zones)
+rc_private	_goz_sirasi	slot_order	returns consolidation: kollar (in code _slot_order)
+rc_private	_dilim	cut	returns consolidation: olcu (in code _cut)
+rc_private	_acik_koli	open_cartons	returns consolidation: olcu (in code _open_cartons)
+rc_private	_bekleyen	waiting	returns consolidation: olcu (in code _waiting)
+rc_private	_bilesen	components	returns consolidation: olcu (in code _components)
+rc_private	_katsayi	coefficients	returns consolidation: olcu (in code _coefficients)
+rc_private	_en_az	least	returns consolidation: secim (in code _least)
+rc_private	_girdi	inputs	returns consolidation: isler (in code _inputs)
+rc_private	_oku_json	read_json	returns consolidation: kosucu (in code _read_json)
+rc_private	_yerlesim_yerleri	slotting_places	returns consolidation: kosucu (in code _slotting_places)
+rc_private	_bulma	finding	returns consolidation: kosucu (in code _finding)
+rc_private	_k_yerleri	k_places	returns consolidation: kosucu (in code _k_places)
+rc_private	_yayim_denetle	check_published	returns consolidation: kosucu (in code _check_published)
+rc_private	_hikaye	story	returns consolidation: kosucu (in code _story)
+rc_private	_tur_tablosu	trip_table	returns consolidation: hikaye (in code _trip_table)
+rc_private	_dagilim	spread	returns consolidation: hikaye (in code _spread)
+rc_private	_dolu_koridor	occupied_aisles	returns consolidation: hikaye (in code _occupied_aisles)
+rc_private	_gozlu	with_slot	returns consolidation: hikaye (in code _with_slot)
+rc_private	_yeri	standing	returns consolidation: hikaye (in code _standing)
+rc_private	_tur_kaydi	trip_record	returns consolidation: hikaye (in code _trip_record)
+rc_private	_yer	position	returns consolidation: hikaye (in code _position)
+rc_private	_ilk_araba	first_cart	returns consolidation: hikaye (in code _first_cart)
+rc_method	dolu_koridor	occupied_aisles	returns consolidation: Girdi
+rc_method	goz	slot	returns consolidation: Mesafe
+rc_method	m	m	returns consolidation: Mesafe
+rc_method	bolgeli	zoned	returns consolidation: Kol
+rc_method	tazelik	fresh	returns consolidation: Kosucu
+rc_method	kos	run	returns consolidation: Kosucu
+rc_method	y2_tablosu	s2_table	returns consolidation: Kosucu
+rc_method	_dosya	file	returns consolidation: Kosucu (in code _file)
+rc_method	_olcum_dosyasi	measurement_file	returns consolidation: Kosucu (in code _measurement_file)
+rc_method	olc	measure	returns consolidation: Kosucu
+rc_method	oku_olcum	read_measurements	returns consolidation: Kosucu
+rc_method	yaz	write	returns consolidation: Kosucu
+rc_method	kalibrasyon	calibration	returns consolidation: Kosucu
+rc_field	iade	returns	returns consolidation: Girdi
+rc_field	koli_tipi	carton_type	returns consolidation: Girdi
+rc_field	lokasyon	location	returns consolidation: Girdi
+rc_field	yerlesim	slotting	returns consolidation: Girdi
+rc_field	lokasyon_id	location_id	returns consolidation: Goz
+rc_field	x	x	returns consolidation: Goz
+rc_field	y	y	returns consolidation: Goz
+rc_field	no	no	returns consolidation: Goz
+rc_field	m	m	returns consolidation: Tur
+rc_field	durak	stops	returns consolidation: Tur
+rc_field	yol	path	returns consolidation: Tur
+rc_arm_field	ad	name	returns consolidation: Kol
+rc_arm_field	koli	carton	returns consolidation: Kol
+rc_arm_field	ayirma	sorting	returns consolidation: Kol
+rc_arm_field	kapanis	closing	returns consolidation: Kol
+rc_arm_field	rezerv	reserve	returns consolidation: Kol
+rc_arm_field	araba	cart	returns consolidation: Kol
+rc_arm_field	acik	open	returns consolidation: Kol
+rc_trip_field	no	no	returns consolidation: Koli, TurKaydi
+rc_trip_field	bolge	zone	returns consolidation: Koli, TurKaydi
+rc_trip_field	parti	batch	returns consolidation: Koli, TurKaydi
+rc_trip_field	adet	units	returns consolidation: Koli, TurKaydi
+rc_trip_field	hedef	target	returns consolidation: Koli, TurKaydi
+rc_trip_field	gozler	slots	returns consolidation: Koli, TurKaydi
+rc_trip_field	gun	day	returns consolidation: Koli, TurKaydi
+rc_trip_field	koliler	cartons	returns consolidation: Koli, TurKaydi
+rc_measure_field	isleme_saat	processing_hours	returns consolidation: Bilesen
+rc_measure_field	kapama_saat	closing_hours	returns consolidation: Bilesen
+rc_measure_field	yurume_saat	walk_hours	returns consolidation: Bilesen
+rc_measure_field	adet	units	returns consolidation: Bilesen
+rc_measure_field	ayirma_adet	sorted_units	returns consolidation: Bilesen
+rc_measure_field	arama_adet	searched_units	returns consolidation: Bilesen
+rc_measure_field	koli	cartons	returns consolidation: Bilesen
+rc_measure_field	tur	trips	returns consolidation: Bilesen
+rc_measure_field	durak	stops	returns consolidation: Bilesen
+rc_measure_field	km	km	returns consolidation: Bilesen
+rc_measure_field	rezerv	reserve	returns consolidation: Bilesen
+rc_measure_field	koli_tl	carton_try	returns consolidation: Olcum
+rc_measure_field	doluluk	fill	returns consolidation: Olcum
+rc_measure_field	kg_medyan	kg_median	returns consolidation: Olcum
+rc_measure_field	kg_p95	kg_p95	returns consolidation: Olcum
+rc_measure_field	acik_koli_ort	open_cartons_mean	returns consolidation: Olcum
+rc_measure_field	acik_koli_adet_ort	open_cartons_unit_mean	returns consolidation: Olcum
+rc_measure_field	acik_koli_ust	open_cartons_max	returns consolidation: Olcum
+rc_measure_field	bekleyen_adet	waiting_units	returns consolidation: Olcum
+rc_measure_field	kapasite_ihlali	capacity_breaches	returns consolidation: Olcum
+rc_measure_field	haftalik	weekly	returns consolidation: Olcum
+rc_measure_field	yillik	yearly	returns consolidation: Olcum
+rc_duration	ayirma_sn	sorting_sec	returns consolidation: names of the seconds in olcu
+rc_duration	arama_sn	searching_sec	returns consolidation: names of the seconds in olcu
+rc_duration	durak_sn	stop_sec	returns consolidation: names of the seconds in olcu
+rc_duration	kapama_sn	closing_sec	returns consolidation: names of the seconds in olcu
+rc_column	parti	batch	returns consolidation: frame columns
+rc_column	hacim	volume	returns consolidation: frame columns
+rc_column	kg	kg	returns consolidation: frame columns
+rc_column	goz	slot	returns consolidation: frame columns
+rc_column	koridor	aisle	returns consolidation: frame columns
+rc_column	bolge	sort_zone	returns consolidation: frame columns
+rc_column	gelis	arrival	returns consolidation: frame columns
+rc_column	dm3	dm3	returns consolidation: frame columns
+rc_column	kilo	kilos	returns consolidation: frame columns
+rc_column	kapsam	scope	returns consolidation: frame columns
+rc_column	cikis	leaves	returns consolidation: frame columns
+rc_column	kazanan	winner	returns consolidation: frame columns
+rc_column	fark_I0	gap_r0	returns consolidation: frame columns
+rc_column	fark_I1	gap_r1	returns consolidation: frame columns
+rc_summary	gun	days	returns consolidation: summary of the engine's returns measurement
+rc_summary	iade	returns	returns consolidation: summary of the engine's returns measurement
+rc_summary	adet	units	returns consolidation: summary of the engine's returns measurement
+rc_summary	koli_sayisi	carton_count	returns consolidation: summary of the engine's returns measurement
+rc_summary	koli_dolulugu	carton_fill	returns consolidation: summary of the engine's returns measurement
+rc_summary	koli_dolulugu_hacim	carton_fill_volume	returns consolidation: summary of the engine's returns measurement
+rc_summary	koli_tl	carton_try	returns consolidation: summary of the engine's returns measurement
+rc_summary	iscilik_saat	labour_hours	returns consolidation: summary of the engine's returns measurement
+rc_summary	isleme_saat	processing_hours	returns consolidation: summary of the engine's returns measurement
+rc_summary	kapama_saat	closing_hours	returns consolidation: summary of the engine's returns measurement
+rc_summary	yerlestirme_saat	putaway_hours	returns consolidation: summary of the engine's returns measurement
+rc_summary	yerlestirme_m	putaway_m	returns consolidation: summary of the engine's returns measurement
+rc_summary	dagitim_saat	redistribution_hours	returns consolidation: summary of the engine's returns measurement
+rc_summary	dagitim_m	redistribution_m	returns consolidation: summary of the engine's returns measurement
+rc_summary	kapasite_ihlali	capacity_breaches	returns consolidation: summary of the engine's returns measurement
+rc_point	P-IADE	p_returns	returns consolidation: point of the warehouse (P-RETURNS)
+rc_block	kalibre	calibrate	returns consolidation: runner block
+rc_block	manset	headline	returns consolidation: runner block
+rc_block	yerlesim	slotting	returns consolidation: runner block
+rc_block	olc	measure	returns consolidation: runner block
+rc_key	anahtar	key	returns consolidation: run.json
+rc_key	anahtarlar	keys	returns consolidation: run.json
+rc_key	parametreler	parameters	returns consolidation: run.json
+rc_key	pencere	window	returns consolidation: run.json
+rc_key	bas	start	returns consolidation: run.json
+rc_key	bit	end	returns consolidation: run.json
+rc_key	gun	days	returns consolidation: run.json
+rc_key	tam_haftalar	full_weeks	returns consolidation: run.json
+rc_key	yayimlanan	published	returns consolidation: run.json
+rc_key	saat	hours	returns consolidation: run.json
+rc_key	kalibrasyon	calibration	returns consolidation: run.json
+rc_key	isleme_yollar	processing_by_path	returns consolidation: run.json
+rc_key	toplam	total	returns consolidation: run.json
+rc_key	duyarliliklar	sensitivities	returns consolidation: run.json
+rc_key	berabere	tie	returns consolidation: run.json
+rc_key	nedenler	reasons	returns consolidation: run.json
+rc_key	bulma_basabas	finding_break_even	returns consolidation: run.json
+rc_key	hikaye	story	returns consolidation: run.json
+rc_key	kollar	arms	returns consolidation: run.json
+rc_key	K	k	returns consolidation: run.json (in code K)
+rc_key	y2	s2	returns consolidation: run.json
+rc_key	kal	cal	returns consolidation: run.json
+rc_key	manset	headline	returns consolidation: run.json
+rc_key	secilen	chosen	returns consolidation: run.json
+rc_key	kol	arm	returns consolidation: run.json
+rc_key	K_artan	k_growing	returns consolidation: run.json (in code K_growing)
+rc_key	K_toplam	k_totals	returns consolidation: run.json (in code K_totals)
+rc_key	K_artan_toplam	k_growing_totals	returns consolidation: run.json (in code K_growing_totals)
+rc_key	kontrol	control	returns consolidation: run.json
+rc_key	kontrol_toplam	control_totals	returns consolidation: run.json
+rc_key	olcum	measurement	returns consolidation: run.json
+rc_key	kosu	run	returns consolidation: run.json
+rc_s2_key	w	w	returns consolidation: record of the S2 slotting
+rc_s2_key	alfa	alpha	returns consolidation: record of the S2 slotting
+rc_s2_key	yontem	method	returns consolidation: record of the S2 slotting
+rc_s2_key	ozet	digest	returns consolidation: record of the S2 slotting
+rc_s2_key	kestirim	estimate	returns consolidation: record of the S2 slotting
+rc_story_key	kesif	discovery	returns consolidation: discovery and summaries
+rc_story_key	sahne	scene	returns consolidation: discovery and summaries
+rc_story_key	demo	demo	returns consolidation: discovery and summaries
+rc_story_key	ozet	summary	returns consolidation: discovery and summaries
+rc_story_key	satir	lines	returns consolidation: discovery and summaries
+rc_story_key	adet	units	returns consolidation: discovery and summaries
+rc_story_key	gozlu	with_slot	returns consolidation: discovery and summaries
+rc_story_key	gelen_satir	lines_arrived	returns consolidation: discovery and summaries
+rc_story_key	gun	days	returns consolidation: discovery and summaries
+rc_story_key	iadeli_gun	days_with_returns	returns consolidation: discovery and summaries
+rc_story_key	parti	batches	returns consolidation: discovery and summaries
+rc_story_key	urun	products	returns consolidation: discovery and summaries
+rc_story_key	tek_adet_satir	single_unit_lines	returns consolidation: discovery and summaries
+rc_story_key	online_adet	online_units	returns consolidation: discovery and summaries
+rc_story_key	gun_adet	units_per_day	returns consolidation: discovery and summaries
+rc_story_key	parti_adet	units_per_batch	returns consolidation: discovery and summaries
+rc_story_key	saat_adet	units_by_time	returns consolidation: discovery and summaries
+rc_story_key	dolu_koridor	occupied_aisles	returns consolidation: discovery and summaries
+rc_story_key	toplama_koridoru	pick_aisles	returns consolidation: discovery and summaries
+rc_story_key	dolu_koridor_y2	occupied_aisles_s2	returns consolidation: discovery and summaries
+rc_story_key	ortalama	mean	returns consolidation: discovery and summaries
+rc_story_key	medyan	median	returns consolidation: discovery and summaries
+rc_story_key	en_cok	most	returns consolidation: discovery and summaries
+rc_story_key	p95	p95	returns consolidation: discovery and summaries
+rc_story_key	koli_sayisi	carton_count	returns consolidation: discovery and summaries
+rc_story_key	tur_sayisi	trip_count	returns consolidation: discovery and summaries
+rc_story_key	km	km	returns consolidation: discovery and summaries
+rc_story_key	masa_rezerv_km	desk_reserve_km	returns consolidation: discovery and summaries
+rc_story_key	koli	carton	returns consolidation: discovery and summaries
+rc_story_key	tur	trip	returns consolidation: discovery and summaries
+rc_story_key	goz	slots	returns consolidation: discovery and summaries
+rc_story_key	koridor	aisles	returns consolidation: discovery and summaries
+rc_story_key	doluluk	fill	returns consolidation: discovery and summaries
+rc_story_key	kg	kg	returns consolidation: discovery and summaries
+rc_story_key	durak	stops	returns consolidation: discovery and summaries
+rc_story_key	m	m	returns consolidation: discovery and summaries
+rc_story_key	rezerv_m	reserve_m	returns consolidation: discovery and summaries
+rc_story_key	dk	min	returns consolidation: discovery and summaries
+rc_story_key	tek_koridorlu_koli	single_aisle_cartons	returns consolidation: discovery and summaries
+rc_story_key	koridor_gun	aisle_days	returns consolidation: discovery and summaries
+rc_story_key	bolunen_koridor_gun	split_aisle_days	returns consolidation: discovery and summaries
+rc_scene_key	tarih	date	returns consolidation: scene
+rc_scene_key	koli_no	carton_no	returns consolidation: scene
+rc_scene_key	parti	batch	returns consolidation: scene
+rc_scene_key	medyan	median	returns consolidation: scene
+rc_scene_key	aday	candidates	returns consolidation: scene
+rc_scene_key	koli	cartons	returns consolidation: scene
+rc_scene_key	adet	units	returns consolidation: scene
+rc_scene_key	satir	lines	returns consolidation: scene
+rc_scene_key	urun	products	returns consolidation: scene
+rc_scene_key	goz	slots	returns consolidation: scene
+rc_scene_key	koridor	aisles	returns consolidation: scene
+rc_scene_key	doluluk	fill	returns consolidation: scene
+rc_scene_key	kg	kg	returns consolidation: scene
+rc_scene_key	rezerv	reserve_slot	returns consolidation: scene
+rc_scene_key	masa_rezerv_m	desk_reserve_m	returns consolidation: scene
+rc_scene_key	dagitim_m	redistribution_m	returns consolidation: scene
+rc_scene_key	m	m	returns consolidation: scene
+rc_scene_key	dk	min	returns consolidation: scene
+rc_scene_key	masa_en_uzak_m	farthest_from_desk_m	returns consolidation: scene
+rc_scene_key	koridor_sirasi	aisle_sequence	returns consolidation: scene
+rc_scene_key	kategori	subcategories	returns consolidation: scene
+rc_scene_key	partiler	batches	returns consolidation: scene
+rc_scene_key	gun	day	returns consolidation: scene
+rc_scene_key	parti_i0	batch_r0	returns consolidation: scene
+rc_scene_key	parti_adet	batch_units	returns consolidation: scene
+rc_scene_key	parti_satir	batch_lines	returns consolidation: scene
+rc_scene_key	kollar	arms	returns consolidation: scene
+rc_scene_key	yer	standing	returns consolidation: scene
+rc_scene_key	gun_adet	day_units	returns consolidation: scene
+rc_scene_key	gun_koli_m	day_carton_m	returns consolidation: scene
+rc_scene_key	koli_m	carton_m	returns consolidation: scene
+rc_scene_key	deger	value	returns consolidation: scene
+rc_scene_key	donem	period	returns consolidation: scene
+rc_scene_key	pay	share	returns consolidation: scene
+rc_scene_key	turlar	trip_list	returns consolidation: scene
+rc_scene_key	tur	trips	returns consolidation: scene
+rc_scene_key	durak	stops	returns consolidation: scene
+rc_demo_key	tarih	date	returns consolidation: the example batch of the demo
+rc_demo_key	parti	batch	returns consolidation: the example batch of the demo
+rc_demo_key	satir	lines	returns consolidation: the example batch of the demo
+rc_demo_key	adet	units	returns consolidation: the example batch of the demo
+rc_demo_key	parti_sayisi	batch_count	returns consolidation: the example batch of the demo
+rc_demo_key	aday	candidates	returns consolidation: the example batch of the demo
+rc_demo_key	medyan_m	median_m	returns consolidation: the example batch of the demo
+rc_demo_key	kollar	arms	returns consolidation: the example batch of the demo
+rc_demo_key	ilk	first	returns consolidation: the example batch of the demo
+rc_demo_key	yuruyus	walks	returns consolidation: the example batch of the demo
+rc_demo_key	depo	dc	returns consolidation: the example batch of the demo
+rc_demo_key	koridor_x	aisle_x	returns consolidation: the example batch of the demo
+rc_demo_key	raf_y	bay_y	returns consolidation: the example batch of the demo
+rc_demo_key	boy	length	returns consolidation: the example batch of the demo
+rc_demo_key	masa	desk	returns consolidation: the example batch of the demo
+rc_demo_key	rezerv_x	reserve_x	returns consolidation: the example batch of the demo
+rc_demo_key	tur	trips	returns consolidation: the example batch of the demo
+rc_demo_key	koli	cartons	returns consolidation: the example batch of the demo
+rc_demo_key	goz	slots	returns consolidation: the example batch of the demo
+rc_demo_key	durak	stops	returns consolidation: the example batch of the demo
+rc_demo_key	m	m	returns consolidation: the example batch of the demo
+rc_demo_key	dk	min	returns consolidation: the example batch of the demo
+rc_report	KOSU	run	returns consolidation: rapor (in code RUN)
+rc_report	MERDIVEN	ladder	returns consolidation: rapor (in code LADDER)
+rc_report	BUYUK	large	returns consolidation: rapor (in code LARGE)
+rc_report	KONTROL	control	returns consolidation: rapor (in code CONTROL)
+rc_report	ARABA_CIFTLERI	cart_pairs	returns consolidation: rapor (in code CART_PAIRS)
+rc_report	KISA	short	returns consolidation: rapor (in code SHORT)
+rc_report	ADLAR	names	returns consolidation: rapor (in code NAMES)
+rc_report	YER_ADI	place_names	returns consolidation: rapor (in code PLACE_NAMES)
+rc_report	SAAT_ADI	time_names	returns consolidation: rapor (in code TIME_NAMES)
+rc_report	OLCULEN_KOLI	cartons_measured	returns consolidation: rapor (in code CARTONS_MEASURED)
+rc_report	DEMO_SN	demo_sec	returns consolidation: rapor (in code DEMO_SEC)
+rc_report	SAKIN_PAY	quiet_share	returns consolidation: rapor (in code QUIET_SHARE)
+rc_report	DEMO_KOLI	demo_cartons	returns consolidation: rapor (in code DEMO_CARTONS)
+rc_report	HARITA_SN	map_sec	returns consolidation: rapor (in code MAP_SEC)
+rc_report	KOL_BASLIK	arm_headers	returns consolidation: rapor (in code ARM_HEADERS)
+rc_report	BASAMAKLAR	steps	returns consolidation: rapor (in code STEPS)
+rc_report	CIFTLER	pairs	returns consolidation: rapor (in code PAIRS)
+rc_report	TOPLANAN	added_up	returns consolidation: rapor (in code ADDED_UP)
+rc_report	BOLUMLER	sections	returns consolidation: rapor (in code SECTIONS)
+rc_report	Eksik	missing	returns consolidation: rapor (in code Missing)
+rc_report	Veri	data	returns consolidation: rapor (in code Data)
+rc_report	_yok	none	returns consolidation: rapor (in code _none)
+rc_report	_sifir_mi	is_zero	returns consolidation: rapor (in code _is_zero)
+rc_report	s	s	returns consolidation: rapor
+rc_report	yd	pct	returns consolidation: rapor
+rc_report	isaretli	signed	returns consolidation: rapor
+rc_report	iyd	signed_pct	returns consolidation: rapor
+rc_report	baslik	heading	returns consolidation: rapor
+rc_report	alt	subheading	returns consolidation: rapor
+rc_report	tablo	table	returns consolidation: rapor
+rc_report	siralama	ranking	returns consolidation: rapor
+rc_report	oynanabilir	in_play	returns consolidation: rapor
+rc_report	yuzde	percent	returns consolidation: rapor
+rc_report	ek_saat	extra_hours	returns consolidation: rapor
+rc_report	koli_dm3	carton_dm3	returns consolidation: rapor
+rc_report	arabada_koli	cartons_per_cart	returns consolidation: rapor
+rc_report	adet_sn	unit_sec	returns consolidation: rapor
+rc_report	kosul	condition	returns consolidation: rapor
+rc_report	iki_kosul	both_conditions	returns consolidation: rapor
+rc_report	iki_taban	two_baselines	returns consolidation: rapor
+rc_report	kol_tablosu	arm_table	returns consolidation: rapor
+rc_report	koli_tablosu	carton_table	returns consolidation: rapor
+rc_report	oku	read	returns consolidation: rapor
+rc_report	_koridor_metni	aisle_text	returns consolidation: rapor (in code _aisle_text)
+rc_report	kesif	discovery	returns consolidation: rapor
+rc_report	_parcalar	parts	returns consolidation: rapor (in code _parts)
+rc_report	lumoda	lumoda	returns consolidation: rapor
+rc_report	varsayimlar	assumptions	returns consolidation: rapor
+rc_report	kalibrasyon	calibration	returns consolidation: rapor
+rc_report	ana_tablo	main_table	returns consolidation: rapor
+rc_report	_berabere_cumlesi	tie_sentence	returns consolidation: rapor (in code _tie_sentence)
+rc_report	bulma_satirlari	finding_lines	returns consolidation: rapor
+rc_report	manset	headline	returns consolidation: rapor
+rc_report	yollar	paths	returns consolidation: rapor
+rc_report	yillar	years	returns consolidation: rapor
+rc_report	haftalar	weeks	returns consolidation: rapor
+rc_report	_ek_haric	without_extra	returns consolidation: rapor (in code _without_extra)
+rc_report	basamaklar	steps_section	returns consolidation: rapor
+rc_report	kontroller	controls	returns consolidation: rapor
+rc_report	bolge_sayisi	zone_count	returns consolidation: rapor
+rc_report	koli_boyu	carton_size	returns consolidation: rapor
+rc_report	basabas_cumlesi	break_even_sentence	returns consolidation: rapor
+rc_report	basabaslar	break_evens	returns consolidation: rapor
+rc_report	uclu	trio	returns consolidation: rapor
+rc_report	harita_tablosu	map_table	returns consolidation: rapor
+rc_report	_buyuk_koli_sayisi	large_carton_count	returns consolidation: rapor (in code _large_carton_count)
+rc_report	iki_saniye	two_seconds	returns consolidation: rapor
+rc_report	duyarlilik	sensitivity	returns consolidation: rapor
+rc_report	yerlesim	slotting	returns consolidation: rapor
+rc_report	_parti_adi	batch_name	returns consolidation: rapor (in code _batch_name)
+rc_report	sahne	scene	returns consolidation: rapor
+rc_report	demo_sonuclari	demo_results	returns consolidation: rapor
+rc_report	demo	demo	returns consolidation: rapor
+rc_report	sinirlar	limits	returns consolidation: rapor
+rc_report	_yakin	close	returns consolidation: rapor (in code _close)
+rc_report	denetimler	checks	returns consolidation: rapor
+rc_report	korunum	conservation	returns consolidation: rapor
+rc_report	main	main	returns consolidation: rapor
+rc_report_method	medyan	median	returns consolidation: Veri
+rc_report_method	medyan_yuzde	median_pct	returns consolidation: Veri
+rc_scenario	KOK	root	returns consolidation: senaryolar (in code ROOT)
+rc_scenario	BUTCE	budget	returns consolidation: senaryolar (in code BUDGET)
+rc_scenario	METRE_PAYI	metre_tolerance	returns consolidation: senaryolar (in code METRE_TOLERANCE)
+rc_scenario	BASLANGIC	start	returns consolidation: senaryolar (in code START)
+rc_scenario	KOLILER	cartons	returns consolidation: senaryolar (in code CARTONS)
+rc_scenario	DUZENLER	arrangements	returns consolidation: senaryolar (in code ARRANGEMENTS)
+rc_scenario	_tam	whole	returns consolidation: senaryolar (in code _whole)
+rc_scenario	_kucuk	lower	returns consolidation: senaryolar (in code _lower)
+rc_scenario	yollar	walks	returns consolidation: senaryolar
+rc_scenario	_boy	length	returns consolidation: senaryolar (in code _length)
+rc_scenario	plan	plan	returns consolidation: senaryolar
+rc_scenario	hukum	verdict	returns consolidation: senaryolar
+rc_scenario	_koli	carton	returns consolidation: senaryolar (in code _carton)
+rc_scenario	aciklama	notes	returns consolidation: senaryolar
+rc_scenario	uret	build	returns consolidation: senaryolar
+rc_scenario	_surum	version	returns consolidation: senaryolar (in code _version)
+rc_scenario	metin	text	returns consolidation: senaryolar
+rc_scenario	yaz	write	returns consolidation: senaryolar
+rc_scenario	main	main	returns consolidation: senaryolar
+rc_plan_key	masa	desk	returns consolidation: the plan drawn in the demo
+rc_plan_key	ad	name	returns consolidation: the plan drawn in the demo
+rc_plan_key	rezerv_x	reserve_x	returns consolidation: the plan drawn in the demo
+rc_plan_key	baslik	title	returns consolidation: the plan drawn in the demo
+rc_verdict_key	hukum	verdict	returns consolidation: the verdict above the demo's cards
+rc_verdict_key	soz	word	returns consolidation: the verdict above the demo's cards
+rc_verdict_key	ad	name	returns consolidation: the verdict above the demo's cards
+rc_verdict_key	not	note	returns consolidation: the verdict above the demo's cards
+rc_parameter_key	baslangic	start	returns consolidation: demo parameter
+rc_parameter_key	ayirma	sorting	returns consolidation: demo parameter
+rc_parameter_key	arama	searching	returns consolidation: demo parameter
+rc_parameter_key	koli	carton	returns consolidation: demo parameter
+measure	ayirmadan_saat	unsorted_hours	returns consolidation: demo measure
+measure	rafta_ara_saat	shelf_search_hours	returns consolidation: demo measure
+measure	masada_ayir_saat	desk_sort_hours	returns consolidation: demo measure
+measure	lumoda_fark_saat	gap_to_lumoda_hours	returns consolidation: demo measure
+measure	araba_fark_saat	gap_to_cart_hours	returns consolidation: demo measure
