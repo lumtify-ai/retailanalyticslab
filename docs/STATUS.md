@@ -440,6 +440,36 @@ Phase 0 (glossary):
      answered 404 and older pages showed their old text; wait before reading that as a
      failed deploy.
 
+10. **Returns Consolidation (2026-12-25, branch `returns-consolidation`).** The Turkish
+   edition published the fourth Warehousing and Logistics series (main 7fa743f);
+   `port-status` listed 7 items: 5 articles, series page, demo.
+   - **Pin unchanged (86699f3).** Nothing under the Turkish `veri/` differs since.
+   - **Case code:** `cases/returns-consolidation/` (package `returns_consolidation`, 12
+     modules ported plus `engine.py`; `report.py`, `scenarios.py`, `number_check.py`,
+     `site_demo.py`). It uses `warehouse_picking` and `warehouse_slotting` as they are. No
+     full English run.
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 15 passed, about a minute): carton
+     plans, trips and measures of every arm and K, every JSON file of the runner, the
+     report, the demo.
+   - **On the full layer, once, by hand:** R0, R1, R2, R4 (K = 12) and R2 with the Large
+     carton measured with the English code on `data/output/en/logistics/` give the hours of
+     the Turkish report (25,587; 21,983; 21,758; 20,912; 20,071), and R0 equals the
+     published record.
+   - **Series:** `/warehousing/returns-consolidation/`: Full carton, empty cart; A return's
+     way back; Filling the cart; At the desk or at the shelf?; Cart first, then carton.
+     `tests/test_articles.py`: every number of every article is in the Turkish `rapor.txt`,
+     and each article has exactly the numbers of its Turkish twin. No stale Turkish figure
+     was found.
+   - **Demo:** 32 results (two extra times and the carton), a verdict in words above the
+     cards, opens on 10 s, 10 s and Medium (`start` in the scenario file); the plan starts at
+     the returns desk. The HTML of the 13 earlier demos did not change; a test holds their
+     digests.
+   - Site: 156 pages, 467 tests passed, 1 skipped. Demo, two articles and the series page
+     checked in the preview (demo and an article on mobile too). `export-pairs`: 155 pairs,
+     7 of them new; the Turkish site's 470 tests pass with the new `ingilizce.json`.
+   - **Not merged, pushed or deployed:** waits for the owner. The new `ingilizce.json` is not
+     committed in the Turkish repo.
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -710,3 +740,16 @@ Phase 0 (glossary):
   `tests/test_canonical_order.py` does.
 - 2026-12-24: the demo's captions put a space after the level's name, which the Turkish
   component lacks ("Yer katıbu saatte" to a screen reader; the margin hides it on screen).
+- 2026-12-25: Returns Consolidation names: series "Returns Consolidation"
+  (`returns-consolidation`, the owner's suggestion), the five article titles above. The
+  map's algorithm keeps its name "Returns packing optimisation" (`returns-packing`). Prose
+  terms: returns desk, reserve, full cart, delivery (Turkish "kargo partisi"), sorting at
+  the desk, searching at the shelf, carrying unsorted; cartons Medium, Large, Extra Large.
+  No new glossary term, as in Turkish. Arms R0-R4 in code and report only.
+- 2026-12-25: Returns Consolidation claims kept as strong as the Turkish ones and no
+  stronger: the suggested arrangement was a control, not on the list written beforehand;
+  the extra 10 seconds for sorting and for searching are assumptions and the two are a tie;
+  cart first depends on Lumoda's small warehouse; longer finding in a large carton and
+  tiredness were not measured. A site test holds these sentences in place.
+- 2026-12-25: returns that arrive in the same minute are filled in the Turkish order of
+  their ids (`inputs.return_rank`), because the order decides which carton a return goes into.
