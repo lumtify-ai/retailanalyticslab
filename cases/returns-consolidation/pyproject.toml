@@ -1,0 +1,26 @@
+[project]
+name = "returns-consolidation"
+version = "0.1.0"
+description = "Returns consolidation case of the Retail Analytics Lab: which carton does a returned item go into and how does the carton get to the shelf (R0-R4 on the logistics layer)"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/iade-kolileme). The shared library (cases/shared) brings the canonical
+# order and the number check; the process pool, the log and the adapter to the generator come from the picking case
+# (cases/warehouse-picking) and the other slotting from the slotting case (cases/warehouse-slotting). Both are only read.
+# The generator `perakende-veri` and the glossary package `retail-lab-data` come from data/. Setup: README.
+dependencies = ["retail-analytics", "warehouse-picking", "warehouse-slotting", "duckdb>=1.0", "pandas>=2.2,<3", "numpy>=1.26,<3", "pyarrow>=16"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["returns_consolidation*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+# the parity tests run the Turkish case next to this repo on the same toy world: `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = ["parity: compares this case with the Turkish code on the toy world"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
