@@ -467,8 +467,10 @@ Phase 0 (glossary):
    - Site: 156 pages, 467 tests passed, 1 skipped. Demo, two articles and the series page
      checked in the preview (demo and an article on mobile too). `export-pairs`: 155 pairs,
      7 of them new; the Turkish site's 470 tests pass with the new `ingilizce.json`.
-   - **Not merged, pushed or deployed:** waits for the owner. The new `ingilizce.json` is not
-     committed in the Turkish repo.
+   - **Live (2026-12-25, owner approved):** `returns-consolidation` fast-forwarded into `main`
+     (efa3396), pushed, deployed to Cloudflare Workers; then the Turkish `main` pushed
+     (2d5b118), which its Workers Build published. The seven new pages answer 200 and each
+     links to its Turkish page and back.
 
 ## Decisions log
 
