@@ -5,13 +5,15 @@
 // no plan it prints nothing, so the other demos' HTML does not change. The contract, the
 // scale and the text are in src/lib/warehousePlan.ts. If the plan carries levels too (Warehouse
 // Slotting), the levels are printed first and the tours are written shorter (six results on one
-// page); the HTML of a plan without them does not change.
+// page). A plan with a returns desk (Returns Consolidation, thirty-two results) writes its tours the
+// same way; the HTML of the other plans does not change.
 
 import {
   pathPoints,
   planPoint,
   planSize,
   planTitle,
+  reserveArea,
   shelfPath,
   slotMarks,
   slotPath,
@@ -23,11 +25,13 @@ import ShelfLevels from './ShelfLevels.astro'
 
 interface Props {
   plan?: Plan
-  orders: number
+  /** The orders the tours pick; a plan that carries its own title has none. */
+  orders?: number
 }
 
-const { plan, orders } = Astro.props
+const { plan, orders = 0 } = Astro.props
 const size = plan && planSize(plan)
+const reserve = plan && reserveArea(plan)
 const example = plan?.tours[plan.example]
 const [dispatchX, dispatchY] = plan ? planPoint(plan, plan.dispatch).map(Number) : [0, 0]
 ---
@@ -44,7 +48,8 @@ const [dispatchX, dispatchY] = plan ? planPoint(plan, plan.dispatch).map(Number)
         <title>{planTitle(plan, orders)}</title>
         <path class="plan-shelf" d={shelfPath(plan)} />
         <path class="plan-divider" d={slotPath(plan)} />
-        {plan.levels ? (
+        {reserve && <path class="plan-reserve" d={reserve.d} />}
+        {plan.levels || plan.desk ? (
           <>
             <g class="plan-tour" stroke-opacity={tourOpacity(plan.tours.length)}>
               {plan.tours.map((tour) => (
@@ -71,7 +76,14 @@ const [dispatchX, dispatchY] = plan ? planPoint(plan, plan.dispatch).map(Number)
           return <circle class="plan-example-slot" cx={x} cy={y} r="5" />
         })}
         <rect class="plan-dispatch" x={dispatchX - 9} y={dispatchY - 9} width="18" height="18" />
-        <text class="plan-text" x={dispatchX + 20} y={dispatchY + 8}>Dispatch area</text>
+        {plan.desk && reserve ? (
+          <>
+            <text class="plan-text desk" x={dispatchX - 20} y={dispatchY + 9}>{plan.desk.name}</text>
+            <text class="plan-text reserve" x={reserve.label[0]} y={reserve.label[1]}>Reserve</text>
+          </>
+        ) : (
+          <text class="plan-text" x={dispatchX + 20} y={dispatchY + 8}>Dispatch area</text>
+        )}
       </svg>
     </>
   )

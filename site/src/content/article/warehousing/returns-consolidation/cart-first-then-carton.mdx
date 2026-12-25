@@ -1,0 +1,259 @@
+---
+title: Cart first, then carton
+type: results
+order: 5
+summary: >-
+  Where should a warehouse start to shorten the way back of its returns, when is
+  it the turn of sorting the products, and how do you measure your own seconds?
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+
+Where should a warehouse start if it wants to shorten the way back of its
+returns? At the start of the series Deniz was proud of the full cartons, and
+Pars saw one of those cartons travel on a cart all by itself. Since then we
+have tried filling the cart, using a larger carton, not stopping at reserve
+and sorting the products, each on its own. In this article we put them in
+order.
+
+## The order
+
+We start from Lumoda's way today: the cartons go to reserve one at a time,
+then to the shelves one at a time. Every row adds one step on top of the row
+before. In the step that skips reserve, the open carton is also closed when
+the carrier's delivery is finished. A minus means fewer hours. The last row
+contains ten seconds of extra sorting time per product:
+
+| Step | Against the step before, hours | Against Lumoda, % | Against the full cart, % |
+|---|---:|---:|---:|
+| Fill the cart | −3,605 | −14.8% | |
+| Use a larger carton | −1,677 | −21.7% | −8.1% |
+| Skip reserve | −234 | −22.7% | −9.2% |
+| Sort at the desk | +384 | −21.1% | −7.4% |
+
+The first two steps bring almost all of the saving. Neither gives the person
+at the desk any new work. The third is small. The fourth, with the seconds we
+assumed, adds a few hours. But the gap is under our threshold of two per cent,
+so sorting and not sorting are a tie. When it is a tie, we choose the one that
+does not ask for extra work.
+
+"So we won't sort," says Deniz.
+
+"Not for now," says Pars. "If the extra time of sorting drops well below nine
+seconds per product, we will."
+
+The logic of the order is this. Filling the cart needs no new equipment: the
+cart is there, the cartons are there, the work at the desk is the same. In
+return, some cartons wait for the cart to fill. A larger carton needs new
+cartons and a little muscle. Sorting is work that is paid for again with every
+single product.
+
+That is why the cart comes first: it asks for no extra time at the desk or at
+the shelf, and it saved in every pair we measured with the cart and without
+it. A team that sorts the products very fast, with an extra time under 6.5
+seconds, may beat the full cart even if it takes the cartons from the desk to
+the shelves one at a time. But filling the cart saves for that team as well.
+
+The large carton takes away part of the walking by itself. There is less
+walking left for sorting to save, while its price per product stays the same.
+That is why we left sorting to the very end. If it still saves there, it
+really does save.
+
+What we suggest is the third row of the table: **a full cart, a large carton,
+straight from the desk to the shelves.** By a large carton we mean one with
+1.6 times the volume of Lumoda's. Over two years this arrangement takes 5,516
+hours fewer than Lumoda's way and 1,912 fewer than the full cart.
+
+As we said in the [third article](/warehousing/returns-consolidation/filling-the-cart/),
+this arrangement was not on the list of candidates we had written down
+beforehand; we measured it as a control, and once we charged both sorting and
+searching an extra ten seconds, it took fewer hours than everything on the
+list.
+
+The suggestion has one condition: finding a product in the large carton must
+not take much longer. Our calculation does not count that. If it takes 2.3
+seconds longer per product, sorting at the desk with today's carton and ten
+seconds extra catches up with our suggestion. If it takes 5.2 seconds longer,
+so does the full cart.
+
+## Measure your own seconds
+
+The numbers that decide are assumptions for us; for you they can be
+measurements. A stopwatch and half a day are enough. What you are going to
+measure is the **extra** time of sorting, not the time of the whole job.
+
+**At the desk:**
+
+1. Have one person put two hundred products from one delivery into the only
+   open carton in front of them.
+2. Have the same person take another two hundred products from the same
+   delivery and this time sort them into zones. Keep as many cartons open as
+   the number of zones you have in mind.
+3. In both trials, stop the stopwatch while a carton is being taped. The
+   calculation counts the taping separately.
+4. Divide each time by two hundred and take the first from the second. What is
+   left is your extra time.
+
+Say a product took forty seconds with one carton, and forty-six when sorting
+into twelve. Your extra time is six seconds. Had it come out at fifty-three
+instead of forty-six, your extra time would be thirteen seconds, and by the
+limits below the decision would go the other way.
+
+Forgetting to subtract is the easiest mistake to make. At Lumoda, checking a
+product and putting it into the carton takes 41.2 seconds as it is. Someone
+who takes that number for the time of sorting rules sorting out before it has
+started.
+
+**At the shelf** the way is the same. Start the stopwatch when the worker
+stops in front of the slot, and stop it when the last product for that slot is
+in their hand. Do this first with a single open carton on the cart, then with
+all of the cartons, of the same size, open. Divide both times by the number of
+products found. The difference between them is the extra time of searching at
+the shelf.
+
+If you are going to use a larger carton you need one more trial: a single open
+carton again, but this time a large one. The difference from your single
+carton of today tells you how much longer finding takes.
+
+Then compare what you have measured with the limits:
+
+- **Using a larger carton:** on a full cart, it saves if finding a product in
+  the large carton takes less than 4.5 seconds longer.
+- **With the large carton:** sorting at the desk saves if it takes under 9.0
+  seconds, searching at the shelf if it takes under 8.0.
+- **With the carton Lumoda has today:** the limits are 12.3 and 11.7 seconds.
+
+The limits for sorting and searching are against taking the same carton
+straight to the shelves with no sorting at all. Those for the desk are for
+twelve zones; with fewer zones the limit comes down. If you are very close to
+a limit, count the two ways as a tie.
+
+These numbers come from the walking at Lumoda. Lumoda's warehouse is small; on
+most days its stock stands in twelve aisles. Even today's carton goes round
+most of them. In a warehouse with many more aisles, the large carton may count
+for less and the limit for sorting may be higher. Then sorting may not be the
+last step. We did not measure that.
+
+For your own warehouse, work it out roughly like this: however many seconds
+the walking per product gets shorter when you sort, your extra time can be at
+most that much. At the desk the limit is a little lower, because there are
+more cartons to close as well.
+
+On the [demo page](/warehousing/returns-consolidation/demo/) you can choose
+the two extra times and the carton size yourself. The carton Lumoda has today
+is called Medium there. Watch for the places that say tie. If the gap is that
+small, the hours do not decide; the space around the desk and the habits of
+the team do.
+
+## If your cart is already full
+
+If your cart already goes out with as many cartons as it takes, the first row
+is behind you. Start from the second: use a larger carton, then skip reserve.
+If the worker goes out with two or three cartons, fill the cart first. Part of
+that saving is still waiting for you.
+
+If you cannot use a larger carton, say because of the weight limit, the next
+step is skipping reserve. With Lumoda's carton it saves only 224 hours more on
+top of the full cart. After that the real question is sorting. With today's
+carton the limit for sorting is higher, but measure first all the same.
+
+## If you have just rearranged your shelves
+
+In the [Warehouse Slotting](/warehousing/warehouse-slotting/) series we
+suggested moving the products that are wanted a lot to low slots near the
+dispatch area. We measured the arrangements of this series again with the
+shelves of that suggestion.
+
+The start of the order stayed the same. A full cart, a large carton and
+straight to the shelves came first of the arrangements we measured there too.
+On those shelves it takes 4,818 hours fewer than Lumoda's way and 1,429 fewer
+than the full cart. Only the limit for finding a product in the large carton
+gets tighter: if it takes 3.9 seconds longer, the lead over the full cart is
+gone.
+
+Sorting fell behind. With Lumoda's carton and ten seconds extra, sorting at
+the desk took 430 hours more even than the full cart, and searching at the
+shelf 441 more. Raising the number of zones to the number of aisles there was
+not enough to put sorting ahead either. The main reason is this. On well laid
+out shelves there is less walking even with no sorting: the walking of a full
+cart that goes straight from the desk to the shelves falls from 5,696 hours to
+4,376. There is less walking for sorting to cut, while the seconds paid per
+product stay the same. There the limit for sorting at the desk is 8.1 seconds
+with Lumoda's carton and 6.5 with the large one.
+
+A warehouse that has put its shelves in order need not hurry to sort. If you
+mean to change your slotting, work out the limit for your extra time from the
+new shelves as well.
+
+## What the measurement cannot see
+
+The seconds for sorting and searching are assumptions. And the savings we give
+against Lumoda are only for a warehouse that carries its cartons one at a
+time.
+
+The median large carton weighs 11.8 kilos, but our calculation knows nothing
+about getting tired, back pain, or a worker slowing down in the afternoon.
+
+The returns cart meets pickers in the aisle, and returns pile up at the desk.
+Neither is in the calculation. A product that skips reserve may go back on
+sale sooner; we could not measure that either. Nor do the hours saved turn
+into money by themselves; what to do with them is a decision of its own.
+
+## What is hard in your data
+
+People who are watched with a stopwatch speed up. Do not trust the number of
+the first day. Keep the trial going for a few days, and take the number after
+people have got used to sorting. Change which trial comes first every day as
+well, so that tiredness is not always charged to the same side.
+
+A product that goes into the wrong carton is extra time too. Someone who sorts
+fast but puts a few products in the wrong place in every carton has only
+passed the work on to the person at the shelf. Count the mistakes in the trial
+as well.
+
+Do not make two changes in the same week. Measure once the cart is full, and
+measure again once the carton is larger. Otherwise you cannot tell which of
+them helped.
+
+Returns also need an owner. If the desk belongs to one team and the shelves to
+another, one of them pays the extra seconds at the desk and the other sees
+what is saved on the walking. Put the two in the same report.
+
+## The second line on the board
+
+A few weeks later Pars stops by the returns desk to see Deniz. At the top of
+the board it still says how full the cartons are. Under it, a line has been
+added by hand: how many cartons were on the cart?
+
+"It says eight," says Pars.
+
+"That was yesterday. Today we're trying the large carton, so it'll be five."
+
+"What do the workers say?"
+
+"That the carton's heavy. But better than walking the same way twice."
+
+Deniz holds out the stopwatch to Pars.
+
+"And this is for the sorting. You said you'd hold it." 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published.
+Because Lumoda is a synthetic chain, we could carry the same returns again
+with eighteen different arrangements without ever touching a carton. In a real
+warehouse, how heavy a carton is, how much space there is around the desk and
+how many seconds sorting takes can only be learned by measuring on the floor.
+
+<Fragment slot="end">
+
+It reads your returns records, the map of your shelves and the seconds you
+have measured on the floor together, and shows separately how many hours
+filling the cart, a larger carton and sorting are worth in your warehouse.
+Which step to take when is for you to decide.
+
+</Fragment>
+
+</Lumtify>

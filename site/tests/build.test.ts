@@ -1217,6 +1217,7 @@ describe('the Warehouse Picking series', () => {
   it('the map and the warehouse plan are only on their own demo pages', () => {
     const drawn = allPages().filter(({ path, html }) => path.endsWith('/demo/index.html') && /<svg\b/.test(html))
     expect(drawn.map(({ path }) => path).sort()).toEqual([
+      'warehousing/returns-consolidation/demo/index.html',
       'warehousing/route-optimisation/demo/index.html',
       'warehousing/warehouse-picking/demo/index.html',
       'warehousing/warehouse-slotting/demo/index.html',
@@ -1361,6 +1362,174 @@ describe('the Warehouse Slotting series', () => {
     const start = html.indexOf('<div class="demo" id="demo-warehouse-picking"')
     const part = html.slice(start, html.indexOf('</main>', start))
     expect(createHash('sha256').update(part).digest('hex')).toBe('ba9c9c2565cbfe944cf54ba8bec7c4f73251e51d7a7a02c8e849ee4f7adb7114')
+  })
+})
+
+describe('the Returns Consolidation series', () => {
+  const ROOT_PATH = 'warehousing/returns-consolidation/'
+  const ARTICLES = [
+    'full-carton-empty-cart',
+    'a-returns-way-back',
+    'filling-the-cart',
+    'at-the-desk-or-at-the-shelf',
+    'cart-first-then-carton',
+  ]
+  const demo = () => read(`${ROOT_PATH}demo/index.html`)
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/\s+/g, ' ')
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`))
+  const count = (part: string, pattern: RegExp) => (part.match(pattern) ?? []).length
+
+  /** The HTML of one demo result. */
+  function result(html: string, key: string): string {
+    const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+    expect(start, key).toBeGreaterThan(-1)
+    const next = html.indexOf('<div class="demo-result"', start + 1)
+    return html.slice(start, next > -1 ? next : html.indexOf('<p class="plan-note">', start))
+  }
+
+  it('the overview lists the five articles in order and links to the demo; the stage lists the series', () => {
+    const overview = read(`${ROOT_PATH}index.html`)
+    const places = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(places.every((place) => place > -1)).toBe(true)
+    expect([...places].sort((a, b) => a - b)).toEqual(places)
+    expect(overview).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(read('warehousing/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    // The last article links to the demo and to the series that changes the slotting.
+    const last = read(`${ROOT_PATH}${ARTICLES[4]}/index.html`)
+    for (const url of [`/${ROOT_PATH}demo/`, '/warehousing/warehouse-slotting/']) expect(last).toContain(`<a href="${url}">`)
+  })
+
+  it('the series page opens with a question, names Deniz and Pars, links to its neighbours, and gives away no result', () => {
+    const { content, data } = matter(readFileSync(join(__dirname, '../src/content/series/warehousing/returns-consolidation.md'), 'utf-8'))
+    expect(data).toMatchObject({ title: 'Returns Consolidation', area: 'warehousing', algorithms: ['returns-packing'], demo: true })
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    for (const words of ['Deniz', 'Pars', '](/warehousing/warehouse-picking/)', '](/warehousing/warehouse-slotting/)']) expect(content).toContain(words)
+    expect(content + data.summary).not.toMatch(/\d/)
+  })
+
+  it('demo: 4 × 4 × 2 results, opens on 10, 10 and Medium; the cards and the verdict come from the scenario file', async () => {
+    const { default: data } = await import('../src/data/scenarios/returns-consolidation.json')
+    const html = demo()
+    const [sorting, searching, carton] = data.parameters
+    expect([sorting.values, searching.values, carton.values]).toEqual([[0, 5, 10, 15], [0, 5, 10, 15], ['medium', 'large']])
+    expect(Object.keys(data.results)).toEqual(
+      sorting.values.flatMap((a) => searching.values.flatMap((r) => carton.values.map((k) => `${a}|${r}|${k}`))),
+    )
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => [x.match(/name="([^"]+)"/)![1], x.match(/value="([^"]+)"/)![1]])
+    expect(checked).toEqual([
+      ['returns-consolidation-sorting', '10'],
+      ['returns-consolidation-searching', '10'],
+      ['returns-consolidation-carton', 'medium'],
+    ])
+    // A browser without :has() shows the result of the combination that looks selected.
+    expect(html).toContain('.demo-results > [data-key="10|10|medium"] { display: block }')
+    expect(html).not.toContain('.demo-result:first-of-type')
+    for (const p of [sorting, searching]) {
+      expect(p.label).toMatch(/^Extra time .*single open carton/)
+      expect(html).toContain(`<legend>${p.label}</legend>`)
+    }
+    const whole = (x: number) => x.toLocaleString('en-GB')
+    for (const [key, { summary, verdict, plan }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      const cards = [
+        ['Carrying unsorted (hours)', summary.unsorted_hours],
+        ['Searching at the shelf (hours)', summary.shelf_search_hours],
+        ['Sorting at the desk (hours)', summary.desk_sort_hours],
+        ['Fewest hours vs Lumoda (hours)', summary.gap_to_lumoda_hours],
+        ['Fewest hours vs the full cart (hours)', summary.gap_to_cart_hours],
+      ] as const
+      for (const [label, value] of cards) expect(part, `${key}: ${label}`).toContain(`<dt>${label}</dt><dd>${whole(value)}</dd>`)
+      expect(count(part, /<dt>/g), key).toBe(cards.length)
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      expect(plain(part), key).toContain(plan.method)
+      expect(plain(part), key).toContain(plan.condition)
+      // The verdict names the smallest of the three cards, and no winner under the 2% threshold.
+      const names = ['carrying unsorted', 'searching at the shelf', 'sorting at the desk']
+      const hours = [summary.unsorted_hours, summary.shelf_search_hours, summary.desk_sort_hours]
+      expect(verdict.name.startsWith(names[hours.indexOf(Math.min(...hours))]), key).toBe(true)
+      const [first, second] = [...hours].sort((a, b) => a - b)
+      expect(verdict.word, key).toBe(second - first < 0.02 * first ? 'Tie' : 'Fewest hours')
+    }
+  })
+
+  it('demo: the notes say the limit of the large carton and that the extra times are assumptions; no script, no arm code', async () => {
+    const { default: data } = await import('../src/data/scenarios/returns-consolidation.json')
+    const html = demo()
+    expect(count(html, /<p class="plan-note">/g)).toBe(data.notes.length)
+    const note = plain(html.slice(html.indexOf('<p class="plan-note">')))
+    for (const paragraph of data.notes) expect(note).toContain(paragraph)
+    for (const words of ['Neither is a measurement, both are assumptions', 'The hours do not count that', 'takes 4.6 seconds longer', 'Choose Large to see it']) {
+      expect(note).toContain(words)
+    }
+    // The sentences of the Warehouse Picking plan do not come here.
+    const own = plain(html.slice(html.indexOf('<div class="demo"'))).split('Every combination')[0]
+    for (const words of ['late order', 'Late order', 'ispatch area', 'picker leaves']) expect(own).not.toContain(words)
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html)).not.toMatch(/\bR[0-4]\b|\bK\s*=/)
+  })
+
+  it('demo plans: one titled picture per result, a line per carton; the page stays under 400 KB', async () => {
+    const { default: data } = await import('../src/data/scenarios/returns-consolidation.json')
+    const html = demo()
+    for (const [key, { plan }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      const titles = [...part.matchAll(/<svg[^>]*role="img"[^>]*>\s*<title>([^<]+)<\/title>/g)].map(([, title]) => title)
+      expect(titles, key).toEqual([plan.title])
+      expect(count(part, /<svg\b/g), key).toBe(1)
+      const tours = part.match(/<g class="plan-tour"[^>]*>([\s\S]*?)<\/g>/)![1]
+      expect(count(tours, /<path d="M/g), key).toBe(plan.tours.length)
+      expect(count(part, /class="plan-example"/g), key).toBe(1)
+      expect(part, key).toContain('>Returns desk</text>')
+      expect(part, key).toContain('>Reserve</text>')
+    }
+    expect(Buffer.byteLength(html)).toBeLessThan(400 * 1024)
+  })
+
+  it('the demos of the other series did not change with the options and the drawing this series added', () => {
+    // The digests are from the build before this series. If a demo is changed on purpose, renew only its own.
+    const BEFORE: Record<string, string> = {
+      'block-transfer': 'df779847c8de7291',
+      'broken-size-transfer': 'fbcfb30563f0aa75',
+      'initial-allocation': '8fe2470cbab7a4c0',
+      'life-cycle-curve': '79d8593e24a2e96b',
+      'markdown-calendar': '7ea495668dc132d6',
+      'route-optimisation': '219265d5f5665f68',
+      'size-and-pack': 'a0939dbe126d733d',
+      'sku-rationalisation': '408d3110a23f62ef',
+      'store-grouping': '99545c1b75cce559',
+      'transfer-profit': '63f97db23f2d5fd2',
+      'warehouse-picking': '31ad305d505337ae',
+      'warehouse-slotting': '362c9428e1f49c4d',
+      'warehouse-to-store': '619aa482ef536fea',
+    }
+    const found: Record<string, string> = {}
+    for (const { html } of allPages()) {
+      for (const [, name] of html.matchAll(/<div class="demo" id="demo-([^"]+)"/g)) {
+        if (!(name in BEFORE)) continue
+        const start = html.indexOf(`<div class="demo" id="demo-${name}"`)
+        found[name] = createHash('sha256').update(html.slice(start, html.indexOf('<p class="demo-note">', start))).digest('hex').slice(0, 16)
+        expect(found[name], name).toBe(BEFORE[name])
+      }
+    }
+    expect(found).toEqual(BEFORE)
+  })
+
+  it('says openly that the suggestion was not on the list, that the seconds are assumed, and what the order depends on', () => {
+    const third = text('filling-the-cart')
+    expect(third).toContain('the large carton was not on that list. We measured it only as a control')
+    expect(third).toContain('we made this check after we had seen the result')
+    expect(third).toContain('We did not measure how much longer it takes')
+    const fourth = text('at-the-desk-or-at-the-shelf')
+    expect(fourth).toContain('Ten seconds is our assumption')
+    expect(fourth).toContain('With these seconds we call the two a tie')
+    const last = text('cart-first-then-carton')
+    expect(last).toContain('was not on the list of candidates we had written down beforehand')
+    expect(last).toContain('The seconds for sorting and searching are assumptions')
+    expect(last).toContain('warehouse is small; on most days its stock stands in twelve aisles')
+    expect(last).toContain('Then sorting may not be the last step. We did not measure that')
+    expect(last).toContain('our calculation knows nothing about getting tired')
   })
 })
 
@@ -2196,6 +2365,7 @@ describe('site-wide promises', () => {
     'warehousing/route-optimisation/who-makes-the-decision/index.html',
     'warehousing/warehouse-picking/how-many-orders-to-wait-for/index.html',
     'warehousing/warehouse-slotting/which-first/index.html',
+    'warehousing/returns-consolidation/cart-first-then-carton/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

@@ -1,0 +1,218 @@
+---
+title: A return's way back
+type: explainer
+order: 2
+summary: >-
+  How many seconds does it take for a product that comes back to the warehouse
+  to get back on its shelf, which of those seconds can be cut, and against what
+  should the saving of an arrangement be measured?
+author: Sabri Suyunu
+status: published
+---
+
+How many seconds does it take for a product that comes back to the warehouse
+to get back on its shelf, and where do those seconds go? In the first article
+Pars followed a full carton of returns and saw a single carton on a cart with
+room for eight. In this article we first split that journey into its parts.
+Then we look at which part can be made shorter, and explain what we will
+compare the arrangements of the next articles against.
+
+## Desk, reserve, shelf
+
+The journey has three stops. At the returns desk the product is checked and
+put into a carton. Reserve, the place where the spare stock is kept, is where
+the full carton waits to be distributed. The last stop is the product's slot,
+its place on the shelf.
+
+Lumoda's rule is simple. There is one open carton on the desk, and the
+products go into it in the order they arrive:
+
+```python
+# returns_consolidation/filling.py, fill (simplified)
+def fill(returns, carton_limit):
+    cartons, open_carton = [], []
+    for item in returns:                  # in the order they arrive
+        if open_carton and not fits(open_carton, item, carton_limit):
+            cartons.append(open_carton)   # the carton is closed
+            open_carton = []
+        open_carton.append(item)
+    return cartons + [open_carton]        # the last one closes with the day
+```
+
+The first product that does not fit closes the carton and opens a new one. The
+rule does not ask which shelf the product will go to. You can see the result
+inside the carton. Rank the cartons by the number of products in them, and the
+one right in the middle holds 19. Rank them by the number of aisles they visit,
+and the one in the middle goes to 8. The worker who distributes the carton
+goes a long way round the warehouse. With the trip to reserve counted in, a
+carton takes 494 metres of walking on average, or 8.2 minutes.
+
+## Where do the seconds go?
+
+In two years 1,327,616 products came back to Lumoda's warehouse. In the
+published data, putting them all back in their places takes 25,587 hours. That
+is 69.4 seconds for each product:
+
+| Part | Seconds per product | Hours in two years |
+|---|---:|---:|
+| Checking and putting into the carton | 41.2 | 15,186 |
+| Closing the carton | 2.4 | 868 |
+| Walking | 25.9 | 9,533 |
+
+The seconds are rounded; if they add up to something slightly different from
+69.4, that is why.
+
+The largest part is at the desk. Checking a product and putting it into the
+carton is about six tenths of the time. Closing the carton takes very little
+per product, because all the products in the carton share one closing. They
+share the walk too, but the walk is so long that each of them still gets more
+than twenty-five seconds of it. You can find that yourself: divide 8.2 minutes
+by 19 products.
+
+Of the walking, 1,509 hours are between the desk and reserve and 8,025 hours
+between the shelves. So taking the carton to reserve is the small part of the
+walk. The real walking is done while a mixed carton is being emptied.
+
+Do not carry these seconds over to your own warehouse. Lumoda is a fictional
+chain. The calculation puts 45 seconds on closing a carton and one second on a
+metre of walking. You may have a taping machine, or more crowded aisles, and
+your numbers will come out different.
+
+## The part we will not touch
+
+"So most of the time goes at the desk," says Deniz. "What if I put one more
+person there?"
+
+"The work is finished earlier," says Pars. "But every product still gets
+checked one at a time. It doesn't bring down the total hours spent."
+
+None of the arrangements we will try in this series makes the checking
+shorter. Whichever carton it goes into and however the cart goes, every parcel
+will be opened and every product will be put into a carton. Making the
+checking faster is worth doing too, but it is a different subject. In this
+series we look at which carton the product goes into, and at what comes after.
+
+That leaves 28.2 seconds per product. Over two years it is 10,402 hours, 40.7%
+of the total. And 91.7% of that is walking. Every saving we find in the series
+will come out of this part.
+
+What can we change in it? The time for closing depends only on the number of
+cartons. The walk between the desk and reserve depends on how many times
+somebody goes there and back. The walk between the shelves depends on how many
+times the warehouse is gone round: how many cartons are there, are they
+emptied one at a time, does the cart come back after each carton, and how far
+apart are the products of one carton? The arrangements we will try change one
+or more of these.
+
+Knowing this from the start also sets our expectations. Even if the workers
+did not walk at all and the cartons closed themselves, the hours spent on
+returns would not be halved. If someone tells you they will halve your returns
+work by changing the cartons, ask whether the checking is in that calculation.
+
+## One carton per trip
+
+At Lumoda 69,449 cartons took 69,449 trips. Every carton sets out on its own.
+That is 12.5% of what the cart can take. The cartons themselves are 96.1% full
+on average. By full we mean the volume that can really be used in a carton
+filled by hand, which is 80% of its whole volume.
+
+An almost empty cart and an almost full carton, side by side. How full the
+carton is does not by itself tell you how much the worker walks. When the
+cartons go out full, you close fewer of them and set out fewer times. But if
+they go out one by one and each of them is mixed inside, the walk stays long.
+So in this series we compare the arrangements not by how full the cartons are,
+but by the hours spent.
+
+One carton per trip is the rule of the calculation that generates Lumoda's
+data. In a real warehouse the worker may already be taking several cartons at
+once. If everything else is the same, that warehouse starts with fewer hours,
+and has less to gain from filling the cart. So we will give every saving
+against two baselines:
+
+- **Lumoda's way:** the cartons go to reserve one at a time, then to the
+  shelves one at a time.
+- **Full cart:** the same cartons, still by way of reserve, but the cart takes
+  up to eight. In the Warehouse Picking series a full cart was full of orders;
+  here it is full of cartons.
+
+If you distribute the cartons one at a time today, look at the first baseline.
+If your cart already goes out full, look at the second. If you are somewhere
+between the two, say a worker mostly takes two or three cartons, your saving
+will most probably be somewhere between the two numbers as well. The two
+savings are not added together; they are the same arrangement seen from two
+places.
+
+"Mine is the first baseline," says Deniz.
+
+"For now," says Pars. "The day you fill the cart, you move to the second. After
+that, don't compare a new arrangement with the way you work today and boast
+about it."
+
+## The measure
+
+We work out the same 729 days and the same returns from the start with every
+arrangement. What changes is which product goes into which carton and how the
+carton gets to the shelf. The measure is total hours: checking, closing and
+walking. When we come to the arrangements that sort the products, we will add
+the extra time of sorting as well. That time will be an assumption, and we
+will always write it next to the saving.
+
+In the Warehouse Picking and Warehouse Slotting series we tested every result
+in five worlds, living the same days with different luck. Here the five worlds
+are not much help. All that changes between them is the speed of the checking,
+and the checking is the same in every arrangement. So the hours an arrangement
+saves come out the same in all five. "It saved in all five worlds" would be
+proof of nothing here.
+
+Only the percentage changes, because the total hours change. Lumoda's total is
+25,587 hours in the published data and 24,288 in the middle one of the five
+worlds. In the next articles we will always give the percentages from that
+middle world.
+
+To see whether an arrangement saves by luck, we look somewhere else: at each
+of the two years and at each of the 104 full weeks separately. A good
+arrangement should be ahead not only in the total but in most of the weeks.
+
+## What we did not count
+
+The calculation does not count the worker finding the right slot at the shelf
+and putting the product into it. Nor does it see returns piling up at the
+desk, or the worker meeting pickers in the aisle. Finding the slot and placing
+the product come on top of the 69.4 seconds. Returns piling up at the desk are
+not work but waiting.
+
+There is a small gap in the two baselines themselves too. The worker who is
+going to distribute a carton first has to walk to reserve, and back from there
+when the work is done; that is not in the calculation. So the real hours of
+the two baselines should be a little higher.
+
+Finally, hours are not money. Lumoda's data has no wage for the warehouse
+workers. We will not turn the hours we save into lira.
+
+In the third article we start with the simplest changes: filling the cart and
+using a larger carton.
+
+## What is hard in your data
+
+Most systems keep the moment a return enters the warehouse and the moment it
+is written back into stock. The time between them is days, not seconds, and
+almost all of it is waiting. You cannot work out labour from that. You have to
+follow a few cartons with a stopwatch.
+
+Most probably nobody writes down how many cartons go on a trip either. Stand
+at the exit of reserve for a day and count the cartons on every cart. That
+number tells you which baseline is closer to your warehouse.
+
+We assumed that a product is checked once and put back once. In yours, the
+same product may come to the desk twice: its label has come off, it could not
+be found in the system, it was put aside for later. If you use the stopwatch
+only on the returns that go smoothly, you will not see that work.
+
+The checking time changes from product to product. A T-shirt with its label
+still on and a shirt that has to be folded do not take the same time. Do not
+take the average from a single category.
+
+In our data every returned product had a slot on the shelves. You will have
+returns whose season is over and whose slot has been given to another product.
+They have no shelf to go to. They need a carton of their own, but first count
+how many there are.

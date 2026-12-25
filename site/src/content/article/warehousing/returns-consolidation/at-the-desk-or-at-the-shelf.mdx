@@ -1,0 +1,227 @@
+---
+title: At the desk or at the shelf?
+type: technical
+order: 4
+summary: >-
+  There are two ways to shorten the walking that is left: sorting the products
+  at the returns desk, or searching for them in front of the shelf. How much of
+  what is saved on the walking do the seconds spent take back?
+author: Sabri Suyunu
+status: published
+---
+
+Sorting the products in a carton of returns by the shelf they will go to makes
+the walk shorter, but sorting takes time too. Is the walk that is saved worth
+the seconds that are spent? In the third article we filled the cart, used a
+larger carton and went to the shelves without stopping at reserve. None of
+these put the inside of the carton in order. The carton is still mixed, and
+the worker still goes round most of the aisles for every carton.
+
+In this article we deal with the mix in two different places. We leave the
+large carton to the end and start with the carton Lumoda has today. The cart
+is full and goes straight from the desk to the shelves.
+
+## Giving the work to the desk or to the shelf
+
+**Searching at the shelf.** Nothing changes at the desk; the products go into
+the only open carton in the order they arrive. What changes is the cart's
+walk. The worker opens all the cartons on the cart and goes along the aisles
+once. At every slot they stop and look through all the open cartons for the
+products that go there; on a full cart that means eight cartons.
+
+**Sorting at the desk.** Instead of one carton, twelve are open at the desk.
+The warehouse is divided into twelve zones of neighbouring aisles, and each
+zone has a carton of its own. The person at the desk sees which zone the
+product goes to and puts it into that carton. The cart still empties the
+cartons one by one, but the products of a carton are now close to one another.
+
+Finding the zone is a simple calculation:
+
+```python
+# returns_consolidation/zoning.py, by_aisle (simplified)
+def zone(products_aisle, occupied_aisles, zone_count):
+    position = occupied_aisles.index(products_aisle)     # how far from the first
+    return position * zone_count // len(occupied_aisles)
+```
+
+"They're the same job," says Deniz. "The sorting falls either to whoever is at
+the desk or to whoever is at the shelf."
+
+"Yes," says Pars. "The work doesn't disappear, it moves. The real question is
+which of them will do it faster."
+
+## First the saving, then the price
+
+Lumoda's data does not say how many seconds the sorting takes. We wrote down
+an assumption: putting a product into the right one of twelve cartons takes
+ten seconds longer than putting it into the only open one. And searching in
+eight cartons takes ten seconds longer than finding it in one. Both are
+**extra** time. Not the putting or the finding itself, but what comes on top.
+
+With that assumption, the calculation for two years is below. The savings are
+against the work the same cart does with no sorting at all. The walking of
+that work was 5,696 hours:
+
+| | Searching at the shelf | Sorting at the desk |
+|---|---:|---:|
+| Walking left, hours | 1,406 | 1,027 |
+| Saving before the extra time, hours | 4,290 | 4,534 |
+| Extra time paid, hours | 3,680 | 3,688 |
+| Saving that is left, hours | 611 | 846 |
+| Total, against Lumoda's way | −18.3% | −19.2% |
+| Total, against the full cart | −4.0% | −5.2% |
+
+The first row is impressive. Both arrangements take away more than three
+quarters of the walking. The third row shows the price. More than four fifths
+of what is saved is given back through the ten seconds paid for each product.
+Sorting at the desk also means more cartons to close. Of the walking saved,
+135 hours go there; they are already taken off the saving in the second row.
+
+The last two rows give the saving against the two baselines of the earlier
+articles. Lumoda's way carries the cartons one at a time; the full cart
+carries the same cartons eight at a time, by way of reserve. Against Lumoda
+the saving looks large, but most of it comes from filling the cart. A
+warehouse whose cart already goes out full should look at the second
+percentage.
+
+In this table sorting at the desk is a little ahead. There are 236 hours
+between them over two years. Before measuring we had set a threshold: if the
+gap is less than two per cent of the total, we will not declare a winner. The
+gap is under that threshold. Sorting at the desk is ahead in 100 of the 104
+weeks, so it has a small but steady lead. But if the assumption for the desk
+were one second longer, the order would turn round. With these seconds we call
+the two a tie.
+
+## Up to how many seconds is it worth it?
+
+Ten seconds is our assumption. Yours will come out different, so knowing the
+limit is more use than the result itself.
+
+- If the extra time of sorting at the desk is under 12.3 seconds, sorting
+  saves; if it is over, going straight to the shelves with no sorting at all
+  takes fewer hours.
+- For searching at the shelf, the limit in the same comparison is 11.7
+  seconds.
+- If one of the two is under its limit and the other over it, choose the one
+  that is under.
+- If both are over their limits, do not sort, and do not search either.
+- If both are under, choose the one with the shorter extra time. If the times
+  are almost equal, they are a tie; let space, the team and habit decide.
+
+Both limits are very close to the ten seconds we assumed. If each product took
+about two seconds more, the saving would be gone. So we cannot write "sort
+your products" as a general recommendation.
+
+But the same calculation has another side. If the person at the desk is fast,
+the saving grows quickly: every second less per product is 369 hours over two
+years. If the extra time were five seconds, sorting at the desk would take
+2,915 hours fewer than the full cart and 6,519 fewer than Lumoda's way.
+Sorting is not pointless work. It is work that pays when it is done fast
+enough.
+
+"Mine wouldn't lose more than five seconds," says Deniz.
+
+"Maybe. Who's going to hold the stopwatch?"
+
+"You are."
+
+## How many cartons should be open?
+
+We chose the number of zones on the period before the two years we measured. We
+tried from two zones to sixteen, and twelve came out.
+
+Few zones save little. If you divide the warehouse in two, a carton still
+takes the worker round half of it, and the walking only falls to 3,710 hours.
+But every product still pays the extra time. At ten seconds, both two zones
+and four are worse than not sorting at all.
+
+Many zones are not good either. In Lumoda's warehouse twelve aisles hold stock
+on most days, so with twelve zones every aisle has more or less a carton of
+its own. More zones than that means cutting the same aisle in two. The cartons
+are closed before they are full when the delivery ends, and there are more
+cartons to close and carry. At sixteen zones the total hours go up again.
+
+There is one more thing. Finding the right one of twelve cartons may take
+longer than finding the right one of four. We also worked out what would
+happen if the extra time grew with the number of open cartons. We put five
+seconds on four cartons and close to nine on twelve. On the period in which we
+chose the number of zones, four zones now won, with eight close behind. In the
+two years we measured, both took fewer hours than twelve. So it makes sense to
+start with a small number of cartons, but only if the extra time really does
+get shorter.
+
+## A full carton or the right carton?
+
+Deniz looks at the twelve half-filled cartons at the desk.
+
+"These get closed before they're full. The number on the board will drop."
+
+"It will," says Pars. "So will the distance the workers walk."
+
+With sorting, the cartons go out 82.5% full on average instead of 95.2%. Over
+two years 10,813 more cartons are closed. Someone who looks at how full the
+cartons are would think the work had got worse. But before sorting the median
+carton went to 8 aisles, and now it goes to one. What is saved on the walking
+is many times the time it takes to close the extra cartons.
+
+How full the cartons are is a useful number, but if it is the only target it
+leads you to a mixed carton. The easiest way to fill a carton is to throw in
+whatever comes along.
+
+## If the cart is not full
+
+You might think: if the cart goes out empty there is more walking, so sorting
+should save more. We measured it, and it came out the other way round. When
+the cartons go from the desk to the shelves one at a time, sorting saves, at
+the same ten seconds extra, only 233 hours in two years; with a full cart it
+was 846. Even with no extra time counted, the saving without the cart is
+smaller.
+
+The reason is most probably the extra cartons that are closed. If the cart
+goes out carton by carton, every extra carton means an extra trip from the
+desk to the shelves and back. On a full cart, eight cartons share that walk.
+
+Doing both at once, sorting at the desk and opening all the cartons at the
+shelf, is not the answer either. The walking gets a little shorter still, but
+both extra times are paid. At ten seconds each it takes 2,239 hours more than
+the full cart.
+
+## With a large carton the limit gets tighter
+
+The large carton of the third article, with 1.6 times the volume of Lumoda's,
+had already taken away part of the walking. That leaves less for sorting to
+save. With the large carton, sorting at the desk saves only if the extra time
+is under 9.0 seconds, and searching at the shelf only if it is under 8.0. At
+the ten seconds we assumed, carrying the large carton unsorted takes fewer
+hours than both. Its gap to sorting at the desk is again under our threshold.
+The longer time to find a product in a large carton is not in these
+calculations.
+
+This comparison may be a little unfair to sorting. In a carton full of
+products from the same zone it may be easier to find what you are looking for
+than in a mixed one. We did not measure that. If it were one second easier per
+product, the two would come out level at ten seconds as well.
+
+In the last article we put all of this in order: what first, what next, and
+when is it the turn of sorting?
+
+## What is hard in your data
+
+The person at the desk has to know the product's zone. If a screen tells them,
+the extra time is shorter. If they look it up on a printed list, even ten
+seconds may be optimistic. Before you try sorting, set up a simple screen that
+shows the zone number the moment the product is scanned.
+
+Twelve open cartons need space. If they are not close enough to reach around
+the desk, a step is added to the extra time as well. If you have room for four
+cartons, run the trial with four. But fewer zones save less walking, and the
+limit at which sorting stops saving falls from 12.3 seconds to 9.1.
+
+When the products' slots change, the zones change too. If the screen at the
+desk still shows the old address on the morning after you have laid the
+shelves out again, the cartons go to the wrong zone and nobody notices
+straight away.
+
+If you choose searching at the shelf, picture a cart with eight open cartons
+in a crowded aisle. Pickers will have to get past it. Our calculation does not
+see the waiting in the aisle; you will, when you try it.

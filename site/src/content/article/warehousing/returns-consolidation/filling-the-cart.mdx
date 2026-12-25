@@ -1,0 +1,223 @@
+---
+title: Filling the cart
+type: technical
+order: 3
+summary: >-
+  By how many hours do eight cartons on the cart, not stopping at reserve and a
+  larger carton shorten the way back of the returns? None of the three needs
+  the products to be sorted.
+author: Sabri Suyunu
+status: published
+---
+
+If the cart set out with eight cartons instead of one, how many hours less
+would it take to put the returns back in their places? At Lumoda a full carton
+is taken on its own to reserve, the place where the spare stock is kept. Then
+it is distributed to the shelves on its own too. In this article we try three
+changes: filling the cart, not stopping at reserve, and using a larger carton.
+
+In all three the work at the desk stays the same. The products go into the
+only open carton in the order they arrive, and nobody sorts anything. So the
+savings here do not contain a single second that we assumed for sorting or
+searching.
+
+## Eight cartons, one trip
+
+The first change is the smallest. The cartons are Lumoda's cartons. The cart
+first drops eight of them at reserve, then collects the same eight and goes
+out to the shelves.
+
+"If I open eight mixed cartons at once, nobody will find what they're looking
+for," says Deniz.
+
+"You don't open them at once," says Pars. "You empty one, then you open the
+next."
+
+"Then I still go round the warehouse eight times."
+
+"You do. But you don't go back to the start every time."
+
+What Pars says matters. There are eight cartons on the cart, but at any moment
+only one is open in front of the worker. The product they are looking for is
+always in that carton. So compared with Lumoda's work today there is nothing
+extra to search for at the shelf.
+
+In the calculation the cart's walk between the shelves is built like this
+(collecting the cartons from reserve is not shown):
+
+```python
+# returns_consolidation/walking.py, tour (simplified)
+def cart_path(cartons, start):
+    path = [start]
+    for carton in cartons:                # one is finished before the next is opened
+        slots = s_order(carton)           # aisle by aisle, winding
+        if distance(path[-1], slots[-1]) < distance(path[-1], slots[0]):
+            slots.reverse()               # the other end is nearer
+        path += slots
+    return path + [start]
+```
+
+The walk gets shorter in two places. The first is between the desk and
+reserve. When eight cartons share a single walk, that distance falls over two
+years from 5,432 kilometres to 726. The second is between the shelves. The
+worker starts the next carton from wherever in the warehouse the last one was
+finished, without going back to reserve in between. That distance falls from
+28,889 kilometres to 20,618. As a proportion the first shrinks more, in
+kilometres the second.
+
+The number of trips falls from 69,449 to 8,996. The full cart takes 3,605
+hours fewer than Lumoda's way, 14.8% in the middle one of the five worlds. It
+points the same way in each of the two years and in every one of the 104 full
+weeks.
+
+This saving is for the warehouse that distributes its cartons one at a time
+today. If your cart already goes out full, you have had it long ago. Your
+question is what comes next.
+
+## Three changes side by side
+
+In the table every arrangement is written against two baselines: Lumoda's way
+and the full cart. A minus means fewer hours. The gaps in hours are the total
+of the two years and the same in all five worlds we measured; the percentages
+are from the middle world. Finding a product in a large carton may take
+longer. That is not in these numbers; we give its limit below. If you see a
+difference of one hour between rows, it comes from rounding.
+
+| Arrangement | Against Lumoda, hours | Against Lumoda, % | Against the full cart, hours | Against the full cart, % |
+|---|---:|---:|---:|---:|
+| Full cart | −3,605 | −14.8% | | |
+| Full cart, straight to the shelves | −3,829 | −15.8% | −224 | −1.1% |
+| One at a time, large carton | −3,232 | −13.3% | +372 | +1.8% |
+| Full cart, large carton | −5,282 | −21.7% | −1,677 | −8.1% |
+| Full cart, large carton, straight to the shelves | −5,516 | −22.7% | −1,912 | −9.2% |
+
+**Not stopping at reserve** adds very little on top of the full cart. When a
+delivery from the carrier is finished the open carton is closed, and the cart
+goes straight from the desk to the shelves. The saving is small because the
+full cart had already made the walk to reserve cheap. It may help in another
+way: the product does not wait in reserve, and perhaps goes back on sale
+sooner. Our data does not say how long the cartons wait in reserve. So we did
+not measure it, and we do not write it down as a saving.
+
+**A larger carton**, on the other hand, adds a good deal even on top of the
+full cart. And nobody sorts a single product; only the carton changes.
+
+## Why does a large carton mean less walking?
+
+The large carton has 1.6 times the volume of Lumoda's. It also takes up more
+room on the cart: five fit, not eight. So the volume the cart carries is the
+same. At first sight nothing should change.
+
+Imagine you are delivering letters in a block of flats. The letters for all
+the floors are mixed up in your bag. Whether there are twenty letters in the
+bag or thirty, you will most probably climb to the top floor. A bigger bag
+hardly makes the stairs any longer. But you go into the building fewer times
+for the same letters.
+
+It is the same in the warehouse. What changes is how many times we go round
+it. Because the products go in in the order they arrive, every carton is
+mixed. When the cart goes straight to the shelves, Lumoda's carton is spread
+over 8.4 aisles on average. The large carton holds more products in the same
+proportion, but the number of aisles only goes up to 9.7. The small carton was
+already taking the worker round most of the aisles that hold stock, and there
+were few left for the larger one to add.
+
+In the end the walk of a large carton is only 1.2 times that of Lumoda's. The
+same returns fit into fewer cartons, and the warehouse is gone round fewer
+times. There are fewer cartons to close as well; with a full cart, about a
+fifth of the saving comes from that.
+
+The same reason explains why a larger carton helps even before the cart is
+full. Just buying large cartons and distributing them one at a time also takes
+fewer hours than Lumoda's way. Still, it stays behind the full cart. If you
+are going to do only one of the two, do the cart first.
+
+"Let the cart fill up, and I'll get bigger cartons too," says Deniz.
+
+"Let's ask the workers first," says Pars. "Have them lift one of those
+cartons."
+
+## The limit of the large carton
+
+The first limit is weight. The median carton goes from 7.3 kilos to 11.8. The
+worker is going to lift it onto the cart and off the cart all day long. Our
+calculation knows nothing about getting tired.
+
+The second limit is the inside of the carton. At every slot the worker looks
+in the carton for the product of that slot. With more products in the carton,
+finding it may take longer. Our calculation does not count this, so we worked
+out separately where the saving ends.
+
+Suppose you use the larger carton on a full cart. If finding a product in the
+large carton takes 4.5 seconds longer than before, all of the saving from the
+larger carton is gone. The saving from the cart is still there. If you do not
+stop at reserve either, that limit, again against a full cart of Lumoda's
+cartons, is 5.2 seconds. We did not measure how much longer it takes, but five
+seconds can easily go by when you are looking for a product. Before you buy
+large cartons in bulk, try a few of them out between the shelves.
+
+## The arrangement we had not written down
+
+Before we started measuring we had written down the arrangements that would
+compete, and the large carton was not on that list. We measured it only as a
+control, to see the effect of the carton size on its own.
+
+Then the last row of the table took fewer hours than every arrangement on our
+list. That includes the ones we will see in the fourth article. But its lead
+over them is thin. Even though we charged those arrangements an extra ten
+seconds per product, the lead over the best on the list ends if finding a
+product in the large carton takes 2.3 seconds longer. The details are in the
+last article. We did not change the list afterwards. We also looked at the
+same arrangement on the period before the two years we measured. There too it
+came out first of the ones we measured, but we made this check after we had
+seen the result. Do not read it as independent evidence.
+
+We also tried an even larger carton, 80 centimetres on one side. Without
+filling the cart, distributed one at a time, it still took 5,762 hours fewer
+than Lumoda's way. That looks better than any arrangement in the table, but
+here too the longer finding is not counted. And the median carton weighs 19.9
+kilos. We did not consider that a carton for one person to work with between
+the shelves, so we do not suggest it. Nor did we measure it with a full cart.
+
+## In which order?
+
+If you distribute your cartons one at a time today, fill the cart first. At
+Lumoda the cart is already there, and neither the work at the desk nor the
+cartons change. What changes is how many cartons the worker takes at a time
+from the desk to reserve and from reserve to the shelves. In return, some
+cartons wait for the cart to fill.
+
+Once the cart is full, try the carton size, but with a small trial. Its saving
+is large, and its price is paid by the workers' arms. Not stopping at reserve
+can come last. The hours it brings are few; it is another matter if getting
+the goods back on sale sooner is important to you.
+
+## What is left?
+
+The cart is full and the carton is larger. But the worker still goes round
+most of the aisles for every carton, because the inside of the carton is still
+mixed. Among the things we tried, two take away most of the walking that is
+left: sorting the products at the desk by their shelves, or opening all the
+cartons on the cart at once and searching for each product in front of the
+shelf. There the saving is not free; seconds are added to every product. The
+question of the fourth article is whether those seconds are worth what is
+saved on the walking.
+
+## What is hard in your data
+
+You are not the only one who chooses the size of the carton. A large carton
+has to fit into the slot in reserve, sit well on the cart and open easily in
+front of the shelf. Try these first.
+
+The weight depends not only on the size of the carton but also on what is in
+it. Weigh a large carton filled with your own heaviest products. Whatever
+limit your safety rules set, choose the size by that.
+
+To measure how much longer finding takes, have the same worker distribute both
+sizes of carton in the same aisles. If you give the large carton to a fast
+worker and the small one to a newcomer, you cannot tell where the difference
+comes from.
+
+Nor is filling the cart always in your hands. On a day with few returns, a
+cart that waits for eight cartons may keep products off sale for another day.
+In our calculation the last cart of the day went out even if it was not full.

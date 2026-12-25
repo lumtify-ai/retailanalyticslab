@@ -1,8 +1,8 @@
 // site/src/lib/warehousePlan.ts
 //
-// The demo's warehouse plan (Warehouse Picking, Warehouse Slotting): its contract, scale and
-// text. Drawn in src/components/WarehousePlan.astro at build time; no JavaScript. The file it
-// draws is written by the site_demo.py of the two cases: the length of every path drawn is the
+// The demo's warehouse plan (Warehouse Picking, Warehouse Slotting, Returns Consolidation):
+// its contract, scale and text. Drawn in src/components/WarehousePlan.astro at build time; no JavaScript. The file it
+// draws is written by the site_demo.py of the three cases: the length of every path drawn is the
 // distance measured.
 //
 // Tailwind scans this file too: a new utility class name here would change the site CSS and
@@ -28,12 +28,20 @@ export type Plan = {
   /** Only in the Warehouse Slotting demo: the levels of the shelf, from the floor up, and the shading of the slots (src/lib/shelfLevels.ts). */
   levels?: Level[]
   shading?: Shading
+  /**
+   * Only in the Returns Consolidation demo: the walk starts at the returns desk, not at the dispatch area (`dispatch` is
+   * its place); the desk is to the right of the pick aisles, in front of reserve. The scenario file writes the title and
+   * the notes of the picture; `tours` are the cartons of a single cart, end to end.
+   */
+  desk?: { name: string; reserve_x: number }
+  title?: string
 }
 
 const UNIT = 12.5 // one metre
 const SIDE = 1.4 // margin outside the shelf block, metres
 const BOTTOM = 2.2
 const HALF_AISLE = 0.62 // half of the gap people walk in, metres
+const DESK_RIGHT = 3 // margin to the right of the returns desk, metres
 
 /** Width of the shelf block, metres: the margin left of the first aisle is there on the right too. */
 function planBreadth({ aisles }: Plan): number {
@@ -42,7 +50,7 @@ function planBreadth({ aisles }: Plan): number {
 
 export function planSize(plan: Plan): { width: number; height: number } {
   return {
-    width: Math.round((planBreadth(plan) + 2 * SIDE) * UNIT),
+    width: Math.round(((plan.desk ? plan.dispatch[0] + DESK_RIGHT : planBreadth(plan)) + 2 * SIDE) * UNIT),
     height: Math.round((plan.size - plan.dispatch[1] + SIDE + BOTTOM) * UNIT),
   }
 }
@@ -65,6 +73,16 @@ export function shelfPath(plan: Plan): string {
       return `M${x0} ${y0}H${x1}V${y1}H${x0}Z`
     })
     .join('')
+}
+
+/** Where reserve begins, behind the returns desk: a dashed frame open on the right, and the place of its label. */
+export function reserveArea(plan: Plan): { d: string; label: [string, string] } | undefined {
+  if (!plan.desk) return undefined
+  const start = plan.desk.reserve_x - HALF_AISLE
+  const end = plan.dispatch[0] + DESK_RIGHT + SIDE
+  const [x0, y0] = planPoint(plan, [start, plan.size - plan.bays[0]])
+  const [x1, y1] = planPoint(plan, [end, plan.bays[0]])
+  return { d: `M${x1} ${y0}H${x0}V${y1}H${x1}`, label: planPoint(plan, [(start + end) / 2, plan.size / 2]) }
 }
 
 /** The thin lines that divide the shelves into slots, one path. */
@@ -113,6 +131,7 @@ const counted = (x: number, one: string) => `${number(x)} ${x === 1 ? one : `${o
 
 /** The SVG's <title>. */
 export function planTitle(plan: Plan, orders: number): string {
+  if (plan.title) return plan.title
   return (
     `${counted(plan.tours.length, 'tour')} and ${counted(orders, 'order')} on the warehouse plan. ` +
     'The wide pale lines are the paths walked on all the tours, the dots are the slots the goods were taken from, ' +
@@ -136,6 +155,13 @@ export function planNote(plan: Plan): string {
     'A late order is one that missed its cutoff time, the latest moment it had to be picked to leave that day.'
   )
 }
+
+/** Only in a plan with a returns desk (Returns Consolidation). */
+export const DESK_STYLE = [
+  '.plan-reserve { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 7 5 }',
+  '.plan-text.desk { font-size: 26px; text-anchor: end }',
+  '.plan-text.reserve { font-size: 26px; text-anchor: middle; fill: var(--muted) }',
+]
 
 /** Added to the demo's <style> block only in a demo that carries a plan. */
 export const PLAN_STYLE = [

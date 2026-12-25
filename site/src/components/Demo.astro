@@ -20,8 +20,8 @@
 
 import { demoValue } from '../lib/demoFormat'
 import { MAP_NOTE, MAP_STYLE, type DemoMap as DemoMapData } from '../lib/demoMap'
-import { PLAN_STYLE, planNote, type Plan } from '../lib/warehousePlan'
-import { LEVEL_STYLE } from '../lib/shelfLevels'
+import { DESK_STYLE, PLAN_STYLE, planNote, type Plan } from '../lib/warehousePlan'
+import { LEVEL_STYLE, SLOT_STYLE } from '../lib/shelfLevels'
 import DemoMap from './DemoMap.astro'
 import WarehousePlan from './WarehousePlan.astro'
 
@@ -31,6 +31,9 @@ interface Props {
 
 const { series } = Astro.props
 
+// Optional: the verdict of a result in words, above its cards.
+type Verdict = { word: string; name: string; note: string }
+
 type ScenarioFile = {
   version: string
   parameters: {
@@ -38,11 +41,13 @@ type ScenarioFile = {
     label: string
     values: (number | string)[]
     value_labels?: Record<string, string>
+    // Optional: the value selected when the page opens; the first one otherwise.
+    start?: number | string
   }[]
   // Optional: sentences printed under the map or the warehouse plan.
   notes?: string[]
   // Optional map (src/lib/demoMap.ts) and warehouse plan (src/lib/warehousePlan.ts).
-  results: Record<string, { summary: Record<string, number>; rows: object[]; map?: DemoMapData; plan?: Plan }>
+  results: Record<string, { summary: Record<string, number>; rows: object[]; map?: DemoMapData; plan?: Plan; verdict?: Verdict }>
 }
 
 const files = import.meta.glob<{ default: ScenarioFile }>('../data/scenarios/*.json', {
@@ -58,6 +63,8 @@ if (!file) {
 const { parameters, results, notes = [] } = file.default
 const combinations = Object.keys(results)
 const firstKey = combinations[0]
+const startValue = (p: ScenarioFile['parameters'][number]) => p.start ?? p.values[0]
+const openingKey = parameters.map(startValue).join('|')
 const measures = Object.keys(results[firstKey].summary)
 
 // Money is Turkish lira (Lumoda is a Turkish retailer; owner, 2026-12-04) and
@@ -127,6 +134,11 @@ const LABELS: Record<string, string> = {
   metres_per_order: 'Walking per order (m)',
   minutes_per_order: 'Time per order (min)',
   late_orders: 'Late orders',
+  unsorted_hours: 'Carrying unsorted (hours)',
+  shelf_search_hours: 'Searching at the shelf (hours)',
+  desk_sort_hours: 'Sorting at the desk (hours)',
+  gap_to_lumoda_hours: 'Fewest hours vs Lumoda (hours)',
+  gap_to_cart_hours: 'Fewest hours vs the full cart (hours)',
 }
 
 /**
@@ -158,6 +170,7 @@ function hasChain(key: string): string {
 
 const hasMap = combinations.some((key) => results[key].map)
 const plan = results[firstKey].plan
+const hasVerdict = combinations.some((key) => results[key].verdict)
 
 // The map and plan styles are added only to a demo that carries one: the other demos' HTML stays
 // byte for byte the same.
@@ -170,14 +183,18 @@ const demoStyle = [
     (key) => `.demo${hasChain(key)} [data-key="${escapeAttribute(key)}"] { display: block }`,
   ),
   // In a browser without :has() no rule matches and the demo would be empty;
-  // this fallback keeps the first combination visible so it degrades without
-  // breaking.
+  // this fallback keeps the combination selected at the start (the first one
+  // unless the file names another value) visible so it degrades without breaking.
   '@supports not selector(:has(*)) {',
-  '  .demo-results > .demo-result:first-of-type { display: block }',
+  openingKey === firstKey
+    ? '  .demo-results > .demo-result:first-of-type { display: block }'
+    : `  .demo-results > [data-key="${escapeAttribute(openingKey)}"] { display: block }`,
   '}',
   ...(hasMap ? MAP_STYLE : []),
   ...(plan ? PLAN_STYLE : []),
   ...(plan?.levels ? LEVEL_STYLE : []),
+  ...(plan?.desk ? [...SLOT_STYLE, ...DESK_STYLE] : []),
+  ...(hasVerdict ? ['.demo .demo-verdict { font-size: .9375rem; line-height: 1.55; margin: 0 0 1rem }'] : []),
 ].join('\n')
 ---
 
@@ -189,13 +206,13 @@ const demoStyle = [
       parameters.map((parameter, column) => (
         <fieldset>
           <legend>{parameter.label}</legend>
-          {parameter.values.map((value, row) => (
+          {parameter.values.map((value) => (
             <label>
               <input
                 type="radio"
                 name={`${series}-${parameter.name}`}
                 value={String(value)}
-                checked={row === 0}
+                checked={value === startValue(parameter)}
                 data-column={column}
               />
               <span>{parameter.value_labels?.[String(value)] ?? value}</span>
@@ -210,6 +227,9 @@ const demoStyle = [
     {
       combinations.map((key) => (
         <div class="demo-result" data-key={key}>
+          {results[key].verdict && (
+            <p class="demo-verdict">{results[key].verdict.word}: <strong>{results[key].verdict.name}</strong>. {results[key].verdict.note}</p>
+          )}
           <dl>
             {measures.map((measure) => (
               <div>
@@ -227,9 +247,9 @@ const demoStyle = [
 
   {hasMap && <p class="map-note">{[MAP_NOTE, ...notes].join(' ')}</p>}
 
-  {plan?.levels && notes.map((paragraph) => <p class="plan-note">{paragraph}</p>)}
+  {(plan?.levels || plan?.desk) && notes.map((paragraph) => <p class="plan-note">{paragraph}</p>)}
 
-  {plan && <p class="plan-note">{[...(plan.levels ? [] : notes), planNote(plan)].join(' ')}</p>}
+  {plan && !plan.desk && <p class="plan-note">{[...(plan.levels ? [] : notes), planNote(plan)].join(' ')}</p>}
 
   <p class="demo-note">Every combination came with the page; nothing is fetched from a server.</p>
 </div>

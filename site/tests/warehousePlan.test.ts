@@ -1,6 +1,6 @@
 // site/tests/warehousePlan.test.ts
 import { describe, expect, it } from 'vitest'
-import { pathPoints, planNote, planTitle, slotMarks, tourOpacity, tourPath, type Plan } from '../src/lib/warehousePlan'
+import { pathPoints, planNote, planSize, planTitle, reserveArea, slotMarks, tourOpacity, tourPath, type Plan } from '../src/lib/warehousePlan'
 
 describe('warehouse plan', () => {
   it('draws each tour stronger when there are few, and leaves the overlap readable when there are many', () => {
@@ -42,5 +42,19 @@ describe('warehouse plan', () => {
     expect(corners).toEqual(pathPoints(plan, path).split(' ').map((n) => n.split(',').map(Number)))
     expect(() => tourPath(plan, [[0, 0], [1, 1]])).toThrow('cuts a corner')
     expect(slotMarks(plan).match(/M/g)).toHaveLength(2)
+  })
+  it('a plan with a returns desk takes the desk in and carries its own title; without one the size and the title are the old ones', () => {
+    const plan = { aisles: [1.5, 4.5], bays: [0.7, 2.1], size: 2.8, dispatch: [3, -7], tours: [] } as unknown as Plan
+    expect(planSize(plan).width).toBe(Math.round((6 + 2.8) * 12.5))
+    expect(reserveArea(plan)).toBeUndefined()
+    expect(planTitle(plan, 4)).toContain('4 orders')
+    const withDesk = { ...plan, dispatch: [9, -7], desk: { name: 'Returns desk', reserve_x: 7.5 }, title: 'One cart' } as Plan
+    const { width } = planSize(withDesk)
+    expect(width).toBe(Math.round((12 + 2.8) * 12.5))
+    expect(planTitle(withDesk, 0)).toBe('One cart')
+    // The frame stays open at the right edge of the picture; its left side is past the shelf of the last pick aisle.
+    const [, right, left] = reserveArea(withDesk)!.d.match(/^M([\d.]+) [\d.]+H([\d.]+)V/)!.map(Number)
+    expect(right).toBeCloseTo(width, 0)
+    expect(left).toBeGreaterThan((6 + 1.4) * 12.5 - 1)
   })
 })

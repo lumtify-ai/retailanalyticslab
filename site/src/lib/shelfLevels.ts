@@ -94,6 +94,12 @@ export function levelTitle(position: number, level: Level, shading: Shading): st
 /** The opening of the key to the marks. */
 export const keyTitle = ({ weeks }: Shading) => `Lines taken in the ${NUMBER_WORDS[weeks]} weeks before, of the product in the slot:`
 
+/** The two layers that draw all the slots in one path: a dark ring, a light inside. */
+export const SLOT_STYLE = [
+  '.plan-slots { fill: none; stroke: var(--strong); stroke-width: 7.3; stroke-linecap: round }',
+  '.plan-slots.inner { stroke: var(--bg); stroke-width: 4.7 }',
+]
+
 /** Added to the demo's <style> block only in a demo that carries level plans. */
 export const LEVEL_STYLE = [
   '.demo .levels { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; max-width: 38rem; margin: .6rem auto 0 }',
@@ -108,8 +114,7 @@ export const LEVEL_STYLE = [
   '.level-1 { stroke-width: 1; stroke-opacity: .55 }',
   '.level-2 { stroke-width: 2.2; stroke-opacity: .75 }',
   '.level-3 { stroke-width: 4 }',
-  '.plan-slots { fill: none; stroke: var(--strong); stroke-width: 7.3; stroke-linecap: round }',
-  '.plan-slots.inner { stroke: var(--bg); stroke-width: 4.7 }',
+  ...SLOT_STYLE,
   '.level-dispatch { fill: var(--strong) }',
   '.demo .level-key { font-size: .75rem; line-height: 1.7; color: var(--muted); max-width: 38rem; margin: 1.1rem auto 0 }',
   '.level-key span { white-space: nowrap; margin-right: .8rem }',
