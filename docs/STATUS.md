@@ -472,6 +472,37 @@ Phase 0 (glossary):
      (2d5b118), which its Workers Build published. The seven new pages answer 200 and each
      links to its Turkish page and back.
 
+11. **Network Design (2026-12-26, branch `network-design`).** The Turkish edition published
+   the fifth and last Warehousing and Logistics series (main a4d2d95), and corrected two
+   articles of Route Optimisation with it.
+   - **Pin unchanged (86699f3).** Nothing under the Turkish `veri/` differs since.
+   - **Case code:** `cases/network-design/` (package `network_design`: 18 modules ported,
+     `engine.py` and `sales_engine.py` as the doors to the generator; `report.py`,
+     `day_line.py`, `scenarios.py`, `number_check.py`, `site_demo.py`, `turkish_run.py`). It
+     uses `route_optimisation` as it is. No full English run.
+   - **The Turkish full run in English:** `turkish_run.py` translates the names in the Turkish
+     run's JSON (glossary kinds `nd_key`, `nd_value`) and no number; the English `report.py`
+     and `scenarios.py` read it as their own. The report has the numbers of the Turkish
+     `rapor.txt`, line by line (822 lines).
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 12 passed, 7 min): every table of a
+     toy network, the five result files, the report line by line, three sales runs on a small
+     world, a same-goods replay, the full run's report.
+   - **Series:** `/warehousing/network-design/`: A DC in Ankara; What a network costs; Today's
+     network first; Where should a second facility go?; What does a day cost?
+     `tests/test_articles.py`: every number is in the Turkish `rapor.txt`, and each article
+     has exactly the numbers of its Turkish twin. No stale Turkish figure was found.
+   - **Demo:** 20 results (network, transport rule, which facility serves a store), three
+     measurements of sales side by side, a map. The other 14 demos did not change; a test
+     holds their digests.
+   - **Route Optimisation corrected:** "Vehicle and load" no longer says that there is no big
+     money left in part load (only one direction had been tried) and links to "Today's network
+     first"; "Who makes the decision?" says that the model does not give lorry goods to part
+     load either. Levent's page speaks of distant stores only.
+   - Site: 163 pages, 482 tests passed, 1 skipped. Demo, two articles and the series page
+     checked in the preview (demo and an article on mobile too). `export-pairs`: 162 pairs, 7
+     of them new; the Turkish site's 484 tests pass with the new `ingilizce.json`.
+   - **Not merged, pushed or deployed yet:** waits for the owner.
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -755,3 +786,18 @@ Phase 0 (glossary):
   tiredness were not measured. A site test holds these sentences in place.
 - 2026-12-25: returns that arrive in the same minute are filled in the Turkish order of
   their ids (`inputs.return_rank`), because the order decides which carton a return goes into.
+- 2026-12-26: Turkish "ana hat" is **linehaul** everywhere. The table `trunk_tariff` became
+  `linehaul_tariff` (glossary, dataset page); it had not been published as a file. The local,
+  git-ignored English outputs were renamed by hand, without a new relabel run.
+- 2026-12-26: Network Design wording. A **tie** means "we could not tell them apart"; so that
+  the word does no second job, stores are *assigned to* a facility, never "tied to" it. Every
+  sales figure says whether its measurement was planned before the result was seen or added
+  later. The part-load gain always comes with its conditions, and Izmir's day with the data
+  set's 300 km rule. A site test holds these sentences in place.
+- 2026-12-26: the site says "lorry"; "truck" stays in code, the engine's word.
+- 2026-12-26: glossary kinds `nd_key` and `nd_value` hold literal strings of a run's JSON, not
+  identifiers; the glossary test lets them have capitals and spaces, and lets two `nd_key` rows
+  share an English name (`turkish_run.translate` stops if they meet in one object). A module's
+  name goes in front where two modules use one name differently (`nd_function pazartesi.olc`, `mondays_measure`).
+- 2026-12-26: an independent reading of the English texts against the Turkish found no lost
+  caveat and no reversed comparison; its 14 wording findings were applied.
