@@ -45,3 +45,5 @@ gruplama	Gruplama	Batching	batching	defined in the Warehouse Picking articles; n
 son-vardiyadan-sonra-baslayan	Son vardiyadan sonra başlayan tur saati	Hours of tours started after the last shift	started-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; not the same measure as the next row
 son-vardiyadan-sonra-calisilan	Son vardiyadan sonra çalışılan saat	Hours worked after the last shift	worked-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; includes tours that start before the shift ends and run over
 vardiya-asimi	Toplayıcının kendi vardiyasını aşan saat	Hours past the picker's own shift	past-own-shift-hours	defined in the Warehouse Picking articles; no glossary page in either edition
+aktarma	Aktarma	Cross-dock	cross-dock	a distribution point that holds no stock; first used in Network Design
+ana-hat	Ana hat	Linehaul	linehaul	transport from the main DC to a regional facility; one word everywhere (the table is linehaul_tariff), never trunk

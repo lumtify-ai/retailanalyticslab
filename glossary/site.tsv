@@ -58,6 +58,7 @@ series	depo-lojistik/rota-optimizasyonu	Rota optimizasyonu	warehousing/route-opt
 series	depo-lojistik/depo-toplama	Depo Toplama	warehousing/warehouse-picking	Warehouse picking	
 series	depo-lojistik/depo-yerlesimi	Depo Yerleşimi	warehousing/warehouse-slotting	Warehouse slotting	
 series	depo-lojistik/iade-kolileme	İade Kolileme	warehousing/returns-consolidation	Returns consolidation	
+series	depo-lojistik/ag-tasarimi	Ağ Tasarımı	warehousing/network-design	Network design	
 series	indirim/indirim-takvimi	İndirim takvimi	markdown/markdown-calendar	Markdown calendar	
 series	is-zekasi/algoritma-basari	Algoritma başarısı	business-intelligence/algorithm-success	Algorithm success	
 series	is-zekasi/kiriklik-atil-stok	Kırıklık ve atıl stok	business-intelligence/broken-sizes-and-slow-moving-stock	Broken sizes and slow-moving stock	
@@ -180,6 +181,11 @@ article	depo-lojistik/iade-kolileme/bir-iadenin-donus-yolu	Bir İadenin Dönüş
 article	depo-lojistik/iade-kolileme/arabayi-doldurmak	Arabayı Doldurmak	warehousing/returns-consolidation/filling-the-cart	Filling the cart	
 article	depo-lojistik/iade-kolileme/masada-mi-rafta-mi	Masada mı, Rafta mı?	warehousing/returns-consolidation/at-the-desk-or-at-the-shelf	At the desk or at the shelf?	
 article	depo-lojistik/iade-kolileme/once-araba-sonra-koli	Önce Araba, Sonra Koli	warehousing/returns-consolidation/cart-first-then-carton	Cart first, then carton	
+article	depo-lojistik/ag-tasarimi/ankaraya-bir-depo	Ankara'ya Bir Depo	warehousing/network-design/a-dc-in-ankara	A DC in Ankara	
+article	depo-lojistik/ag-tasarimi/bir-agin-maliyeti	Bir Ağın Maliyeti	warehousing/network-design/what-a-network-costs	What a network costs	
+article	depo-lojistik/ag-tasarimi/once-bugunku-ag	Önce Bugünkü Ağ	warehousing/network-design/todays-network-first	Today's network first	
+article	depo-lojistik/ag-tasarimi/ikinci-tesis-nereye	İkinci Tesis Nereye?	warehousing/network-design/where-should-a-second-facility-go	Where should a second facility go?	
+article	depo-lojistik/ag-tasarimi/bir-gun-kaca	Bir Gün Kaça?	warehousing/network-design/what-does-a-day-cost	What does a day cost?	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -191,6 +197,7 @@ demo	rota-optimizasyonu	Rota Optimizasyonu demosu	route-optimisation	Route optim
 demo	depo-toplama	Depo Toplama demosu	warehouse-picking	Warehouse picking plan	
 demo	depo-yerlesimi	Depo Yerleşimi demosu	warehouse-slotting	Warehouse slotting plan	
 demo	iade-kolileme	İade Kolileme demosu	returns-consolidation	Returns consolidation plan	
+demo	ag-tasarimi	Ağ Tasarımı demosu	network-design	Network design map	
 demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU rationalisation dial	
 demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	

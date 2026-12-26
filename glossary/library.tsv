@@ -9322,3 +9322,843 @@ measure	rafta_ara_saat	shelf_search_hours	returns consolidation: demo measure
 measure	masada_ayir_saat	desk_sort_hours	returns consolidation: demo measure
 measure	lumoda_fark_saat	gap_to_lumoda_hours	returns consolidation: demo measure
 measure	araba_fark_saat	gap_to_cart_hours	returns consolidation: demo measure
+nd_engine_column	teslimat_id	delivery_id	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	tarih	date	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	hedef	destination	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	tesis_id	facility_id	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	tur	facility_type	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	magaza	stores	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	teslimat	deliveries	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	adet	units	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	palet	pallets	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	parsiyel	part_load	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	hedef_gun	target_date	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	hedef_gun_sayisi	target_days	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	teslim_gunu	actual_date	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	teslim_gun	actual_days	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	donem	period	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	tir	trips	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	tl	cost_try	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	son_ayak_tl	last_leg_try	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	ana_hat_tir	linehaul_trips	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	ana_hat_tl	linehaul_try	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	el_degistirme_tl	handling_try	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	yillik_sabit_tl	annual_fixed_try	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	yillik_acilis_tl	annual_opening_try	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	hafta_palet_max	max_week_pallets	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	kapasite_palet_hafta	capacity_pallets_per_week	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	kapasite_ihlali_hafta	over_capacity_weeks	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_engine_column	yillik_tl	annual_cost_try	network design: frames of the engine's network measurement (facilities, deliveries, linehaul)
+nd_summary	acik	open	network design: summary of the engine's network measurement
+nd_summary	gun_sayisi	days	network design: summary of the engine's network measurement
+nd_summary	yillik_tl	annual_cost_try	network design: summary of the engine's network measurement
+nd_summary	yillik_son_ayak_tl	annual_last_leg_try	network design: summary of the engine's network measurement
+nd_summary	yillik_ana_hat_tl	annual_linehaul_try	network design: summary of the engine's network measurement
+nd_summary	yillik_el_degistirme_tl	annual_handling_try	network design: summary of the engine's network measurement
+nd_summary	yillik_sabit_tl	annual_fixed_try	network design: summary of the engine's network measurement
+nd_summary	yillik_acilis_tl	annual_opening_try	network design: summary of the engine's network measurement
+nd_summary	donem_son_ayak_tl	period_last_leg_try	network design: summary of the engine's network measurement
+nd_summary	donem_ana_hat_tl	period_linehaul_try	network design: summary of the engine's network measurement
+nd_summary	donem_el_degistirme_tl	period_handling_try	network design: summary of the engine's network measurement
+nd_summary	ana_hat_tir	linehaul_trips	network design: summary of the engine's network measurement
+nd_summary	ort_teslim_gun	mean_actual_days	network design: summary of the engine's network measurement
+nd_summary	en_kotu_teslim_gun	worst_actual_days	network design: summary of the engine's network measurement
+nd_summary	ort_hedef_gun	mean_target_days	network design: summary of the engine's network measurement
+nd_summary	kapasite_ihlali_hafta	over_capacity_weeks	network design: summary of the engine's network measurement
+nd_summary	teslimat	deliveries	network design: summary of the engine's network measurement
+nd_summary	parsiyel_teslimat	part_load_deliveries	network design: summary of the engine's network measurement
+nd_summary	gun_kayan	day_slips	network design: summary of the engine's network measurement
+nd_summary	zamaninda_pay	on_time_share	network design: summary of the engine's network measurement
+nd_key	anahtar	key	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	pencere	window	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	secilen	chosen	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sinir	limit	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	atama	assignment	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M001	S001	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M002	S002	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M003	S003	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M004	S004	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M005	S005	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M006	S006	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M007	S007	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M008	S008	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M009	S009	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	M010	S010	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ag	network	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sinir_tl	limit_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	adaylar	candidates	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	maliyet	cost	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	olcekli	scaled	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	brut_kar_farki	gross_profit_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	net	net	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sevk_orani	dispatch_ratio	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	repl_gun	repl_days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kazanilan_gun	days_gained	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	atamalar	assignments	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	acilir	opens	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sehirler	cities	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	teslimatsiz_magaza	stores_without_deliveries	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gebzeye_dusen_sehir	cities_left_to_gebze	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kollar	arms	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ozet	summary	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	acik	open	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun_sayisi	days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_tl	annual_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_son_ayak_tl	annual_last_leg_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_ana_hat_tl	annual_linehaul_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_el_degistirme_tl	annual_handling_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_sabit_tl	annual_fixed_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_acilis_tl	annual_opening_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donem_son_ayak_tl	period_last_leg_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donem_ana_hat_tl	period_linehaul_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donem_el_degistirme_tl	period_handling_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ana_hat_tir	linehaul_trips	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ort_teslim_gun	mean_actual_days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	en_kotu_teslim_gun	worst_actual_days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ort_hedef_gun	mean_target_days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kapasite_ihlali_hafta	over_capacity_weeks	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	teslimat	deliveries	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	parsiyel_teslimat	part_load_deliveries	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun_kayan	day_slips	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	zamaninda_pay	on_time_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donem_kamyon_tl	period_truck_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donem_parsiyel_tl	period_part_load_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	repl_gun_gerceklesen	repl_actual_days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun1_pay	day1_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun2_pay	day2_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun3_pay	day3_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyonlu_teslimat	truck_deliveries	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gec	late	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gec_rota	late_routed	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tesis	facilities	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tesis_id	facility_id	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tur	facility_type	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	magaza	stores	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	adet	units	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	palet	pallets	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	son_ayak_tl	last_leg_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ana_hat_tl	linehaul_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	el_degistirme_tl	handling_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	hafta_palet_max	max_week_pallets	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kapasite_palet_hafta	capacity_pallets_per_week	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	esik	threshold	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kal	cal	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kol	arm	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	pazartesi	mondays	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donemeyen	stuck	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyon_ucuz	truck_cheaper	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kacan_tl	missed_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yollar	paths	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_kamyon_tl	annual_truck_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_parsiyel_tl	annual_part_load_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_km	annual_km	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donem_tl	period_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	hafta	weeks	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sefer	trips	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kapasite_ihlali	capacity_breaches	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	surucu_ihlali	driver_breaches	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	manset	headline	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	anahtarlar	keys	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	olcum	measurement	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	satis	sales	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	rota	route	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	pazartesi_blok	mondays_block	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ayrinti	details	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kalibrasyon	calibration	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kosu	run	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	parametreler	parameters	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	KAL	CAL	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	MANSET	HEADLINE	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	YOLLAR	PATHS	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	SINIR_IZGARA	LIMIT_GRID	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	SINIR_PAY	LIMIT_SHARE	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	BERABERE_PAY	TIE_SHARE	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	GECIKEN_PAY	LATE_SHARE	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	PAZARTESI_IZGARA	MONDAY_GRID	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	GUN_ESIGI	DAY_THRESHOLD	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	SEVK_ESIGI	DISPATCH_THRESHOLD	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ANKARA_AKTARMA	ANKARA_CROSS_DOCK	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	acilis_tl	opening_cost_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	el_degistirme_tl_palet	handling_cost_per_pallet_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	TARIFE_CARPAN	TARIFF_FACTORS	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	HACIM_CARPAN	VOLUME_FACTORS	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	PARSIYEL_ESIK_KM	PART_LOAD_THRESHOLD_KM	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	bas	start	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	bit	end	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun	days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillar	years	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	capa	anchor	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	olculen	measured	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyon	truck	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	parsiyel	part_load	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yayimlanan	published	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kural	rule	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	aktarma	cross_dock	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	medyan	median	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	haftalik	weekly	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kimlik	identity	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	imza	signature	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik	annual	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tutar	revenue	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kayip_adet	lost_units	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sevk_adet	shipped_units	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	brut_kar	gross_profit	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	en_az	lowest	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	en_cok	highest	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	arti	plus	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	eksi	minus	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tutar_farki	revenue_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	adet_farki	units_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kayip_adet_farki	lost_units_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yil_brut_kar_farki	year_gross_profit_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	karsilastirma	comparison	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	karsi	against	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	maliyet_farki	cost_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	net_farki	net_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	satis_yolu	sales_paths	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	berabere	tie	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	nedenler	reasons	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun_fiyati	day_price	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	dilim	slice	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tesis_gideri	facility_cost	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tesis_en_cok	facility_at_most	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	fiyat	price	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	getiri	return	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun_degeri	day_value	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	aday_ciftleri	candidate_pairs	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kazanc	saving	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	geciken_brut_kar	late_gross_profit	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gecikince_kazanc	saving_when_late	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yeni_parsiyel_tl	new_part_load_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyon_once_tl	truck_before_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyon_sonra_tl	truck_after_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	basabas	break_even	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tarife_carpani	tariff_factor	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	bosalan_pay	freed_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyon_pay	truck_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gecikince_basabas	break_even_when_late	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	bosalan	freed	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sefer_hafta	trips_week	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	arac_gun_hafta	vehicle_days_week	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kiralik_sefer_hafta	hired_trips_week	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	duyarlilik	sensitivity	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tarife	tariff	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyon_tl	truck_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	parsiyel_tl	part_load_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	hacim	volume	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	km_alt	km_from	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	km_ust	km_to	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyon_tl_palet	truck_try_per_pallet	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	parsiyel_tl_palet	part_load_try_per_pallet	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	a2_parsiyel_palet_pay	a2_part_load_pallet_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sehir	city	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	km	km	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	a0_tl	a0_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	a2_tl	a2_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	hep_kamyon_tl	all_truck_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	a0_parsiyel_palet_pay	a0_part_load_pallet_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	palet_doluluk	pallet_fill	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	hacim_doluluk	volume_fill	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ortanca_sefer	median_trip	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tarih	date	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	durak	stops	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	arac_tipi	vehicle_type	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kiralik	is_hired	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sure_dk	duration_min	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tl	cost_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	doluluk	fill	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tip	type	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kamyonet	van	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yeni_parsiyel	new_part_load	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	esik_km	threshold_km	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yeni	moved	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	donen	taken_back	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	demo	demo	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yol	path	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ort_gun	mean_days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	magaza_id	store_id	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	magaza_brut_kar_farki	store_gross_profit_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kal_brut_kar	cal_gross_profit	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	degismeyen	unchanged	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	oynayan	swinging	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gecen_sefer_pay	moved_trip_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yeni_teslimat	new_deliveries	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ankara_depo	ankara_dc	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gun_a0	days_a0	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	prim	premium	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kosu_anahtari	run_key	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kapsam	scope	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	denetim	checks	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	kendi_siparisiyle_ayni	same_with_own_orders	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	satis_kaydiyla_ayni	same_as_sales_record	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	surekli_siparis	continuous_orders	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	siparis	orders	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	toplam	total	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sevk_adet_farki	shipped_units_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	devamli	continuous	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	sezonluk	seasonal	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	devamli_option_farki	continuous_option_gap	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ad	name	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	hedef_gun	target_days	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	parsiyel_pay	part_load_share	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gunluk	daily	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	grup	group	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	devamli_option	continuous_option	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	option_id	option_id	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	brut_kar_0	gross_profit_0	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	brut_kar_1	gross_profit_1	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	gerceklesen_gun	actual_day	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	adetler	quantities	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yillik_tl+yillik_acilis_tl	annual_cost_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ANKARA_AKTARMA/yillik_sabit_tl	annual_fixed_cost_try	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tesis+gun_a0	facility	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	magaza+prim	store	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	haftalik/hafta	week	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	tip/kamyon	rigid	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	en_cok+doluluk	most	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	ayrinti/dilim	band	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	medyan/yol	paths	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_value	depo	dc	network design: arm names and texts of the run's JSON
+nd_value	aktarma	cross_dock	network design: arm names and texts of the run's JSON
+nd_value	K5_yuk	K5_load	network design: arm names and texts of the run's JSON
+nd_value	lumoda	lumoda	network design: arm names and texts of the run's JSON
+nd_value	sinir	limit	network design: arm names and texts of the run's JSON
+nd_value	yuk	load	network design: arm names and texts of the run's JSON
+nd_value	hiz	fast	network design: arm names and texts of the run's JSON
+nd_value	maliyet	cheap	network design: arm names and texts of the run's JSON
+nd_value	geriye	hindsight	network design: arm names and texts of the run's JSON
+nd_value	satış tek yolda koştu	sales ran on a single path	network design: arm names and texts of the run's JSON
+nd_value	fark yalnız Gebze'nin %2'sinden az	the difference is less than 2% of Gebze alone	network design: arm names and texts of the run's JSON
+nd_value	yolların hepsinde aynı işaret değil	not the same sign on every path	network design: arm names and texts of the run's JSON
+nd_value	kamyonet	van	network design: arm names and texts of the run's JSON
+nd_value	kamyon	rigid	network design: arm names and texts of the run's JSON
+nd_value	A3_hiz	A3_fast	network design: arm names and texts of the run's JSON
+nd_value	A3_maliyet	A3_cheap	network design: arm names and texts of the run's JSON
+nd_value	A3x_hiz	A3x_fast	network design: arm names and texts of the run's JSON
+nd_value	A3x_maliyet	A3x_cheap	network design: arm names and texts of the run's JSON
+nd_value	Ankara aktarma	Ankara cross-dock	network design: arm names and texts of the run's JSON
+nd_value	A4_hiz	A4_fast	network design: arm names and texts of the run's JSON
+nd_value	A4_maliyet	A4_cheap	network design: arm names and texts of the run's JSON
+nd_value	A4x_hiz	A4x_fast	network design: arm names and texts of the run's JSON
+nd_value	A4x_maliyet	A4x_cheap	network design: arm names and texts of the run's JSON
+nd_value	Ankara depo	Ankara DC	network design: arm names and texts of the run's JSON
+nd_value	A5_hiz	A5_fast	network design: arm names and texts of the run's JSON
+nd_value	A5_maliyet	A5_cheap	network design: arm names and texts of the run's JSON
+nd_value	A5x_hiz	A5x_fast	network design: arm names and texts of the run's JSON
+nd_value	A5x_maliyet	A5x_cheap	network design: arm names and texts of the run's JSON
+nd_value	A6_hiz	A6_fast	network design: arm names and texts of the run's JSON
+nd_value	A6_maliyet	A6_cheap	network design: arm names and texts of the run's JSON
+nd_value	A6x_hiz	A6x_fast	network design: arm names and texts of the run's JSON
+nd_value	A6x_maliyet	A6x_cheap	network design: arm names and texts of the run's JSON
+nd_value	manset	headline	network design: arm names and texts of the run's JSON
+nd_value	devamlı	continuous	network design: arm names and texts of the run's JSON
+nd_value	sezonluk	seasonal	network design: arm names and texts of the run's JSON
+nd_value	geciken	late_stores	network design: arm names and texts of the run's JSON
+nd_value	coklu_IA	multi_IA	network design: arm names and texts of the run's JSON
+nd_value	coklu_ID	multi_ID	network design: arm names and texts of the run's JSON
+nd_value	coklu_AD	multi_AD	network design: arm names and texts of the run's JSON
+nd_value	coklu_uc	multi_all	network design: arm names and texts of the run's JSON
+nd_value	K5_yuk_350	K5_load_350	network design: arm names and texts of the run's JSON
+nd_value	K5_yuk_500	K5_load_500	network design: arm names and texts of the run's JSON
+nd_value	K5_yuk_600	K5_load_600	network design: arm names and texts of the run's JSON
+nd_value	K5_yuk_700	K5_load_700	network design: arm names and texts of the run's JSON
+nd_value	K5_yuk_830	K5_load_830	network design: arm names and texts of the run's JSON
+nd_value	bir_gun	one_day	network design: arm names and texts of the run's JSON
+nd_value	uc_gun	three_days	network design: arm names and texts of the run's JSON
+nd_value	hepsi_gec	all_late	network design: arm names and texts of the run's JSON
+nd_value	bir_gun_motor	one_day_engine	network design: arm names and texts of the run's JSON
+nd_value	A0_kendi	A0_own	network design: arm names and texts of the run's JSON
+nd_value	mağaza	store	network design: arm names and texts of the run's JSON
+nd_value	tir	artic	network design: arm names and texts of the run's JSON
+nd_key	kanal	channel	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_key	yil	year	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_value	online	online	network design: texts of the run's JSON
+nd_key	magaza+gunluk	store	network design: keys of the run's JSON (parent/key and key+sibling where the name depends on the place)
+nd_module	sabitler	constants	network design: module
+nd_module	girdi	inputs	network design: module
+nd_module	tasima	transport	network design: module
+nd_module	atama	assignment	network design: module
+nd_module	kollar	arms	network design: module
+nd_module	olcu	measure	network design: module
+nd_module	secim	choice	network design: module
+nd_module	satis	sales	network design: module
+nd_module	satis_isi	sales_job	network design: module
+nd_module	ayni_mal	same_goods	network design: module
+nd_module	pazartesi	mondays	network design: module
+nd_module	ayrinti	details	network design: module
+nd_module	topla	aggregate	network design: module
+nd_module	hikaye	story	network design: module
+nd_module	isler	jobs	network design: module
+nd_module	altyapi	infrastructure	network design: module
+nd_module	kosucu	runner	network design: module
+nd_module	ayni_mal_kosucu	same_goods_runner	network design: module
+nd_module	gecikme	sales_engine	network design: module
+nd_module	rapor	report	network design: module
+nd_module	senaryolar	scenarios	network design: module
+nd_module	gun_cizgisi	day_line	network design: module
+nd_module	sayi_denetimi	number_check	network design: module
+nd_constant	KAL	cal	network design: sabitler (in code CAL)
+nd_constant	MANSET	headline	network design: sabitler (in code HEADLINE)
+nd_constant	YOLLAR	paths	network design: sabitler (in code PATHS)
+nd_constant	SINIR_IZGARA	limit_grid	network design: sabitler (in code LIMIT_GRID)
+nd_constant	SINIR_PAY	limit_share	network design: sabitler (in code LIMIT_SHARE)
+nd_constant	BERABERE_PAY	tie_share	network design: sabitler (in code TIE_SHARE)
+nd_constant	GECIKEN_PAY	late_share	network design: sabitler (in code LATE_SHARE)
+nd_constant	PAZARTESI_IZGARA	monday_grid	network design: sabitler (in code MONDAY_GRID)
+nd_constant	SEVK_ESIGI	dispatch_threshold	network design: sabitler (in code DISPATCH_THRESHOLD)
+nd_constant	GUN_ESIGI	day_threshold	network design: sabitler (in code DAY_THRESHOLD)
+nd_constant	ANKARA_AKTARMA	ankara_cross_dock	network design: sabitler (in code ANKARA_CROSS_DOCK)
+nd_constant	TARIFE_CARPAN	tariff_factors	network design: sabitler (in code TARIFF_FACTORS)
+nd_constant	HACIM_CARPAN	volume_factors	network design: sabitler (in code VOLUME_FACTORS)
+nd_constant	TALEP_TOHUM_TABANI	demand_seed_base	network design: sabitler (in code DEMAND_SEED_BASE)
+nd_function	hiz	fast	network design: atama
+nd_function	maliyet	cheap	network design: atama
+nd_private	_palet_bedeli	cost_per_pallet	network design: atama (in code _cost_per_pallet)
+nd_constant	TABLOLAR	tables	network design: olcu (in code TABLES)
+nd_class	Kol	arm	network design: olcu (in code Arm)
+nd_field	ad	name	network design: Kol
+nd_field	tesis	facilities	network design: Kol
+nd_field	kural	rule	network design: Kol
+nd_field	atama	assignment	network design: Kol
+nd_class	Olcum	measurement	network design: olcu (in code Measurement)
+nd_field	yol	path	network design: Olcum
+nd_field	ozet	summary	network design: Olcum
+nd_field	magaza	stores	network design: Olcum
+nd_field	haftalik	weekly	network design: Olcum
+nd_method	sozluk	to_dict	network design: Olcum
+nd_method	sozlukten	from_dict	network design: Olcum
+nd_private	_atama	assignment	network design: olcu (in code _assignment)
+nd_function	gun_vektoru	day_vector	network design: olcu
+nd_function	olcu.olc	measure_measure	network design: olcu
+nd_private	_hafta	week	network design: olcu (in code _week)
+nd_private	_ek_ozet	extra_summary	network design: olcu (in code _extra_summary)
+nd_function	gecler	late_counts	network design: olcu
+nd_private	_magaza	stores	network design: olcu (in code _stores)
+nd_private	_haftalik	weekly	network design: olcu (in code _weekly)
+nd_constant	PAY_NEDENI	share_reason	network design: secim (in code SHARE_REASON)
+nd_constant	ISARET_NEDENI	sign_reason	network design: secim (in code SIGN_REASON)
+nd_constant	MALA_BAGLI	by_goods	network design: secim (in code BY_GOODS)
+nd_constant	EPS	eps	network design: secim (in code EPS)
+nd_private	_tam	complete	network design: secim (in code _complete)
+nd_function	sinir_sec	choose_limit	network design: secim
+nd_function	ag_sec	choose_network	network design: secim
+nd_function	pazartesi_siniri	monday_limit	network design: secim
+nd_function	geciken	late_stores	network design: secim
+nd_function	olcekli_maliyet	scaled_cost	network design: secim
+nd_function	berabere	tie	network design: secim
+nd_function	gun_fiyati	day_price	network design: secim
+nd_function	basabas	break_even	network design: secim
+nd_function	tesis_en_cok	facility_at_most	network design: secim
+nd_constant	KOLLAR	arms	network design: pazartesi (in code ARMS)
+nd_constant	GUVENLIK_DK	margin_min	network design: pazartesi (in code MARGIN_MIN)
+nd_constant	AYAR	settings	network design: pazartesi (in code SETTINGS)
+nd_private	_planla	planned	network design: pazartesi (in code _planned)
+nd_function	girdi	route_input	network design: pazartesi
+nd_function	plan	plan	network design: pazartesi
+nd_function	cevir	convert	network design: pazartesi
+nd_function	donemeyen	stuck	network design: pazartesi
+nd_function	pazartesi.olc	mondays_measure	network design: pazartesi
+nd_function	ayrinti_isi	details_job	network design: ayrinti
+nd_function	ayrinti.kur	details_build	network design: ayrinti
+nd_private	_mal	goods	network design: ayrinti
+nd_private	_km	km	network design: ayrinti (in code _km)
+nd_private	_sehir	store_city	network design: ayrinti
+nd_function	seferler	trips	network design: ayrinti
+nd_private	ayrinti._oran	details_ratio	network design: ayrinti (in code _ratio)
+nd_private	_dilimler	bands	network design: ayrinti (in code _bands)
+nd_private	ayrinti._sehirler	details_cities	network design: ayrinti (in code _cities)
+nd_private	_kamyonlar	trucks	network design: ayrinti (in code _trucks)
+nd_private	_gecen	moved	network design: ayrinti (in code _moved)
+nd_constant	Pencere	window	network design: topla (in code Window)
+nd_constant	topla.Olcumler	aggregate_measurements	network design: topla (in code Measurements)
+nd_constant	Satislar	sales	network design: topla (in code Sales)
+nd_constant	BUGUN	today	network design: topla (in code TODAY)
+nd_constant	TEK_YOL	single_path	network design: topla (in code SINGLE_PATH)
+nd_constant	DEMO	demo	network design: topla (in code DEMO)
+nd_function	yillar	years	network design: topla
+nd_function	dagilim	spread	network design: topla
+nd_function	maliyet_tablosu	cost_table	network design: topla
+nd_private	_dilim_tl	slice_try	network design: topla (in code _slice_try)
+nd_function	satis_tablosu	sales_table	network design: topla
+nd_function	magaza_brut_kar	store_gross_profit	network design: topla
+nd_function	yil_gunleri	year_days	network design: topla
+nd_function	hukum	verdict	network design: topla
+nd_function	netler	nets	network design: topla
+nd_function	karsilastir	compare	network design: topla
+nd_private	_kar_farki	profit_gap	network design: topla (in code _profit_gap)
+nd_private	_yil_tl	year_try	network design: topla (in code _year_try)
+nd_function	gun_degeri	day_value	network design: topla
+nd_function	karsi	compared_with	network design: topla
+nd_function	ciftler	pairs	network design: topla
+nd_function	parsiyel_kazanci	part_load_saving	network design: topla
+nd_function	duyarlilik_satiri	sensitivity_row	network design: topla
+nd_function	demo_kollari	demo_arms	network design: topla
+nd_function	demo	demo	network design: topla
+nd_function	aday_tablosu	candidate_table	network design: topla
+nd_constant	Oku	read	network design: isler (in code Read)
+nd_constant	Atama	assignment	network design: isler (in code Assignment)
+nd_class	AgIsi	networkjob	network design: isler (in code NetworkJob)
+nd_field	tanim	spec	network design: AgIsi
+nd_field	sinir	limit	network design: AgIsi
+nd_field	tarife	tariff	network design: AgIsi
+nd_field	hacim	volume	network design: AgIsi
+nd_method	dosya	file	network design: AgIsi
+nd_function	pencere_verisi	window_data	network design: isler
+nd_function	ag_isi	network_job	network design: isler
+nd_function	oku_olcum	read_measurement	network design: isler
+nd_function	atama_isi	assignment_job	network design: isler
+nd_function	pazartesiler	all_mondays	network design: isler
+nd_function	plan_isi	plan_job	network design: isler
+nd_function	pazartesi_isi	mondays_job	network design: isler
+nd_constant	GB	gb	network design: altyapi (in code GB)
+nd_function	temiz	clean	network design: altyapi
+nd_function	yerine_koy	put_in_place	network design: altyapi
+nd_function	gecici_yol	temporary_path	network design: altyapi
+nd_function	yaz_json	write_json	network design: altyapi
+nd_function	oku_json	read_json	network design: altyapi
+nd_function	kaynak	source	network design: altyapi
+nd_private	_kod	code	network design: altyapi (in code _code)
+nd_function	altyapi.ozet	infrastructure_digest	network design: altyapi
+nd_function	kod_ozeti	code_digest	network design: altyapi
+nd_class	Gunluk	log	network design: altyapi (in code Log)
+nd_private	_Durum	status	network design: altyapi (in code _Status)
+nd_private	_Bellek	memory	network design: altyapi (in code _Memory)
+nd_function	bos_bellek_gb	free_memory_gb	network design: altyapi
+nd_function	tepe_bellek_gb	peak_memory_gb	network design: altyapi
+nd_private	_ana_ile_kapan	close_with_parent	network design: altyapi (in code _close_with_parent)
+nd_private	_isci	worker	network design: altyapi (in code _worker)
+nd_function	havuzda	in_pool	network design: altyapi
+nd_constant	OYNATILAN	replayed	network design: ayni_mal_kosucu (in code REPLAYED)
+nd_constant	ayni_mal_kosucu.AYNI_GUN	same_goods_runner_same_days	network design: ayni_mal_kosucu (in code SAME_DAYS)
+nd_constant	AGLAR	networks	network design: ayni_mal_kosucu (in code NETWORKS)
+nd_constant	KENDI	own	network design: ayni_mal_kosucu (in code OWN)
+nd_constant	MOTOR	engine	network design: ayni_mal_kosucu (in code ENGINE)
+nd_constant	GRUPLAR	groups	network design: ayni_mal_kosucu (in code GROUPS)
+nd_class	Kapsam	scope	network design: ayni_mal_kosucu (in code Scope)
+nd_field	maliyet	cost	network design: Kapsam
+nd_field	pencere	window	network design: Kapsam
+nd_field	yollar	paths	network design: Kapsam
+nd_field	dizin	folder	network design: Kapsam
+nd_constant	TAM	full	network design: ayni_mal_kosucu (in code FULL)
+nd_constant	DENEME	trial	network design: ayni_mal_kosucu (in code TRIAL)
+nd_function	anahtar	key	network design: ayni_mal_kosucu
+nd_function	sonuc_anahtari	result_key	network design: ayni_mal_kosucu
+nd_function	vektorler	vectors	network design: ayni_mal_kosucu
+nd_function	isleri	jobs_of	network design: ayni_mal_kosucu
+nd_private	_calistir	start	network design: ayni_mal_kosucu (in code _start)
+nd_function	ayni_mal_kosucu.olc	same_goods_runner_measure	network design: ayni_mal_kosucu
+nd_function	topla_	collect	network design: ayni_mal_kosucu
+nd_private	_olcumler	measurements	network design: ayni_mal_kosucu (in code _measurements)
+nd_private	_option_farki	option_gap	network design: ayni_mal_kosucu (in code _option_gap)
+nd_function	kos	run	network design: ayni_mal_kosucu
+nd_function	main	main	network design: ayni_mal_kosucu
+nd_function	oku	read	network design: gun_cizgisi
+nd_function	tesisler	facilities	network design: gun_cizgisi
+nd_private	_sayilsin	counted_as	network design: gun_cizgisi (in code _counted_as)
+nd_function	gunler	store_days	network design: gun_cizgisi
+nd_function	gun_cizgisi.ozet	day_line_summary	network design: gun_cizgisi
+nd_private	_degistir	replace	network design: girdi (in code _replace)
+nd_function	aktarma_ankara	cross_dock_ankara	network design: girdi
+nd_function	tarife	tariff	network design: girdi
+nd_function	hacim	volume	network design: girdi
+nd_constant	SEFER	trip	network design: tasima (in code TRIP)
+nd_constant	lumoda	lumoda	network design: tasima
+nd_function	sinir	limit	network design: tasima
+nd_private	_hep_kamyon	all_by_truck	network design: tasima (in code _all_by_truck)
+nd_function	secilen	chosen	network design: tasima
+nd_function	yuke_gore	by_load	network design: tasima
+nd_function	pahaliyi_cevir	convert_costly	network design: tasima
+nd_function	parsiyeli_ucuz	part_load_cheaper	network design: tasima
+nd_private	_parsiyele	to_part_load	network design: tasima (in code _to_part_load)
+nd_private	_parsiyel_tl	part_load_try	network design: tasima (in code _part_load_try)
+nd_private	_yukle	loaded	network design: tasima (in code _loaded)
+nd_function	sefer_bedeli	trip_costs	network design: tasima
+nd_private	_gruplar	groups	network design: tasima (in code _groups)
+nd_function	teslimat_bedeli	delivery_costs	network design: tasima
+nd_function	palete_bol	split_by_pallet	network design: tasima
+nd_constant	HIZ	fast	network design: kollar (in code FAST)
+nd_constant	MALIYET	cheap	network design: kollar (in code CHEAP)
+nd_class	Tanim	spec	network design: kollar (in code Spec)
+nd_field	aktarma	cross_dock	network design: Tanim
+nd_private	_tesisli	with_facility	network design: kollar (in code _with_facility)
+nd_constant	MERDIVEN	ladder	network design: kollar (in code LADDER)
+nd_constant	KONTROL	controls	network design: kollar (in code CONTROLS)
+nd_constant	ADAYLAR	candidates	network design: kollar (in code CANDIDATES)
+nd_function	taban	baseline	network design: kollar
+nd_function	veri_hazirla	prepare_data	network design: kollar
+nd_function	kollar.kur	arms_build	network design: kollar
+nd_function	kural_kur	build_rule	network design: kollar
+nd_function	geriye_secimi	hindsight_choice	network design: kollar
+nd_function	olculen_bedel	measured_costs	network design: kollar
+nd_constant	GUN_KM	day_km	network design: satis (in code DAY_KM)
+nd_constant	EN_COK_GUN	most_days	network design: satis (in code MOST_DAYS)
+nd_constant	KANALLAR	channels	network design: satis (in code CHANNELS)
+nd_class	Senaryo	scenario	network design: satis (in code Scenario)
+nd_field	gun	days	network design: Senaryo
+nd_field	gecikme	late	network design: Senaryo
+nd_method	imza	signature	network design: Senaryo
+nd_function	denetle	check	network design: satis
+nd_function	senaryo	scenario	network design: satis
+nd_private	_vektor	vector	network design: satis (in code _vector)
+nd_function	simule	simulate	network design: satis
+nd_function	ozetle	summarise	network design: satis
+nd_function	yillik	annual	network design: satis
+nd_function	brut_kar	gross_profit	network design: satis
+nd_class	Vektor	vector	network design: satis_isi (in code Vector)
+nd_method	kur	build	network design: Vektor
+nd_method	kimlik	identity	network design: Vektor
+nd_function	tam_kos	full_run	network design: satis_isi
+nd_function	satis_isi	sales_job	network design: satis_isi
+nd_constant	OLCULER	measures	network design: ayni_mal (in code MEASURES)
+nd_function	oynat	replay	network design: ayni_mal
+nd_function	gunleri_denetle	check_days	network design: ayni_mal
+nd_function	grup	group	network design: ayni_mal
+nd_function	is_	job	network design: ayni_mal
+nd_constant	COGU	most	network design: hikaye (in code MOST)
+nd_function	hikaye.yaz	story_write	network design: hikaye
+nd_function	kal_brut_kar	cal_gross_profit	network design: hikaye
+nd_function	hikaye.olc	story_measure_window	network design: hikaye
+nd_private	_olc	measure	network design: hikaye (in code _measure)
+nd_function	primi_goren	premium_seen	network design: hikaye
+nd_function	prim	premium	network design: hikaye
+nd_private	_ankara_depo	ankara_dc	network design: hikaye (in code _ankara_dc)
+nd_function	sahne	scene	network design: hikaye
+nd_constant	CIKTI	output	network design: kosucu (in code OUTPUT)
+nd_constant	PENCERELER	windows	network design: kosucu (in code WINDOWS)
+nd_constant	ISCI	workers	network design: kosucu (in code WORKERS)
+nd_constant	SATIS_GB	sales_gb	network design: kosucu (in code SALES_GB)
+nd_constant	SATIS_PAY	sales_share	network design: kosucu (in code SALES_SHARE)
+nd_constant	SATIS_EN_COK	sales_most	network design: kosucu (in code SALES_MOST)
+nd_constant	ROTA_KOLLARI	route_arms	network design: kosucu (in code ROUTE_ARMS)
+nd_constant	PARAMETRELER	parameters	network design: kosucu (in code PARAMETERS)
+nd_function	anahtarlar	keys	network design: kosucu
+nd_function	satis_iscisi	sales_workers	network design: kosucu
+nd_function	yayimlanan	published	network design: kosucu
+nd_class	Kosucu	runner	network design: kosucu (in code Runner)
+nd_method	tazelik	freshness	network design: Kosucu
+nd_method	kos	run	network design: Kosucu
+nd_private	_yol	path	network design: Kosucu (in code _path)
+nd_private	_olcum_yolu	measurement_path	network design: Kosucu (in code _measurement_path)
+nd_method	olc	measure	network design: Kosucu
+nd_method	oku_olcum	read_measurements	network design: Kosucu
+nd_method	atamalar	assignments	network design: Kosucu
+nd_private	_satis_yolu	sales_path	network design: Kosucu (in code _sales_path)
+nd_method	satis	sales	network design: Kosucu
+nd_method	oku_satis	read_sales	network design: Kosucu
+nd_method	yaz	write	network design: Kosucu
+nd_method	oku_blok	read_block	network design: Kosucu
+nd_method	kalibrasyon	calibration	network design: Kosucu
+nd_function	blok_kalibre	block_calibrate	network design: kosucu
+nd_function	capa	anchor	network design: kosucu
+nd_private	_manset_isleri	headline_jobs	network design: kosucu (in code _headline_jobs)
+nd_private	_grupla	grouped	network design: kosucu (in code _grouped)
+nd_function	gun_vektorleri	day_vectors	network design: kosucu
+nd_function	satis_istekleri	sales_requests	network design: kosucu
+nd_function	blok_manset	block_headline	network design: kosucu
+nd_private	_pazartesi_olc	measure_mondays	network design: kosucu (in code _measure_mondays)
+nd_function	blok_pazartesi	block_mondays	network design: kosucu
+nd_constant	HACIM_KOLLARI	volume_arms	network design: kosucu (in code VOLUME_ARMS)
+nd_private	_duyarlilik_isleri	sensitivity_jobs	network design: kosucu (in code _sensitivity_jobs)
+nd_function	blok_duyarlilik	block_sensitivity	network design: kosucu
+nd_function	blok_olc	block_collect	network design: kosucu
+nd_constant	BLOKLAR	blocks	network design: kosucu (in code BLOCKS)
+nd_function	yd	pct	network design: rapor
+nd_function	iyd	signed_pct	network design: rapor
+nd_function	ust_	upper_	network design: rapor
+nd_private	_tir_tl	artic_try	network design: rapor (in code _artic_try)
+nd_private	_bagli	tied	network design: rapor (in code _tied)
+nd_private	_sehir_payi	city_share	network design: rapor (in code _city_share)
+nd_private	_karsilar	covers	network design: rapor (in code _covers)
+nd_private	_gun_araligi	day_range	network design: rapor (in code _day_range)
+nd_private	_gun_listesi	day_list	network design: rapor (in code _day_list)
+nd_private	_uzun	long	network design: rapor (in code _long)
+nd_private	_uzayan	longer	network design: rapor (in code _longer)
+nd_private	_am_yeri	elsewhere	network design: rapor (in code _elsewhere)
+nd_private	_yazilir	writable	network design: rapor (in code _writable)
+nd_private	_kararli	stable	network design: rapor (in code _stable)
+nd_private	_pay	whole_pct	network design: rapor (in code _whole_pct)
+nd_private	_yakin_soz	close_word	network design: rapor (in code _close_word)
+nd_private	rapor._bol	report_ratio	network design: rapor (in code _ratio)
+nd_private	_kalan	left	network design: rapor (in code _left)
+nd_private	_gecikince	when_late	network design: rapor (in code _when_late)
+nd_private	_am_aglar	same_networks	network design: rapor (in code _same_networks)
+nd_private	_uc_hukum	three_verdicts	network design: rapor (in code _three_verdicts)
+nd_private	_acik	range	network design: rapor (in code _range)
+nd_private	_gun_fiyati	day_price	network design: rapor (in code _day_price)
+nd_private	_neden_gunsuz	why_no_day	network design: rapor (in code _why_no_day)
+nd_private	_sinir_yeter	bound_enough	network design: rapor (in code _bound_enough)
+nd_private	_cizgi_tutar	line_holds	network design: rapor (in code _line_holds)
+nd_private	_depolar_ayni	dcs_same	network design: rapor (in code _dcs_same)
+nd_private	_yil_fiyati	year_price	network design: rapor (in code _year_price)
+nd_private	rapor._sehirler	report_by_city	network design: rapor (in code _by_city)
+nd_private	_ucuz_gorunen	looks_cheap	network design: rapor (in code _looks_cheap)
+nd_constant	KOSU	run	network design: rapor (in code RUN)
+nd_constant	TESISLI	with_facility	network design: rapor (in code WITH_FACILITY)
+nd_constant	ZAYIF	weak	network design: rapor (in code WEAK)
+nd_constant	COKLU	multi	network design: rapor (in code MULTI)
+nd_constant	SINIR_KOSULARI	bounds	network design: rapor (in code BOUNDS)
+nd_constant	KALEMLER	items	network design: rapor (in code ITEMS)
+nd_constant	VARSAYIM	assumption	network design: rapor (in code ASSUMPTION)
+nd_constant	GUN_KURALI	day_rule	network design: rapor (in code DAY_RULE)
+nd_constant	KOSUL	condition	network design: rapor (in code CONDITION)
+nd_constant	ROTA_CUMLESI	route_sentence	network design: rapor (in code ROUTE_SENTENCE)
+nd_constant	NEDEN_COGU	cause_most	network design: rapor (in code CAUSE_MOST)
+nd_constant	NEDEN_KISMI	cause_part	network design: rapor (in code CAUSE_PART)
+nd_private	_TESIS_ADI	facility	network design: rapor (in code _FACILITY)
+nd_private	_TUR	kind	network design: rapor (in code _KIND)
+nd_private	_YONTEM	method	network design: rapor (in code _METHOD)
+nd_class	Eksik	missing	network design: rapor (in code Missing)
+nd_private	_yok	none	network design: rapor (in code _none)
+nd_private	_sifir_mi	is_zero	network design: rapor (in code _is_zero)
+nd_function	s	s	network design: rapor
+nd_function	isaretli	signed	network design: rapor
+nd_function	m2	m2	network design: rapor
+nd_function	im2	im2	network design: rapor
+nd_private	_ondalik	decimals	network design: rapor (in code _decimals)
+nd_function	m	m	network design: rapor
+nd_function	im	im	network design: rapor
+nd_function	bolum	heading	network design: rapor
+nd_function	alt	subheading	network design: rapor
+nd_function	rapor.yaz	report_say	network design: rapor
+nd_function	tablo	table	network design: rapor
+nd_function	liste	listed	network design: rapor
+nd_function	tesis_adi	facility_name	network design: rapor
+nd_function	ad_	name_	network design: rapor
+nd_function	depolu	has_dc	network design: rapor
+nd_function	ust_sinir	upper_bound	network design: rapor
+nd_function	yayilim	spread_cell	network design: rapor
+nd_private	_yollu	by_path	network design: rapor (in code _by_path)
+nd_class	Veri	data	network design: rapor (in code Data)
+nd_method	cizgi	line	network design: Veri
+nd_method	magaza	stores	network design: Veri
+nd_method	ayni_mal_ekle	add_same_goods	network design: Veri
+nd_method	medyan	median	network design: Veri
+nd_method	maliyet	cost_of	network design: Veri
+nd_method	fark	gap	network design: Veri
+nd_method	gun_kazanci	days_gained	network design: Veri
+nd_method	repl_gun	repl_days	network design: Veri
+nd_method	tam	complete	network design: Veri
+nd_method	hukum	verdict	network design: Veri
+nd_method	ayni_gun	same_days	network design: Veri
+nd_private	_neden	reason	network design: rapor (in code _reason)
+nd_function	isaret	signs	network design: rapor
+nd_function	karisik	mixed	network design: rapor
+nd_function	kar_hucre	profit_cell	network design: rapor
+nd_function	satis_metni	sales_text	network design: rapor
+nd_function	hukum_metni	verdict_text	network design: rapor
+nd_function	olcek_notu	scale_note	network design: rapor
+nd_function	yil_carpani	year_factor	network design: rapor
+nd_private	_kayitlar	records	network design: rapor (in code _records)
+nd_function	kesif	discovery	network design: rapor
+nd_function	lumoda	lumoda	network design: rapor
+nd_private	_kamyonu_ucuz	truck_cheaper	network design: rapor (in code _truck_cheaper)
+nd_private	_dilim_adi	band	network design: rapor (in code _band)
+nd_function	varsayimlar	assumptions	network design: rapor
+nd_private	_prim	premium	network design: rapor (in code _premium)
+nd_function	kalibrasyon	calibration	network design: rapor
+nd_function	ana_tablo	main_table	network design: rapor
+nd_function	bagli_magazalar	tied_stores	network design: rapor
+nd_function	iki_taban	two_baselines	network design: rapor
+nd_private	_kapasite	capacity	network design: rapor (in code _capacity)
+nd_function	satis	sales	network design: rapor
+nd_private	_kal_kar	cal_profit	network design: rapor (in code _cal_profit)
+nd_private	_yillarda_salinim	swing_by_year	network design: rapor (in code _swing_by_year)
+nd_private	_sapma	deviation	network design: rapor (in code _deviation)
+nd_function	ayni_mal	same_goods	network design: rapor
+nd_private	_kal_sinirlari	cal_limits	network design: rapor (in code _cal_limits)
+nd_private	_isaretli_metin	signed_text	network design: rapor (in code _signed_text)
+nd_private	_neden_eksi	why_minus	network design: rapor (in code _why_minus)
+nd_private	_am_fark	same_gap	network design: rapor (in code _same_gap)
+nd_private	_am_net	same_net	network design: rapor (in code _same_net)
+nd_private	_am_zayif	same_weak	network design: rapor (in code _same_weak)
+nd_private	_yon_notu	direction_note	network design: rapor (in code _direction_note)
+nd_private	_uc_ozet	three_summary	network design: rapor (in code _three_summary)
+nd_private	_am_gun	same_day	network design: rapor (in code _same_day)
+nd_private	_am_geciken	same_late	network design: rapor (in code _same_late)
+nd_private	_paylar	shares	network design: rapor (in code _shares)
+nd_private	_oynama	swing	network design: rapor (in code _swing)
+nd_function	net	net	network design: rapor
+nd_private	_say	count	network design: rapor (in code _count)
+nd_function	bir_gun	one_day	network design: rapor
+nd_private	_cizgi_durumlari	line_cases	network design: rapor (in code _line_cases)
+nd_private	_gun_cizgisi	day_line	network design: rapor (in code _day_line)
+nd_function	yollar	paths	network design: rapor
+nd_private	_yil	year	network design: rapor (in code _year)
+nd_private	_yil_gun	year_days	network design: rapor (in code _year_days)
+nd_function	haftalar	weeks	network design: rapor
+nd_function	zayif_taban	weak_baseline	network design: rapor
+nd_function	coklu	several	network design: rapor
+nd_function	geriye	hindsight	network design: rapor
+nd_function	gec_kalma	lateness	network design: rapor
+nd_function	gecikince	when_late	network design: rapor
+nd_private	_basabas_metni	break_even_text	network design: rapor (in code _break_even_text)
+nd_private	_geciken	late	network design: rapor (in code _late)
+nd_private	_biter	ends	network design: rapor (in code _ends)
+nd_private	_carpan	factor	network design: rapor (in code _factor)
+nd_private	_hacim_farki	volume_gap	network design: rapor (in code _volume_gap)
+nd_function	kamyon	truck	network design: rapor
+nd_function	en_cok_bedel	most_cost	network design: rapor
+nd_private	_giderler	facility_costs	network design: rapor (in code _facility_costs)
+nd_private	_bedava_fatura	free_bill	network design: rapor (in code _free_bill)
+nd_private	_bedava	free	network design: rapor (in code _free)
+nd_function	pazartesi	mondays	network design: rapor
+nd_private	_gunler	day_words	network design: rapor (in code _day_words)
+nd_function	demo_sonuclari	demo_results	network design: rapor
+nd_function	tek_yol_sapmasi	single_path_deviation	network design: rapor
+nd_private	_cizgi_siniri	line_limit	network design: rapor (in code _line_limit)
+nd_function	sinirlar	limits	network design: rapor
+nd_private	_yakin	close	network design: rapor (in code _close)
+nd_private	_ayni	equal	network design: rapor (in code _equal)
+nd_function	denetimler	checks	network design: rapor
+nd_private	_karsilastirma_tutar	comparison_holds	network design: rapor (in code _comparison_holds)
+nd_private	_am_denetimleri	same_checks	network design: rapor (in code _same_checks)
+nd_private	_zayif_tutar	weak_holds	network design: rapor (in code _weak_holds)
+nd_private	_sehir_tutar	cities_hold	network design: rapor (in code _cities_hold)
+nd_private	_gun_tutar	day_holds	network design: rapor (in code _day_holds)
+nd_private	_parsiyel_tutar	part_load_holds	network design: rapor (in code _part_load_holds)
+nd_private	_sifirlar	zeroes	network design: rapor (in code _zeroes)
+nd_function	korunum	conservation	network design: rapor
+nd_constant	BOLUMLER	sections	network design: rapor (in code SECTIONS)
+nd_constant	KOK	root	network design: senaryolar (in code ROOT)
+nd_constant	BUTCE	budget	network design: senaryolar (in code BUDGET)
+nd_constant	BASLANGIC	start	network design: senaryolar (in code START)
+nd_constant	KURALLAR	rules	network design: senaryolar (in code RULES)
+nd_constant	ATAMALAR	assignments	network design: senaryolar (in code ASSIGNMENTS)
+nd_constant	TESISLER	facilities	network design: senaryolar (in code FACILITIES)
+nd_private	_mtl	m	network design: senaryolar (in code _m)
+nd_private	_kart	card	network design: senaryolar (in code _card)
+nd_function	dugumler	nodes	network design: senaryolar
+nd_function	konumlar	places	network design: senaryolar
+nd_constant	TEK_TESIS	one_facility	network design: senaryolar (in code ONE_FACILITY)
+nd_constant	RAKIP	rival	network design: senaryolar (in code RIVAL)
+nd_constant	OLCULMEDI	not_measured	network design: senaryolar (in code NOT_MEASURED)
+nd_constant	senaryolar.OLCUMLER	scenarios_measurements	network design: senaryolar (in code MEASUREMENTS)
+nd_constant	senaryolar.GUN_AYNI	scenarios_same_days	network design: senaryolar (in code SAME_DAYS)
+nd_constant	BERABERE	tie_note	network design: senaryolar (in code TIE_NOTE)
+nd_constant	PARSIYELE	to_part_load	network design: senaryolar (in code TO_PART_LOAD)
+nd_constant	IZMIR_GUNU	izmir_day	network design: senaryolar (in code IZMIR_DAY)
+nd_constant	GEC	later	network design: senaryolar (in code LATER)
+nd_constant	EKSI	minus	network design: senaryolar (in code MINUS)
+nd_constant	EN_COK	at_most	network design: senaryolar (in code AT_MOST)
+nd_constant	YONSUZ	no_direction	network design: senaryolar (in code NO_DIRECTION)
+nd_private	_fatura	bill	network design: senaryolar (in code _bill)
+nd_private	_olculdu	was_measured	network design: senaryolar (in code _was_measured)
+nd_function	aciklama	explanation	network design: senaryolar
+nd_private	_sonuc	result	network design: senaryolar (in code _result)
+nd_function	satirlar	rows	network design: senaryolar
+nd_function	senaryolar.uret	scenarios_build	network design: senaryolar
+nd_private	_surum	version	network design: senaryolar (in code _version)
+nd_function	metin	text	network design: senaryolar
+nd_function	senaryolar.yaz	scenarios_write	network design: senaryolar
+nd_constant	YAZI_DIZINI	articles	network design: sayi_denetimi (in code ARTICLES)
+nd_constant	RAPOR	report	network design: sayi_denetimi (in code REPORT)
+nd_constant	RAPOR_KOMUTU	report_command	network design: sayi_denetimi (in code REPORT_COMMAND)
+nd_constant	Kural	rule	network design: tasima (in code Rule)
+nd_constant	SUREKLI_SATIRI	supply_line	network design: ayni_mal (in code SUPPLY_LINE)
+nd_constant	SIPARIS_ALANLARI	order_fields	network design: ayni_mal (in code ORDER_FIELDS)
+nd_function	surekli_siparisler	continuous_orders	network design: ayni_mal
+nd_function	iz	fingerprint	network design: ayni_mal
+nd_function	korunum_farki	conservation_gap	network design: ayni_mal
+nd_constant	SATIR	arrival_line	network design: gecikme (in code ARRIVAL_LINE)
+nd_constant	YOL_SATIRI	road_line	network design: gecikme (in code ROAD_LINE)
+nd_constant	KAYNAK	source	network design: gecikme (in code SOURCE)

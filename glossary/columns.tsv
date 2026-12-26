@@ -420,10 +420,10 @@ logistics	aday_tesis	yillik_sabit_tl	candidate_facility	annual_fixed_cost_try	An
 logistics	aday_tesis	acilis_tl	candidate_facility	opening_cost_try	One-off opening cost, TRY.
 logistics	aday_tesis	kapasite_palet_hafta	candidate_facility	capacity_pallets_per_week	Capacity, pallets per week.
 logistics	aday_tesis	el_degistirme_tl_palet	candidate_facility	handling_cost_per_pallet_try	Handling cost per pallet, TRY.
-logistics	ana_hat_tarifesi		trunk_tariff		Full-artic trunking from Gebze to each candidate facility.
-logistics	ana_hat_tarifesi	tesis_id	trunk_tariff	facility_id	Facility id.
-logistics	ana_hat_tarifesi	km	trunk_tariff	km	Road distance from Gebze, km.
-logistics	ana_hat_tarifesi	tir_sefer_tl	trunk_tariff	artic_trip_cost_try	Cost of one artic trip, TRY.
+logistics	ana_hat_tarifesi		linehaul_tariff		Full-artic linehaul from Gebze to each candidate facility.
+logistics	ana_hat_tarifesi	tesis_id	linehaul_tariff	facility_id	Facility id.
+logistics	ana_hat_tarifesi	km	linehaul_tariff	km	Road distance from Gebze, km.
+logistics	ana_hat_tarifesi	tir_sefer_tl	linehaul_tariff	artic_trip_cost_try	Cost of one artic trip, TRY.
 logistics	iade_gelis		return_arrival		Every return arriving at the DC: online returns (from CRM) and the few hundred units falling to a store that was closed that day.
 logistics	iade_gelis	iade_id	return_arrival	return_id	Return id: O-<receipt_line_id> online, CS-<store_id>-<yyyymmdd>-<product_id> from a closed store.
 logistics	iade_gelis	tarih	return_arrival	date	Arrival date.

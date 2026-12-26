@@ -153,7 +153,13 @@ def test_library_names_one_to_one_per_kind():
     kinds = defaultdict(list)
     for r in G.rows("library.tsv"):
         kinds[r["kind"]].append((r["name_tr"], r["name_en"]))
-        assert re.fullmatch(r"[a-z][a-z0-9_]*", r["name_en"]), r["name_en"]
+        # The two literal kinds hold the exact strings of a run's JSON (S001, "Ankara DC"), not identifiers.
+        shape = r"[ -~]+" if r["kind"] in {"nd_key", "nd_value"} else r"[a-z][a-z0-9_]*"
+        assert re.fullmatch(shape, r["name_en"]), r["name_en"]
+    # In a run's JSON two Turkish keys in different places may share an English one; within one object
+    # `turkish_run.translate` stops on that. Each Turkish key still has a single English name.
+    keys = kinds.pop("nd_key")
+    assert len({tr for tr, _ in keys}) == len(set(keys))
     for kind, pairs in kinds.items():
         one_to_one(pairs, f"library.tsv {kind}")
     # A library column never takes the English name of a hidden-truth column.
