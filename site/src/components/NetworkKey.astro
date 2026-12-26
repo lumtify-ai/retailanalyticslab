@@ -1,0 +1,41 @@
+---
+// site/src/components/NetworkKey.astro
+//
+// What the network maps share, once per demo: the country outline, the shapes of the markers, and the key.
+
+import { countryPath } from '../lib/demoMap'
+import { MARKERS, NO_GOODS } from '../lib/networkMap'
+
+interface Props {
+  /** If a store has no goods in at least one result, its marker is in the key too. */
+  noGoods: boolean
+}
+
+const markers = [...MARKERS, ...(Astro.props.noGoods ? [NO_GOODS] : [])]
+---
+
+<svg class="net-defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="net-country" d={countryPath()}></path>
+    <circle id="net-circle" r="3.6"></circle>
+    <path id="net-diamond" d="M0-4.8 4.8 0 0 4.8-4.8 0Z"></path>
+  </defs>
+</svg>
+<ul class="net-key">
+  {
+    markers.map(({ shape, style, name }) => (
+      <li>
+        <svg viewBox="-6 -6 12 12" class={style} aria-hidden="true"><use href={`#${shape}`} /></svg>
+        {name}
+      </li>
+    ))
+  }
+  <li>
+    <svg viewBox="-8 -8 16 16" class="net-gebze" aria-hidden="true"><rect x="-7" y="-7" width="14" height="14" /></svg>
+    The DC in Gebze
+  </li>
+  <li>
+    <svg viewBox="-8 -8 16 16" class="net-second" aria-hidden="true"><rect x="-7" y="-7" width="14" height="14" /></svg>
+    The second facility
+  </li>
+</ul>

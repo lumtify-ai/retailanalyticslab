@@ -1,0 +1,249 @@
+---
+title: What does a day cost?
+type: results
+order: 5
+summary: >-
+  What does it cost for the goods to reach the store a day sooner, and what does
+  it bring in return? We look for the sales with three separate measurements, put
+  the decision on a second facility in order, and close the five series of the
+  stage.
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+import T from '../../../../components/T.astro'
+
+What does it cost for the goods to reach the store a day sooner, and does that
+money come back from sales? In the fourth article we built eight networks with
+a second facility. All of them had a larger bill than the network with a single
+DC in which we had only corrected the transport rule. Under the data set's day
+rule Izmir gains no days at all, so its case closed there. Ankara and Adana get
+the goods there a little sooner. In this article we look at the price of that,
+and at what it brings back.
+
+## The price of a day
+
+In the set-up that gains the most days, every store is assigned to the facility
+that gets the goods there soonest. If we open a <T
+k="cross-dock">cross-dock</T> in Ankara the goods arrive 0.31 days sooner on
+average, with a DC in Adana 0.42 days. That is not a whole day. Some stores get
+their goods sooner, and for the others the day stays the same. Let us recall
+that the cross-dock in Ankara is our assumption.
+
+Divide the money paid on top each year by the days gained, and you get the
+price of a day. For the Ankara cross-dock the money paid on top is TRY 9.0
+million, and the price of a day 28.9 million. In Adana it is 55.3 million. The
+Ankara DC that Levent wants gains the same days as the cross-dock, but there a
+day comes to 57.1 million.
+
+"So I'm buying a day for 28.9 million," says Levent.
+
+"No," says Pars. "You're buying less than a third of a day for 9.0 million. The
+division is only for comparing the networks."
+
+The fewer the days gained, the more this ratio swells. Open the same Ankara
+cross-dock in its cheapest set-up, and the gain falls to 0.07 days while the
+price of a day rises to TRY 75.2 million. Yet that network has the smaller
+bill. Do not read the price of a day without asking how many days were gained.
+
+## The sales of goods that arrive sooner
+
+We simulated sales again from start to finish with ten separate demand
+scenarios. The only thing that changed from network to network was the delivery
+day. In the last measurement we also held fixed the orders for the products
+sold every season. Here we make for goods that arrive early the same three
+measurements that we made in the third article for goods that arrive late.
+
+The number in the table is the change in gross profit: TRY million a year, the
+median of the ten scenarios. In brackets is the number of scenarios, out of
+ten, in which that money covers what is paid on top in the bill. That is TRY
+9.0 million in Ankara and 23.4 million in Adana.
+
+| Measurement | Ankara, cross-dock (our assumption) | Adana, DC |
+|---|---:|---:|
+| The measurement we planned before seeing the result | +0.74 (4) | at most −4.36 (2) |
+| Added later, the earlier year of the same simulation | +2.49 (none) | at most +2.74 (none) |
+| Added later, the same two years with fixed orders | −1.78 (none) | −2.19 (none) |
+
+We added the last two measurements because the result of the first swung so
+much from scenario to scenario. In the first, Ankara's gap lies between TRY
+−36.1 million and +49.0 million. In five of the ten scenarios it is a plus, in
+five a minus. The median there says nothing on its own.
+
+The "at most" in the table comes from the stock. The simulation counts the
+stock of the two DCs as a single pool, and that makes a DC look better in sales
+than it is. If we opened a DC in Ankara, the same would be true there.
+
+"A minus?" says Levent. "The goods arrive sooner and profit falls?"
+
+"It doesn't say that," says Pars. "In that measurement we fixed the DC's orders
+for the products sold every season at today's network's. Even if the goods sell
+faster, no more of them come to the DC. And those orders were placed for the
+sales of today's network; they may not suit a network whose days have changed.
+We didn't measure separately where the minus comes from. For the seasonal
+products, whose orders we left free, gross profit rises in all ten scenarios,
+but the median is less than a million TRY a year."
+
+The measurement of the earlier year has something missing too. The return on
+speed may not have built up yet that year. So for the Ankara cross-dock, the
+two measurements we added later may show the return on speed as smaller than it
+is. For the DCs the single pool pulls the other way, so we do not know the
+direction.
+
+We can divide the return by the days gained as well. For the Ankara cross-dock
+what a day brings in, by the median of the three measurements in turn, is TRY
+2.38, 8.23 and −5.75 million. Do not put these numbers next to the price of
+28.9 million and decide. In all three measurements some of the scenarios are a
+plus and some a minus. In the first the return covers the price in four of the
+ten scenarios, in the other two it never does.
+
+## What do the three measurements say?
+
+We counted the bill and the sales together for the six networks we built with
+Ankara and Adana:
+
+- In the measurement we planned before seeing the result, all six are a **tie**
+  with the corrected network. That does not mean equal; it means that we could
+  not tell them apart.
+- In the two measurements we added later, in the earlier year and with fixed
+  orders alike, all six are dearer.
+
+So we do not write a flat sentence such as "Ankara would lose money". What we
+can say is this: in none of the three measurements could we call any network
+cheaper than the corrected one. We have no evidence for taking on a cost of
+millions of TRY a year.
+
+"What if the building were free?" says Levent.
+
+For Izmir there is an answer. Under the data set's day rule no store's day
+changes there, and sales do not change either. If the stores are assigned to
+the fastest facility, the network is TRY 0.88 million dearer even if its rent,
+its running cost and its opening are free. With the stores assigned to the
+cheapest, it is a tie. So under this rule, haggling over the rent does not put
+Izmir ahead. If the goods got to Izmir in one night, its sales would have to be
+measured too.
+
+For Ankara and Adana we made the same calculation with the first measurement
+only. The most that could be paid for the facility turns from plus to minus
+there, depending on the scenario, so we do not give a number.
+
+## First the rule, then a facility if one is needed
+
+What we suggest is one of the networks we measured: a single DC, and two prices
+before every trip. TRY 39.0 million a year, 16.7 million less than today's.
+
+This gain depends on the two conditions of the third article. The <T
+k="part-load">part-load</T> carrier, the haulier that carries the goods with
+other companies' loads, has to deliver on the promised day. And its tariff has
+to stay as it is today. The cost that comes off the lorries also has to be
+really cut. If 63.1% of that cost goes on being paid, the gain is gone even if
+both conditions hold.
+
+In the third article, with the tariff unchanged, we also tried the goods always
+arriving a day late at the 23 stores where most of the deliveries move to part
+load. In the two measurements we added later there was still a gain in every
+scenario. In the measurement we planned before seeing the result, nothing was
+left of it in three of the ten scenarios. When you change the rule, keep an eye
+on the carrier's day as well.
+
+The question of a facility can be asked again once the rule has settled in. We
+saw in the fourth article that if part load gets much dearer, the Ankara
+cross-dock can move ahead on the bill. On that day too, compare it not with
+today's network but with the corrected one.
+
+## Measuring it in your own data
+
+1. Write two prices for every trip of last year: what did it cost by lorry, and
+   what would it have cost by part load?
+2. Add up the cheaper ones. That is the rival of the facility.
+3. Write the five lines of the network with the candidate facility, and look at
+   the facility's capacity week by week.
+4. Work out the days store by store: how many today, how many with the
+   facility?
+5. Divide the money you would pay on top by the days gained, and write next to
+   it how many days you gain.
+6. Repeat the sales with different demand scenarios. If plus turns into minus,
+   do not open a building on that number.
+
+You can build Lumoda's networks yourself on the [demo
+page](/warehousing/network-design/demo/): you choose the facility, the
+transport rule and how stores are assigned to a facility.
+
+## What the measurement cannot see
+
+Lumoda sends goods to a store once a week and allocates to a target of four
+weeks. In a chain that works with less stock, a day may be worth more. We did
+not measure that.
+
+We did not search for the place of the facility; we tried the three cities the
+data offers. Moving Gebze, sending online orders from the region and changing
+the dispatch days are not in the calculation either. Both the tariffs and the
+day rule are the data set's assumption. We treated the facility as if it had
+been open from the start; only the price of opening stands in for the muddle of
+the opening year. Copy our sequence of steps, not our number.
+
+## What is hard in your data
+
+It is hard to read the sales of goods that arrive sooner from the records. If a
+store close to the DC sells a lot, is that because it is close, or because of
+the district it is in? To separate the two you have to change the delivery day
+on purpose in a few stores. When plus turns into minus even in our ten
+scenarios, do not expect a firm result from a trial of a few weeks.
+
+The second difficulty is going back. As long as you have not disposed of your
+lorries, you can put the transport rule back as it was; a lease you cannot. Let
+the step that can be undone come first, and cut the lorries once the rule has
+settled in.
+
+## The end of five series
+
+We have written five series on warehousing and logistics. [Route
+Optimisation](/warehousing/route-optimisation/) changed the departure time and
+the order of the stops of the same lorries. [Warehouse
+Picking](/warehousing/warehouse-picking/) picked orders together on the same
+cart. [Warehouse Slotting](/warehousing/warehouse-slotting/) moved the products
+that are wanted a lot to slots that are near and low. [Returns
+Consolidation](/warehousing/returns-consolidation/) filled the cart. And this
+series corrected a transport rule.
+
+In none of the five does the first step we suggest include a new building, a
+new lorry or a new picker. Only what Warehouse Picking suggests may ask for
+carts with compartments, to carry the orders without mixing them up. Lumoda is
+a fictional chain, and the sequence may come out differently for you. Still,
+before you spend a lot, ask the same question: have we done the best we can
+with what we have?
+
+Levent is in front of the map on the wall, with a finger on Ankara again.
+
+"It's still in the middle," says Levent.
+
+"Let it stay there," says Deniz. "And let my stock stay here."
+
+Pars picks up a sheet of paper from the desk. It is the new bill for Alanya.
+This time there are two prices on it, and under them an empty line: did the
+goods arrive on the promised day?
+
+"Who's going to fill this in?" asks Pars.
+
+Levent takes the pen. 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published.
+Because Lumoda is a synthetic chain, we could run the same two years through
+separate networks without ever opening a building, and repeat the sales with
+ten separate demand scenarios. In a real chain the transport tariff has its
+exceptions, the cost of a lorry that falls idle cannot be cut at once, and no
+bill shows the extra sales that came from goods arriving sooner.
+
+<Fragment slot="end">
+
+It reads your trips, your transport tariffs and your delivery records together.
+First it builds your network of today with its rule corrected, then it compares
+the candidate facilities with that: the bill, the days gained and the sales are
+shown separately. Which building opens when is for you to decide.
+
+</Fragment>
+
+</Lumtify>

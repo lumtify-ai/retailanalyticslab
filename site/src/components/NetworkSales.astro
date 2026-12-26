@@ -1,0 +1,44 @@
+---
+// site/src/components/NetworkSales.astro
+//
+// The sales of one demo result (Network Design): three measurements side by side, never a verdict from one number.
+// A network that does not change the delivery day prints only the sentence; a demo without sales prints nothing. The
+// numbers and the verdicts come ready from the scenario file (cases/network-design/scenarios.py), in the report's format.
+
+import type { Sales } from '../lib/networkMap'
+
+interface Props {
+  sales?: Sales
+}
+
+const { sales } = Astro.props
+---
+
+{
+  sales && (
+    <div class="net-sales">
+      {sales.rows.length > 0 && (
+        <table>
+          <caption>Three measurements of sales</caption>
+          <thead>
+            <tr>
+              <th scope="col">Measurement</th>
+              <th scope="col">Gross profit gap, against today's network (TRY m)</th>
+              <th scope="col">Verdict, against the corrected network</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sales.rows.map(({ name, value, extra, verdict }) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td><strong>{value}</strong>{extra && <Fragment>{' '}<small>{extra}</small></Fragment>}</td>
+                <td>{verdict}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <p>{sales.note}</p>
+    </div>
+  )
+}

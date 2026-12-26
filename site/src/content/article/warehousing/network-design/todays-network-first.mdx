@@ -1,0 +1,276 @@
+---
+title: Today's network first
+type: technical
+order: 3
+summary: >-
+  Without opening a new facility, how far does the bill fall just by changing
+  which goods go by lorry and which by part load, and what does that gain depend
+  on?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+Without opening any facility, just by changing which goods go by lorry and
+which by <T k="part-load">part load</T>, how far does Lumoda's bill fall? A
+part-load carrier is a haulier that carries the goods on the same vehicle as
+other companies' loads and is paid by the pallet. In the first article the
+van's bill for the four pallets that went to Alanya was more than twice that of
+part load. But that was a single trip. Here we ask the same question of all the
+deliveries of two years. The DC is the same, the goods are the same, and so is
+the day promised to the store.
+
+Two conditions first. The gains in this article hold if the part-load carrier
+brings the goods on the day it promised and if its tariff stays as it is today.
+Every time we write the gain we will say "on two conditions". Then we will put
+both of them under strain.
+
+## Lowering the limit
+
+Lumoda's rule is a single number. A lorry goes to a store no more than 830
+kilometres from Gebze by road; goods for anywhere further are given to part
+load. The easiest correction is to make that number smaller.
+
+We chose the limit in the year before the two years we measure. We took the
+limits we had tried whose bill was very close to the cheapest, and picked the
+largest of them: 500 kilometres. The goods for Konya, Antalya, Alanya and
+Samsun move to part load that way.
+
+The annual bill falls from TRY 55.7 million to 41.4 million. That is a gain of
+TRY 14.3 million on two conditions, and from changing a single number.
+
+"Was it that easy?" says Levent.
+
+"That was the easy part," says Pars. "Look at the ones that stay inside the
+limit."
+
+## The same distance, a different load
+
+Pars writes three cities side by side. All three are almost the same distance
+from Gebze, and all three are inside the new limit. The lorry column is what a
+pallet would cost if all of the city's goods went by lorry.
+
+| City | From Gebze by road, km | Pallets a year | By lorry, TRY per pallet | By part load, TRY per pallet |
+|---|---:|---:|---:|---:|
+| Ankara | 413 | 1,529 | 2,012 | 2,200 |
+| Izmir | 428 | 1,856 | 2,180 | 2,200 |
+| Denizli | 438 | 253 | 4,957 | 2,200 |
+
+On average, the lorry is a little cheaper than part load in Ankara, and almost
+the same in Izmir. In Denizli it is more than twice as dear. You could draw the
+limit somewhere between these cities, but it is not the few kilometres between
+them that make the difference.
+
+"But Denizli's vehicle doesn't go empty," says Levent. "76.4% of its pallet
+spaces are taken. That's no less than Ankara's."
+
+"Not empty, small," says Pars. "A trip to Denizli takes about three pallets, a
+trip to Ankara about eleven. The road is almost the same length. You divide
+what it costs by three pallets."
+
+Fill tells you how well the vehicle is loaded. It does not tell you how many
+pallets share the cost of the road. With part load you share that road with
+other companies' pallets.
+
+## Two prices before every trip
+
+The second rule has no distance limit. For every city, near or far, it builds
+trips that go to that city only, as Lumoda does. Then it looks at the two
+prices of each trip: what does it cost to take this load to this city by lorry,
+and what does it cost to give it to part load? It chooses the cheaper. Distance
+is still in the calculation, because both prices depend on the road. But it
+does not decide on its own.
+
+```python
+# network_design/transport.py, convert_costly (simplified)
+def by_load(trips):
+    by_lorry, by_part_load = [], []
+    for t in trips:                        # every city has trips of its own
+        lorry = t.trip_try + t.km * t.km_try + t.hours * t.driver_hour_try   # there and back
+        part_load = sum(d.pallets * tariff(d.km) for d in t.deliveries)
+        (by_part_load if part_load < lorry else by_lorry).append(t)
+    return by_lorry, by_part_load
+```
+
+The rule uses only what is known that morning: the load, the distance, the
+planned time and the two tariffs. It does not know that there will be traffic
+that day. Nor does it have a setting to choose.
+
+The bill falls to TRY 39.0 million. On two conditions that is TRY 16.7 million
+less than today's, or 30.0%. It is also TRY 2.4 million cheaper than the
+distance limit. In the published data, again on two conditions, it is cheaper
+than today's network in every one of the 104 weeks.
+
+All the goods for Alanya, the city of the first article, move to part load, and
+so do Denizli's. Most of the goods for Ankara and Izmir stay on the lorry. The
+rule looks at what is close as well. Bursa is about a hundred kilometres from
+Gebze, and still more than half of the trips there move to part load. Those are
+the trips that carry little: more than two thirds of Bursa's goods are still on
+the lorry. A distance limit could not have split the trips of one city like
+that.
+
+"So every morning I'll make a different decision for the same city?" says
+Levent.
+
+"If the load is different, yes," says Pars. "Before you call a vehicle you'll
+look at two numbers. That's all."
+
+You can do a rough version of this by hand. Take what a vehicle costs to go to
+a city and back, and divide it by the part-load price of a pallet. The number
+you get tells you the fewest pallets you have to put on that vehicle. If the
+vehicle does not take that many pallets, going to that city with it cannot be
+cheaper than part load. For the Alanya trip of the first article the number is
+close to eleven pallets. The van that goes there takes four. Even with every
+space taken it is not enough.
+
+The rule looks at the plan, and the road may turn out otherwise. What if we had
+known beforehand the cost that every trip ended up with? This cannot be put
+into practice, but it shows what the rule misses. With the same trips, changing
+only the choice between lorry and part load, another TRY 0.17 million a year
+would have been gained. Building the trips differently is not in this
+calculation.
+
+## If the tariff goes up
+
+First the condition on the tariff. Say we split the goods once by this rule and
+never change the plan. If the tariff for the goods newly moved to part load
+rises to 2.59 times what it is, the gain is gone. As long as the carrier
+delivers on the promised day, there is wide room for a rise.
+
+But there is no reason to leave the plan unchanged. Because the rule compares
+the prices again at every trip, it takes goods back onto the lorry when part
+load gets dearer. We raised the whole part-load tariff step by step, to as much
+as three times what it is, and at every tariff we tried the rule stayed cheaper
+than Lumoda's rule of today, again if the carrier delivers on the promised day.
+The bill grows with the rise, but the bill of today's rule stays larger still.
+The distance limit is not like that: at three times the tariff it costs more
+than today's rule, because the limit never looks at the price.
+
+At three times the tariff, though, the gain no longer comes from part load. It
+comes from taking onto the lorry the goods that Lumoda gives to part load for
+being too far.
+
+## The promised day
+
+The other condition is the day. Our data does not say when part load brought
+the goods. The calculation always takes goods that go by part load as having
+arrived on the promised day.
+
+For the lorry we do know. Today 8.7% of the deliveries that go by lorry miss
+the store's delivery hours or its day. Under the new rule that share is 7.8%,
+and with the distance limit lower still. We have no such number for the goods
+that move to part load. So we cannot say that the new rule is late less often.
+
+And if part load always comes a day late? In the year before the two years we
+measure, there were 23 stores where more than half of the deliveries moved from
+lorry to part load. We took those stores and delayed their goods by a day every
+time, without notice, including the ones that go by lorry. More than a fifth of
+the deliveries newly moved to part load go to other stores; those we did not
+delay.
+
+We simulated sales again with ten separate demand scenarios and added the
+change in gross profit to the gain in transport. If the tariff stays as it is
+today, this is what is left of the gain of TRY 16.7 million a year, as the
+median of the ten scenarios:
+
+- **The measurement we planned before seeing the result:** with the sales of
+  the two years we measure, TRY 7.55 million. In seven scenarios there is still
+  a gain; in three the new rule comes out worse than today's.
+- **Added later, the earlier year of the same simulation:** TRY 13.89 million.
+  There is still a gain in all ten.
+- **Added later, the same two years with fixed orders:** TRY 15.13 million.
+  There is still a gain in all ten.
+
+We added the last two when we saw the first result, because the gap in sales
+swung so much from scenario to scenario. In another trial, in which we got the
+goods to every store in one day, we looked for the reason. Most of the swing
+came from the DC's orders for the products that are sold every season: when the
+delivery day changes, the orders change too. In the last measurement we fixed
+those orders at today's network's.
+
+The two measurements we added have limits as well. The earlier year is the year
+in which we chose the rule. From that year we took only the sales; the gain in
+transport is still that of the two years. The harm done by the delay may not
+have built up yet that year either. As for the fixed orders, we do not know
+which way they pull the result. So these two do not replace the first.
+
+"So we're ahead even if it comes a day late," says Levent.
+
+"In most scenarios," says Pars. "I can't say in all of them."
+
+The delay also narrows the room left for a rise. Only in the measurement of the
+earlier year can we put a number on that: with the plan unchanged, the gain is
+gone when the tariff for the goods newly moved to part load rises to 2.32 times
+what it is. That number may be optimistic. In the other two measurements the
+effect of the delay changes direction from scenario to scenario, and we cannot
+get a limit out of them.
+
+We have a suggestion whose effect we did not measure: start the move with a few
+stores. Write down side by side the day the carrier promised and the day the
+goods arrived, and where it does not keep its word, leave that store's goods on
+the lorry.
+
+## The lorry that stands idle
+
+There is one more convenience in the calculation. A lorry that does not work
+asks for no money. If it does not set out, neither the kilometres nor the
+driver's hours are paid. In real life the driver's wages are paid that month
+all the same.
+
+Under the new rule the annual cost of the lorries falls from TRY 35.8 million
+to 9.3 million, that is by 26.5 million. Part of that goes to part load, and
+the rest is the gain. If 63.1% of this money that is supposed to go away cannot
+be cut and goes on being paid, the gain is gone even if both conditions hold.
+
+"Then I'd have to sell the lorries at once," says Levent.
+
+"Not all of them," says Pars. "First let the hired ones go. As for your own
+vehicles and drivers, you'll have to tell me how much of that you can cut. I
+can't see it in this data."
+
+## What if we had combined the cities?
+
+The Route Optimisation series took another road: putting the goods of several
+cities on the same lorry. That series never tried giving part load the goods
+Lumoda sends by lorry. Because we do not know what time part-load deliveries
+arrive, those goods counted as late, and the series' condition did not allow
+more late deliveries. The option was closed for that reason, not because it had
+been found to be dear.
+
+Now we have opened it. On the Mondays of the year before the two years we
+measure, that series' cheapest method came to TRY 32.6 million in all. When we
+allowed the same method to give part load the goods Lumoda sends by lorry as
+well, the total fell to 25.4 million, 22.0% less on two conditions. This is a
+single trial, with its setting chosen in the same year too. We have corrected
+the sentence that said too much in that series' article [Vehicle and
+load](/warehousing/route-optimisation/vehicle-and-load/) to match.
+
+And what does combining add on top of our simple rule? On the Mondays of the
+two years the gap is less than two per cent. We call a gap that small a tie.
+
+This does not mean that combining is no use. If part load is dear for you, or
+does not deliver on the promised day, the goods stay on the lorry, and then
+filling the lorry may matter again.
+
+From here on, the second facility will compete not with today's bill but with
+this corrected network. In the fourth article come Izmir, Ankara and Adana in
+turn.
+
+## What is hard in your data
+
+Take the method here, not the ratio. Lumoda is a fictional chain, and both
+tariffs are the data set's assumption. Work out what your own trips cost per
+pallet, city by city, and write it next to the part-load price you have been
+given.
+
+Our tariff asks only for pallets and distance. Yours may have a minimum charge,
+a weight limit, a fuel surcharge or a booking fee. Compare a quote not by its
+price per pallet but by the total bill for your own deliveries.
+
+Damage and loss are not in the calculation. With part load a pallet can change
+vehicles several times. Before you choose a carrier, try it for a few weeks,
+and have the goods counted in the store when they arrive.
+
+The hardest is the price of a day's delay. In three measurements we found three
+separate numbers. Do not trust a single number either.

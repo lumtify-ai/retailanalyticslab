@@ -1217,6 +1217,7 @@ describe('the Warehouse Picking series', () => {
   it('the map and the warehouse plan are only on their own demo pages', () => {
     const drawn = allPages().filter(({ path, html }) => path.endsWith('/demo/index.html') && /<svg\b/.test(html))
     expect(drawn.map(({ path }) => path).sort()).toEqual([
+      'warehousing/network-design/demo/index.html',
       'warehousing/returns-consolidation/demo/index.html',
       'warehousing/route-optimisation/demo/index.html',
       'warehousing/warehouse-picking/demo/index.html',
@@ -1488,13 +1489,14 @@ describe('the Returns Consolidation series', () => {
   })
 
   it('the demos of the other series did not change with the options and the drawing this series added', () => {
-    // The digests are from the build before this series. If a demo is changed on purpose, renew only its own.
+    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design. If a demo is changed on purpose, renew only its own.
     const BEFORE: Record<string, string> = {
       'block-transfer': 'df779847c8de7291',
       'broken-size-transfer': 'fbcfb30563f0aa75',
       'initial-allocation': '8fe2470cbab7a4c0',
       'life-cycle-curve': '79d8593e24a2e96b',
       'markdown-calendar': '7ea495668dc132d6',
+      'returns-consolidation': 'c6bd12ad29917b2a',
       'route-optimisation': '219265d5f5665f68',
       'size-and-pack': 'a0939dbe126d733d',
       'sku-rationalisation': '408d3110a23f62ef',
@@ -1530,6 +1532,210 @@ describe('the Returns Consolidation series', () => {
     expect(last).toContain('warehouse is small; on most days its stock stands in twelve aisles')
     expect(last).toContain('Then sorting may not be the last step. We did not measure that')
     expect(last).toContain('our calculation knows nothing about getting tired')
+  })
+})
+
+describe('the Network Design series', () => {
+  const ROOT_PATH = 'warehousing/network-design/'
+  const ARTICLES = [
+    'a-dc-in-ankara',
+    'what-a-network-costs',
+    'todays-network-first',
+    'where-should-a-second-facility-go',
+    'what-does-a-day-cost',
+  ]
+  const demo = () => read(`${ROOT_PATH}demo/index.html`)
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`))
+  const count = (part: string, pattern: RegExp) => (part.match(pattern) ?? []).length
+
+  /** The HTML of one demo result. */
+  function result(html: string, key: string): string {
+    const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+    expect(start, key).toBeGreaterThan(-1)
+    const next = html.indexOf('<div class="demo-result"', start + 1)
+    return html.slice(start, next > -1 ? next : html.indexOf('<svg class="net-defs"', start))
+  }
+
+  it('the overview lists the five articles in order and links to the demo; the stage lists the series', () => {
+    const overview = read(`${ROOT_PATH}index.html`)
+    const spots = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(spots.every((spot) => spot > -1)).toBe(true)
+    expect([...spots].sort((a, b) => a - b)).toEqual(spots)
+    expect(overview).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(read('warehousing/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    // The last article closes the stage: it links to the demo and to the four other series.
+    const last = read(`${ROOT_PATH}${ARTICLES[4]}/index.html`)
+    for (const url of [`/${ROOT_PATH}demo/`, ...['route-optimisation', 'warehouse-picking', 'warehouse-slotting', 'returns-consolidation'].map((s) => `/warehousing/${s}/`)]) {
+      expect(last).toContain(`<a href="${url}">`)
+    }
+  })
+
+  it('the series page opens with a question, names the cast, defines part load, and gives one number with its conditions', () => {
+    const { content, data } = matter(readFileSync(join(__dirname, '../src/content/series/warehousing/network-design.md'), 'utf-8'))
+    expect(data).toMatchObject({ title: 'Network Design', area: 'warehousing', algorithms: ['network-design'], demo: true })
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    for (const words of ['Levent', 'Deniz', 'Pars', '](/warehousing/route-optimisation/)', '](/glossary/#cross-dock)', '](/glossary/#linehaul)']) expect(content).toContain(words)
+    const words = content.replace(/\s+/g, ' ')
+    expect(words).toContain("a haulier that carries the goods on the same vehicle as other companies' loads")
+    expect((content + data.summary).match(/\d+(?:\.\d+)?/g)).toEqual(['16.7'])
+    expect(words).toMatch(/16\.7 million off the annual bill\. It has two conditions: the part-load carrier has to bring the goods on the day it promised, and its tariff has to stay as it is today\./)
+    expect(words).toMatch(/measurement we planned before seeing the result, these networks are a tie.*two measurements we added later they are dearer/)
+    expect(words).toContain('first the rule, then a facility if one is still needed')
+  })
+
+  it('the glossary lists cross-dock and linehaul; they have no page of their own', () => {
+    const html = read('glossary/index.html')
+    for (const id of ['cross-dock', 'linehaul']) {
+      expect(html).toContain(`id="${id}"`)
+      expect(existsSync(DIST + `glossary/${id}/index.html`), id).toBe(false)
+    }
+  })
+
+  it("demo: 5 × 2 × 2 results, opens on today's network; the cards, the verdict and the sales come from the scenario file", async () => {
+    const { default: data } = await import('../src/data/scenarios/network-design.json')
+    const html = demo()
+    const [network, rule, assignment] = data.parameters
+    expect([network.values, rule.values, assignment.values]).toEqual([
+      ['gebze', 'izmir', 'ankara_cross_dock', 'ankara_dc', 'adana'],
+      ['today', 'load'],
+      ['fast', 'cheap'],
+    ])
+    expect(Object.keys(data.results)).toEqual(
+      network.values.flatMap((a) => rule.values.flatMap((k) => assignment.values.map((m) => `${a}|${k}|${m}`))),
+    )
+    expect(html).toContain('<span>+ Ankara cross-dock (our assumption)</span>')
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => [x.match(/name="([^"]+)"/)![1], x.match(/value="([^"]+)"/)![1]])
+    expect(checked).toEqual([
+      ['network-design-network', 'gebze'],
+      ['network-design-rule', 'today'],
+      ['network-design-assignment', 'fast'],
+    ])
+    const fixed = (x: number, decimals: number, sign = false) =>
+      (sign && x > 0 ? '+' : '') + x.toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).replace('-', '−')
+    type Row = { name: string; value: string; extra?: string; verdict: string }
+    for (const [key, { summary, verdict, ...rest }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      const cards: [string, string][] = [
+        ['Annual bill (TRY m)', fixed(summary.annual_bill_mtry, 1)],
+        ["Bill gap, against today's network (TRY m)", fixed(summary.gap_to_today_mtry, 1, true)],
+        ['Bill gap, against the corrected network (TRY m)', fixed(summary.gap_to_corrected_mtry, 1, true)],
+        ['Mean delivery days', fixed(summary.mean_delivery_days, 2)],
+      ]
+      const unescaped = part.replace(/&#39;/g, "'")
+      for (const [label, value] of cards) expect(unescaped, `${key}: ${label}`).toContain(`<dt>${label}</dt><dd>${value}</dd>`)
+      expect(count(part, /<dt>/g), key).toBe(cards.length)
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      // The two conditions are in sight in every result, not inside the box.
+      expect(plain(part), key).toContain(verdict.condition)
+      expect(verdict.condition, key).toMatch(/on the day it promises, and its tariff stays as it is today/)
+      // Sales are never a single number: three measurements side by side, or the sentence that they do not change.
+      const sales = 'sales' in rest ? (rest.sales as { rows: Row[]; note: string }) : undefined
+      const body = [...part.matchAll(/<tr>\s*<th scope="row">[\s\S]*?<\/tr>/g)].map(([x]) => plain(x).trim())
+      expect(body, key).toEqual((sales?.rows ?? []).map(({ name, value, extra, verdict: v }) => `${name}${value}${extra ? ` ${extra}` : ''}${v}`))
+      expect([0, 3], key).toContain(body.length)
+      expect(sales === undefined, key).toBe(key.startsWith('gebze|today|'))
+      if (sales) expect(plain(part), key).toContain(sales.note)
+      if (sales?.rows.length) {
+        expect(sales.rows.map((x) => x.name), key).toEqual([
+          'The measurement we planned before seeing the result',
+          "Added later: the same simulation's earlier year",
+          'Added later: the same two years with fixed orders',
+        ])
+        // A minus never leaves the impression that a faster delivery lowers profit.
+        if (sales.rows.some((x) => x.value.includes('−'))) expect(sales.note, key).toMatch(/does not show that goods arriving sooner lower profit|arrive later/)
+        // A result whose sales ran in one scenario names no winner.
+        const single = sales.rows[0].extra === 'a single scenario'
+        expect(verdict.name.includes('no verdict'), key).toBe(single)
+        if (single) expect(verdict.name + verdict.note, key).not.toMatch(/cheaper|dearer|\btie\b/i)
+      }
+    }
+    // With Gebze alone the choice of facility changes nothing, and the page says so.
+    for (const k of ['today', 'load'] as const) {
+      expect(data.results[`gebze|${k}|fast`]).toEqual(data.results[`gebze|${k}|cheap`])
+      expect(data.results[`gebze|${k}|fast`].verdict.note).toContain('the last choice changes nothing')
+    }
+  })
+
+  it('demo: the box tells the rules and the limits; no script, no arm code, no year', async () => {
+    const { default: data } = await import('../src/data/scenarios/network-design.json')
+    const html = demo()
+    expect(count(html, /<p class="net-note">/g)).toBe(data.notes.length)
+    const notes = plain(html.slice(html.indexOf('<details class="net-details">')))
+    for (const paragraph of data.notes) expect(notes).toContain(paragraph)
+    for (const words of [
+      'they are our assumption',
+      'With Gebze alone this choice changes nothing',
+      'because the result of the first one swung so much from scenario to scenario',
+      'we do not know which way the two add up',
+      'a lorry delayed on the road does not count',
+    ]) {
+      expect(notes).toContain(words)
+    }
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    const own = plain(html.slice(html.indexOf('<div class="demo"'))).split('Every combination')[0]
+    expect(own).not.toMatch(/\bA[0-6]\b|path 0|\b20\d\d\b|\btrucks?\b/)
+  })
+
+  it('demo maps: one titled picture per result, a marker per store, one shared key; the page stays under 400 KB', async () => {
+    const { default: data } = await import('../src/data/scenarios/network-design.json')
+    const html = demo()
+    for (const [key, { assignment }] of Object.entries(data.results)) {
+      const part = result(html, key)
+      const titles = [...part.matchAll(/<svg[^>]*role="img"[^>]*>\s*<title>([^<]+)<\/title>/g)].map(([, title]) => title)
+      expect(titles.length, key).toBe(1)
+      expect(count(part, /<svg\b/g), key).toBe(1)
+      const stores = (code: string) => [...assignment.stores].filter((x) => x === code).length
+      expect(titles[0], key).toContain(
+        `A map of Turkey with ${data.network.stores.length} stores. Gebze serves ${stores('t') + stores('p')} stores: ${stores('t')} mostly by lorry, ${stores('p')} mostly by part load.`,
+      )
+      // The same sentence can be read on the screen.
+      expect(plain(part.slice(part.indexOf('<p class="net-count"'))), key).toContain(titles[0])
+      expect(count(part, /<use href="#net-circle"/g), key).toBe(stores('t') + stores('p') + stores('-'))
+      expect(count(part, /<use href="#net-diamond"/g), key).toBe(stores('T') + stores('P'))
+      expect(count(part, /<rect class="net-facility/g), key).toBe(key.startsWith('gebze|') ? 1 : 2)
+    }
+    for (const id of ['net-country', 'net-circle', 'net-diamond']) expect(count(html, new RegExp(` id="${id}"`, 'g')), id).toBe(1)
+    const legend = plain(html.slice(html.indexOf('<ul class="net-key"')))
+    for (const name of ['From Gebze, mostly by lorry', 'From Gebze, mostly by part load', 'From the second facility, mostly by lorry', 'From the second facility, mostly by part load']) {
+      expect(legend).toContain(name)
+    }
+    expect(Buffer.byteLength(html)).toBeLessThan(400 * 1024)
+  })
+
+  it('every time: the two conditions, which measurement was planned and which came later, a tie is not equal, Izmir and its day rule', () => {
+    const second = text('what-a-network-costs')
+    expect(second).toContain('A tie does not mean equal.')
+    expect(second).toContain('Next to the measurement we planned before seeing the result, we will put the two checks we added later')
+    const third = text('todays-network-first')
+    expect(count(third, /on two conditions/gi)).toBeGreaterThanOrEqual(5)
+    for (const label of ['The measurement we planned before seeing the result:', 'Added later, the earlier year of the same simulation:', 'Added later, the same two years with fixed orders:']) {
+      expect(third).toContain(label)
+    }
+    expect(third).toContain('If 63.1% of this money that is supposed to go away cannot be cut')
+    const fourth = text('where-should-a-second-facility-go')
+    expect(fourth).toMatch(/The reason is the data set.s day rule/)
+    expect(fourth).toContain('If your artic gets to Izmir in one night, a cross-dock there may gain days too. We did not measure the sales that would bring.')
+    const last = text('what-does-a-day-cost')
+    for (const label of ['The measurement we planned before seeing the result', 'Added later, the earlier year of the same simulation', 'Added later, the same two years with fixed orders']) {
+      expect(last).toContain(label)
+    }
+    expect(last).toContain('That does not mean equal; it means that we could not tell them apart.')
+    expect(last).toContain('If the goods got to Izmir in one night, its sales would have to be measured too')
+    for (const slug of ARTICLES) expect(text(slug), slug).not.toMatch(/\bA[0-6]\b|no effect/)
+  })
+
+  it('the Route Optimisation series says which direction it tried and links to the article that tries the other', () => {
+    const html = read('warehousing/route-optimisation/vehicle-and-load/index.html')
+    expect(html).toContain('<a href="/warehousing/network-design/todays-network-first/">')
+    const article = plain(html)
+    expect(article).toContain('the result of one direction only: taking part-load goods onto a lorry')
+    expect(article).not.toMatch(/after consolidation there is no big money|its price is fair/)
+    expect(plain(read('warehousing/route-optimisation/who-makes-the-decision/index.html'))).toContain(
+      'the model does not give part load the goods Lumoda sends by lorry either; when we say best, we mean the best plan under that condition',
+    )
   })
 })
 
@@ -2366,6 +2572,7 @@ describe('site-wide promises', () => {
     'warehousing/warehouse-picking/how-many-orders-to-wait-for/index.html',
     'warehousing/warehouse-slotting/which-first/index.html',
     'warehousing/returns-consolidation/cart-first-then-carton/index.html',
+    'warehousing/network-design/what-does-a-day-cost/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

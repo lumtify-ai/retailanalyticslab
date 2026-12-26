@@ -20,9 +20,13 @@
 
 import { demoValue } from '../lib/demoFormat'
 import { MAP_NOTE, MAP_STYLE, type DemoMap as DemoMapData } from '../lib/demoMap'
+import { NETWORK_STYLE, type Assignment, type NetworkPlaces, type Sales } from '../lib/networkMap'
 import { DESK_STYLE, PLAN_STYLE, planNote, type Plan } from '../lib/warehousePlan'
 import { LEVEL_STYLE, SLOT_STYLE } from '../lib/shelfLevels'
 import DemoMap from './DemoMap.astro'
+import NetworkKey from './NetworkKey.astro'
+import NetworkMap from './NetworkMap.astro'
+import NetworkSales from './NetworkSales.astro'
 import WarehousePlan from './WarehousePlan.astro'
 
 interface Props {
@@ -31,8 +35,8 @@ interface Props {
 
 const { series } = Astro.props
 
-// Optional: the verdict of a result in words, above its cards.
-type Verdict = { word: string; name: string; note: string }
+// Optional: the verdict of a result in words, above its cards; `condition` is the small line under it.
+type Verdict = { word: string; name: string; note: string; condition?: string }
 
 type ScenarioFile = {
   version: string
@@ -46,8 +50,22 @@ type ScenarioFile = {
   }[]
   // Optional: sentences printed under the map or the warehouse plan.
   notes?: string[]
+  // Optional: the places of the network map (src/lib/networkMap.ts); the facility each store is tied to is in the
+  // result (`assignment`), and so are the three measurements of sales (`sales`, NetworkSales.astro).
+  network?: NetworkPlaces
   // Optional map (src/lib/demoMap.ts) and warehouse plan (src/lib/warehousePlan.ts).
-  results: Record<string, { summary: Record<string, number>; rows: object[]; map?: DemoMapData; plan?: Plan; verdict?: Verdict }>
+  results: Record<
+    string,
+    {
+      summary: Record<string, number>
+      rows: object[]
+      map?: DemoMapData
+      assignment?: Assignment
+      sales?: Sales
+      plan?: Plan
+      verdict?: Verdict
+    }
+  >
 }
 
 const files = import.meta.glob<{ default: ScenarioFile }>('../data/scenarios/*.json', {
@@ -60,7 +78,7 @@ if (!file) {
   throw new Error(`No scenario file for the "${series}" series: src/data/scenarios/${series}.json`)
 }
 
-const { parameters, results, notes = [] } = file.default
+const { parameters, results, notes = [], network } = file.default
 const combinations = Object.keys(results)
 const firstKey = combinations[0]
 const startValue = (p: ScenarioFile['parameters'][number]) => p.start ?? p.values[0]
@@ -139,6 +157,10 @@ const LABELS: Record<string, string> = {
   desk_sort_hours: 'Sorting at the desk (hours)',
   gap_to_lumoda_hours: 'Fewest hours vs Lumoda (hours)',
   gap_to_cart_hours: 'Fewest hours vs the full cart (hours)',
+  annual_bill_mtry: 'Annual bill (TRY m)',
+  gap_to_today_mtry: "Bill gap, against today's network (TRY m)",
+  gap_to_corrected_mtry: 'Bill gap, against the corrected network (TRY m)',
+  mean_delivery_days: 'Mean delivery days',
 }
 
 /**
@@ -191,6 +213,7 @@ const demoStyle = [
     : `  .demo-results > [data-key="${escapeAttribute(openingKey)}"] { display: block }`,
   '}',
   ...(hasMap ? MAP_STYLE : []),
+  ...(network ? NETWORK_STYLE : []),
   ...(plan ? PLAN_STYLE : []),
   ...(plan?.levels ? LEVEL_STYLE : []),
   ...(plan?.desk ? [...SLOT_STYLE, ...DESK_STYLE] : []),
@@ -230,6 +253,7 @@ const demoStyle = [
           {results[key].verdict && (
             <p class="demo-verdict">{results[key].verdict.word}: <strong>{results[key].verdict.name}</strong>. {results[key].verdict.note}</p>
           )}
+          {results[key].verdict?.condition && <p class="net-condition">{results[key].verdict.condition}</p>}
           <dl>
             {measures.map((measure) => (
               <div>
@@ -238,12 +262,24 @@ const demoStyle = [
               </div>
             ))}
           </dl>
+          <NetworkSales sales={results[key].sales} />
           <DemoMap map={results[key].map} />
+          <NetworkMap places={network} assignment={results[key].assignment} />
           <WarehousePlan plan={results[key].plan} orders={results[key].summary.orders_picked} />
         </div>
       ))
     }
   </div>
+
+  {network && <NetworkKey noGoods={combinations.some((key) => results[key].assignment?.stores.includes('-'))} />}
+  {
+    network && notes.length > 0 && (
+      <details class="net-details">
+        <summary>How it was worked out</summary>
+        {notes.map((paragraph) => <p class="net-note">{paragraph}</p>)}
+      </details>
+    )
+  }
 
   {hasMap && <p class="map-note">{[MAP_NOTE, ...notes].join(' ')}</p>}
 

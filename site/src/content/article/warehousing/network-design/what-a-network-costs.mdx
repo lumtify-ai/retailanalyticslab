@@ -1,0 +1,215 @@
+---
+title: What a network costs
+type: explainer
+order: 2
+summary: >-
+  When a second facility opens, which bill gets smaller and which bills are new?
+  The five cost lines of a network, the difference between a DC and a
+  cross-dock, and how to compare two networks.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+If a facility opened in Ankara, which of Lumoda's bills would get smaller, and
+which bills would be new? In the first article Levent said the road would get
+shorter and Deniz said the work would double. Each of them was looking at a
+different part of what a network costs. In this article we put the parts side
+by side. Then we explain what we will compare two networks by.
+
+## Today's bill
+
+Today the goods leave Gebze and reach the store in one of two ways. To a store
+no more than 830 kilometres from Gebze by road, Lumoda sends a vehicle. The
+goods of the more distant ones are taken by a <T k="part-load">part-load</T>
+carrier, a haulier that carries them on the same vehicle as other companies'
+loads. Together the two come to TRY 55.7 million a year: 35.8 million for the
+vehicles Lumoda sends, 19.9 million for part load. We will call the vehicles
+lorries for short. There are vans, artics and hired ones among them too.
+
+The road from the last facility the goods leave to the store is what we call
+the **last leg**. In a network with a single DC it is the only line we count.
+Gebze's rent and Gebze's workers are not in this total. In our calculation they
+stay the same whether a second facility opens or not, so they do not change the
+gap between two networks.
+
+The cost of a lorry is made up of the trip, the kilometres and the driver's
+hours. That of part load, of the number of pallets and the distance. The
+details of both are in [What a trip
+costs](/warehousing/route-optimisation/what-a-trip-costs/), in the Route
+Optimisation series. That series looked only at Monday's deliveries; here we
+have all the deliveries of the week. So do not put the totals of the two series
+side by side.
+
+## Four lines that come with a facility
+
+Say we have opened Levent's DC in Ankara. The goods of some stores now leave
+from somewhere closer. Their last leg gets shorter, and that is the gain Levent
+expects. Against it stand four lines that nobody pays today:
+
+- **<T k="linehaul">Linehaul</T>.** The road the goods take from Gebze to the
+  new facility. The goods of many stores ride on the same artic, but the whole
+  trip is paid for even if the artic goes half full. One artic trip from Gebze
+  to Ankara is TRY 24,938.
+- **Handling.** At the new facility the goods have to come off the artic and be
+  loaded onto a vehicle again. If they are going to wait there, they go onto a
+  shelf and off it as well. This is paid per pallet.
+- **Fixed cost.** Rent, management, running the site. It is paid even in a week
+  when not one pallet goes through the facility.
+- **Share of the opening.** The price paid once, when the facility opens. Our
+  calculation charges a tenth of it to every year.
+
+These four lines do not behave in the same way. Linehaul and handling grow with
+the goods that go through the facility. The fixed cost and the share of the
+opening stay where they are even when there are fewer goods. Tie few stores to
+the facility, and few pallets carry those two lines. Tie many, and the linehaul
+grows. So you cannot say what a facility will cost without knowing which stores
+will take their goods from it.
+
+"If the road gets shorter, the rest is detail," says Levent.
+
+"The road is one line," says Pars. "Does the shorter road pay for the other
+four? That's the question."
+
+## A DC or a cross-dock?
+
+The second facility can be one of two kinds. A **DC** holds stock: the product
+waits there on a shelf, and the store's goods are picked from that shelf. A <T
+k="cross-dock">cross-dock</T> holds no stock: the goods come from Gebze at
+night and go out to the stores in the morning. They never go onto a shelf.
+
+Our data set has three candidates: a DC in Ankara, a DC in Adana, and a
+cross-dock in Izmir. We added a fourth ourselves. **The cross-dock in Ankara is
+our assumption.** We took the size and the team of the one in Izmir and gave it
+Ankara's rent. The reason is Deniz's objection: if somebody said, let there be
+a facility in Ankara but do not split the stock, we wanted to see what that
+would cost.
+
+| Facility | Fixed cost, TRY million a year | Opening, TRY million | Handling, TRY per pallet | Pallets it can take a week |
+|---|---:|---:|---:|---:|
+| Ankara, DC | 10.0 | 8.5 | 400 | 400 |
+| Adana, DC | 8.7 | 7.9 | 400 | 400 |
+| Izmir, cross-dock | 4.2 | 2.8 | 150 | 350 |
+| Ankara, cross-dock (our assumption) | 3.96 | 2.8 | 150 | 350 |
+
+A cross-dock is cheaper than a DC on all three prices in the table. In return
+it is not independent. Gebze decides what goes to the store, and if the artic
+does not come there is nothing to send out.
+
+Counting the handling this way goes against the DCs. The goods were handled
+once in Gebze, they are handled once more in the second DC, and that is paid
+for. A second DC takes some of the work off Gebze, but we did not write that
+saving into the calculation.
+
+"So there can be an Ankara, and my stock isn't split," says Deniz.
+
+"With a cross-dock it isn't," says Pars. "But then you won't have any goods
+standing in Ankara either."
+
+## Which store from which facility?
+
+Opening the facility is half of the decision. The other half is which stores
+will take their goods from it. We set this up in two ways. In the first, every
+store is assigned to the facility that gets the goods there soonest; if the
+days are equal, to the closer one. In the second, every city is assigned to the
+facility that takes its goods most cheaply. The first looks after speed, the
+second after the bill. The same facility means two separate networks under
+these two set-ups. The bill changes, and the day may change too. In the fourth
+article you will see every facility both ways.
+
+## How many days do the goods take?
+
+Levent's second expectation was speed. Today, the goods of a store up to 300
+kilometres from Gebze in a straight line arrive in one day. Up to 800
+kilometres it takes two days, further than that three. These are the days
+promised to the stores, and the distance limits are the data set's assumption.
+Counted by units, 25.7% of the goods take one day, 52.6% two days and 21.7%
+three. The average is 1.96 days.
+
+If the new facility is closer to a store, that store's delivery time may get
+shorter. Not every facility gains days for every store; we will see them one by
+one in the fourth article.
+
+When we count the days gained we look only at **replenishment** goods, the
+goods sent from the DC in place of what the store has sold. The initial
+allocation of a new product sets out according to the day the product goes on
+sale. A shorter road does not get those goods to the store any sooner.
+
+## What goods that arrive sooner are worth
+
+If getting the goods there sooner has a price, it may have a return as well. If
+a product that has run out on the shelf comes a day earlier, perhaps one more
+sale is made that day. If the store still has some of that product, a day
+earlier may change nothing in sales.
+
+We do not guess this. We simulate sales again from start to finish and change
+only the delivery day. We count the result as **gross profit**: what is left
+when the purchase price of the goods sold is taken off the sales value, net of
+returns. The **net** gap between two networks is then the gap in cost less the
+gap in gross profit. We will use sales in the third article for goods that come
+late, and in the last article for goods that come early.
+
+Sales swing a lot with what customers want and when they want it. We measured
+them with ten separate demand scenarios, and the results came out far apart. So
+we will not write sales as a single number. Next to the measurement we planned
+before seeing the result, we will put the two checks we added later.
+
+One more warning. The simulation sees the stock of the two DCs as a single
+pool. What Deniz is afraid of, the product being in the other DC, never happens
+in the calculation. That makes a DC look better in sales than it is. So we will
+treat the sales effect we find for a DC in the measurement we planned before
+seeing the result as an upper bound.
+
+## What do we keep the same?
+
+All the networks carry the same deliveries of the same 104 weeks. Three things
+change: which facilities are open, which store takes its goods from which, and
+whether the goods go by lorry or by part load. A lorry goes to a single city,
+as it does today.
+
+We change the luck of the traffic on the road and of the unloading at the store
+and measure every network ten times; one of the ten is the published data. For
+the totals we write the median of the ten results, the middle one. That way a
+single lucky or unlucky draw does not decide the result. The numbers we give
+for single cities are from the published data. The transport bill hardly moves
+at all across these ten draws in any case.
+
+If the gap between two networks is less than two per cent of the cost of
+today's network with its rule corrected, or does not point the same way in all
+ten draws, we call it a **tie**. A tie does not mean equal. It means that this
+measurement could not tell the two apart.
+
+If a rule has a setting, we choose it in the year before these weeks. The weeks
+we measure never enter the choice. We also treat the facility as if it had been
+open from the start. We did not work out the muddle of the opening year, the
+new team learning the job or the moving of the stock. In their place there is
+only the price of opening.
+
+"Are we going to compare it with today's bill?" says Levent.
+
+"With that too," says Pars. "But we won't decide by it. The rival of a new
+facility isn't today's network, it's today's network put right."
+
+In the third article we put it right. There is no new facility; all that
+changes is which goods go which way.
+
+## What is hard in your data
+
+In most companies these lines are in separate ledgers. The last leg is in the
+transport invoices, the handling in the warehouse payroll, the rent in another
+budget. First you have to bring them all together, for the same goods of the
+same year.
+
+It is easy to write down a facility's fixed cost from a quote. What is hard is
+knowing how many years it will last. We divided the price of opening by ten
+years. If your lease is for five, the share of the opening doubles.
+
+Do not measure capacity by the average week. A facility can work comfortably
+for most of the year and overflow in a few busy weeks. You also have to plan
+where the extra goods will leave from in those weeks.
+
+Take the delivery day from the records, not from the contract. If the day the
+store received the goods is not written down, you do not know how many days
+they take today. Then you cannot know how many days a second facility would
+gain either.

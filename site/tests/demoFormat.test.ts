@@ -97,6 +97,18 @@ describe('demoValue', () => {
     expect(demoValue('late_orders', 0)).toBe('0')
   })
 
+  it("prints the Network Design cards with the report's decimals and the gaps with their sign", () => {
+    // The report's DEMO table: money in million TRY to one decimal, the day to two; a gap shows its plus too.
+    expect(demoValue('annual_bill_mtry', 35)).toBe('35.0')
+    expect(demoValue('gap_to_today_mtry', 6.4)).toBe('+6.4')
+    expect(demoValue('gap_to_today_mtry', -16.1)).toBe('−16.1')
+    expect(demoValue('mean_delivery_days', 1.9)).toBe('1.90')
+    expect(demoValue('gap_to_corrected_mtry', 1.6)).toBe('+1.6')
+    expect(demoValue('gap_to_corrected_mtry', 0)).toBe('0.0')
+    expect(demoValue('gap_to_corrected_mtry', 0.04)).toBe('0.0')
+    expect(demoValue('gap_to_corrected_mtry', -0.04)).toBe('0.0')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],

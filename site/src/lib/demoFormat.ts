@@ -66,7 +66,16 @@ const DECIMALS: Record<string, number> = {
   picking_minutes: 1,
   metres_per_order: 1,
   minutes_per_order: 2,
+  // Network Design: the report prints money in million TRY to one decimal and the delivery day to two
+  // (its DEMO table; cases/network-design/scenarios.py).
+  annual_bill_mtry: 1,
+  gap_to_today_mtry: 1,
+  gap_to_corrected_mtry: 1,
+  mean_delivery_days: 2,
 }
+
+/** Gaps whose plus is written too. The minus is written "−", as in the sales table. */
+const SIGNED = new Set(['gap_to_today_mtry', 'gap_to_corrected_mtry'])
 
 /**
  * The locale for every number on a demo card. The Turkish site prints with
@@ -80,8 +89,10 @@ export function demoValue(measure: string, value: number): string {
   if (decimals === undefined) return value.toLocaleString(LOCALE)
   // A value that rounds to zero is printed without a minus sign ("0.0", not "-0.0").
   if (Math.abs(value) < 0.5 / 10 ** decimals) value = 0
-  return value.toLocaleString(LOCALE, {
+  const text = value.toLocaleString(LOCALE, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   })
+  if (!SIGNED.has(measure)) return text
+  return value > 0 ? `+${text}` : text.replace('-', '−')
 }

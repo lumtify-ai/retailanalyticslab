@@ -1,0 +1,47 @@
+---
+// site/src/components/NetworkMap.astro
+//
+// The network map of one demo result (Network Design): SVG at build time, no JavaScript. Without a network it prints
+// nothing, so the other demos' HTML does not change. The contract, the markers and the text are in
+// src/lib/networkMap.ts; the country outline and the shapes are defined once, in NetworkKey.astro.
+
+import { MAP_HEIGHT, MAP_WIDTH, mapPoint } from '../lib/demoMap'
+import { labelPlace, markerGroups, networkTitle, spacedPoints, type Assignment, type NetworkPlaces } from '../lib/networkMap'
+
+interface Props {
+  places?: NetworkPlaces
+  assignment?: Assignment
+}
+
+const { places, assignment } = Astro.props
+const title = places && assignment && networkTitle(places, assignment)
+const points = places ? spacedPoints(places) : []
+const gebze = places && { name: places.facilities.GEBZE.name, place: labelPlace('GEBZE', places, points) }
+const facilities =
+  places && assignment
+    ? ['GEBZE', ...(assignment.facility ? [assignment.facility] : [])].map((id, index) => {
+        const [x, y] = mapPoint(places.facilities[id].point).map(Number)
+        const label = labelPlace(id, places, points, index ? gebze : undefined)
+        return { name: places.facilities[id].name, style: index ? 'net-second' : 'net-gebze', x, y, label }
+      })
+    : []
+---
+
+{
+  places && assignment && (
+    <>
+      <svg class="net-map" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>{title}</title>
+        <use class="net-country" href="#net-country" />
+        {markerGroups(assignment, points).map((group) => (
+          <g class={group.style}>
+            {group.points.map(([x, y]) => <use href={`#${group.shape}`} x={x} y={y} />)}
+          </g>
+        ))}
+        {facilities.map(({ style, x, y }) => <rect class={`net-facility ${style}`} x={x - 7} y={y - 7} width="14" height="14" />)}
+        {facilities.map(({ name, label }) => <text class="net-label" x={label[0]} y={label[1]}>{name}</text>)}
+      </svg>
+      <p class="net-count" aria-hidden="true">{title}</p>
+    </>
+  )
+}
