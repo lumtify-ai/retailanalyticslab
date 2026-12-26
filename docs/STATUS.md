@@ -501,7 +501,11 @@ Phase 0 (glossary):
    - Site: 163 pages, 482 tests passed, 1 skipped. Demo, two articles and the series page
      checked in the preview (demo and an article on mobile too). `export-pairs`: 162 pairs, 7
      of them new; the Turkish site's 484 tests pass with the new `ingilizce.json`.
-   - **Not merged, pushed or deployed yet:** waits for the owner.
+   - **Live (2026-12-26, owner approved):** `network-design` fast-forwarded into `main`
+     (fb044d5), pushed, deployed to Cloudflare Workers after the owner signed wrangler in to
+     this site's account again; then the Turkish `main` pushed (80f2013), which its Workers
+     Build published. The seven new pages answer 200 and each links to its Turkish page and
+     back.
 
 ## Decisions log
 
