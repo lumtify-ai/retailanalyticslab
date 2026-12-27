@@ -541,6 +541,40 @@ Phase 0 (glossary):
    - Not merged, not pushed, not deployed; `export-pairs` not run (it runs when the pages go
      live, and changes `ingilizce.json` in the Turkish repo).
 
+13. **Customer Churn Prediction (2026-12-27, branch `customer-churn`, from
+   `opening-closing-transfer`).** The second of the two series of main 08259bb and the first
+   CRM series: 6 articles, the series page, the demo, the CRM area page, two glossary terms
+   and a cast member (Ece).
+   - **Pin unchanged (86699f3).**
+   - **Case code:** `cases/customer-churn/` (package `customer_churn`: the nine modules of
+     `vakalar/musteri-terk`; `report.py`, `scenarios.py`, `number_check.py`, `site_demo.py`,
+     `turkish_run.py`). The four Turkish unit-test files are ported. No full English run.
+   - **The Turkish full run in English:** `turkish_run.py` translates the names in
+     `analiz.json` (glossary kinds `cc_key`, `cc_value`) and no number. The English report has
+     the numbers of the Turkish `rapor.txt`, line by line (314 lines).
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 7 passed, 53 min): the SMALL world is
+     built once with the generator (20 stores and online; it has Kars and the two Istanbul
+     stores that close), published in Turkish and relabelled; the hidden record of one
+     simulation goes through both editions' extractors. Both editions run the whole analysis
+     (score, stability on five decision days, measure), each on its own tables: the two
+     referee extracts, the customer table on two decision days, the whole result and the two
+     reports are equal; so is the full run's report. Both runs use a DuckDB connection with
+     **one thread** (see the decisions log: with six threads neither edition repeats itself
+     to the last digit).
+   - **Series:** `/crm/customer-churn/`: No one came from Kars; Who counts as gone?; The
+     probability of leaving; Who to call?; Why they leave; How a churn list's success is
+     measured. `tests/test_articles.py`: every number is in the Turkish `rapor.txt`, and each
+     article has exactly the numbers of its Turkish twin. No stale Turkish figure was found.
+   - **Demo:** 20 results (5 list rules, 4 list sizes), built from the Turkish run and
+     compared with the Turkish site's file before it is written. The other 16 demos did not
+     change; the digest test now holds this one's too.
+   - **New pages besides the series:** `/crm/` has its definition and text (search title);
+     Ece on the cast page; glossary terms "Customer churn" and "Control group".
+   - Site: 180 pages, 493 tests passed, 1 skipped. Case: 28 unit tests, 7 parity; glossary 78.
+     Demo (desktop and mobile), the CRM page and an article checked in the preview.
+     `port-status`: 213 pages paired, nothing left to port.
+   - Not merged, not pushed, not deployed; `export-pairs` not run.
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -886,3 +920,65 @@ Phase 0 (glossary):
   under either reading. Not taken: "in all five of the five scenarios" stays, as in the other
   series; "the online store" stays; the demo's notes keep "the profit on the other products",
   as in Turkish. The demo's first card says "on the opening or closing day" for "olay günü".
+- 2026-12-27: Customer Churn names: series "Customer Churn Prediction"
+  (`crm/customer-churn`); articles `no-one-came-from-kars`, `who-counts-as-gone`,
+  `the-probability-of-leaving`, `who-to-call`, `why-they-leave`, `how-success-is-measured`;
+  demo "Customer churn dial"; cast **Ece, CRM manager**; terms **Customer churn** (aliases
+  churn, customer attrition) and **Control group**.
+- 2026-12-27: Customer Churn wording. Turkish "kupon" is a **voucher** (the UK retail word;
+  code and report say `voucher` too), the customer card is the **loyalty card** (the data
+  set's wording). **"Did not come"** (`absent`, measured from the receipts) and **"left"**
+  (`churned`, the hidden record) are kept apart everywhere, as in the Turkish "gelmedi" and
+  "bıraktı". No page says a list or a message saved, rescued or won back a customer as a
+  finding: the data has no message or voucher addressed to a customer, and a site test holds
+  the sentences that say so, the denominators of the shares, the points-versus-per-cent
+  distinction and the admission that the example customer was chosen knowing the outcome.
+  The story's "in April" stays: it is a month, not a date.
+- 2026-12-27: glossary kinds `cc_*` (305 rows) for the churn case. Each Turkish key has its
+  own English name: `gelmedi` → `absent`, `gelmeyen` → `absentees`, `musteri` → `customers`,
+  `kisi` → `people`, `T` → `decision_day`, methods `olasilik` → `classic`, `agac` → `tree`,
+  `bilgili` → `informed`, lists `kural_harcama` → `rule_spend`, `sessizlik_x` → `silence_x`,
+  `agac_x` → `tree_x`, `bilen_x` → `knowing_x`; referee columns `h_*` → `r_*`. The feature
+  `ilk` is `since_first`, because `first` is a pandas method. The group order of the report
+  follows the Turkish alphabetical order (same city, closed, other cities) so that the lines
+  pair.
+- 2026-12-27: the SMALL parity of the churn case runs the generator's CRM simulation once
+  and extracts its hidden record twice, by the Turkish `hakem_uret` and by the English
+  `referee_build`, each with its own names; the simulation itself is the pinned generator in
+  both. A first try on the SMALL world found a porting slip before any comparison: the
+  English referee check aliased a column as `day` without `AS`, which DuckDB does not parse
+  (the Turkish `gun` is no keyword). Fixed; the unit tests had not reached that query.
+- 2026-12-27: **the first churn parity run failed, and the cause is not the port.** The
+  customer tables differed in the last digit of the money columns (`sales`, `returns`,
+  `sales180`, `later_net`, `net`; at most 3e-11 lira). Both editions open DuckDB with six
+  threads, and DuckDB then adds a customer's receipts in an order that changes from run to
+  run: two fresh connections of the *Turkish* code differ from each other in the same columns
+  (about one customer in nine on the SMALL world). On one thread the Turkish code repeats
+  itself and the English code equals it exactly, so the parity test gives both editions a
+  one-thread connection built with their own code, and a second test holds the six-thread
+  tables to a millionth of a lira. No article was written or changed while this was open.
+- 2026-12-27: **for the Turkish edition (not changed from here):** that last digit decides
+  ties in a list's order. Four fresh runs of the Turkish `listeler.sec` on the SMALL world
+  put about 120 of 50,000 places differently, and the control-group band of
+  `listeler.kontrol` moved with them (group of 1,000: upper bound 3.18 against 3.08 points);
+  the members of the list stayed the same. The full run's report is rounded, so its
+  sentences very probably stand, but the control bands (about three points; −1.3 and +1.5;
+  one point) are not guaranteed to repeat to the last printed digit on a rerun. A fixed
+  order would need ties broken on money rounded to the kuruş, or one thread.
+- 2026-12-27: an independent reading of the English churn texts against the Turkish (one
+  reader, all 12 pairs, every figure against `rapor.txt`) found no omission, no addition and
+  no wrong number; 7 findings on meaning and 7 smaller ones were applied, and most of the
+  style notes. The ones that matter: (1) "the money all of them left last year is TRY 53.8
+  million" said the whole list where the report's figure is the spend of those who did not
+  come; the English now says so. **The Turkish sentence ("hepsinin geçen yıl bıraktığı
+  para") has the same looseness**; the report wins, and the number itself is not stale.
+  (2) "left" is kept for the hidden record: the loose Turkish "gitti" is "gone/went" in the
+  body, and the promise in the second article reads 'that a customer "had left" on a given
+  day is written only in the simulation's hidden record'. The titles "The probability of
+  leaving" and "Why they leave" stay, as the Turkish titles use the loose word too. (3)
+  hedges restored in the story ("perhaps", "will have come"). (4) "those who returned
+  nothing" for the second group everywhere, after "36% of those who did not fail to come"
+  read backwards. (5) "return" is used only for goods: "the same share had come back",
+  "bringing back 1.6% of those who would not come". (6) "narrow down to those who have given
+  consent", since "set aside" means the control group in this series. (7) "management" for
+  "yönetim", not "the board".
