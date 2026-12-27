@@ -538,8 +538,7 @@ Phase 0 (glossary):
      digest test now holds Network Design's and this one's too.
    - Site: 171 pages, 487 tests passed, 1 skipped. Demo (desktop and mobile) and an article checked in the
      preview. `port-status`: 12 items left, all of the Customer Churn series.
-   - Not merged, not pushed, not deployed; `export-pairs` not run (it runs when the pages go
-     live, and changes `ingilizce.json` in the Turkish repo).
+   - **Live (2026-12-27, owner approved):** together with Customer Churn, see entry 13.
 
 13. **Customer Churn Prediction (2026-12-27, branch `customer-churn`, from
    `opening-closing-transfer`).** The second of the two series of main 08259bb and the first
@@ -573,7 +572,12 @@ Phase 0 (glossary):
    - Site: 180 pages, 493 tests passed, 1 skipped. Case: 28 unit tests, 7 parity; glossary 78.
      Demo (desktop and mobile), the CRM page and an article checked in the preview.
      `port-status`: 213 pages paired, nothing left to port.
-   - Not merged, not pushed, not deployed; `export-pairs` not run.
+   - **Live (2026-12-27, owner approved):** `customer-churn`, which holds both series,
+     fast-forwarded into `main` (54f18b2), pushed, deployed to Cloudflare Workers.
+     `export-pairs`: 179 pairs, 17 of them new; the Turkish site's 492 tests pass with the
+     new `ingilizce.json`, and the Turkish `main` was pushed (95983a0), which its Workers
+     Build published. The 17 new pages answer 200 on both sites and each links to its
+     page in the other language and back.
 
 ## Decisions log
 
