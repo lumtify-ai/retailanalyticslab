@@ -1,0 +1,22 @@
+[project]
+name = "customer-churn"
+version = "0.1.0"
+description = "Customer churn case (Lumoda v4 CRM): which of the customers who stopped coming have left, and who is worth calling back"
+requires-python = ">=3.11"
+dependencies = ["retail-analytics", "duckdb>=1.0", "pandas>=2.0", "numpy>=1.26", "pyarrow>=14",
+                "scipy>=1.10", "scikit-learn>=1.3,<1.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["customer_churn*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+addopts = "-m 'not parity'"
+markers = ["parity: runs the Turkish edition's case too and compares, exactly (needs the Turkish repository)"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
