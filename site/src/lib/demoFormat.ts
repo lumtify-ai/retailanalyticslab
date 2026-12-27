@@ -78,6 +78,9 @@ const DECIMALS: Record<string, number> = {
   continuity_profit_ktry: 0,
   transport_gap_ktry: 0,
   net_gap_ktry: 0,
+  // Customer churn prediction: the report prints the spend in million TRY to one decimal
+  // (its DEMO table; cases/customer-churn/scenarios.py).
+  absent_spend_mtry: 1,
 }
 
 /** Gaps whose plus is written too. The minus is written "−", as in the sales table. */

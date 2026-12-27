@@ -1,0 +1,323 @@
+{
+ "version": "Turkish edition a2233c64381b",
+ "parameters": [
+  {
+   "name": "rule",
+   "label": "How should the list be chosen?",
+   "values": [
+    "rule_longest",
+    "rule_spend",
+    "silence_x",
+    "tree_x",
+    "knowing_x"
+   ],
+   "value_labels": {
+    "rule_longest": "silent the longest",
+    "rule_spend": "not seen for 180 days, biggest spender first",
+    "silence_x": "silence × spend",
+    "tree_x": "probability of leaving × spend",
+    "knowing_x": "knowing the future"
+   },
+   "start": "rule_spend"
+  },
+  {
+   "name": "size",
+   "label": "How many customers on the list?",
+   "values": [
+    "10000",
+    "20000",
+    "50000",
+    "100000"
+   ],
+   "value_labels": {
+    "10000": "10,000",
+    "20000": "20,000",
+    "50000": "50,000",
+    "100000": "100,000"
+   },
+   "start": "50000"
+  }
+ ],
+ "results": {
+  "rule_longest|10000": {
+   "summary": {
+    "absent_customers": 8089,
+    "came_back_customers": 1911,
+    "absent_spend_mtry": 9.9,
+    "median_silence": 360
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 10,000",
+    "name": "silent the longest",
+    "note": "Customers who have not come for at least 180 days, starting with the one who has been away longest. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "rule_longest|20000": {
+   "summary": {
+    "absent_customers": 16183,
+    "came_back_customers": 3817,
+    "absent_spend_mtry": 20.4,
+    "median_silence": 355
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 20,000",
+    "name": "silent the longest",
+    "note": "Customers who have not come for at least 180 days, starting with the one who has been away longest. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "rule_longest|50000": {
+   "summary": {
+    "absent_customers": 40143,
+    "came_back_customers": 9857,
+    "absent_spend_mtry": 53.8,
+    "median_silence": 344
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 50,000",
+    "name": "silent the longest",
+    "note": "Customers who have not come for at least 180 days, starting with the one who has been away longest. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "rule_longest|100000": {
+   "summary": {
+    "absent_customers": 77683,
+    "came_back_customers": 22317,
+    "absent_spend_mtry": 116.5,
+    "median_silence": 322
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 100,000",
+    "name": "silent the longest",
+    "note": "Customers who have not come for at least 180 days, starting with the one who has been away longest. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "rule_spend|10000": {
+   "summary": {
+    "absent_customers": 7359,
+    "came_back_customers": 2641,
+    "absent_spend_mtry": 74.5,
+    "median_silence": 228
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 10,000",
+    "name": "not seen for 180 days, biggest spender first",
+    "note": "Customers who have not come for at least 180 days, starting with the one who spent most last year. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "rule_spend|20000": {
+   "summary": {
+    "absent_customers": 14472,
+    "came_back_customers": 5528,
+    "absent_spend_mtry": 118.7,
+    "median_silence": 233
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 20,000",
+    "name": "not seen for 180 days, biggest spender first",
+    "note": "Customers who have not come for at least 180 days, starting with the one who spent most last year. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "rule_spend|50000": {
+   "summary": {
+    "absent_customers": 35310,
+    "came_back_customers": 14690,
+    "absent_spend_mtry": 208.2,
+    "median_silence": 240
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 50,000",
+    "name": "not seen for 180 days, biggest spender first",
+    "note": "Customers who have not come for at least 180 days, starting with the one who spent most last year. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "rule_spend|100000": {
+   "summary": {
+    "absent_customers": 69769,
+    "came_back_customers": 30231,
+    "absent_spend_mtry": 300.0,
+    "median_silence": 246
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 100,000",
+    "name": "not seen for 180 days, biggest spender first",
+    "note": "Customers who have not come for at least 180 days, starting with the one who spent most last year. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "silence_x|10000": {
+   "summary": {
+    "absent_customers": 6955,
+    "came_back_customers": 3045,
+    "absent_spend_mtry": 87.4,
+    "median_silence": 228
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 10,000",
+    "name": "silence × spend",
+    "note": "The number of days since the last visit is multiplied by last year's spend; the largest product comes first. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "silence_x|20000": {
+   "summary": {
+    "absent_customers": 13065,
+    "came_back_customers": 6935,
+    "absent_spend_mtry": 140.5,
+    "median_silence": 224
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 20,000",
+    "name": "silence × spend",
+    "note": "The number of days since the last visit is multiplied by last year's spend; the largest product comes first. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "silence_x|50000": {
+   "summary": {
+    "absent_customers": 30206,
+    "came_back_customers": 19794,
+    "absent_spend_mtry": 257.8,
+    "median_silence": 215
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 50,000",
+    "name": "silence × spend",
+    "note": "The number of days since the last visit is multiplied by last year's spend; the largest product comes first. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "silence_x|100000": {
+   "summary": {
+    "absent_customers": 56577,
+    "came_back_customers": 43423,
+    "absent_spend_mtry": 395.9,
+    "median_silence": 202
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 100,000",
+    "name": "silence × spend",
+    "note": "The number of days since the last visit is multiplied by last year's spend; the largest product comes first. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "tree_x|10000": {
+   "summary": {
+    "absent_customers": 6954,
+    "came_back_customers": 3046,
+    "absent_spend_mtry": 93.6,
+    "median_silence": 186
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 10,000",
+    "name": "probability of leaving × spend",
+    "note": "The probability of not coming given by the decision trees is multiplied by last year's spend. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "tree_x|20000": {
+   "summary": {
+    "absent_customers": 13027,
+    "came_back_customers": 6973,
+    "absent_spend_mtry": 147.8,
+    "median_silence": 188
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 20,000",
+    "name": "probability of leaving × spend",
+    "note": "The probability of not coming given by the decision trees is multiplied by last year's spend. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "tree_x|50000": {
+   "summary": {
+    "absent_customers": 29499,
+    "came_back_customers": 20501,
+    "absent_spend_mtry": 268.5,
+    "median_silence": 181
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 50,000",
+    "name": "probability of leaving × spend",
+    "note": "The probability of not coming given by the decision trees is multiplied by last year's spend. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "tree_x|100000": {
+   "summary": {
+    "absent_customers": 54236,
+    "came_back_customers": 45764,
+    "absent_spend_mtry": 413.3,
+    "median_silence": 166
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 100,000",
+    "name": "probability of leaving × spend",
+    "note": "The probability of not coming given by the decision trees is multiplied by last year's spend. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "knowing_x|10000": {
+   "summary": {
+    "absent_customers": 10000,
+    "came_back_customers": 0,
+    "absent_spend_mtry": 171.3,
+    "median_silence": 69
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 10,000",
+    "name": "knowing the future",
+    "note": "The list that knows in advance who will not come the next year. It cannot be built in practice; it shows the upper limit. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "knowing_x|20000": {
+   "summary": {
+    "absent_customers": 20000,
+    "came_back_customers": 0,
+    "absent_spend_mtry": 275.5,
+    "median_silence": 78
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 20,000",
+    "name": "knowing the future",
+    "note": "The list that knows in advance who will not come the next year. It cannot be built in practice; it shows the upper limit. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "knowing_x|50000": {
+   "summary": {
+    "absent_customers": 50000,
+    "came_back_customers": 0,
+    "absent_spend_mtry": 491.4,
+    "median_silence": 94
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 50,000",
+    "name": "knowing the future",
+    "note": "The list that knows in advance who will not come the next year. It cannot be built in practice; it shows the upper limit. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  },
+  "knowing_x|100000": {
+   "summary": {
+    "absent_customers": 100000,
+    "came_back_customers": 0,
+    "absent_spend_mtry": 722.6,
+    "median_silence": 110
+   },
+   "rows": [],
+   "verdict": {
+    "word": "A list of 100,000",
+    "name": "knowing the future",
+    "note": "The list that knows in advance who will not come the next year. It cannot be built in practice; it shows the upper limit. It shows what happened the next year with nobody called and no voucher sent to anyone."
+   }
+  }
+ }
+}

@@ -1,0 +1,208 @@
+---
+title: How a churn list's success is measured
+type: results
+order: 6
+summary: >-
+  Say 40% of the customers came back after the campaign. Did the campaign
+  bring them? With nobody calling, 40% were coming anyway. We write about the
+  control group, when a voucher pays for itself, and which of our expectations
+  did not hold.
+author: Sabri Suyunu
+status: published
+---
+
+import Lumtify from '../../../../components/Lumtify.astro'
+
+Say Ece sent a voucher to the fifty thousand people on the list, and a year later 40% of them had come
+back. Is the campaign a success? That was the fourth question Pars asked in the first article: did they
+come because of the message, or were they coming anyway? In this last article we talk about how to tell
+the two apart, when a voucher pays for itself, and where this series may be wrong.
+
+## 40% with nobody calling
+
+This is a supposition, because the data holds no message sent to a customer. But we have half of the
+answer. When we take the silence × spend list of the fourth article and wait without doing anything,
+19,794 of the fifty thousand came the next year on their own and spent TRY 192 million. That is two
+fifths of the list.
+
+"So if I had sent a voucher to this list and the same share had come back, I'd have been applauded at the
+presentation," says Ece.
+
+"A hundred and ninety-odd million's worth of applause," says Pars. "And the voucher's share would have
+been zero."
+
+Ece opens the reports of the past months. Every one has the same sentence: "We sent it, and won back this
+many customers." None of them mentions anyone who was left out of the send. The reports are not wrong;
+the numbers were counted correctly. It is just that the question they answer is not the question we
+asked.
+
+Counting those who came back does not measure the campaign. You also need to know how many would have
+come had there been no campaign. You cannot find that by comparing with last year, because last
+year's list was a different one. Nor can you find it by comparing those who got a voucher with those
+who did not, because you gave the voucher to the ones you chose.
+
+## The control group
+
+The answer is old and simple. Prepare the list. Before you send, set a group aside by lot and send them
+nothing. After a while, compare the share of each group that came back. The difference belongs to the
+campaign, because the lot is the only thing that separates the two groups.
+
+"I deliberately don't write to some of the customers, is that it?" says Ece. "How do I explain that to
+management?"
+
+"Ask them: 'Do you want to know whether the campaign works?'"
+
+Take the lot seriously. If you set aside the worst customers because "there's no hope anyway", the
+campaign looks better than it is. If you set aside all the customers of one store, you measure the fate
+of that store.
+
+The size of the group matters too. Even if the campaign did nothing at all, the two groups would not
+come out exactly the same. We tried it: we drew lots 1,000 times from the same list and compared the two
+groups with nothing sent to anyone. With a control group of a thousand, the difference moved by up to
+about three points in nineteen draws out of twenty. With five thousand that movement came down to
+between −1.3 and +1.5 points, and with ten thousand to one point.
+
+So a campaign that does nothing, measured with a small control group, can look as if it gained two or
+three points. Just as easily it can look as if it lost two or three. The first we put in the
+presentation; the second we call "measurement error".
+
+## When does a voucher pay for itself?
+
+Is that range wide or narrow? The answer depends on the size of the effect you are looking for. Let us
+do a sum. The voucher here is our assumption; Lumoda's data has no personal voucher.
+
+Let the voucher be TRY 200. The 19,794 people who would come on their own will use it too; that makes
+TRY 4.0 million, and you get nothing new in return. The campaign has to earn that money back first.
+
+What is a customer who is won back worth? Those from the same list who came on their own spent TRY 9,711
+on average that year. Take off the purchase cost of the products and 60% of that is left. If we assume
+that a customer we win back will spend the same, bringing back 2.3% of those who would not come makes the
+campaign break even.
+
+"Two per cent?" says Ece. "That's easy."
+
+"It looks easy," says Pars. "Now try measuring it."
+
+2.3% of those who would not come raises the share of the list of fifty thousand who come back by only 1.4
+points. In a control group of a thousand, chance alone moved it by three points. So whether or not the
+campaign pays for itself, you will not see it in that group. With five thousand you are on the edge; with
+ten thousand it can just be made out.
+
+That is why you decide the size of the control group before you send. The question to ask is this: how
+many points is break-even, and can this group show that much?
+
+## Which list, which offer?
+
+The break-even point changes from list to list. On the list that ranks Ece's rule by money, 2.9% of those
+who would not come have to come back; on the longest-silent list, 3.3%. If you write only to the biggest
+spenders, 12%. That is because most of that list is coming anyway, and the voucher goes to them.
+
+The size of the voucher does the same job. Halve it and the share needed halves too; raise it and the
+share grows. With a message that costs next to nothing you do not think about wasted vouchers at all,
+and then you should widen the list.
+
+"So which one do I take to management?" says Ece. "The list that reaches the most money, or the one that
+needs the fewest to come back?"
+
+"Both, side by side," says Pars. "If you ranked by the probability of leaving alone, bringing back 1.6%
+of those who would not come would be enough, because few vouchers are wasted. But the money that list
+reaches is not even half of the multiplied list's. A small job that pays for itself easily does not stand
+in for the big one."
+
+## Our expectations
+
+Before we started on the code we wrote down what we expected. Next to each we write what we found.
+
+| What we expected | What we found |
+|---|---|
+| Most of the gain comes from ranking by money, not from the model | It held: 3.9 times, then +24%, the model +4% |
+| The classic model is close to machine learning | It held: 75 against 76 pairs in 100 |
+| Returns raise churn a little | It held: between 2.0 and 4.2 points |
+| Most of those who did not come in Kars had not left | It did not hold: 66% had left |
+
+We were wrong about the fourth. We took the customers of Kars to be people left outside the door,
+waiting for us. There are some waiting, but they are a third of those who did not come. The others had
+left, and some of them would have left even if the store had stayed open.
+
+What we did not expect was the customer's own rhythm. It was the idea that told the two customers of
+the first article apart, and as a method in its own right it could not beat counting days. A good story
+does not always make a good formula.
+
+## Our recommendation
+
+The job for tomorrow morning is a small one. Rank the customers by the days since their last visit
+multiplied by their spend last year. Cut the list to your budget. Take out the customers of the stores
+you have closed; their message is a different one. From the rest, set a control group aside by lot.
+Then send.
+
+None of this needs new software. The date and the amount of each receipt, the customer number and the
+list of stores are enough. And the patience not to spoil the lot.
+
+The model comes later. When you want a probability for each customer, start with the classic model.
+Move to decision trees once you have a list that runs regularly and a few campaigns you have measured.
+
+## Measuring it in your own data
+
+1. What percentage of your receipts carry a customer number, and how much does that vary from store to
+   store?
+2. Rebuild your list of a year ago. How many people from that list came on their own?
+3. Put the list from your present rule next to the multiplied list. On which is the money of those who
+   did not come larger?
+4. Take the customers of stores that have closed or are being refitted off the list.
+5. Work out the break-even share for your voucher, and choose the size of the control group to match.
+6. When the campaign ends, report the difference between the two groups, not the number who came back.
+
+## What the measurement cannot see
+
+Nobody was called in this series. We measured which money the lists reach; we did not measure how much
+of it they bring back. It may be that the customers most certainly gone are the hardest to bring back.
+If so, the list with the highest hit rate is the list that does the least good. Only an experiment
+shows that.
+
+We assumed that a customer who is won back will spend as much as one who comes on their own. They will
+probably spend less, and then the break-even share goes up. Nor did we count the voucher getting the
+customer used to a discount.
+
+Lumoda's customers leave by a rule in the simulation, and that rule resembles the assumptions of the
+classic model. That may have a part in the classic model doing well. Real customers also go when fashion
+changes, when they move house, when they have a child.
+
+## What is hard in your data
+
+Setting a control group aside is easy; protecting it is hard. A month later another team sends everyone
+a holiday message, and your control group gets it too. Mark the customers you have set aside, and make
+every campaign see the mark.
+
+Patience is hard as well. We could wait a year, because the data was already there. You will be asked
+for a result in two weeks. And those who come within two weeks are mostly the ones who were coming
+anyway.
+
+## The message
+
+Ece puts the new list on the desk. At the top is a note: "Ten thousand people, by lot. Not to be
+written to." Under it is a separate sheet, headed Kars.
+
+"What did you write to them?" says Veli.
+
+Ece turns the screen round. There is no "we've missed you" in it, and no voucher. "We have closed our
+store in Kars, and we should have told you. We can bring the products you like to your door."
+
+"Is that all?"
+
+"That's all," says Ece. "First you apologise. The voucher comes later." 🙂
+
+<Lumtify>
+
+The calculation in this series was simplified so that it could be published. Because Lumoda is a
+synthetic chain, we could open the record and see who had really left. In a real chain a customer may
+have two cards, the card may not be scanned at the till, and who has gone and why is written nowhere.
+
+<Fragment slot="end">
+
+It reads your customer records, your sales and your store calendar together. It gives you in one list
+who has gone silent, what they spent last year and whether they are a customer of a store that has
+closed, and it sets the control group aside by lot. You decide what is written to whom.
+
+</Fragment>
+
+</Lumtify>

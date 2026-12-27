@@ -1,0 +1,198 @@
+---
+title: Who to call?
+type: explainer
+order: 4
+summary: >-
+  Ece can write to fifty thousand people. Should it be the ones who have been
+  away longest, the ones who spend most, or the ones most likely to have gone?
+  We put the lists side by side.
+author: Sabri Suyunu
+status: published
+---
+
+If you can write to fifty thousand people, whom do you choose? There are 298 thousand customers who have
+not come for six months, and the budget covers one in six of them. In the last article we saw that
+changing the method gains little. In this one we change the order of the list, and that is a different
+matter.
+
+## What to count
+
+To judge a list we will look at two numbers. The first is the money spent last year by the people on
+the list who will not come the next year. That is the money the list is trying to reach. We are not
+saying we will get all of it back; we may get very little. But money that is not on the list we cannot
+get back at all.
+
+The second is the people who would come even if we did nothing. Ece will give these people a voucher
+too. They were going to come at full price and will now come at a discount.
+
+The two numbers pull in opposite directions. If you want to make no mistakes at all, you take only the
+ones most certainly gone, and those are also the ones who leave little behind. If you look only at the
+money, you bother your best customers. The list we are after lies somewhere between the two.
+
+We built these lists on paper. Lumoda's data has discounts that are open to everyone, but no message or
+voucher addressed to a particular customer. So the question "how many people does the message bring
+back?" is not one we answer here.
+
+## Starting with the longest silence
+
+The first idea that comes to mind is to rank the list by silence and take the top fifty thousand. The
+one who has been away longest is the one most certainly gone.
+
+And so it proves. 80% of these fifty thousand did not come the next year; the hit rate is high. But the
+money those who did not come had spent last year adds up to only TRY 53.8 million. Had we drawn fifty
+thousand customers at random, the money of those who did not come would have been TRY 60.6 million.
+
+"Worse than random?" says Ece.
+
+"In money, yes," says Pars. "The ones who have been away longest are mostly people who called in once a
+year ago. They didn't come afterwards, true. But they weren't really coming in the first place."
+
+Had we seen this list on its own, we would have liked it. Four in five really did not come, and we
+would have said the rule works. A report that looks only at the hit rate does not tell you that you
+never asked it about the money.
+
+We tried the opposite as well. If we looked only at spend and took the fifty thousand customers who spend
+most, 84% of the list would come on their own. We would be writing a letter of apology to our best
+customers in the belief that they had gone.
+
+## Five lists
+
+Next comes combining the two. The easiest way is to keep Ece's rule and rank by money inside it: the
+biggest spenders among those who have not come for 180 days. Let this be the baseline of the
+comparison, because anyone who gives it a little thought ends up here.
+
+Then we take down the 180-day wall. We multiply each customer's number of silent days by their spend
+last year, and rank from largest to smallest.
+
+```python
+# customer_churn/lists.py (simplified)
+customers["score"] = customers.silent_days * customers.spend_last_year
+calling_list = customers.nlargest(50_000, "score")
+```
+
+The logic of multiplying is familiar from everyday life. When you decide whether to take an umbrella,
+you think of two things together: the chance of rain, and what happens if you get wet. A slim chance
+makes you take the umbrella if you are wearing a new suit. It is the same with a customer: the chance
+that they go, and what you lose if they do. If either of the two is close to zero, that customer does
+not rise to the top of the list.
+
+We do the same with the decision trees' probability: the probability of not coming times the spend. And
+the last row holds a list that knows the future. It knows in advance who will not come, and takes the
+biggest spenders among them. The table is from the data set we have published.
+
+| List of fifty thousand | Did not come | Came on their own | Spend of those who did not come (TRY million) |
+|---|---:|---:|---:|
+| Silent the longest | 40,143 | 9,857 | 53.8 |
+| 180 days + biggest spender | 35,310 | 14,690 | 208.2 |
+| Silence × spend | 30,206 | 19,794 | 257.8 |
+| Probability of leaving × spend | 29,499 | 20,501 | 268.5 |
+| Knowing the future | 50,000 | 0 | 491.4 |
+
+## Where did the money come from?
+
+Read from top to bottom, the table shows the gain step by step.
+
+The biggest step is the cheapest. Inside the same rule, turning the order from silence to money
+multiplies the money the list reaches by 3.9. The method did not change and no model was built. The
+table was simply sorted by another column.
+
+The second step is taking down the wall and multiplying: 24% more. That too is one multiplication. More
+than half of this gain already comes from lowering the wall. Had we pulled the threshold down to 90 days
+and still ranked by money, we would have reached TRY 237.8 million. Multiplying does away with the
+question of where the threshold should sit, and adds a little on top.
+
+The third step is machine learning: 4% more, TRY 10.7 million. Let us not belittle it; if adding it to
+a pipeline you already have costs next to nothing, take it. But the two lists are very alike as it is:
+77% of the fifty thousand are on both.
+
+"So the real work was a multiplication," says Ece.
+
+"The real work was asking the right question," says Pars. "The multiplication is how you work it out."
+
+This does not mean the model is unnecessary. Silence × spend gives you an order, but you cannot write
+"this customer is sixty per cent likely to have gone" beside it. When you want to do the sums for a
+voucher, cut the list off somewhere or tell something to the person who will call the customer, you
+need a probability.
+
+The order of the result should not surprise you either. In the last article the methods were very close
+to one another, and when all of them are multiplied by the same spend the lists come out close too.
+Customers' spend differs enormously: one bought a single T-shirt, another clothed the whole family. The
+probabilities of leaving do not spread anything like as far. When you multiply by a probability, the
+side that weighs more is the spend.
+
+We repeated these steps on five separate decision days, this time looking half a year ahead. Each time
+the multiplied list is ahead of the baseline, by at least 23.9%. And each time the model is a little
+ahead of the multiplied list, by at most 5.2%.
+
+The gap to the list that knows the future is still large. Our best list reaches 55% of it. We asked the
+hidden record: half of the shortfall comes from not knowing who has left today, the other half from not
+knowing who will leave tomorrow.
+
+## A lower hit rate, more money
+
+Something in the table is odd. Leaving aside the list that knows the future, as you go down the rows the
+number who did not come falls and the money rises. The list that gets the most people right catches the
+least money.
+
+The reason is that the multiplication strikes a bargain. Between a big spender with an even chance of
+having gone and a small spender who has certainly gone, it picks the first. As a result the number on the
+list who would come back on their own goes up too. On the silence × spend list they are 19,794 people,
+two in every five.
+
+"Then I'm throwing close to twenty thousand vouchers in the bin," says Ece.
+
+"Not in the bin: to someone who was coming anyway," says Pars. "If the voucher is expensive, that will
+hurt. If it's a cheap message, it won't. Which list is the good one depends partly on what you're going
+to send."
+
+"What if I give the voucher only to the ones who have certainly gone?"
+
+"Then we're back at the top of the list. Most of the ones who have certainly gone were the ones who
+bought little from you in the first place."
+
+We will turn this question into a calculation in the last article. For now, keep this in mind: for an
+expensive offer, a narrow list with a high hit rate; for a message, a wide list.
+
+## When the list size changes
+
+Fifty thousand is Ece's budget. Yours may be different. With a list of ten thousand, the multiplied
+list reaches 17% more money than the baseline. At a hundred thousand the difference is 32%. The longer
+the list, the more the customers left behind the 180-day wall matter.
+
+Lengthening the list has its price too. The further down you go, the customer you add has either
+little money or little chance of having gone. On the multiplied list of ten thousand, 30% would come
+back on their own; on its list of a hundred thousand, 43%. Doubling the budget does not double the
+effect.
+
+You can change the lists and the sizes yourself [on the demo page](/crm/customer-churn/demo/).
+
+## Who is on the list?
+
+We opened the hidden record once more. Of the fifty thousand people on the silence × spend list, 52%
+had already left by the decision day. The message written to them is really a reply to a farewell
+letter. Some of them may come back; the data we have does not say.
+
+The rest were still customers that day. Some will leave during the year; most will come in their own
+time.
+
+"Half have gone, close to half are coming anyway," says Ece. "The ones in between, the ones I can
+really do something about: how many are they?"
+
+Pars shrugs.
+
+"The list can't tell you that. You only find out by writing to some and not to others. It wouldn't hurt
+to know why they went, either."
+
+## What is hard in your data
+
+How you count spend changes the list. We took returns off. If you do not, customers who buy a lot and
+send most of it back rise to the top. If you have margin, use it in place of revenue: a customer who
+always shops in the sale may bring in plenty of revenue and very little margin.
+
+A year's spend can also come from one big purchase. The customer who buys a suit for a wedding and never
+comes again sits on the list next to the one who comes every month. We did not separate the two.
+
+Then there is consent. If the customer does not want to receive messages, being on the list changes
+nothing. Narrow the customers down to those who have given consent first, and build the list afterwards.
+Otherwise part of the budget goes on messages that cannot be sent. Lumoda's data has no consent field;
+our lists assume that everyone can be written to.

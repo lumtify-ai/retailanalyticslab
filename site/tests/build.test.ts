@@ -381,10 +381,10 @@ describe('glossary term pages', () => {
   })
 
   it('a stage page with a search title carries it in <title>; its H1 stays the name on the map', () => {
-    // On the Turkish site: RPT, replenishment, markdown and collection. The rule is
-    // generic: any area whose frontmatter has `searchTitle`.
+    // On the Turkish site: RPT, replenishment, markdown, collection, warehousing and CRM. The rule
+    // is generic: any area whose frontmatter has `searchTitle`.
     const withSearchTitle = areaEntries().filter((a) => typeof a.data.searchTitle === 'string')
-    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'markdown', 'replenishment', 'rpt', 'warehousing'])
+    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'crm', 'markdown', 'replenishment', 'rpt', 'warehousing'])
     for (const { id, data } of withSearchTitle) {
       const html = read(`${id}/index.html`)
       expect(html, id).toContain(`<title>${escapeHtml(String(data.searchTitle))} · retailanalyticslab.com</title>`)
@@ -1489,10 +1489,11 @@ describe('the Returns Consolidation series', () => {
   })
 
   it('the demos of the other series did not change with the options and the drawing this series added', () => {
-    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, and that one's from its own first build. If a demo is changed on purpose, renew only its own.
+    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's from its own first build too. If a demo is changed on purpose, renew only its own.
     const BEFORE: Record<string, string> = {
       'block-transfer': 'df779847c8de7291',
       'broken-size-transfer': 'fbcfb30563f0aa75',
+      'customer-churn': 'f4a4c17d82eb3bc6',
       'initial-allocation': '8fe2470cbab7a4c0',
       'life-cycle-curve': '79d8593e24a2e96b',
       'markdown-calendar': '7ea495668dc132d6',
@@ -1852,6 +1853,152 @@ describe('the Opening and Closing Transfers series', () => {
     // A result that is not a finding, and a threshold that is not firm.
     expect(text('before-it-closes')).toContain('We do not count this as a finding.')
     expect(text('the-closing-stores-stock')).toContain('Four closures do not give a firm threshold.')
+  })
+})
+
+describe('the Customer Churn Prediction series', () => {
+  const ROOT_PATH = 'crm/customer-churn/'
+  /** The six articles of the series, in order. */
+  const ARTICLES = [
+    'no-one-came-from-kars',
+    'who-counts-as-gone',
+    'the-probability-of-leaving',
+    'who-to-call',
+    'why-they-leave',
+    'how-success-is-measured',
+  ]
+  const TYPES = ['story', 'explainer', 'explainer', 'explainer', 'explainer', 'results']
+  const source = (slug: string) => readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  /** An article's text with the typographic quotes of the page written straight, so a sentence can be quoted here as typed. */
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`)).replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+
+  it('the series is tied to its map id; the stage lists the series, the overview links to the demo', () => {
+    const page = readFileSync(join(__dirname, '../src/content/series/crm/customer-churn.md'), 'utf-8')
+    const { content, data } = matter(page)
+    expect(data).toMatchObject({ title: 'Customer Churn Prediction', area: 'crm', algorithms: ['customer-churn'], demo: true })
+    expect(findAlgorithm('customer-churn')?.stage.slug).toBe('crm')
+    expect(read('crm/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}index.html`)).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    // No date, year or season code on the page.
+    expect(page.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the first CRM series brings its area page, Ece and two glossary terms', () => {
+    const area = plain(read('crm/index.html'))
+    expect(area).toContain("CRM and customer analytics is looking at the chain's sales records from the customer's side")
+    const cast = plain(read('cast/index.html'))
+    expect(cast).toContain('Ece')
+    expect(cast).toContain('CRM manager')
+    const glossary = read('glossary/index.html')
+    for (const slug of ['customer-churn', 'control-group']) expect(glossary, slug).toContain(`id="${slug}"`)
+    // The cast take no gendered pronoun (owner's decision, 2026-12-06).
+    const ece = readFileSync(join(__dirname, '../src/content/cast/ece.md'), 'utf-8')
+    expect(ece.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi)).toBeNull()
+  })
+
+  it("demo: 5 list rules × 4 list sizes, opens on Ece's rule and 50,000; cards and verdict from the scenario file; no script, no year", async () => {
+    const { default: data } = await import('../src/data/scenarios/customer-churn.json')
+    const { demoValue } = await import('../src/lib/demoFormat')
+    const html = read(`${ROOT_PATH}demo/index.html`)
+    const [rule, size] = data.parameters
+    expect([rule.values.length, size.values.length]).toEqual([5, 4])
+    expect(Object.keys(data.results)).toEqual(rule.values.flatMap((r) => size.values.map((n) => `${r}|${n}`)))
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => x.match(/value="([^"]+)"/)![1])
+    expect(checked).toEqual(['rule_spend', '50000'])
+    const LABEL: Record<string, string> = {
+      absent_customers: 'Customers who did not come the next year',
+      came_back_customers: 'Customers who came back on their own',
+      absent_spend_mtry: "Last year's spend of those who did not come (TRY million)",
+      median_silence: 'Median silence (days)',
+    }
+    for (const [key, { summary, verdict }] of Object.entries(data.results)) {
+      const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+      expect(start, key).toBeGreaterThan(-1)
+      const next = html.indexOf('<div class="demo-result"', start + 1)
+      const part = html.slice(start, next > -1 ? next : html.indexOf('<p class="demo-note">', start))
+      expect(Object.keys(summary), key).toEqual(Object.keys(LABEL))
+      for (const [measure, value] of Object.entries(summary)) {
+        expect(part, `${key}: ${measure}`).toContain(`<dt>${LABEL[measure].replace(/'/g, '&#39;')}</dt><dd>${demoValue(measure, value)}</dd>`)
+      }
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      // Everyone on the list either did not come or came back on their own.
+      expect(summary.absent_customers + summary.came_back_customers, key).toBe(Number(key.split('|')[1]))
+      // Nobody was called: every card says so, and none says a customer was saved or won back.
+      expect(verdict.note, key).toContain('with nobody called and no voucher sent to anyone')
+      expect(plain(part), key).not.toMatch(/\bsav(?:e|ed|es|ing)\b|won back|\b[SM]0\d\d\b/i)
+    }
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html.slice(html.indexOf('<div class="demo"'))).match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the articles: all six published, in order and in place, in the words of the site', () => {
+    expect(seriesOrder('crm', 'customer-churn')).toEqual(ARTICLES)
+    ARTICLES.forEach((slug, i) => {
+      const data = articleData(`${ROOT_PATH}${slug}.mdx`)
+      expect([data.status, data.order, data.type], slug).toEqual(['published', i + 1, TYPES[i]])
+      const src = source(slug)
+      expect((src.match(/<Lumtify\b/g) ?? []).length, slug).toBe(i === ARTICLES.length - 1 ? 1 : 0)
+      // Store ids stay out of the prose; so do dates, years and season codes.
+      expect(src.match(/\b[SM]0\d\d\b|\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g), slug).toBeNull()
+      // The data has no campaign: no article says the list saved or rescued a customer.
+      expect(src.match(/\bsav(?:e|ed|es|ing)\b|\brescu\w+/gi), slug).toBeNull()
+      // The cast take no gendered pronoun (owner's decision, 2026-12-06).
+      expect(src.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
+    })
+    const overview = read(`${ROOT_PATH}index.html`)
+    const spots = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(spots.every((spot) => spot > -1)).toBe(true)
+    expect([...spots].sort((a, b) => a - b)).toEqual(spots)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    expect(read(`${ROOT_PATH}${ARTICLES[3]}/index.html`)).toContain(`<a href="/${ROOT_PATH}demo/">`)
+  })
+
+  it('names the denominator of every share, keeps a share apart from a difference, and says what was not measured', () => {
+    const second = text('who-counts-as-gone')
+    // "Did not come" is measured; "left" is read from the hidden record only.
+    expect(second).toContain('"Did not come" is read from the records. That a customer "had left" on a given day is written only in the simulation\'s hidden record')
+    // Each share with what it is a share of.
+    expect(second).toContain('971 thousand customers shopped in the year before the decision day. In the year after, 43% of them did not come')
+    expect(second).toContain('48% of those who did not come had called in exactly once that year')
+    expect(second).toContain('42% of Lumoda\'s store receipts carry no customer number')
+    expect(second).toContain('there are 298 thousand customers who have not come for six months. In the year after, 30% of them came back on their own')
+    expect(second).toContain('82% of those who will not come are caught')
+    expect(second).toContain('Only 54% of the people on it had really left')
+    // No message was sent in the data.
+    expect(second).toContain('the data set holds no message sent to a customer')
+    const third = text('the-probability-of-leaving')
+    // The example customer was chosen knowing the outcome.
+    expect(third).toContain('We should own up: we chose this customer knowing that they came later')
+    expect(third).toContain('with two visits and silent for the same length of time, 43% came back')
+    expect(third).toContain('The last row is not a contestant; it is the ceiling')
+    const fourth = text('who-to-call')
+    // The campaign effect is not measured.
+    expect(fourth).toContain('no message or voucher addressed to a particular customer')
+    expect(fourth).toContain('the question "how many people does the message bring back?" is not one we answer here')
+    expect(fourth).toContain('We are not saying we will get all of it back; we may get very little')
+    expect(fourth).toContain('Our best list reaches 55% of it')
+    const fifth = text('why-they-leave')
+    // A group's own share (38%, 47%) and the difference between two groups (points), kept apart.
+    expect(fifth).toContain('Of those who returned something, 38% did not come. Of those who returned nothing, 47%.')
+    expect(fifth).toContain('Nine points is no small difference')
+    expect(fifth).toContain('the gap between those who returned something and those who returned nothing narrows from 4.2 points to 3.1 points')
+    expect(fifth).toContain('Of those who did not come in Kars, 66% had really left')
+    expect(fifth).toContain('In the other cities those who left are 50% of all customers; in Kars, 60%')
+    expect(fifth).toContain('The ten points between the two are, roughly, the closure\'s share')
+    expect(fifth).toContain('Kars, though, is a single example')
+    expect(fifth).toContain('The data does not say whether that message would work')
+    const last = text('how-success-is-measured')
+    expect(last).toContain('This is a supposition, because the data holds no message sent to a customer')
+    expect(last).toContain('The voucher here is our assumption; Lumoda\'s data has no personal voucher')
+    expect(last).toContain('bringing back 2.3% of those who would not come makes the campaign break even')
+    expect(last).toContain('raises the share of the list of fifty thousand who come back by only 1.4 points')
+    expect(last).toContain('Nobody was called in this series. We measured which money the lists reach; we did not measure how much of it they bring back')
+    expect(last).toContain('It did not hold: 66% had left')
+    // The series page says the same.
+    expect(plain(read(`${ROOT_PATH}index.html`))).toContain('it does not measure how many customers the message brings back')
   })
 })
 
@@ -2690,6 +2837,7 @@ describe('site-wide promises', () => {
     'warehousing/returns-consolidation/cart-first-then-carton/index.html',
     'warehousing/network-design/what-does-a-day-cost/index.html',
       'transfer/opening-closing-transfer/how-success-is-measured/index.html',
+      'crm/customer-churn/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

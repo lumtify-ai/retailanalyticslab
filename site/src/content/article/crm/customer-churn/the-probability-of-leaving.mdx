@@ -1,0 +1,196 @@
+---
+title: The probability of leaving
+type: explainer
+order: 3
+summary: >-
+  We try five methods side by side that read the silence against the
+  customer's own habit. The simplest counts days, the most elaborate is
+  machine learning. The gap between them turns out smaller than Ece expected.
+author: Sabri Suyunu
+status: published
+---
+
+How do we work out the probability that a customer has gone, and does it take machine learning? In the
+last article we saw that counting days is not enough: the same six months is bad news for a frequent
+customer and an ordinary gap for one who comes every half year. Now we try the methods that take that
+difference into account.
+
+## Five methods
+
+**Silence.** The days since the last visit. The longer, the riskier. This is Ece's rule without the
+threshold, and we will compare the others with it.
+
+**Own rhythm.** We divide the silence by the customer's average time between two visits. If someone
+who comes every ten days has been away for thirty, the answer is three: they have been silent for three
+times their normal gap.
+
+```python
+# customer_churn/methods.py, rhythm (simplified)
+def rhythm(visits, first_to_last, silence, chain_median):
+    if visits > 1:
+        gap = first_to_last / (visits - 1)
+    else:
+        gap = chain_median        # came once: no rhythm of their own
+    return silence / max(gap, 7)
+```
+
+**The classic model.** A calculation marketers have used for close to forty years, called Pareto/NBD.
+It makes two assumptions: every customer comes at a rate of their own, and every customer has some
+chance of leaving one day. The model asks: if someone who comes at this rate were still our customer,
+would they have been silent for this long?
+
+**Logistic regression and decision trees.** Both learn from the past. We go back a year, look at the
+customers as they were that day, and by now we know who did not come the year after. The method draws
+its rules from those examples. Besides the number of visits and the silence, it also sees the spend,
+the returns and the online share.
+
+"Doesn't the classic model see the outcome?" says Ece.
+
+"It doesn't," says Pars. "We never told it who did not come. It works it out for itself from the dates
+of the visits alone. The others are revising from last year's answer key; this one solves the question
+by thinking."
+
+## How we raced them
+
+Pick two customers at random: one who did not come the next year and one who did. Ask the method which
+of the two is the more likely to have gone. Tossing a coin gets 50 of 100 pairs right. A perfect method
+gets all 100.
+
+We also looked at the tenth of customers each method finds riskiest. How many of them really did not
+come? Picked at random, it would be 43%.
+
+The last row is not a contestant; it is the ceiling. We opened the simulation's hidden record and read
+from it who had already left on the decision day and at what rate the rest come. Nobody has that
+information in real life. The table is from the data set we have published.
+
+| Method | Pairs right out of 100 | Did not come, in the riskiest tenth |
+|---|---:|---:|
+| Silence | 74 | 78% |
+| Own rhythm | 73 | 77% |
+| Classic model | 75 | 80% |
+| Logistic regression | 74 | 77% |
+| Decision trees | 76 | 82% |
+| With the hidden information (ceiling) | 90 | 100% |
+
+Two things to notice as you read the table. Every method is far better than tossing a coin, so the
+silence really does say something. But the methods are very close to one another: between the best and
+the worst there are three or four pairs in 100.
+
+"Five methods, the same place," says Ece. "I expected more from machine learning."
+
+"I expected the gap to be small," says Pars. "But if I'd said so without measuring, you wouldn't have
+believed me."
+
+## Why are they so close?
+
+The row that surprised us most is the second. Looking at the customer's own rhythm sounds right, and it
+does tell the two customers of the first article apart. Yet on its own it falls behind simply counting
+days.
+
+Our explanation is this: a rhythm worked out from a handful of visits inflates easily. Say a customer
+came three times in a fortnight and then stayed away for two months. The calculation takes seven days
+to be that customer's normal gap, and two months to be a disaster. Yet those three visits may have been
+the run-up to a wedding. And for those who came once there is no rhythm at all; there we put in the
+median of the whole chain.
+
+The classic model uses the same information more cautiously. For a customer who has come little, it
+says "I don't really know this person's rate" and leans on the average of all customers. As the visits
+add up, it trusts the person more. That caution is what makes the difference.
+
+Logistic regression sees all the information and still ends up level with counting days. It gives each
+piece of information a single weight: coming often is good, a long silence is bad. Remember the table
+of the last article: coming often was good news in a short silence and bad news in a long one. A single
+weight cannot express that turn.
+
+Decision trees can, because they ask their questions one after another: did this one come often, and
+how long have they been away? They get one pair ahead of the classic model. They also see the spend,
+the returns and the online share. So there is something in that information, but not much. The silence
+and the number of visits already say most of what can be said.
+
+The gap to the ceiling comes from information, not from method. The hidden record knows who had left
+that day. The purchase record does not show that; it shows only the silence.
+
+## We did not trust a single day
+
+A method that is ahead on one decision day can be behind on another. We ran the same race again on five
+decision days, three months apart. This time we looked at the next 180 days; otherwise we would have
+run off the end of the data.
+
+The order stayed the same on all five days: decision trees first, the classic model second, logistic
+regression third, counting days fourth, own rhythm last. The gaps opened up a little: between first and
+last it rose to four or five pairs in 100. So the differences are small, but they are not luck.
+Decision trees really are better, only a little better.
+
+## Is the probability right?
+
+Knowing the order may not be enough. When the model says "80%", do eight in ten really not come? We
+split the customers into ten equal groups by the probability given, and looked at what really happened
+in each.
+
+With decision trees, the riskiest group was given 85% on average and 82% really did not come. The
+safest group was given 10% and 9% did not come. The classic model is good at the two ends and a little
+pessimistic in the groups between: in the group where it was furthest out it said 69% and the answer
+was 62%.
+
+The error leans the same way, too: in most groups both models say a little more than what happened.
+That is, they take the customers to be in slightly worse shape than they are. Make this comparison in
+your own data as well, because a model that ranks well can inflate the probability from top to bottom,
+and you will not see that by looking at the ranking.
+
+Both are honest enough to work with. That matters, because the silence gives you only an order. A
+probability lets you do sums: you can estimate in advance how many of a group will come back and how
+many of the vouchers will be wasted.
+
+## Back to the two customers
+
+Ece asks for the probabilities of the two customers of the first article. Decision trees say 97% for
+the frequent one and 55% for the one who comes every half year. The classic model says 98% and 61%.
+
+The next year the first did not come at all. The second came nine months after the decision day, one
+day in autumn, and bought something. Nobody had called that customer.
+
+"So it got the second one wrong," says Ece. "Doesn't 55% mean 'gone'?"
+
+"55% means that of a hundred people like this one, fifty-five won't come," says Pars. "This one came
+out of the forty-five."
+
+We should own up: we chose this customer knowing that they came later. Of the customers like this one,
+with two visits and silent for the same length of time, 43% came back. For the frequent one we had no
+need to choose: of the customers like that one, none came.
+
+## Which one should we use?
+
+If you have nothing at all, count days. The simplest of the five methods is two pairs in 100 behind the
+best. Before you start a software project to close that gap, put the rest of the job right.
+
+If you need a probability for each customer, the classic model is a good place to start. It wants three
+columns and no past outcomes. If your records have only just passed a year, you will have no examples
+to give the learning methods, and this model still works.
+
+Do not use the average rhythm on its own. It is a fine thing to print beside the customer on the screen:
+"usually came once a month, not seen for three months." Show it to the person who is going to talk to the
+customer. But do not rank the list by it.
+
+If you already have a data team and a pipeline that runs regularly, decision trees are the best. Just
+do not expect a miracle from them.
+
+"Then where does the list get better?" says Ece. "Changing the method doesn't seem to do much."
+
+"In the order of the list," says Pars. "So far we have only asked who will go. We haven't asked what the
+one who goes takes away with them."
+
+## What is hard in your data
+
+The learning methods look at last year's customers and decide about this year's. If in between you
+opened stores, raised prices or changed the card rules, last year is not a good teacher. At Lumoda a
+few stores opened and closed, but prices did not rise across the board and the customers' card habits
+did not change. Our methods sat an easier exam than yours will.
+
+The second trap is leakage. A piece of information that sits in your customer table today: was it the
+same on the decision day? Fields like "active?" or "home store" are updated afterwards. Give a field
+like that to the model and you have whispered the future to it; it does brilliantly in the exam and
+does not work on the job. We worked out every piece of information only from the receipts before the
+decision day.
+
+Campaign history is not here either. You will have it. If a customer you sent a voucher to last year
+came, the model learns that such a customer "comes back on their own".

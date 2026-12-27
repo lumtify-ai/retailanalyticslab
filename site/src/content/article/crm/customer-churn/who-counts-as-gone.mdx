@@ -1,0 +1,174 @@
+---
+title: Who counts as gone?
+type: explainer
+order: 2
+summary: >-
+  Has a customer who has not come for six months gone? We move the threshold,
+  count who gets labelled wrongly, and find out why the same silence says two
+  different things for two customers.
+author: Sabri Suyunu
+status: published
+---
+
+Has a customer who has not come for six months gone? Ece's rule says yes: everyone past 180 days counts
+as gone. In this article we test the rule. How many of the customers it labels come back later on their
+own, how many does it miss, and does moving the threshold put things right?
+
+## First, what can we measure?
+
+We cannot see that a customer has gone; we can only see that they have not come. So we pick something
+that can be measured. We fix a decision day. We take the customers who came at least once in the year
+before that day. Then we look at the year after: a customer who did not shop even once **did not
+come**.
+
+"Did not come" is a modest phrase, chosen on purpose. Saying "gone" would be claiming to know what was
+in the customer's mind.
+
+At Lumoda, 971 thousand customers shopped in the year before the decision day. In the year after, 43%
+of them did not come. Those customers had accounted for 30% of the money spent the year before by the
+customers we know. So the ones who did not come are a large crowd, but a crowd that spends less than
+average.
+
+"Nearly half?" says Ece. "Am I a bad CRM manager?"
+
+"Close to half of them are people who only come once a year anyway," says Pars. "48% of those who did
+not come had called in exactly once that year. It may have been too early to call them customers."
+
+Then there is the card. 42% of Lumoda's store receipts carry no customer number, because no loyalty
+card was scanned at the till. We do not know who made those purchases. Someone we say did not come may
+have come and simply not scanned the card. Online the problem does not exist: everyone there shops
+from an account of their own. When we say whether a customer came, what we are really asking is "did
+we see them?"
+
+## The 180-day rule
+
+On the decision day there are 298 thousand customers who have not come for six months. In the year
+after, 30% of them came back on their own. Nobody called them and nobody sent a voucher: Ece's
+messages are part of the story, and the data set holds no message sent to a customer. Of every ten
+customers the rule calls "gone", three have not gone.
+
+The rule also misses people. It labelled only half of those who would not come the next year. The other
+half had not yet reached six months on the decision day. Some had made their last purchase a month
+before, some four months before. The list does not see them, and by the time it does, months have gone
+by.
+
+The two mistakes are not the same. With a false alarm, Ece gives a voucher for nothing to someone who
+was coming anyway. With a miss, Ece never writes to someone who is on the way out. The first loses
+money, the second loses a customer. Which one is dearer depends on what you send, and we leave that sum
+to the last article.
+
+"I'll lower the threshold," says Ece. "I'll make it 60 days and catch them all."
+
+We tried it. With the threshold down at 60 days, 82% of those who will not come are caught. But the
+label sticks to 625 thousand customers, and 45% of those come later. Go the other way and raise the
+threshold to nine months, and the false alarms fall, but this time three quarters of those who will not
+come slip through.
+
+"Isn't there somewhere in between?" says Ece. "A day where both are small?"
+
+"No," says Pars. "As you slide it, one goes down and the other goes up."
+
+Wherever you put the threshold, what you gain on one side you give away on the other. There is no magic
+in six months. Nor is there any such rule in Lumoda's data: we set it for this series. We suspect that
+a round number much like it sits in many chains.
+
+## The same silence, two meanings
+
+The trouble is not where the threshold sits but that everyone gets the same one. Remember the two
+customers of the first article. Both had been silent for six months. One had come 12 times in three
+months, the other came once every half year.
+
+Now we ask the same question of all the customers. We split them by two things: how many days it is
+since the last visit, and how many times they came last year. Each cell holds the share who came the
+next year. The table is from the data set we have published.
+
+| Away for | Came once | Came 2–4 times | Ten times or more |
+|---|---:|---:|---:|
+| Less than a month | 68% | 79% | 93% |
+| Three months | 52% | 64% | 49% |
+| Six months | 41% | 43% | 4% |
+
+The first row is what we would expect. Among customers who came recently, the one who came often is the
+more loyal. Almost all of those who came ten times come again.
+
+In the last row the order turns round. Of the customers silent for six months who had come once, four
+in ten come back. Of those who had come ten times, one in twenty-five. The most loyal customer, once
+silent, is the customer most certainly gone.
+
+"I would have thought the opposite," says Ece. "I'd have counted the frequent one as loyal and said
+'that one will be back'."
+
+"Loyal for as long as they come," says Pars. "If someone who comes that often stays away for six
+months, it isn't a break. If someone who comes once a year stays away for six months, nothing has
+happened."
+
+The middle row shows where the two change places. After three months of silence the advantage of the
+frequent customer is over. From then on every week that passes is worse news for the one who came
+often.
+
+Ece's rule sticks the same label on everyone in the last row of this table. At one end is somebody who
+has almost certainly gone, at the other somebody who may only be taking a break. Both get the same
+message. What is more, for the frequent customer the rule is far too late: the alarm should have rung
+when that customer reached three months.
+
+## Why is it like this?
+
+Think of the baker on the corner. If the customer who comes every morning is not seen for three days,
+the baker asks the neighbours. The customer who only buys sweets at the holidays can go unseen for
+three months and it will not cross the baker's mind. The baker keeps no list and counts no days. The
+baker does not look at the length of time but at the habit being broken. A chain with close to a
+million customers has no baker to do that, so it takes a calculation.
+
+A customer record is read the same way. Three facts are enough: how many times the customer came, how
+long it is between the first and the last visit, and how long it is since the last visit. The first two
+describe the habit; the third says whether the habit is still going.
+
+For those who came just once there is no habit. One point gives no direction. 36% of last year's
+customers are in this position. What we can say about them is what people like them did, and no more.
+That is also why the first column of the table falls so slowly: it holds both the loyal customer who
+comes once a year and the passer-by who dropped in and forgot.
+
+## Opening the hidden record
+
+Lumoda is a synthetic chain. Which customers have really left and which have merely not called in is
+written inside the simulation. Our methods do not see that record. We open it at the end of the work,
+to compare.
+
+First we asked: had the customers who did not come really left? 57% had already left by the decision
+day. 27% were still customers that day and left during the year. The remaining 16% never left at all.
+They just did not shop that year, or they did and did not scan the card. A little more than half of
+this last group came without a card.
+
+The second question was Ece's list. Only 54% of the people on it had really left. Close to half of the
+customers the rule calls "gone" were still customers on the day the rule said so.
+
+"But three in ten came back," says Ece. "Add those to the ones who left and it doesn't make a hundred."
+
+"It doesn't," says Pars. "In between are the ones who had not left but still did not come for another
+year. Some left during the year, some come rarely, some did not scan the card. 'Did not come' and
+'left' are not the same thing. We can measure the first. The second we can only estimate."
+
+In this series we will keep the two phrases apart. "Did not come" is read from the records. That a
+customer "had left" on a given day is written only in the simulation's hidden record, and we will say so
+wherever we use it.
+
+## Ece's new question
+
+The question behind the list has changed. Instead of "how many days is it since they came?" we ask "is
+this a long time for this customer?" In the next article we turn that into a calculation. We will try
+five methods, the simplest of them counting days and the most elaborate machine learning. How big
+would you expect the difference between them to be?
+
+## What is hard in your data
+
+Card use varies from store to store. In a store where the cashier does not ask, the customers look as
+if they have gone. If one store stands out on your list, look first at that store's share of receipts
+with a card, and then at its customers.
+
+One person can also have two numbers. They change phones, get a new card, sign up online with another
+address. The old number goes silent and the new one starts talking. You think you have lost a customer
+and gained a customer. Lumoda has no such muddle; you very probably do.
+
+To look a year back and a year ahead you need at least two years of records. With less, shorten the
+periods, but mind the season: it is easy to call a customer who only buys a coat in winter "gone" in
+summer.

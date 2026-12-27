@@ -117,6 +117,11 @@ describe('demoValue', () => {
     }
   })
 
+  it('prints the customer churn spend in million TRY, to one decimal', () => {
+    expect(demoValue('absent_spend_mtry', 300)).toBe('300.0')
+    expect(demoValue('absent_customers', 35310)).toBe('35,310')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],
