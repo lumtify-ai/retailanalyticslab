@@ -1,0 +1,26 @@
+[project]
+name = "opening-closing-transfer"
+version = "0.1.0"
+description = "Opening and closing transfers case of the Retail Analytics Lab (v4): who gives a new store its stock, and where a closing store's stock goes"
+requires-python = ">=3.11"
+# Library caps as in the Turkish edition (vakalar/acma-kapama). The shared library (cases/shared) brings the number check; the English
+# view of the simulation comes from the initial allocation case (cases/initial-allocation), which is only read.
+# The generator `perakende-veri` and the glossary package `retail-lab-data` come from data/. Setup: README.
+dependencies = ["retail-analytics", "initial-allocation", "duckdb>=1.0", "pandas>=2.0", "numpy>=1.26", "scipy>=1.10", "pyarrow>=14"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["opening_closing*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+# the parity tests run the Turkish case next to this repo on the SMALL world: `pytest -m parity`
+addopts = "-m 'not parity'"
+markers = ["parity: compares this case with the Turkish code on the SMALL world"]
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
