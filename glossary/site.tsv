@@ -70,6 +70,7 @@ series	replenishment/depodan-magazaya	Depodan mağazaya	replenishment/warehouse-
 series	rpt/tekrar-siparis	Tekrar sipariş	rpt/repeat-order	Repeat order	
 series	transfer/blok-transfer	Blok transfer	transfer/block-transfer	Block transfer	
 series	transfer/kiriklik-transferi	Kırıklık transferi	transfer/broken-size-transfer	Broken-size transfer	
+series	transfer/acma-kapama-transferi	Açma-Kapama Transferi	transfer/opening-closing-transfer	Opening and closing transfers	
 page	sozluk	Sözlük	glossary	Glossary	
 page	kadro	Kadro	cast	Cast	
 page	veri-seti	Veri seti	dataset	Dataset	
@@ -186,6 +187,12 @@ article	depo-lojistik/ag-tasarimi/bir-agin-maliyeti	Bir Ağın Maliyeti	warehous
 article	depo-lojistik/ag-tasarimi/once-bugunku-ag	Önce Bugünkü Ağ	warehousing/network-design/todays-network-first	Today's network first	
 article	depo-lojistik/ag-tasarimi/ikinci-tesis-nereye	İkinci Tesis Nereye?	warehousing/network-design/where-should-a-second-facility-go	Where should a second facility go?	
 article	depo-lojistik/ag-tasarimi/bir-gun-kaca	Bir Gün Kaça?	warehousing/network-design/what-does-a-day-cost	What does a day cost?	
+article	transfer/acma-kapama-transferi/biri-aciliyor-biri-kapaniyor	Biri Açılıyor, Biri Kapanıyor	transfer/opening-closing-transfer/one-opens-one-closes	One opens, one closes	
+article	transfer/acma-kapama-transferi/yeni-magazanin-ihtiyaci	Yeni Mağazanın İhtiyacı	transfer/opening-closing-transfer/what-a-new-store-needs	What a new store needs	
+article	transfer/acma-kapama-transferi/mali-kim-verecek	Malı Kim Verecek	transfer/opening-closing-transfer/who-gives-the-stock	Who gives the stock?	
+article	transfer/acma-kapama-transferi/kapanmadan-once	Kapanmadan Önce	transfer/opening-closing-transfer/before-it-closes	Before it closes	
+article	transfer/acma-kapama-transferi/kapanan-magazanin-mali	Kapanan Mağazanın Malı	transfer/opening-closing-transfer/the-closing-stores-stock	The closing store's stock	
+article	transfer/acma-kapama-transferi/basari-nasil-olculur	Başarı Nasıl Ölçülür	transfer/opening-closing-transfer/how-success-is-measured	How success is measured when a store opens or closes	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -201,3 +208,4 @@ demo	ag-tasarimi	Ağ Tasarımı demosu	network-design	Network design map
 demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU rationalisation dial	
 demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	
+demo	acma-kapama-transferi	Açma-Kapama Transferi demosu	opening-closing-transfer	Opening and closing transfers dial	

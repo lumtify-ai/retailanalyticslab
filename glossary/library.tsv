@@ -10162,3 +10162,300 @@ nd_function	korunum_farki	conservation_gap	network design: ayni_mal
 nd_constant	SATIR	arrival_line	network design: gecikme (in code ARRIVAL_LINE)
 nd_constant	YOL_SATIRI	road_line	network design: gecikme (in code ROAD_LINE)
 nd_constant	KAYNAK	source	network design: gecikme (in code SOURCE)
+oc_module	sabitler	constants	opening and closing transfers: module
+oc_module	tahmin	forecast	opening and closing transfers: module
+oc_module	eniyi	optimiser	opening and closing transfers: module
+oc_module	acilis	opening	opening and closing transfers: module
+oc_module	kapanis	closure	opening and closing transfers: module
+oc_module	oynat	replay	opening and closing transfers: module
+oc_module	simulasyon	simulation	opening and closing transfers: module
+oc_module	teslim	delivery	opening and closing transfers: module
+oc_module	kontrol	controls	opening and closing transfers: module
+oc_module	doluluk	fill	opening and closing transfers: module
+oc_module	olcutler	metrics	opening and closing transfers: module
+oc_module	oyun	game	opening and closing transfers: module
+oc_module	analiz	analysis	opening and closing transfers: module
+oc_module	adres	other_end	opening and closing transfers: module
+oc_module	rapor	report	opening and closing transfers: module
+oc_module	senaryolar	scenarios	opening and closing transfers: module
+oc_module	sayi_denetimi	number_check	opening and closing transfers: module
+oc_class	Paket	cost_package	opening and closing transfers: class (in code CamelCase)
+oc_class	Olay	event	opening and closing transfers: class (in code CamelCase)
+oc_class	BenzerDepo	similar_dc	opening and closing transfers: class (in code CamelCase)
+oc_class	Rezerv	reserve	opening and closing transfers: class (in code CamelCase)
+oc_class	Kural	rule	opening and closing transfers: class (in code CamelCase)
+oc_class	Opt	opt	opening and closing transfers: class (in code CamelCase)
+oc_class	Replenishment	replenishment	opening and closing transfers: class (in code CamelCase)
+oc_class	Dagit	distribute	opening and closing transfers: class (in code CamelCase)
+oc_class	DagitOpt	distribute_opt	opening and closing transfers: class (in code CamelCase)
+oc_class	SezonlukKural	season_rule	opening and closing transfers: class (in code CamelCase)
+oc_class	DegerliAcilis	valued_opening	opening and closing transfers: class (in code CamelCase)
+oc_class	DegerliDagit	valued_distribute	opening and closing transfers: class (in code CamelCase)
+oc_class	DoluluklaSinirli	fill_capped	opening and closing transfers: class (in code CamelCase)
+oc_class	Teslim	delivery	opening and closing transfers: class (in code CamelCase)
+oc_class	Kaydeden	recorder	opening and closing transfers: class (in code CamelCase)
+oc_class	Oynatan	replayer	opening and closing transfers: class (in code CamelCase)
+oc_class	Kosu	run	opening and closing transfers: class (in code CamelCase)
+oc_class	Taban	base	opening and closing transfers: class (in code CamelCase)
+oc_class	Veri	data	opening and closing transfers: class (in code CamelCase)
+oc_constant	YOLLAR	paths	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	TALEP_TOHUM_TABANI	demand_seed_base	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	HIZ_PENCERESI	rate_window	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	MIN_YAS_GUN	min_age_days	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	MIN_MARUZIYET_GUN	min_exposure_days	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	BENZER_MIN_ACIK_GUN	similar_min_open_days	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	BENZER_METREKARE	similar_area	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	DEVAMLI_UFUK	continuity_horizon	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	UFUK	horizon	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	ROTA_ESIGI	route_threshold	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	TEKLEME_OUTLET_GUN	remnant_outlet_days	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	UFUKLAR	horizons	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	ROTA_ESIKLERI	route_thresholds	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	INDIRIM_ORANI	markdown_rate	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	OUTLET_ORANI	outlet_rate	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	OUTLET_GUN	outlet_days	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	PAKETLER	packages	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	OLAYLAR	events	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	GORELI_ACIK	relative_gap	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	KOSULAR	runs	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	KOD	code	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	OYNATILAN	replayed	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	TABLOLAR	tables	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	OZET	digest	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	GECMIS	history	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	ILK_GUN	first_days	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	FARKLAR	gaps	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	CIKTI	output	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	SONUC	result	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	MANSET	headline	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	ACILIS_KOLLARI	opening_arms	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	SEZON_BASI_KOLLARI	season_start_arms	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	KAPANIS_KOLLARI	closure_arms	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	DOSYA	file	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	HEDEF	target	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	KOL_ADI	arm_name	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	DEMO_KOLU	demo_arm	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	UCUZ_ADI	cheap_name	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	DEMO_NOTU	demo_note	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	DEMO_NET	demo_net	opening and closing transfers: constant (in code UPPER_CASE)
+oc_constant	KARARLAR	decisions	opening and closing transfers: constant (in code UPPER_CASE)
+oc_function	plan_araligi	plan_range	opening and closing transfers: function or method
+oc_function	maruziyet	exposure	opening and closing transfers: function or method
+oc_function	hiz	rate	opening and closing transfers: function or method
+oc_function	ileri	ahead	opening and closing transfers: function or method
+oc_function	aday_magaza	candidate_stores	opening and closing transfers: function or method
+oc_function	benzer	similar	opening and closing transfers: function or method
+oc_function	acilis_gunu	opening_day	opening and closing transfers: function or method
+oc_function	kapanis_gunu	closing_day	opening and closing transfers: function or method
+oc_function	acilis_hucreleri	opening_cells	opening and closing transfers: function or method
+oc_function	ihtiyac	need	opening and closing transfers: function or method
+oc_function	deger	value	opening and closing transfers: function or method
+oc_function	coz	solve	opening and closing transfers: function or method
+oc_function	birlestir	combine	opening and closing transfers: function or method
+oc_function	hucre_tablosu	cell_table	opening and closing transfers: function or method
+oc_function	sezonluk_hucre	seasonal_cell	opening and closing transfers: function or method
+oc_function	verici_fazlasi	donor_surplus	opening and closing transfers: function or method
+oc_function	acgozlu	greedy	opening and closing transfers: function or method
+oc_function	omur	life	opening and closing transfers: function or method
+oc_function	omurluk_talep	lifetime_demand	opening and closing transfers: function or method
+oc_function	alici_ihtiyaci	receiver_need	opening and closing transfers: function or method
+oc_function	en_yakin_outlet	nearest_outlet	opening and closing transfers: function or method
+oc_function	tekleme_yeri	remnant_destination	opening and closing transfers: function or method
+oc_function	dunya	world	opening and closing transfers: function or method
+oc_function	talep_tohumu	demand_seed	opening and closing transfers: function or method
+oc_function	magaza_indisi	store_index	opening and closing transfers: function or method
+oc_function	veri_sonu	data_end	opening and closing transfers: function or method
+oc_function	karar_gunu	decision_day	opening and closing transfers: function or method
+oc_function	olay_gunu	event_day	opening and closing transfers: function or method
+oc_function	pencere	window	opening and closing transfers: function or method
+oc_function	kod_ozeti	code_digest	opening and closing transfers: function or method
+oc_function	onceki_ozet	before_digest	opening and closing transfers: function or method
+oc_function	taban	base	opening and closing transfers: function or method
+oc_function	kol	arm	opening and closing transfers: function or method
+oc_function	aciklanmamis	unannounced	opening and closing transfers: function or method
+oc_function	acik_plan	open_plan	opening and closing transfers: function or method
+oc_function	acilista_varsin	arrive_at_opening	opening and closing transfers: function or method
+oc_function	erken_donen	returned_early	opening and closing transfers: function or method
+oc_function	yayarak	spread	opening and closing transfers: function or method
+oc_function	doluluk	fill	opening and closing transfers: function or method
+oc_function	sinirli	capped	opening and closing transfers: function or method
+oc_function	tasima	transport	opening and closing transfers: function or method
+oc_function	seviye	level	opening and closing transfers: function or method
+oc_function	karsilanmayan	unmet	opening and closing transfers: function or method
+oc_function	korunum	conservation	opening and closing transfers: function or method
+oc_function	sezonluk_varlik	seasonal_holding	opening and closing transfers: function or method
+oc_function	olc	measure	opening and closing transfers: function or method
+oc_function	yuvalar	hooks	opening and closing transfers: function or method
+oc_function	kollar	arms	opening and closing transfers: function or method
+oc_function	izgara	grid	opening and closing transfers: function or method
+oc_function	kos	run	opening and closing transfers: function or method
+oc_function	acilis_ani	opening_moment	opening and closing transfers: function or method
+oc_function	kapanis_ani	closure_moment	opening and closing transfers: function or method
+oc_function	yol_analizi	path_analysis	opening and closing transfers: function or method
+oc_function	lumoda_seviyeleri	lumoda_levels	opening and closing transfers: function or method
+oc_function	adres	other_end	opening and closing transfers: function or method
+oc_function	sezon_basi	season_start	opening and closing transfers: function or method
+oc_function	parametreler	parameters	opening and closing transfers: function or method
+oc_function	pay	share	opening and closing transfers: function or method
+oc_function	kosu	run_of	opening and closing transfers: function or method
+oc_function	sayi	number	opening and closing transfers: function or method
+oc_function	bin_	thousands	opening and closing transfers: function or method
+oc_function	tablo	table	opening and closing transfers: function or method
+oc_function	onde	ahead_count	opening and closing transfers: function or method
+oc_function	gun_metni	window_text	opening and closing transfers: function or method
+oc_function	net_alani	net_field	opening and closing transfers: function or method
+oc_function	manset	headline	opening and closing transfers: function or method
+oc_function	demo_satirlari	demo_rows	opening and closing transfers: function or method
+oc_function	ayristirma	breakdown	opening and closing transfers: function or method
+oc_function	oku	read	opening and closing transfers: function or method
+oc_function	uret	build	opening and closing transfers: function or method
+oc_key	kod	code	opening and closing transfers: key of a result, analysis or demo record
+oc_key	satirlar	rows	opening and closing transfers: key of a result, analysis or demo record
+oc_key	yollar	paths	opening and closing transfers: key of a result, analysis or demo record
+oc_key	olay	event	opening and closing transfers: key of a result, analysis or demo record
+oc_key	kol	arm	opening and closing transfers: key of a result, analysis or demo record
+oc_key	yol	path	opening and closing transfers: key of a result, analysis or demo record
+oc_key	bas	start	opening and closing transfers: key of a result, analysis or demo record
+oc_key	bit	end	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_sez_ciro	d_seasonal_revenue	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_sez_adet	d_seasonal_units	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_dev_ciro	d_continuity_revenue	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_dev_kar	d_continuity_profit	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_dev_adet	d_continuity_units	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_sevk_adet	d_shipped_units	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_rota	d_routes	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_tasima_dusuk	d_transport_low	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_tasima_orta	d_transport_medium	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_tasima_yuksek	d_transport_high	opening and closing transfers: key of a result, analysis or demo record
+oc_key	net_dusuk	net_low	opening and closing transfers: key of a result, analysis or demo record
+oc_key	net_orta	net_medium	opening and closing transfers: key of a result, analysis or demo record
+oc_key	net_yuksek	net_high	opening and closing transfers: key of a result, analysis or demo record
+oc_key	net_sez	net_seasonal	opening and closing transfers: key of a result, analysis or demo record
+oc_key	transfer_sez	transfer_seasonal	opening and closing transfers: key of a result, analysis or demo record
+oc_key	transfer_dev	transfer_continuity	opening and closing transfers: key of a result, analysis or demo record
+oc_key	transfer_sez_magaza	transfer_seasonal_stores	opening and closing transfers: key of a result, analysis or demo record
+oc_key	transfer_rota	transfer_routes	opening and closing transfers: key of a result, analysis or demo record
+oc_key	talep_sez	demand_seasonal	opening and closing transfers: key of a result, analysis or demo record
+oc_key	talep_dev	demand_continuity	opening and closing transfers: key of a result, analysis or demo record
+oc_key	karsilanmayan_sez	unmet_seasonal	opening and closing transfers: key of a result, analysis or demo record
+oc_key	karsilanmayan_dev	unmet_continuity	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_ciro_kendi	d_revenue_own	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_ciro_uc	d_revenue_other_end	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_ciro_online	d_revenue_online	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_ciro_kalan	d_revenue_rest	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_sez_kendi	d_seasonal_own	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_sez_uc	d_seasonal_other_end	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_sez_online	d_seasonal_online	opening and closing transfers: key of a result, analysis or demo record
+oc_key	d_sez_kalan	d_seasonal_rest	opening and closing transfers: key of a result, analysis or demo record
+oc_key	varlik	holding	opening and closing transfers: key of a result, analysis or demo record
+oc_key	an	moment	opening and closing transfers: key of a result, analysis or demo record
+oc_key	karar	decision	opening and closing transfers: key of a result, analysis or demo record
+oc_key	arada	between	opening and closing transfers: key of a result, analysis or demo record
+oc_key	sahne	scene	opening and closing transfers: key of a result, analysis or demo record
+oc_key	benzer	similar	opening and closing transfers: key of a result, analysis or demo record
+oc_key	benzer_ad	similar_name	opening and closing transfers: key of a result, analysis or demo record
+oc_key	benzer_km	similar_km	opening and closing transfers: key of a result, analysis or demo record
+oc_key	benzer_m2	similar_sqm	opening and closing transfers: key of a result, analysis or demo record
+oc_key	m2	sqm	opening and closing transfers: key of a result, analysis or demo record
+oc_key	gun	day	opening and closing transfers: key of a result, analysis or demo record
+oc_key	acilis	opening	opening and closing transfers: key of a result, analysis or demo record
+oc_key	sez_option	seasonal_options	opening and closing transfers: key of a result, analysis or demo record
+oc_key	kapasite	capacity	opening and closing transfers: key of a result, analysis or demo record
+oc_key	doluluk_ortanca	fill_median	opening and closing transfers: key of a result, analysis or demo record
+oc_key	doluluk_en_cok	fill_max	opening and closing transfers: key of a result, analysis or demo record
+oc_key	benzer_stok	similar_stock	opening and closing transfers: key of a result, analysis or demo record
+oc_key	benzer_option	similar_options	opening and closing transfers: key of a result, analysis or demo record
+oc_key	ihtiyac_28	need_28	opening and closing transfers: key of a result, analysis or demo record
+oc_key	ihtiyac_56	need_56	opening and closing transfers: key of a result, analysis or demo record
+oc_key	plan_28	plan_28	opening and closing transfers: key of a result, analysis or demo record
+oc_key	plan_56	plan_56	opening and closing transfers: key of a result, analysis or demo record
+oc_key	gercek_28	actual_28	opening and closing transfers: key of a result, analysis or demo record
+oc_key	gercek_56	actual_56	opening and closing transfers: key of a result, analysis or demo record
+oc_key	depodan_28	from_dc_28	opening and closing transfers: key of a result, analysis or demo record
+oc_key	depodan_56	from_dc_56	opening and closing transfers: key of a result, analysis or demo record
+oc_key	plan_depodan_28	plan_from_dc_28	opening and closing transfers: key of a result, analysis or demo record
+oc_key	plan_depodan_56	plan_from_dc_56	opening and closing transfers: key of a result, analysis or demo record
+oc_key	wape_ihtiyac_28	wape_need_28	opening and closing transfers: key of a result, analysis or demo record
+oc_key	wape_ihtiyac_56	wape_need_56	opening and closing transfers: key of a result, analysis or demo record
+oc_key	wape_plan_28	wape_plan_28	opening and closing transfers: key of a result, analysis or demo record
+oc_key	wape_plan_56	wape_plan_56	opening and closing transfers: key of a result, analysis or demo record
+oc_key	eksik	shortfall	opening and closing transfers: key of a result, analysis or demo record
+oc_key	eksik_stoklu_baska	shortfall_in_other_stores	opening and closing transfers: key of a result, analysis or demo record
+oc_key	eksik_fazla_baska	shortfall_surplus_elsewhere	opening and closing transfers: key of a result, analysis or demo record
+oc_key	verici_aday	donor_candidates	opening and closing transfers: key of a result, analysis or demo record
+oc_key	verebilen_en_cok	largest_givers	opening and closing transfers: key of a result, analysis or demo record
+oc_key	esigi_gecen	over_threshold	opening and closing transfers: key of a result, analysis or demo record
+oc_key	zincir_magaza_stok	chain_store_stock	opening and closing transfers: key of a result, analysis or demo record
+oc_key	depo_stok	dc_stock	opening and closing transfers: key of a result, analysis or demo record
+oc_key	stok_sez	stock_seasonal	opening and closing transfers: key of a result, analysis or demo record
+oc_key	stok_dev	stock_continuity	opening and closing transfers: key of a result, analysis or demo record
+oc_key	sez_sku	seasonal_skus	opening and closing transfers: key of a result, analysis or demo record
+oc_key	outlet	outlet	opening and closing transfers: key of a result, analysis or demo record
+oc_key	outlet_km	outlet_km	opening and closing transfers: key of a result, analysis or demo record
+oc_key	liste_mtl	list_value_mtry	opening and closing transfers: key of a result, analysis or demo record
+oc_key	kalan_gun	days_left	opening and closing transfers: key of a result, analysis or demo record
+oc_key	alici_en_cok	largest_receivers	opening and closing transfers: key of a result, analysis or demo record
+oc_key	alici_say	receiver_count	opening and closing transfers: key of a result, analysis or demo record
+oc_key	ihtiyaci_olan_var	needed_in_chain	opening and closing transfers: key of a result, analysis or demo record
+oc_key	tekleme_outlet	remnant_to_outlet	opening and closing transfers: key of a result, analysis or demo record
+oc_key	depo_ayni_sku	dc_same_skus	opening and closing transfers: key of a result, analysis or demo record
+oc_key	hedef	target	opening and closing transfers: key of a result, analysis or demo record
+oc_key	km	km	opening and closing transfers: key of a result, analysis or demo record
+oc_key	ihtiyaci_olan	needed	opening and closing transfers: key of a result, analysis or demo record
+oc_key	cesitte_olan	in_range	opening and closing transfers: key of a result, analysis or demo record
+oc_key	hedefin_toplam_eksigi	target_total_shortfall	opening and closing transfers: key of a result, analysis or demo record
+oc_key	kapanis	closure	opening and closing transfers: key of a result, analysis or demo record
+oc_key	bekle_sez	expected_seasonal	opening and closing transfers: key of a result, analysis or demo record
+oc_key	bekle_dev	expected_continuity	opening and closing transfers: key of a result, analysis or demo record
+oc_key	yetmeyen	short	opening and closing transfers: key of a result, analysis or demo record
+oc_key	giden_sez	sent_seasonal	opening and closing transfers: key of a result, analysis or demo record
+oc_key	giden	sent	opening and closing transfers: key of a result, analysis or demo record
+oc_key	satilan	sold	opening and closing transfers: key of a result, analysis or demo record
+oc_key	sezon_basi	season_start	opening and closing transfers: key of a result, analysis or demo record
+oc_key	depo	dc	opening and closing transfers: key of a result, analysis or demo record
+oc_key	magaza	stores	opening and closing transfers: key of a result, analysis or demo record
+oc_key	istanbul	istanbul	opening and closing transfers: key of a result, analysis or demo record
+oc_key	depoda_da	also_in_dc	opening and closing transfers: key of a result, analysis or demo record
+oc_key	en_cok	largest	opening and closing transfers: key of a result, analysis or demo record
+oc_key	option	options	opening and closing transfers: key of a result, analysis or demo record
+oc_key	bir_ayda_cikan	exiting_within_a_month	opening and closing transfers: key of a result, analysis or demo record
+oc_key	en_erken	earliest	opening and closing transfers: key of a result, analysis or demo record
+oc_key	en_gec	latest	opening and closing transfers: key of a result, analysis or demo record
+oc_key	tasinan_sezonluk	seasonal_moved	opening and closing transfers: key of a result, analysis or demo record
+oc_key	magazalar_arasi	between_stores	opening and closing transfers: key of a result, analysis or demo record
+oc_key	olay_rotasi	event_routes	opening and closing transfers: key of a result, analysis or demo record
+oc_key	sezonluk_ciro_bin	seasonal_revenue_ktry	opening and closing transfers: key of a result, analysis or demo record
+oc_key	devamli_kar_bin	continuity_profit_ktry	opening and closing transfers: key of a result, analysis or demo record
+oc_key	tasima_farki_bin	transport_gap_ktry	opening and closing transfers: key of a result, analysis or demo record
+oc_key	net_farki_bin	net_gap_ktry	opening and closing transfers: key of a result, analysis or demo record
+oc_key	kart	card	opening and closing transfers: key of a result, analysis or demo record
+oc_key	hukum	verdict	opening and closing transfers: key of a result, analysis or demo record
+oc_key	soz	word	opening and closing transfers: key of a result, analysis or demo record
+oc_key	ad	name	opening and closing transfers: key of a result, analysis or demo record
+oc_key	not	note	opening and closing transfers: key of a result, analysis or demo record
+oc_value	lumoda	lumoda	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	benzer_depo	similar_dc	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	rezerv	reserve	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	kural	rule	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	sezonluk_kural	season_rule	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	degerli_kural	valued_rule	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	sinirli_56	capped_56	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	sinirli_deger	capped_value	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	opt	opt	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	kes	cut	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	azalt	reduce	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	dagit	distribute	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	azalt_dagit	reduce_distribute	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	azalt_degerli	reduce_valued	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	azalt_opt	reduce_opt	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	ufuk	horizon	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	rota	route	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	ucuz	cheap	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	deger	value	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	ana	main	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	duyarlilik	sensitivity	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	dusuk	low	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	orta	medium	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	yuksek	high	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	tam	full	opening and closing transfers: arm, demo decision, block, cost package or scale
+oc_value	kucuk	small	opening and closing transfers: arm, demo decision, block, cost package or scale
