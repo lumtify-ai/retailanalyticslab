@@ -507,6 +507,40 @@ Phase 0 (glossary):
      Build published. The seven new pages answer 200 and each links to its Turkish page and
      back.
 
+12. **Opening and Closing Transfers (2026-12-27, branch `opening-closing-transfer`).** The
+   Turkish edition published the third and last Transfer series and, after it, its first CRM
+   series (main 08259bb); `port-status` listed 20 items: 12 articles, 2 series pages, 2 demos,
+   the CRM area page, 2 terms and a cast member. This entry is the first series; the second
+   (Customer Churn) follows on its own branch.
+   - **Pin unchanged (86699f3).** Nothing under the Turkish `veri/` differs since.
+   - **Case code:** `cases/opening-closing-transfer/` (package `opening_closing`: 14 modules
+     ported from `vakalar/acma-kapama`, `engine.py` as the one door to the simulator through
+     `initial_allocation.engine`; `report.py`, `scenarios.py`, `number_check.py`,
+     `site_demo.py`, `turkish_run.py`). All ten Turkish unit-test files are ported. No full
+     English run.
+   - **The Turkish full run in English:** `turkish_run.py` translates the names in the Turkish
+     run's four JSON files (glossary kinds `oc_key`, `oc_value`) and no number; the English
+     `report.py` and `scenarios.py` read it as their own. The report has the numbers of the
+     Turkish `rapor.txt`, line by line (500 lines).
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 101 passed, 22 min on the final code): on the SMALL world,
+     the grid of 332 runs, the events and their windows; the base run on two demand paths
+     (every table, the demand, the recorded decisions); each of the 92 arms of the main and
+     sensitivity grids once, the path alternating (tables, closing stock, the digest of the
+     days before the decision, the measured row, the other end of the transfer); the decision
+     moments and Lumoda's levels; the full run's report.
+   - **Series:** `/transfer/opening-closing-transfer/`: One opens, one closes; What a new
+     store needs; Who gives the stock?; Before it closes; The closing store's stock; How
+     success is measured when a store opens or closes. `tests/test_articles.py`: every number
+     is in the Turkish `rapor.txt`, and each article has exactly the numbers of its Turkish
+     twin. No stale Turkish figure was found.
+   - **Demo:** 32 results (8 stores, 4 decisions), built from the Turkish run and compared
+     with the Turkish site's file before it is written. The other 15 demos did not change; the
+     digest test now holds Network Design's and this one's too.
+   - Site: 171 pages, 487 tests passed, 1 skipped. Demo (desktop and mobile) and an article checked in the
+     preview. `port-status`: 12 items left, all of the Customer Churn series.
+   - Not merged, not pushed, not deployed; `export-pairs` not run (it runs when the pages go
+     live, and changes `ingilizce.json` in the Turkish repo).
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -805,3 +839,50 @@ Phase 0 (glossary):
   name goes in front where two modules use one name differently (`nd_function pazartesi.olc`, `mondays_measure`).
 - 2026-12-26: an independent reading of the English texts against the Turkish found no lost
   caveat and no reversed comparison; its 14 wording findings were applied.
+- 2026-12-27: Opening and Closing Transfers names: series "Opening and Closing Transfers"
+  (`opening-closing-transfer`, the map's algorithm id), the six article titles above; the
+  last one is "How success is measured when a store opens or closes", as every series words
+  that title for itself. Package `opening_closing`; arms `similar_dc`, `reserve`, `rule`,
+  `season_rule`, `valued_rule`, `capped_56`, `capped_value`, `opt`; `cut`, `reduce`,
+  `distribute`, `reduce_distribute`, `reduce_valued`, `reduce_opt` (glossary kinds `oc_*`,
+  297 rows). No new glossary term, as in Turkish.
+- 2026-12-27: prose terms of the series. The articles and the demo say **warehouse** (the
+  merchandising series' word); the code and the report say DC, the engine's word. Turkish
+  "ağabey mağaza" is the **sister store**, "her sezon satılan ürün" **the products that sell
+  every season**, "depoda pay ayırmak" **setting a share aside at the warehouse**, "adet adet
+  değer" **unit-by-unit value**, "doluluk sınırı" the **fill cap**, "musluğu kapatmak"
+  **turning off the tap**, "deponun hakkı" **the warehouse's due**, "kazanç" **gain**,
+  "mağaza kartı" the **store record** (a "store card" is a retailer's credit card in the UK).
+  "Hesap" is "sum" where the site already says so ("in our sum") and "calculation" or
+  "estimate" where a total stands nearby and "sum" would be read as one. The optimisation
+  "programme" keeps Block Transfer's spelling (a mathematical programme, not software). The
+  cast and the store managers take no pronoun, as decided on 2026-12-06.
+- 2026-12-27: Opening and Closing Transfers claims kept as strong as the Turkish ones and no
+  stronger: the measurement was written before the results and touched afterwards in two
+  places (the measure at a closure; the trials added to take the programme's gain apart and
+  the fill cap); the three expectations written beforehand, with the one that did not hold;
+  four openings and four closures, and Adana's season not ending in the data; how full the
+  new store opens with and without the cap, and that the cap leaves the shelf emptier in the
+  first weeks than the first rule; the small store's plus is not counted as a finding; four
+  closures give no firm threshold. A site test holds these sentences in place.
+- 2026-12-27: the engine's shipment type `baslangic` (opening stock) is not in the published
+  `shipment_type` domain; `opening_closing.engine` names it `opening_stock`, as
+  `initial_allocation` does for its order kinds. The translated run carries this code's digest
+  as `code` and keeps the Turkish one as `turkish_code`, which the report prints, so that the
+  report's last line stays that of `rapor.txt`.
+- 2026-12-27: two helpers exist only in the English engine, for the tests: `engine.frozen`
+  (a copy of a decision morning) and `engine.changed` (a view with English field names
+  replaced); `analysis.analyse(w, t)` is split from `main` so that the parity test can run it
+  on the SMALL world. Parity runs each arm once and not on both paths: the base run is shown
+  equal on both, and 92 arms twice would double a run of well over half an hour.
+- 2026-12-27: an independent reading of the English texts against the Turkish (two readers,
+  three articles each, with the series page and the demo) found no sentence missing or added,
+  no number attached to the wrong thing and no hedge dropped. Its wording findings were
+  applied (121 edits), among them three that could mislead: "Not only that" for "yalnız ondan
+  değil" (now "It isn't only that"), "the sending store gets the same sum" (now "the same
+  calculation is made for the sending store"), and "the gain covers it". The last is Turkish
+  "kazanç bunu çıkarıyor", which can be read as "recoups" or "deducts"; the English says "the
+  gain is what is left after it is paid", which the report's definition of the gain backs
+  under either reading. Not taken: "in all five of the five scenarios" stays, as in the other
+  series; "the online store" stays; the demo's notes keep "the profit on the other products",
+  as in Turkish. The demo's first card says "on the opening or closing day" for "olay günü".
