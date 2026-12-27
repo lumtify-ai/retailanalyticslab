@@ -10459,3 +10459,308 @@ oc_value	orta	medium	opening and closing transfers: arm, demo decision, block, c
 oc_value	yuksek	high	opening and closing transfers: arm, demo decision, block, cost package or scale
 oc_value	tam	full	opening and closing transfers: arm, demo decision, block, cost package or scale
 oc_value	kucuk	small	opening and closing transfers: arm, demo decision, block, cost package or scale
+cc_module	sabitler	constants	customer churn: module
+cc_module	veri	data	customer churn: module
+cc_module	yontemler	methods	customer churn: module
+cc_module	listeler	lists	customer churn: module
+cc_module	pareto	pareto	customer churn: module
+cc_module	nedenler	reasons	customer churn: module
+cc_module	hakem	referee	customer churn: module
+cc_module	hakem_uret	referee_build	customer churn: module
+cc_module	analiz	analysis	customer churn: module
+cc_module	rapor	report	customer churn: module
+cc_module	senaryolar	scenarios	customer churn: module
+cc_module	sayi_denetimi	number_check	customer churn: module
+cc_function	baglan	connect	customer churn: function or method
+cc_function	kur	build_tables	customer churn: function or method
+cc_function	tablo	table	customer churn: function or method
+cc_function	medyan_aralik	median_gap	customer churn: function or method
+cc_function	ritim	rhythm	customer churn: function or method
+cc_function	uclu	triple	customer churn: function or method
+cc_function	puanla	score	customer churn: function or method
+cc_function	puan	rank	customer churn: function or method
+cc_function	sec	pick	customer churn: function or method
+cc_function	olc	measure	customer churn: function or method
+cc_function	basabas	break_even	customer churn: function or method
+cc_function	kontrol	control	customer churn: function or method
+cc_function	izgara	grid	customer churn: function or method
+cc_function	parcalar	parts	customer churn: function or method
+cc_function	grupla	group	customer churn: function or method
+cc_function	ogren	learn	customer churn: function or method
+cc_function	gelmeme	absence	customer churn: function or method
+cc_function	iade	returns	customer churn: function or method
+cc_function	sabit_fark	held_gap	customer churn: function or method
+cc_function	kapanis	closure	customer churn: function or method
+cc_function	gun	day	customer churn: function or method
+cc_function	bagla	attach	customer churn: function or method
+cc_function	dogrula	verify	customer churn: function or method
+cc_function	ekle	add	customer churn: function or method
+cc_function	eksi	minus	customer churn: function or method
+cc_function	genel	overall	customer churn: function or method
+cc_function	kural	rule	customer churn: function or method
+cc_function	yontem	method	customer churn: function or method
+cc_function	liste	list_	customer churn: function or method
+cc_function	katki_orani	margin_rate	customer churn: function or method
+cc_function	sahne	scene	customer churn: function or method
+cc_function	hazirla	prepare	customer churn: function or method
+cc_function	kararlilik	stability	customer churn: function or method
+cc_function	yaz	write	customer churn: function or method
+cc_function	oku	read	customer churn: function or method
+cc_function	olcu	measure_all	customer churn: function or method
+cc_function	sayi	number	customer churn: function or method
+cc_function	yuzde	percent	customer churn: function or method
+cc_function	milyon	million	customer churn: function or method
+cc_function	bolum	section	customer churn: function or method
+cc_function	demo_satirlari	demo_rows	customer churn: function or method
+cc_function	neden	reasons	customer churn: function or method
+cc_function	demo	demo	customer churn: function or method
+cc_function	uret	build	customer churn: function or method
+cc_function	main	main	customer churn: function or method
+cc_constant	KOK	root	customer churn: constant (in code UPPER_CASE)
+cc_constant	CIKTI	output	customer churn: constant (in code UPPER_CASE)
+cc_constant	HAKEM	referee	customer churn: constant (in code UPPER_CASE)
+cc_constant	VERI	data	customer churn: constant (in code UPPER_CASE)
+cc_constant	CEKIRDEK	core	customer churn: constant (in code UPPER_CASE)
+cc_constant	GUN0	day0	customer churn: constant (in code UPPER_CASE)
+cc_constant	OGRENME	learning	customer churn: constant (in code UPPER_CASE)
+cc_constant	OLCUM	measurement	customer churn: constant (in code UPPER_CASE)
+cc_constant	GECMIS	history	customer churn: constant (in code UPPER_CASE)
+cc_constant	UFUK	horizon	customer churn: constant (in code UPPER_CASE)
+cc_constant	KURAL_GUN	rule_days	customer churn: constant (in code UPPER_CASE)
+cc_constant	LISTE	list	customer churn: constant (in code UPPER_CASE)
+cc_constant	LISTELER	lists	customer churn: constant (in code UPPER_CASE)
+cc_constant	TOHUM	seed	customer churn: constant (in code UPPER_CASE)
+cc_constant	OZELLIK	features	customer churn: constant (in code UPPER_CASE)
+cc_constant	SADE	simple	customer churn: constant (in code UPPER_CASE)
+cc_constant	YONTEMLER	methods	customer churn: constant (in code UPPER_CASE)
+cc_constant	LISTE_ADI	list_name	customer churn: constant (in code UPPER_CASE)
+cc_constant	AY	month	customer churn: constant (in code UPPER_CASE)
+cc_constant	DILIM	slices	customer churn: constant (in code UPPER_CASE)
+cc_constant	KARAR_GUNLERI	decision_days	customer churn: constant (in code UPPER_CASE)
+cc_constant	KISA_UFUK	short_horizon	customer churn: constant (in code UPPER_CASE)
+cc_constant	KUPONLAR	vouchers	customer churn: constant (in code UPPER_CASE)
+cc_constant	KONTROL	control	customer churn: constant (in code UPPER_CASE)
+cc_constant	KAPANISLAR	closures	customer churn: constant (in code UPPER_CASE)
+cc_constant	ESIKLER	thresholds	customer churn: constant (in code UPPER_CASE)
+cc_constant	KARARLILIK_LISTE	stability_lists	customer churn: constant (in code UPPER_CASE)
+cc_constant	YONTEM_ADI	method_name	customer churn: constant (in code UPPER_CASE)
+cc_constant	DEMO_YONTEM	demo_lists	customer churn: constant (in code UPPER_CASE)
+cc_constant	KUPON	voucher	customer churn: constant (in code UPPER_CASE)
+cc_constant	HEDEF	target	customer churn: constant (in code UPPER_CASE)
+cc_constant	KURALLAR	rules	customer churn: constant (in code UPPER_CASE)
+cc_constant	NOT	note	customer churn: constant (in code UPPER_CASE)
+cc_constant	KOSUL	condition	customer churn: constant (in code UPPER_CASE)
+cc_column	no	no	customer churn: column of the customer table or of a working table
+cc_column	ziyaret	visits	customer churn: column of the customer table or of a working table
+cc_column	sessizlik	silence	customer churn: column of the customer table or of a working table
+cc_column	satis	sales	customer churn: column of the customer table or of a working table
+cc_column	iade	returns	customer churn: column of the customer table or of a working table
+cc_column	iade_sayisi	return_count	customer churn: column of the customer table or of a working table
+cc_column	iade_gun	return_days	customer churn: column of the customer table or of a working table
+cc_column	adet	units	customer churn: column of the customer table or of a working table
+cc_column	online	online	customer churn: column of the customer table or of a working table
+cc_column	ziyaret90	visits90	customer churn: column of the customer table or of a working table
+cc_column	ziyaret180	visits180	customer churn: column of the customer table or of a working table
+cc_column	satis180	sales180	customer churn: column of the customer table or of a working table
+cc_column	ilk_son	first_last	customer churn: column of the customer table or of a working table
+cc_column	ilk	since_first	customer churn: column of the customer table or of a working table
+cc_column	kidem	tenure	customer churn: column of the customer table or of a working table
+cc_column	sonra_ziyaret	later_visits	customer churn: column of the customer table or of a working table
+cc_column	sonra_net	later_net	customer churn: column of the customer table or of a working table
+cc_column	net	net	customer churn: column of the customer table or of a working table
+cc_column	gelmedi	absent	customer churn: column of the customer table or of a working table
+cc_column	tutar	revenue	customer churn: column of the customer table or of a working table
+cc_column	t	t	customer churn: column of the customer table or of a working table
+cc_column	ritim	rhythm	customer churn: column of the customer table or of a working table
+cc_column	olasilik	classic	customer churn: column of the customer table or of a working table
+cc_column	sag	alive	customer churn: column of the customer table or of a working table
+cc_column	lojistik	logistic	customer churn: column of the customer table or of a working table
+cc_column	agac	tree	customer churn: column of the customer table or of a working table
+cc_column	birakti	churned	customer churn: column of the customer table or of a working table
+cc_column	birakacak	will_churn	customer churn: column of the customer table or of a working table
+cc_column	kartsiz_geldi	came_without_card	customer churn: column of the customer table or of a working table
+cc_column	bilgili	informed	customer churn: column of the customer table or of a working table
+cc_column	iadeli	returner	customer churn: column of the customer table or of a working table
+cc_column	birakan	churner	customer churn: column of the customer table or of a working table
+cc_column	ev	home	customer churn: column of the customer table or of a working table
+cc_column	onl_once	online_before	customer churn: column of the customer table or of a working table
+cc_column	mag	store	customer churn: column of the customer table or of a working table
+cc_column	once_birakti	churned_before	customer churn: column of the customer table or of a working table
+cc_column	kaldi_gelmedi	stayed_absent	customer churn: column of the customer table or of a working table
+cc_column	grup	group	customer churn: column of the customer table or of a working table
+cc_referee	musteri	customer	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	fis	receipt	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	bos_ziyaret	empty_visit	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	arketip	archetype	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	ev_magaza	home_store	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	kart_olasiligi	card_probability	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	ziyaret_hizi	visit_rate	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	terk_p	churn_p	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	terk_gun	churn_day	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	ev_kapandi	home_closed	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	ev_gecti	home_moved	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	gun	day	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	magaza	store	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	kanal	channel	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	tip	type	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	kart	card	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	adet	units	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	h_musteri	r_customer	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	h_fis	r_receipt	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	h_bos	r_empty	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	trend_avcisi	trend_hunter	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	indirim_avcisi	bargain_hunter	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	klasik_temelci	classic_basics	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	aile_alisverisci	family_shopper	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	premium_sadik	premium_loyal	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	online_tutkunu	online_devotee	customer churn: column or table of the referee's extract of the hidden record
+cc_referee	gelip_gecen	passer_by	customer churn: column or table of the referee's extract of the hidden record
+cc_key	dogrulama	verification	customer churn: key of an analysis or demo record
+cc_key	fis	receipts	customer churn: key of an analysis or demo record
+cc_key	musteri	customers	customer churn: key of an analysis or demo record
+cc_key	fark	differences	customer churn: key of an analysis or demo record
+cc_key	veri	data	customer churn: key of an analysis or demo record
+cc_key	magaza_fis	store_receipts	customer churn: key of an analysis or demo record
+cc_key	kimlikli_pay	identified_share	customer churn: key of an analysis or demo record
+cc_key	ziyaret	visits	customer churn: key of an analysis or demo record
+cc_key	medyan_aralik	median_gap	customer churn: key of an analysis or demo record
+cc_key	bilgi	info	customer churn: key of an analysis or demo record
+cc_key	pareto	pareto	customer churn: key of an analysis or demo record
+cc_key	genel	overall	customer churn: key of an analysis or demo record
+cc_key	gelmeyen	absentees	customer churn: key of an analysis or demo record
+cc_key	net	net	customer churn: key of an analysis or demo record
+cc_key	gelmeyen_net	absentees_net	customer churn: key of an analysis or demo record
+cc_key	tek	single	customer churn: key of an analysis or demo record
+cc_key	tek_gelmeyen	single_absentees	customer churn: key of an analysis or demo record
+cc_key	ust10_pay	top10_share	customer churn: key of an analysis or demo record
+cc_key	yayilim	spread	customer churn: key of an analysis or demo record
+cc_key	agac	tree	customer churn: key of an analysis or demo record
+cc_key	olasilik	classic	customer churn: key of an analysis or demo record
+cc_key	h_birakti	r_churned	customer churn: key of an analysis or demo record
+cc_key	h_gelmedi_birakti	r_absent_churned	customer churn: key of an analysis or demo record
+cc_key	h_gelmedi_birakacak	r_absent_will_churn	customer churn: key of an analysis or demo record
+cc_key	h_gelmedi_kaldi	r_absent_stayed	customer churn: key of an analysis or demo record
+cc_key	h_gelmedi_kaldi_kartsiz	r_absent_stayed_no_card	customer churn: key of an analysis or demo record
+cc_key	h_geldi_birakacak	r_came_will_churn	customer churn: key of an analysis or demo record
+cc_key	kural	rule	customer churn: key of an analysis or demo record
+cc_key	esik	threshold	customer churn: key of an analysis or demo record
+cc_key	gun	days	customer churn: key of an analysis or demo record
+cc_key	etiket	labelled	customer churn: key of an analysis or demo record
+cc_key	yanlis	false_alarm	customer churn: key of an analysis or demo record
+cc_key	yakalanan	caught	customer churn: key of an analysis or demo record
+cc_key	donen_net	came_back_net	customer churn: key of an analysis or demo record
+cc_key	donus	comeback	customer churn: key of an analysis or demo record
+cc_key	alt	low	customer churn: key of an analysis or demo record
+cc_key	ust	high	customer churn: key of an analysis or demo record
+cc_key	tek_kisi	single_people	customer churn: key of an analysis or demo record
+cc_key	tek_birakti	single_churned	customer churn: key of an analysis or demo record
+cc_key	az	few	customer churn: key of an analysis or demo record
+cc_key	az_kisi	few_people	customer churn: key of an analysis or demo record
+cc_key	az_birakti	few_churned	customer churn: key of an analysis or demo record
+cc_key	orta	several	customer churn: key of an analysis or demo record
+cc_key	orta_kisi	several_people	customer churn: key of an analysis or demo record
+cc_key	orta_birakti	several_churned	customer churn: key of an analysis or demo record
+cc_key	cok	many	customer churn: key of an analysis or demo record
+cc_key	cok_kisi	many_people	customer churn: key of an analysis or demo record
+cc_key	cok_birakti	many_churned	customer churn: key of an analysis or demo record
+cc_key	yontem	method	customer churn: key of an analysis or demo record
+cc_key	sessizlik	silence	customer churn: key of an analysis or demo record
+cc_key	auc	auc	customer churn: key of an analysis or demo record
+cc_key	auc5	auc5	customer churn: key of an analysis or demo record
+cc_key	ust10	top10	customer churn: key of an analysis or demo record
+cc_key	auc_birakti	auc_churned	customer churn: key of an analysis or demo record
+cc_key	ritim	rhythm	customer churn: key of an analysis or demo record
+cc_key	kalibrasyon	calibration	customer churn: key of an analysis or demo record
+cc_key	lojistik	logistic	customer churn: key of an analysis or demo record
+cc_key	bilgili	informed	customer churn: key of an analysis or demo record
+cc_key	liste	list	customer churn: key of an analysis or demo record
+cc_key	kural_uzun	rule_longest	customer churn: key of an analysis or demo record
+cc_key	kisi	people	customer churn: key of an analysis or demo record
+cc_key	donen	came_back	customer churn: key of an analysis or demo record
+cc_key	donen_sonra	came_back_later	customer churn: key of an analysis or demo record
+cc_key	donen_ort	came_back_mean	customer churn: key of an analysis or demo record
+cc_key	h_birakti_net	r_churned_net	customer churn: key of an analysis or demo record
+cc_key	h_gelmedi_kartsiz	r_absent_no_card	customer churn: key of an analysis or demo record
+cc_key	kural_harcama	rule_spend	customer churn: key of an analysis or demo record
+cc_key	esik120_harcama	threshold120_spend	customer churn: key of an analysis or demo record
+cc_key	esik90_harcama	threshold90_spend	customer churn: key of an analysis or demo record
+cc_key	harcama	spend	customer churn: key of an analysis or demo record
+cc_key	sessizlik_x	silence_x	customer churn: key of an analysis or demo record
+cc_key	ritim_x	rhythm_x	customer churn: key of an analysis or demo record
+cc_key	olasilik_x	classic_x	customer churn: key of an analysis or demo record
+cc_key	lojistik_x	logistic_x	customer churn: key of an analysis or demo record
+cc_key	agac_x	tree_x	customer churn: key of an analysis or demo record
+cc_key	bilen_x	knowing_x	customer churn: key of an analysis or demo record
+cc_key	rastgele	random	customer churn: key of an analysis or demo record
+cc_key	bugunu_bilen	knowing_today	customer churn: key of an analysis or demo record
+cc_key	ortak	shared	customer churn: key of an analysis or demo record
+cc_key	katki	margin	customer churn: key of an analysis or demo record
+cc_key	basabas	break_even	customer churn: key of an analysis or demo record
+cc_key	kontrol	control	customer churn: key of an analysis or demo record
+cc_key	pay	share	customer churn: key of an analysis or demo record
+cc_key	grup	group	customer churn: key of an analysis or demo record
+cc_key	cekilis	draws	customer churn: key of an analysis or demo record
+cc_key	iade	returns	customer churn: key of an analysis or demo record
+cc_key	ham	raw	customer churn: key of an analysis or demo record
+cc_key	gelmedi	absent	customer churn: key of an analysis or demo record
+cc_key	birakan	churner	customer churn: key of an analysis or demo record
+cc_key	kisi_0	people_0	customer churn: key of an analysis or demo record
+cc_key	gelmedi_0	absent_0	customer churn: key of an analysis or demo record
+cc_key	birakan_0	churner_0	customer churn: key of an analysis or demo record
+cc_key	kisi_1	people_1	customer churn: key of an analysis or demo record
+cc_key	gelmedi_1	absent_1	customer churn: key of an analysis or demo record
+cc_key	birakan_1	churner_1	customer churn: key of an analysis or demo record
+cc_key	sabit	held	customer churn: key of an analysis or demo record
+cc_key	kanal	channel	customer churn: key of an analysis or demo record
+cc_key	son geliş	last_visit	customer churn: key of an analysis or demo record
+cc_key	kapanis	closure	customer churn: key of an analysis or demo record
+cc_key	sehir	city	customer churn: key of an analysis or demo record
+cc_key	gelmeyende_birakan	churners_among_absentees	customer churn: key of an analysis or demo record
+cc_key	onl_once	online_before	customer churn: key of an analysis or demo record
+cc_key	onl	online	customer churn: key of an analysis or demo record
+cc_key	mag	store	customer churn: key of an analysis or demo record
+cc_key	once_birakti	churned_before	customer churn: key of an analysis or demo record
+cc_key	birakti	churned	customer churn: key of an analysis or demo record
+cc_key	kaldi_gelmedi	stayed_absent	customer churn: key of an analysis or demo record
+cc_key	sahne	scene	customer churn: key of an analysis or demo record
+cc_key	sik_aday	frequent_candidates	customer churn: key of an analysis or demo record
+cc_key	seyrek_aday	rare_candidates	customer churn: key of an analysis or demo record
+cc_key	sik_profil	frequent_profile	customer churn: key of an analysis or demo record
+cc_key	seyrek_profil	rare_profile	customer churn: key of an analysis or demo record
+cc_key	sik	frequent	customer churn: key of an analysis or demo record
+cc_key	no	no	customer churn: key of an analysis or demo record
+cc_key	ilk_son	first_last	customer churn: key of an analysis or demo record
+cc_key	gunler	visit_days	customer churn: key of an analysis or demo record
+cc_key	sonra	later_days	customer churn: key of an analysis or demo record
+cc_key	seyrek	rare	customer churn: key of an analysis or demo record
+cc_key	kars	kars	customer churn: key of an analysis or demo record
+cc_key	gelen	came	customer churn: key of an analysis or demo record
+cc_key	listede	on_list	customer churn: key of an analysis or demo record
+cc_key	sonra_gelmeyen	absentees_later	customer churn: key of an analysis or demo record
+cc_key	listede_birakti	on_list_churned	customer churn: key of an analysis or demo record
+cc_key	kararlilik	stability	customer churn: key of an analysis or demo record
+cc_key	T	decision_day	customer churn: key of an analysis or demo record
+cc_key	surum	version	customer churn: key of an analysis or demo record
+cc_key	parametreler	parameters	customer churn: key of an analysis or demo record
+cc_key	ad	name	customer churn: key of an analysis or demo record
+cc_key	degerler	values	customer churn: key of an analysis or demo record
+cc_key	deger_etiketleri	value_labels	customer churn: key of an analysis or demo record
+cc_key	baslangic	start	customer churn: key of an analysis or demo record
+cc_key	sonuclar	results	customer churn: key of an analysis or demo record
+cc_key	ozet	summary	customer churn: key of an analysis or demo record
+cc_key	satirlar	rows	customer churn: key of an analysis or demo record
+cc_key	hukum	verdict	customer churn: key of an analysis or demo record
+cc_key	soz	word	customer churn: key of an analysis or demo record
+cc_key	not	note	customer churn: key of an analysis or demo record
+cc_key	gelmeyen_kisi	absent_customers	customer churn: key of an analysis or demo record
+cc_key	donen_kisi	came_back_customers	customer churn: key of an analysis or demo record
+cc_key	gelmeyen_harcama_mtl	absent_spend_mtry	customer churn: key of an analysis or demo record
+cc_key	medyan_sessizlik	median_silence	customer churn: key of an analysis or demo record
+cc_value	kapanan	closed	customer churn: group of a closure, demo dial or step of the analysis
+cc_value	aynı şehir	same_city	customer churn: group of a closure, demo dial or step of the analysis
+cc_value	öteki şehirler	other_cities	customer churn: group of a closure, demo dial or step of the analysis
+cc_value	boy	size	customer churn: group of a closure, demo dial or step of the analysis
+cc_value	kural	rule	customer churn: group of a closure, demo dial or step of the analysis
+cc_value	puan	score	customer churn: group of a closure, demo dial or step of the analysis
+cc_value	kararlilik	stability	customer churn: group of a closure, demo dial or step of the analysis
+cc_value	olcu	measure	customer churn: group of a closure, demo dial or step of the analysis

@@ -71,6 +71,7 @@ series	rpt/tekrar-siparis	Tekrar sipariş	rpt/repeat-order	Repeat order
 series	transfer/blok-transfer	Blok transfer	transfer/block-transfer	Block transfer	
 series	transfer/kiriklik-transferi	Kırıklık transferi	transfer/broken-size-transfer	Broken-size transfer	
 series	transfer/acma-kapama-transferi	Açma-Kapama Transferi	transfer/opening-closing-transfer	Opening and closing transfers	
+series	crm/musteri-terk	Müşteri Terk Tahmini	crm/customer-churn	Customer churn prediction	
 page	sozluk	Sözlük	glossary	Glossary	
 page	kadro	Kadro	cast	Cast	
 page	veri-seti	Veri seti	dataset	Dataset	
@@ -193,6 +194,12 @@ article	transfer/acma-kapama-transferi/mali-kim-verecek	Malı Kim Verecek	transf
 article	transfer/acma-kapama-transferi/kapanmadan-once	Kapanmadan Önce	transfer/opening-closing-transfer/before-it-closes	Before it closes	
 article	transfer/acma-kapama-transferi/kapanan-magazanin-mali	Kapanan Mağazanın Malı	transfer/opening-closing-transfer/the-closing-stores-stock	The closing store's stock	
 article	transfer/acma-kapama-transferi/basari-nasil-olculur	Başarı Nasıl Ölçülür	transfer/opening-closing-transfer/how-success-is-measured	How success is measured when a store opens or closes	
+article	crm/musteri-terk/karstan-kimse-gelmedi	Kars'tan Kimse Gelmedi	crm/customer-churn/no-one-came-from-kars	No one came from Kars	
+article	crm/musteri-terk/kim-gitti-sayilir	Kim Gitti Sayılır	crm/customer-churn/who-counts-as-gone	Who counts as gone?	
+article	crm/musteri-terk/gitme-olasiligi	Gitme Olasılığı	crm/customer-churn/the-probability-of-leaving	The probability of leaving	
+article	crm/musteri-terk/kimi-aramali	Kimi Aramalı	crm/customer-churn/who-to-call	Who to call?	
+article	crm/musteri-terk/neden-gidiyorlar	Neden Gidiyorlar	crm/customer-churn/why-they-leave	Why they leave	
+article	crm/musteri-terk/basari-nasil-olculur	Başarı Nasıl Ölçülür	crm/customer-churn/how-success-is-measured	How a churn list's success is measured	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -209,3 +216,4 @@ demo	sku-rasyonalizasyonu	SKU Rasyonalizasyonu demosu	sku-rationalisation	SKU ra
 demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit dial	
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	
 demo	acma-kapama-transferi	Açma-Kapama Transferi demosu	opening-closing-transfer	Opening and closing transfers dial	
+demo	musteri-terk	Müşteri Terk Tahmini demosu	customer-churn	Customer churn dial	
