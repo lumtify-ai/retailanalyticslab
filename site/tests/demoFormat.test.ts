@@ -109,6 +109,14 @@ describe('demoValue', () => {
     expect(demoValue('gap_to_corrected_mtry', -0.04)).toBe('0.0')
   })
 
+  it('prints the opening and closing transfer gaps in thousand TRY, whole and signed', () => {
+    for (const measure of ['seasonal_revenue_ktry', 'continuity_profit_ktry', 'transport_gap_ktry', 'net_gap_ktry']) {
+      expect(demoValue(measure, 4633), measure).toBe('+4,633')
+      expect(demoValue(measure, -28), measure).toBe('−28')
+      expect(demoValue(measure, 0), measure).toBe('0')
+    }
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],

@@ -1,0 +1,215 @@
+---
+title: Before it closes
+type: technical
+order: 4
+summary: >-
+  Once it is known that a store will close, should stock keep going to it? We
+  try cutting replenishment off, and sending only what the store will sell
+  before it closes.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+It is now known that a store will close. Should stock keep going to it in its
+last weeks? In the first article nobody had asked this question about Veli's
+store in Kars. <T k="replenishment">Replenishment</T>, the weekly system that
+sends a new unit from the warehouse in place of each one sold, had gone on
+running with no idea of the closure. And on the closing day all the stock
+left on the shelves had gone back to the warehouse.
+
+The first thing that comes to mind is to turn off the tap. The store is
+closing anyway, and it has stock on its shelves. If every box we send is
+coming back a few weeks later, why send it at all? It sounds right. In this
+article we try that first, and then a more moderate way.
+
+## The last six weeks
+
+In Kars the decision came six weeks before the closure. That day there were
+3,682 units on the shelves. Over the six weeks another 6,991 units went from
+the warehouse, and the store sold 7,905 units.
+
+What was sold is more than twice what was on the shelves. So this is a store
+that is alive until it closes. Even with a "closing down" sign on the door,
+the customers go on buying their socks and T-shirts.
+
+In Lumoda's data four stores close, three of them in Istanbul. The picture is
+the same in all of them: four to six weeks between the decision and the
+closure, thousands of units sent in that time, and a full shelf going back to
+the warehouse on the closing day. This is what Pars could not get past in the
+first article: we paid to take the stock there, and we will pay to bring it
+back.
+
+## Turning off the tap
+
+In the first trial we sent the store nothing after the decision day. Whatever
+is on the shelves is what will sell, and the rest goes back to the warehouse.
+Everything else is the same: the same customers, the same markdowns, the same
+stock.
+
+The measure is the gain of the whole chain. The seasonal product has already
+been paid for, and every unit sold brings in its revenue. If it does not
+sell, we are left with it. A product that sells every season will be bought
+again to replace the one sold, so we count only the profit on it. We also
+take off the change in the cost of transport. The numbers in the table are
+the difference from what Lumoda did, in TRY thousand, the median of five
+demand scenarios. The number in brackets is the number of scenarios, out of
+five, in which it gained.
+
+| Closing store | Cutting replenishment off | Sending what it will sell |
+|---|---:|---:|
+| Kars | −777 (0) | +34 (5) |
+| Istanbul, large | −1,476 (0) | +49 (4) |
+| Istanbul, medium | −1,403 (0) | +35 (5) |
+| Istanbul, small | +229 (4) | +65 (5) |
+
+We take the total separately in each scenario and write the middle one, so
+adding up the columns does not give the totals you are about to read. We come
+to the last column shortly. First the middle one: in three stores, turning
+off the tap is a clear loss.
+
+"But there was stock on the shelves," says Veli.
+
+"There was stock on the shelves. There was not the stock the customer
+wanted," says Pars.
+
+With replenishment cut off in Kars, the units the customer cannot find on the
+shelf rise from 1,531 to 6,094. The stock on the shelves looked like a lot,
+but it was not enough for six weeks of sales. And stock is not spread evenly.
+The shelf of the slow-selling size stays full until the closure, while the
+best seller's empties early and nothing comes to replace it. This could have
+been seen six weeks before the closure: setting the expected sales against
+the shelf, size by size, left a shortfall of 6,227 units.
+
+"Won't the customer go to another store?" says Pelin.
+
+"Some will buy online," says Pars. "We have no second store in Kars."
+
+Most of the loss is not in the seasonal product but in the products that sell
+every season. In Kars the profit on those falls by TRY 822 thousand. The
+saving on transport is TRY 118 thousand, small next to that loss.
+
+For the seasonal product the picture is softer. Kars loses TRY 444 thousand
+of seasonal sales, but the stock that did not go to it sells elsewhere: the
+other stores and the online store pick up most of that loss. The season's
+stock is finite, and a unit that does not go to one place goes to another.
+The products that sell every season offer no such consolation. More of them
+can always be bought, and a pair of socks that did not go to Kars brings no
+extra sale to another store. The loss stays a loss in the chain's total too.
+
+## Why does the small store come out ahead?
+
+The last row of the table is not like the others. There, cutting
+replenishment off appears to have gained in four of the five scenarios. We do
+not count this as a finding.
+
+In the worst of the five scenarios the loss is TRY 1,368 thousand, and in the
+best the gain is TRY 1,864 thousand. For the last four weeks of a small store
+that is a very wide range. Inside the store itself, though, the result points
+the same way as in the other three: its seasonal sales fall, and the units
+the customer cannot find rise. What moves is the profit, across the whole
+chain, on the products that sell every season. The supplier orders for those
+products are placed according to stock. When the week of one order shifts,
+its effect can come out months later in other stores. We saw this by tracing
+it in another of our trials; we did not trace it separately for this store.
+
+Taking the four together, cutting replenishment off loses TRY 3,514 thousand,
+in all five of the five scenarios.
+
+## As much as it will sell
+
+"Then let's not touch anything," says Veli.
+
+"Let's touch one thing," says Pars. "The boxes that go in the last week."
+
+With a week to go to the closure, the system is still trying to fill that
+shelf with enough for four weeks. The store will sell one week's worth of
+what arrives, tape up the rest and send it back.
+
+The second trial is more moderate. Every week we ask this: how many of this
+size will this store sell before it closes, and how many does it have on hand
+and on the way? The difference goes, and nothing above it.
+
+```python
+# opening_closing/closure.py, Replenishment (simplified)
+def send(store, product, request, today):
+    to_sell = round_up(expected_sales(store, product, today, closing_day(store)))
+    short = to_sell - shelf(store, product) - on_the_way(store, product)
+    return min(request, max(short, 0))      # never above what the system asked for
+```
+
+While the closure is far off this limit holds back hardly anything, and the
+store is fed as before. It tightens as the day comes closer. In the last week
+only the sizes that will sell that week go.
+
+The last column of the table is the result of this trial, a gain in all four
+stores. The total of the four is TRY 213 thousand. The units the customer
+cannot find in Kars rise only from 1,531 to 1,605.
+
+"Isn't TRY 213 thousand rather little?" says Ali. "We closed four stores."
+
+"It is little," says Pars. "But look where it comes from."
+
+It does not come from sales. There is even a small loss in sales. All of the
+gain comes from transport: TRY 248 thousand. Counting the way out and the way
+back separately, 2,766 fewer units are handled in Kars's closure. That stock
+would first have been picked in the warehouse, gone to the store and been put
+on the shelf, and then been packed again and returned to the warehouse.
+
+So the size of the gain depends on what transport costs you. In our sum,
+handling one unit once costs TRY 10. If we count transport as cheap the total
+gain falls to TRY 92 thousand; if we count it as dear it rises to TRY 436
+thousand. In one of the five scenarios the total is negative.
+
+## Which one?
+
+The rule we take from this: do not starve a closing store, and tell the
+system the closing day. Replenishment's target of "enough for four weeks" is
+the wrong target in a store that does not have four weeks left. The right one
+is "enough until the closure".
+
+"What will the manager say?" says Ali. "They'll ring to say we're not sending
+them stock."
+
+"It's not that we aren't sending," says Pars. "We're sending what the store
+will sell. A store whose shelves are empty on the closing day is a store that
+did its job well."
+
+No new algorithm is needed for this. A date field on the store record and one
+line in the replenishment sum that looks at it are enough. At Lumoda that
+date was known weeks ahead, and it did not enter the sum. The money gained in
+four stores is not large, but almost nothing is paid for it. The price of
+turning off the tap, on the other hand, is plain. From the outside the two
+options look very alike: both say "send less stock to the closing store". One
+loses millions of lira, the other gains a little. The difference lies in
+taking into account that the customer is still inside.
+
+This decision also changes the stock left on the shelves on the closing day,
+but not all of it. The products that sell every season fall a great deal. The
+seasonal stock hardly falls in the large stores: in the large store in
+Istanbul 2,355 units are left instead of 2,730. Sending less is not enough to
+run it down.
+
+Where will that stock go? Is there something better than going back to the
+warehouse? The next article asks that.
+
+## What is hard in your data
+
+The closing day often slips. The lease negotiation drags on, the clearance
+runs a week over. If the system cuts replenishment back according to the
+earlier date, the store is left empty in its last week. Leaving a week's
+allowance until the date is firm is a reasonable precaution, though we did
+not measure its effect. And give one person, and only one, the authority to
+change the date. If the warehouse does not know the day the property team
+knows, this sum does not work, and stock goes on being sent to the old
+target.
+
+In our simulation the customer knows nothing of the closure and shops as
+before. In reality a closing store has a clearance sale, and sales speed up.
+In that case read the expected sales not from the past weeks but from your
+earlier closures.
+
+Staff are not in the sum either. In the last weeks the team breaks up, and
+there is nobody to open the box that arrives. Sending less may have a benefit
+there too, but we cannot see it from the data we have here.

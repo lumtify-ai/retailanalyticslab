@@ -1,0 +1,234 @@
+---
+title: Who gives the stock?
+type: technical
+order: 3
+summary: >-
+  Who should give a new store the stock the warehouse does not have? We try
+  setting a share aside at the warehouse in advance, collecting stock from
+  the stores that hold too much, and ask how far ahead one has to look.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+If the stock a new store wants is not in the warehouse, who should give it?
+We saw in the second article that the sizes missing from a store opened in
+the middle of the season are on the shelves of other stores. Asking those
+stores for stock means a difficult phone call. So let us first try the way
+that asks nothing of anyone: setting a share aside at the warehouse weeks
+before the opening.
+
+## Setting a share aside at the warehouse
+
+The day a new store will open is known weeks ahead. From the day it is known,
+we put its eight-week share to one side in the warehouse. The weekly
+replenishment cannot touch that share. On the opening day the stock set aside
+goes to the new store.
+
+What we call the gain in this article is what is left of the seasonal
+products' sales across the whole chain once transport is taken off. The
+products that sell every season are discussed separately in the last article.
+
+The new stores are happy with this. The four of them sell TRY 1,418 thousand
+more in total. But over the same days Lumoda's other stores sell TRY 2,667
+thousand less. The stock we set aside was closed only to the stores; the
+online store could sell from it, and gained TRY 875 thousand. With everything
+counted the chain loses TRY 494 thousand, in all five of the five demand
+scenarios.
+
+"But the stock I put aside wasn't sitting idle," says Veli.
+
+"It wasn't," says Pars. "The customers of the open stores were waiting for
+it. You put it in front of a door that had not opened."
+
+Nor can we blame the forecast. We worked out the new store's share again
+every week; the stock set aside did not wait on an old list. It waited all
+the same. Stock that could have sold on the shelves of open stores spent
+weeks in the warehouse watching for a door to open.
+
+Our expectation was the opposite. When we started on this work we thought
+setting a share aside would give a good part of the gain without sending a
+single lorry. It did not.
+
+## From those who hold too much
+
+So we pick up the phone. The rule is simple. We meet the new store's
+eight-week need from the warehouse first. For the rest we look at every
+store: who holds more than its own eight weeks of sales? We start with the
+one that can give most. We do not send a vehicle to a store that cannot give
+even fifty units.
+
+Across the four openings 3,946 units come from stores, in 14 vehicles. The
+chain gains TRY 2,938 thousand. The stores that gave sell TRY 505 thousand
+less. That loss has already been taken off the gain.
+
+"So I took it from my own stores," says Veli. "Nearly all the stores that
+gave are in Anatolia. The manager in Mersin will be ringing me."
+
+"No doubt," says Pars. "Mersin lost a little, and the new stores gained many
+times that."
+
+## How far ahead to look?
+
+There is an assumption hidden in the rule: eight weeks. We look at eight
+weeks both when we ask what the store needs and when we say what the sending
+store should keep for itself. In weekly replenishment that makes sense,
+because if we are wrong we put it right next week.
+
+But from store to store we move the stock once; there is no putting it right
+next week. In the sizes that have run out at the warehouse, this transfer
+also has to see the new store through the weeks after the eighth. And the
+stock that looks surplus on the sending store's shelf because it will not
+sell in eight weeks might have sold by the end of the season, or might have
+been left for the markdown.
+
+We changed only this part of the rule. For everyone we looked to the end of
+the season instead of eight weeks. In Bursa the difference is easy to see:
+looking at eight weeks, only 192 units came from stores; looking to the end
+of the season, 1,162. The total gain across the four openings rose to TRY
+7,969 thousand. What did this is not a new algorithm but a question: "until
+when?"
+
+## Looking unit by unit
+
+There is one more step. The rule writes the need as a single number: three of
+this size. But those three are not worth the same. The first unit to arrive
+when the shelf has none will very probably sell; the third may sell, or may
+be left for the markdown.
+
+So we put a separate value on every unit: the probability that it sells times
+its price. The same calculation is made for the sending store. What is lost
+there is the unit at the very back of the shelf, the one least expected to
+sell.
+
+```python
+# opening_closing/optimiser.py, value (simplified)
+def value(price, demand_before_markdown, demand_in_markdown, on_shelf, n):
+    j = on_shelf + n                                # the n-th unit put on the shelf
+    full = probability(demand_before_markdown >= j)
+    at_all = probability(demand_before_markdown + demand_in_markdown >= j)
+    return price * (full + 0.70 * (at_all - full))  # the rest sells marked down
+```
+
+Then we rank all the units in a single list. At the top is the unit whose
+gain for the new store most exceeds what it costs the sending store plus its
+transport. When the difference falls to zero we stop. We also cancel any
+vehicle that does not cover its carriage.
+
+"Is this what picks the stock I'll be asking Mersin for as well?" says Veli.
+
+"Yes. It does not readily touch the fast-selling sizes, because taking them
+from there is expensive. It asks for the ones waiting at the back of the
+shelf."
+
+"Stock that's waiting is stock the manager would be glad to give too," says
+Veli. "That's how I'll open the call."
+
+"Send the list as well," says Pars. "Which size, how many, why you. Saying 'I
+need stock' and saying 'you have four of this size, and you will sell one of
+them by the end of the season' are not the same phone call."
+
+| Method | The chain's gain, TRY thousand | Units from stores | Vehicles |
+|---|---:|---:|---:|
+| Setting a share aside at the warehouse | −494 | 0 | 0 |
+| The rule, eight weeks | +2,938 | 3,946 | 14 |
+| The rule, to the end of the season | +7,969 | 14,554 | 36 |
+| Unit-by-unit value | +9,622 | 22,016 | 166 |
+| Unit-by-unit value, with the fill cap | +6,743 | 7,333 | 111 |
+
+The numbers are the total of the four openings, the median of five scenarios.
+Every row except setting a share aside gains in all five of the five
+scenarios.
+
+We also gave the same values to an optimisation programme that searches for
+the best distribution. Its gain came out almost the same as the ranking's;
+the difference between them is TRY 9 thousand. You can explain the ranking to
+a planner; explaining the programme is hard. What does the work is not the
+programme but what we asked it.
+
+## Will it fit?
+
+"Wait," says Pelin. "Twenty-two thousand units. Does that stock fit in those
+stores?"
+
+A fair question. In the simulation the shelf has no limit. The store record,
+though, states a capacity. Lumoda's stores already run above that capacity;
+the median store was at 1.67 times it when Kocaeli opened. Valued unit by
+unit, Kocaeli opens at 2.90 times. Stores that full in the chain can be
+counted on your fingers. In reality some of that stock would wait in the back
+room, and the gain in the table would shrink by as much.
+
+So we set a limit, a fill cap. The new store cannot open fuller than the
+chain's median store. We also made room: the warehouse sends not eight weeks
+of stock but four, as Lumoda does today. The rest comes on the weekly lorry
+anyway. The room that is left takes the most valuable units from the stores.
+
+This is the last row of the table. The gain is TRY 6,743 thousand. That is
+less than the uncapped figure, but more than twice what the first rule
+gained. And the first rule filled the three stores other than Bursa more than
+this does.
+
+"So we gained more with less stock," says Veli.
+
+"With the right stock," says Pars. "The rule gave most of the room to stock
+from the warehouse. Stock in the warehouse can just as well come a week
+later. What is on another store's shelf, if you do not ask for it today,
+sells there or is left for the markdown there."
+
+With the same cap and eight weeks of stock from the warehouse again, the gain
+fell to TRY 869 thousand. Once the room is filled with stock from the
+warehouse, none is left for the valuable sizes. That is why our
+recommendation is two sentences: send from the warehouse as much as you do
+today, and keep the room that is left for the most valuable sizes on other
+stores' shelves.
+
+Our sum has a flaw here. More than half the units on the list are in sizes
+the warehouse still holds as well. The sum does not know that they could come
+by lorry in the following weeks, and we did not measure separately how much
+of the gain comes from them. Ask first for the sizes that have run out at the
+warehouse.
+
+## What does the customer see?
+
+For the person walking through the door, all this arithmetic means the
+following. In the new store in Kocaeli, 39.7% of the seasonal products asked
+for in the first twelve weeks could not be found on the shelf. With our
+recommendation that share falls to 33.4%. Without the cap it would have
+fallen to 12.2%.
+
+The weak side of our recommendation shows here too. The first rule brought
+this share down to 26.2%, because it filled the store more. The same holds in
+the three stores other than Bursa: our recommendation accepts a somewhat
+emptier shelf in the first weeks, and gains more when you look to the end of
+the season.
+
+So we have not solved the problem. A store that opens in the middle of the
+season has come late to the table, and the transfer makes up part of that
+delay. The way to make up all of it comes earlier: that store being on the
+list when the season's stock is first allocated. We did not try that in this
+series.
+
+We have planned the opening. In the next article we move to Veli's other
+folder: how much stock should go, in its last weeks, to a store that is known
+to be closing?
+
+## What is hard in your data
+
+Nobody tells you what the sending store loses; you have to work it out. To
+find the surplus on a store's shelf you have to forecast what that store will
+sell by the end of the season. If that forecast is wrong, the sending store
+will rightly be angry. Start small: ask first for the sizes that have sat on
+the shelf for a long time without selling.
+
+A hundred-odd vehicles is not a small number. In our sum every vehicle has a
+fixed price, and the gain is what is left after it is paid. For you, each of
+those vehicles means a person packing boxes in a store, and that person's
+time is not in the sum. Hundreds of boxes reaching the new store in the same
+week is a job of its own too. Put the list in order starting with the most
+profitable vehicle, and cut it where your team can keep up. Your own list
+will show whether the first few vehicles carry most of the gain or little of
+it.
+
+And learn how much stock the new store can take not from the capacity on its
+record but by going to a similar store and looking in its back room.

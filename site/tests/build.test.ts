@@ -1489,13 +1489,15 @@ describe('the Returns Consolidation series', () => {
   })
 
   it('the demos of the other series did not change with the options and the drawing this series added', () => {
-    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design. If a demo is changed on purpose, renew only its own.
+    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, and that one's from its own first build. If a demo is changed on purpose, renew only its own.
     const BEFORE: Record<string, string> = {
       'block-transfer': 'df779847c8de7291',
       'broken-size-transfer': 'fbcfb30563f0aa75',
       'initial-allocation': '8fe2470cbab7a4c0',
       'life-cycle-curve': '79d8593e24a2e96b',
       'markdown-calendar': '7ea495668dc132d6',
+      'network-design': 'b287817eb64dfd3f',
+      'opening-closing-transfer': '2409bdf9c8723be4',
       'returns-consolidation': 'c6bd12ad29917b2a',
       'route-optimisation': '219265d5f5665f68',
       'size-and-pack': 'a0939dbe126d733d',
@@ -1736,6 +1738,120 @@ describe('the Network Design series', () => {
     expect(plain(read('warehousing/route-optimisation/who-makes-the-decision/index.html'))).toContain(
       'the model does not give part load the goods Lumoda sends by lorry either; when we say best, we mean the best plan under that condition',
     )
+  })
+})
+
+describe('the Opening and Closing Transfers series', () => {
+  const ROOT_PATH = 'transfer/opening-closing-transfer/'
+  /** The six articles of the series, in order. */
+  const ARTICLES = [
+    'one-opens-one-closes',
+    'what-a-new-store-needs',
+    'who-gives-the-stock',
+    'before-it-closes',
+    'the-closing-stores-stock',
+    'how-success-is-measured',
+  ]
+  const TYPES = ['story', 'explainer', 'technical', 'technical', 'technical', 'results']
+  const source = (slug: string) => readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`))
+
+  it('the series is tied to its map id; the stage lists the series, the overview links to the demo', () => {
+    const page = readFileSync(join(__dirname, '../src/content/series/transfer/opening-closing-transfer.md'), 'utf-8')
+    const { content, data } = matter(page)
+    expect(data).toMatchObject({ title: 'Opening and Closing Transfers', area: 'transfer', algorithms: ['opening-closing-transfer'], demo: true })
+    expect(findAlgorithm('opening-closing-transfer')?.stage.slug).toBe('transfer')
+    expect(read('transfer/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}index.html`)).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    // No date, year or season code on the page.
+    expect(page.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('demo: 8 stores × 4 decisions, opens on Kars with the rule; cards and verdict from the scenario file; no script, no year', async () => {
+    const { default: data } = await import('../src/data/scenarios/opening-closing-transfer.json')
+    const { demoValue } = await import('../src/lib/demoFormat')
+    const html = read(`${ROOT_PATH}demo/index.html`)
+    const [store, decision] = data.parameters
+    expect([store.values.length, decision.values.length]).toEqual([8, 4])
+    expect(Object.keys(data.results)).toEqual(store.values.flatMap((s) => decision.values.map((d) => `${s}|${d}`)))
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => x.match(/value="([^"]+)"/)![1])
+    expect(checked).toEqual(['S077', 'rule'])
+    const LABEL: Record<string, string> = {
+      seasonal_moved: 'Seasonal stock moved on the opening or closing day (units)',
+      between_stores: 'Of which between stores (units)',
+      event_routes: 'Store-to-store routes',
+      seasonal_revenue_ktry: 'Seasonal revenue, against Lumoda (TRY thousand)',
+      continuity_profit_ktry: 'Profit on the products that sell every season, against Lumoda (TRY thousand)',
+      transport_gap_ktry: 'Transport cost, against Lumoda (TRY thousand)',
+      net_gap_ktry: 'Net, against Lumoda (TRY thousand)',
+    }
+    for (const [key, { summary, verdict }] of Object.entries(data.results)) {
+      const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+      expect(start, key).toBeGreaterThan(-1)
+      const next = html.indexOf('<div class="demo-result"', start + 1)
+      const part = html.slice(start, next > -1 ? next : html.indexOf('<p class="demo-note">', start))
+      expect(Object.keys(summary), key).toEqual(Object.keys(LABEL))
+      for (const [measure, value] of Object.entries(summary)) {
+        expect(part, `${key}: ${measure}`).toContain(`<dt>${LABEL[measure]}</dt><dd>${demoValue(measure, value)}</dd>`)
+      }
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      if (key.endsWith('|lumoda')) expect([summary.seasonal_revenue_ktry, summary.net_gap_ktry], key).toEqual([0, 0])
+      // The demo speaks as the articles do: the warehouse, and no store id.
+      expect(plain(part), key).not.toMatch(/\bDC\b|\b[SM]0\d\d\b/)
+    }
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html.slice(html.indexOf('<div class="demo"'))).match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the articles: all six published, in order and in place, in the words of the site', () => {
+    expect(seriesOrder('transfer', 'opening-closing-transfer')).toEqual(ARTICLES)
+    ARTICLES.forEach((slug, i) => {
+      const data = articleData(`${ROOT_PATH}${slug}.mdx`)
+      expect([data.status, data.order, data.type], slug).toEqual(['published', i + 1, TYPES[i]])
+      const src = source(slug)
+      expect((src.match(/<Lumtify\b/g) ?? []).length, slug).toBe(i === ARTICLES.length - 1 ? 1 : 0)
+      // Store ids stay out of the prose; so do dates, years and season codes.
+      expect(src.match(/\b[SM]0\d\d\b|\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g), slug).toBeNull()
+      // Merchandising articles say "warehouse"; the cast take no gendered pronoun
+      // (owner's decision, 2026-12-06).
+      expect(src.match(/\bDCs?\b|\bdistribution centre\b/g), slug).toBeNull()
+      expect(src.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
+    })
+    const overview = read(`${ROOT_PATH}index.html`)
+    const spots = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(spots.every((spot) => spot > -1)).toBe(true)
+    expect([...spots].sort((a, b) => a - b)).toEqual(spots)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    expect(read(`${ROOT_PATH}${ARTICLES[4]}/index.html`)).toContain(`<a href="/${ROOT_PATH}demo/">`)
+    expect(read(`${ROOT_PATH}${ARTICLES[5]}/index.html`)).toContain(`<a href="/${ROOT_PATH}demo/">`)
+  })
+
+  it('says what was written beforehand and what was added afterwards, how few the events are, and how full the new store opens', () => {
+    const last = text('how-success-is-measured')
+    // The measurement was written before the results; two things were touched afterwards.
+    expect(last).toContain('We wrote down how the measurement would be made before seeing the results. In two places we changed it afterwards')
+    expect(last).toContain('There we went back to the measure we had written at the start')
+    expect(last).toContain('It was also after the first results that we asked how full the store would be')
+    expect(last).toContain('With that counted as well, the gain of the four openings is not TRY 6,743 thousand but TRY 6,339 thousand')
+    // Expectations written before the work, with the one that did not hold.
+    expect(last).toContain('Before we started we wrote down what we expected')
+    expect(last).toContain('It did not hold: −494')
+    // Few events, and one whose season does not end in the data.
+    expect(last).toContain('There are a few openings and closures a year, and each one is different')
+    expect(last).toContain('With Adana left out, the gain of our recommendation at the openings is TRY 3,860 thousand')
+    // How full the new store opens, and what the cap costs the first weeks.
+    const third = text('who-gives-the-stock')
+    expect(third).toContain('the median store was at 1.67 times it when Kocaeli opened')
+    expect(third).toContain('Kocaeli opens at 2.90 times')
+    expect(third).toContain('The new store cannot open fuller than the chain')
+    expect(third).toContain('we did not measure separately how much of the gain comes from them')
+    expect(third).toContain('our recommendation accepts a somewhat emptier shelf in the first weeks')
+    // A result that is not a finding, and a threshold that is not firm.
+    expect(text('before-it-closes')).toContain('We do not count this as a finding.')
+    expect(text('the-closing-stores-stock')).toContain('Four closures do not give a firm threshold.')
   })
 })
 
@@ -2573,6 +2689,7 @@ describe('site-wide promises', () => {
     'warehousing/warehouse-slotting/which-first/index.html',
     'warehousing/returns-consolidation/cart-first-then-carton/index.html',
     'warehousing/network-design/what-does-a-day-cost/index.html',
+      'transfer/opening-closing-transfer/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

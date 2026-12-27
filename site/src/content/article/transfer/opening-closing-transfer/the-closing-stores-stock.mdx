@@ -1,0 +1,224 @@
+---
+title: The closing store's stock
+type: technical
+order: 5
+summary: >-
+  The store has closed and the season's stock is left on its shelves. Should
+  it go to other stores, to the outlet, or to the warehouse? We compare two
+  ways of distributing it with sending all of it to the warehouse.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+The store has closed and the season's stock is left on its shelves. Should
+this stock go to other stores, to the outlet, or should all of it go back to
+the warehouse? Today Lumoda pulls all of it back to the warehouse. In the
+fourth article we changed what we send in the last weeks. Here we leave that
+change in place and choose only where the remaining stock goes.
+
+In the first article Veli had a destination: "Let's send Kars's stock to
+Antalya." When Pelin matched the two lists, Antalya turned out to want only
+39 units. So is that stock no use to anyone at all?
+
+## Sorting first
+
+The stock on the shelves is of two kinds. The products that sell every
+season, the plain T-shirt, the socks, the classic jeans, are plentiful in the
+warehouse anyway. We send those to the warehouse, and next week they are
+distributed again to the stores that sell them. There is no reason to send
+them separately from one store to another.
+
+The seasonal product is different. It has a last day. When its season ends it
+is taken out of the stores, and it sells at half price in the outlet or is
+left on our hands. A week spent in the wrong place is a week it never gets
+back. The question in this article is about that stock.
+
+In two of the four closing stores there is very little of it: 108 units in
+the small store in Istanbul and 167 in Kars. Kars had more in the first
+article; with replenishment reduced, this is what was left. There are 2,355
+units in the large store in Istanbul and 1,495 in the medium one.
+
+## Distributing by a rule
+
+Our first method is a rule a planner could also apply by hand. We work out
+what each store will sell in the next eight weeks and take off the stock it
+has on hand and on the way. What is left is that store's need. We start with
+the store that can take most. If a store cannot take at least fifty units, we
+do not send a vehicle to it.
+
+That leaves the stock that cannot fill a box of fifty units. If the season
+has less than eight weeks left, this stock goes to the nearest outlet; if it
+has more, to the warehouse.
+
+It sounds reasonable. The stock goes to the store that wants it, and the
+outlet clears what is left over. Except that more is left over than you would
+think: in the two large closures in Istanbul most of the stock went to the
+outlet this way.
+
+"That's what I would do too," says Veli.
+
+"So would I," says Ali. "Today it all goes back to the warehouse. Ask me, and
+I'd open the list and send it to whichever store wants it."
+
+## Looking unit by unit
+
+The second method is the one we built for the new store in the third article.
+It does not work the need out as a single number; it puts a separate value on
+every unit. The first T-shirt to reach a store with an empty shelf will very
+probably sell, the fifth may sell, and the tenth very probably will not. We
+assign each unit to the place where it will earn most.
+
+There is one more candidate here: the warehouse. Stock that goes back to the
+warehouse is not dead; the online store sells it from there. The outlet has a
+value too, but there the product goes at half price. So the store, the outlet
+and the warehouse compete for the same unit. And a vehicle that does not earn
+enough to cover its carriage does not set out.
+
+Say a shirt has three left in size M. The store in Izmir has no M on its
+shelf, and there are people looking for this shirt online too, but the
+warehouse has few left. The rule looks at Izmir's need, and if that is three
+it sends all three. Looking unit by unit, the first goes to Izmir, because it
+is certain to sell there. The third may sell in Izmir, while online it will
+very probably sell. That one goes to the warehouse.
+
+## The result
+
+The numbers in the table are the difference from what Lumoda did, in TRY
+thousand, the median of five demand scenarios. The number in brackets is the
+number of scenarios, out of five, in which it gained. In all three columns
+replenishment in the last weeks has been reduced in the same way. All that
+changes is where the remaining stock goes.
+
+| Closing store | All to the warehouse | Distributing by a rule | Looking unit by unit |
+|---|---:|---:|---:|
+| Istanbul, large | +49 (4) | +54 (4) | +203 (5) |
+| Istanbul, medium | +35 (5) | +19 (3) | +131 (5) |
+| Kars | +34 (5) | +30 (4) | +29 (4) |
+| Istanbul, small | +65 (5) | +65 (5) | +50 (5) |
+
+Distributing by a rule is no better than sending everything to the warehouse.
+Taking the total separately in each scenario and writing the middle one, it
+is TRY 55 thousand behind across the four stores, and ahead in none of the
+five scenarios.
+
+"How can that be?" says Ali. "We sent it to the store that needed it."
+
+"You sent it, and it sold," says Pars. "But you didn't look at who you took
+it from."
+
+"I took it from the closing store. That one has closed anyway."
+
+"If that stock had gone back to the warehouse in the evening, what would have
+happened the next day?"
+
+## The warehouse's due
+
+In the large store in Istanbul the rule distributed all of the stock, about
+two thirds of it to the outlet. Those that received it sold TRY 194 thousand
+more. But the online store sold TRY 139 thousand less, and the remaining
+stores TRY 86 thousand less. One pocket filled as the other emptied.
+
+In the third article we counted the loss of the store that sent stock to the
+new store. Here the sending store has closed and has nothing to lose. The
+loser turns out to be the online store, which would have sold the stock from
+the warehouse. The rule never saw it, because it treated the warehouse as the
+place where leftovers go.
+
+"But online isn't my store," says Ali.
+
+"It's the company's store," says Pars. "A separate till, the same pocket."
+
+In the same store, the method that looks unit by unit distributed 1,724
+units, most of them to stores. It sent far less to the outlet and left the
+rest for the warehouse. Those that received it sold TRY 320 thousand more,
+and the online store's loss was held to TRY 38 thousand.
+
+In the total of the four stores it gains TRY 194 thousand more than sending
+everything to the warehouse, in all five of the five scenarios. We also gave
+the same sum to a programme that searches for the best distribution; it added
+TRY 9 thousand. What does the work is not the programme but taking into
+account that the warehouse has a customer too.
+
+Even here the warehouse's due is undercounted. We counted only what the
+online store would sell. We did not take into account that stock returned to
+the warehouse could go out to another store the following week.
+
+## Kars's boxes
+
+In the small stores the picture is flat. The seasonal stock left in Kars is
+167 units. Whichever method we try, nothing comes out better than sending it
+to the warehouse.
+
+It is not that there are no stores that could take Kars's stock. The ones
+that could take most are another store in Antalya and one in Mersin, both at
+the other end of the country. Even the nearest outlet is in Gaziantep. In our
+sum carriage is fixed per vehicle, so distance does not change the result. In
+reality these journeys cost more still. The real issue is the number of
+units. Split a hundred-odd pieces between fifteen separate places, and the
+sales per vehicle do not cover its carriage and the sales lost elsewhere.
+
+"So would sending Kars's stock to the warehouse have been right?" says Veli.
+
+"For that closure, yes," says Pars. "It was not worth the trouble."
+
+"So is there no point in Lumoda changing?"
+
+"Not for Kars. For the two stores in Istanbul there is. One has more than two
+thousand units, the other about one and a half thousand. This decision is
+less about the stock than about the quantity."
+
+Veli closes Kars's folder. At least Veli now knows why that stock went back
+to the warehouse.
+
+## As a rule
+
+Four closures do not give a firm threshold. Still, the indication we have is
+this: if a few hundred seasonal units are left on the shelves, send them to
+the warehouse and leave it at that. If it is over a thousand units, sit down
+and do the sum.
+
+Even in a large closure not all of it has to be distributed. In the large
+store in Istanbul the method that looks unit by unit still left more than a
+quarter of the seasonal stock for the warehouse.
+
+When you do the sum, write three things side by side. Will this unit sell in
+that store, will the online store sell it from the warehouse, and what would
+it fetch if the outlet sold it at half price? Let the highest win. A store
+saying "send it to me" is not enough.
+
+And look at the season's clock. When the large store in Istanbul closed the
+season had five weeks left, and when the medium one closed, three. If a box
+spends a week on the road and in the back room, very few days are left for
+selling. That is why it would be good to prepare the closure list weeks
+ahead, not on the closing day. We did not measure its effect, but every day
+the stock waits eats into its season.
+
+You can choose the store and the decision yourself on the
+[demo page](/transfer/opening-closing-transfer/demo/): in each of the four
+opening and four closing stores, how many units are moved, and what does the
+chain gain or lose? The large store of this article appears there as Istanbul
+6.
+
+In the last article we put all these decisions side by side and take a step
+back. How do we know these gains really come from the decision?
+
+## What is hard in your data
+
+Most companies do not work out the value of the stock in the warehouse. The
+store manager rings and asks for stock. The online team's voice is not heard
+in that meeting. To bring the warehouse's due to the table it is enough to
+look at last week's online sales and at what the warehouse holds, but
+somebody has to look.
+
+A closing store's stock record is usually wrong as well. Products that have
+not been counted for years turn up, and boxes that have moved. Make the
+distribution list not from the record but from the count before the closure.
+Otherwise the sizes you promised the receiving store will not come out of the
+box.
+
+In our simulation the person who opens the box, labels it and puts it on the
+shelf has no time cost. When fifty pieces it was not expecting reach the
+receiving store, a working day goes too. One more good reason to stay away
+from small distributions.

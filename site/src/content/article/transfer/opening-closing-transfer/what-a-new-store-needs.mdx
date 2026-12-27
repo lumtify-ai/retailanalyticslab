@@ -1,0 +1,219 @@
+---
+title: What a new store needs
+type: explainer
+order: 2
+summary: >-
+  How many units does a store with no sales history need? We work the need
+  out by looking at a similar store, and then ask: at an opening, is it the
+  calculation that falls short, or the stock?
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../../components/T.astro'
+
+How many units of which product should go to a store that has not yet traded
+for a single day? And if the shelves stay empty at the opening, is the fault
+in that calculation or in the stock there was to send? In the first article
+Veli's Antalya opened with whatever was left in the warehouse. In this one we
+first try to find out what that store actually wanted.
+
+In Lumoda's data four stores open in the middle of the season: a mall store
+each in Bursa, Antalya, Kocaeli and Adana. All of them open when most of the
+season's stock has already been sent out to the stores. Lumoda has other
+stores in these cities too, but in this article the name of the city means
+the newly opened one.
+
+## A place with no history
+
+In a store that is already trading, working out the need starts easily: what
+did it sell last month? A new store has no such question to ask. All you have
+is the plan. The plan is the sales forecast written for that store before the
+season began. By the middle of the season, though, it is known which products
+took off and which stayed on the shelf. It is not known in the new store, but
+it is known in the others.
+
+"Then we ask the other stores," says Pelin. "But which one?"
+
+"The one most like the new store," says Pars.
+
+We kept the test of similarity simple. It has to be the same type of store, a
+mall store for a mall store. It has to have been open for long enough. It has
+to be close in size. Among the stores that meet these, we take the nearest on
+the map. In Antalya this is easy: in the same city, a few kilometres away,
+there is another store of almost the same size. Let us call it the sister
+store.
+
+"Whatever your sister store sold, you sell too," says Pelin.
+
+"More or less," says Pars. "But first we have to read the sister store's
+sales correctly."
+
+## Not sales, but rate of sale
+
+The similar store's sales cannot be taken as they stand. If a product was off
+the shelf there for two weeks, its sales look low. The customer did not turn
+it down; the customer could not find it. This is called
+<T k="censored-demand">censored demand</T>: the record does not hold all of
+the demand, only the part that could be sold.
+
+So we divide sales not by the days that passed but by the days the product
+was on the shelf. A product that was on the shelf for seven days of the last
+four weeks and sold seven units has a rate of sale of one a day. Had we
+divided by four weeks we would have said a quarter of a unit a day.
+
+Then we adjust this rate twice. The new store may be bigger or smaller than
+its sister: we take the ratio of the two stores' plans. The coming weeks may
+be busier than the past ones: the plan says that too.
+
+```python
+# opening_closing/forecast.py, need (simplified)
+def need(product, new, similar, ahead, last_28_days):
+    on_shelf = days_on_shelf(similar, product, last_28_days)
+    if on_shelf < 7 or age(product) < 14:        # little to go on: trust the plan
+        return plan(new, product, ahead)
+    rate = sales(similar, product, last_28_days) / on_shelf
+    ratio = plan(new, product, ahead) / plan(similar, product, last_28_days)
+    return rate * 28 * ratio                     # then split across the sizes
+```
+
+So the plan is not thrown away. We take from it the ratio between the stores
+and the course of the season. Which products really sold we learn from the
+similar store. For the products the sister store never received, the plan
+itself still stands. And there are plenty of those: Antalya has 34 seasonal
+products, and only 9 of them are on its sister's shelves. Not every store in
+the chain gets every product, and two stores being alike does not make their
+shelves the same.
+
+The last step is the sizes. Looking at the three Ms the sister store sold and
+saying "L does not sell here" would be hasty, because one size in one store
+sells very few units. So we take the size shares from the whole chain.
+
+## Does it hold up?
+
+Lumoda is a synthetic chain. We can read what the customer wanted from the
+simulation, even when the shelf was empty. The calculation never sees this;
+we look at it only afterwards, to compare. The table has the new store's
+seasonal products, for the first eight weeks, in units. The last column is
+the part of the need we worked out that was in the warehouse that day. The
+table is from the dataset we publish.
+
+| New store | The need we worked out | True demand | Of the need, in the warehouse |
+|---|---:|---:|---:|
+| Bursa | 1,320 | 2,103 | 1,058 |
+| Antalya | 2,118 | 2,339 | 1,357 |
+| Kocaeli | 6,103 | 6,873 | 4,417 |
+| Adana | 7,359 | 7,208 | 5,339 |
+
+In three stores the estimate is close to the truth. In Bursa it falls well
+short of demand.
+
+"Did we pick the wrong sister store?" says Veli.
+
+"It isn't only that," says Pars. "The plan gave almost the same number:
+1,314. Bursa's customers wanted more than either of them expected."
+
+That the total holds is misleading too. Say ten too many of one product and
+ten too few of another, and the total comes out right while ten customers
+leave empty-handed. Product by product, the estimate's error is between 40%
+and 45% of demand in the four stores. Had we made no effort at all and taken
+the plan as it stood, the error would have been between 41% and 47%. The
+similar store is ahead in all four, but by a point or two.
+
+We are not hiding this, because the real finding of this article starts here:
+we have a better list, if only slightly, but is that list enough to fill the
+shelves?
+
+## The right calculation, the same warehouse
+
+We opened the stores once more, with this new calculation. Everything else is
+the same: the stock still comes only from the warehouse, and we still send
+four weeks' worth. All that changes is how many of which product we ask for.
+
+Nothing changed. In this series we try every decision on five separate
+streams of customers, which we call demand scenarios, and we report the
+middle result. The total gain of the four stores, across the whole chain, is
+TRY 8 thousand. For four store openings that is a rounding error. Store by
+store it is the same: none of them moves more than a few thousand lira from
+zero.
+
+"All that work," says Pelin. "The similar store, the rate, the ratio. Was it
+all for nothing?"
+
+"Not for nothing," says Pars. "We found out what was not missing. You put the
+list right, but you're still shopping in the same shop."
+
+The last column of the table shows this. Of Antalya's eight-week need, 761
+units are not in the warehouse. However accurate the list you take to the
+warehouse, that product is not on its shelves in that size.
+
+This does not mean the warehouse is empty. That day it holds 33,473 units of
+the same products. It just does not have enough in the product and size the
+new store wants. There can be hundreds of a shirt in XL while the M ran out
+long ago. That is why looking at the total stock in the warehouse and saying
+"there is stock" puts clothes on nobody.
+
+## Where is the missing stock?
+
+Of those 761 units, 694 are on the shelves of other stores. And most of them
+are surplus there: 489 units are more than the store holding them will sell
+in its own next two months.
+
+It is the same in the other three stores. Of the 1,686 units Kocaeli cannot
+find in the warehouse, 1,649 are on the shelves of other stores.
+
+So the chain has the stock. It has the sizes the new store wants. They are
+just not in the warehouse: they were sent to other stores weeks ago. The new
+store came late to the table.
+
+"We always talked about this as a forecasting error," says Veli. "When an
+opening went badly we said the plan had not held."
+
+"The plan did not hold either," says Pars. "But had it held, the shelves
+would still have been empty."
+
+Knowing why a shelf is empty is useful, because the two causes call for two
+different jobs. If the calculation is wrong, you make a better forecast. If
+the stock is in the wrong place, you first have to take it from where it is.
+That is when a good forecast earns its keep: it tells you which size to ask
+of whom. So the need calculation we built in this article is not thrown away.
+It becomes the next article's shopping list.
+
+## What if it had opened at the start of the season?
+
+For comparison we also looked at two stores that opened at the start of a
+season. The one in Ankara opened in the last week of the old season. What
+falls to the opening transfer is stock that will leave the shelves a week
+later: the calculation asks for only 89 units of it. The store's real stock
+is the new season's, and that is allocated on the same days as for every
+other store. The question to ask there is not a transfer but the [initial
+allocation](/allocation/initial-allocation/). The stock is still in the
+warehouse, and everyone sits down at the table together.
+
+That is why, for the rest of the series, an opening means one in the middle
+of the season.
+
+In the next article we ask who gives the stock. There are two ways: setting a
+share aside at the warehouse before the opening, or collecting it from the
+stores that hold too much. The first sounds easier.
+
+## What is hard in your data
+
+We found the similar store by floor area and distance, because we have no
+other information. You may have the customer profile, the rent band, the
+neighbouring brands. Go back and look at the last few stores you opened: was
+the sister store you chose really like it? If it was not, what was different:
+its customers, the floor it is on, the shop next door? In our Bursa both the
+plan and the sister store read demand low. Try to catch a store like that
+from the sales of its first weeks. You could also average several stores
+instead of settling for one sister store; we did not try that.
+
+Most systems do not hold the days a product was on the shelf ready to read.
+The stock record can show zero when there is stock and one when there is
+none. Because the division rests on that record, its error goes straight into
+the need.
+
+The hardest part is that you have no true demand column. We compared the two
+calculations against that column. You can only see sales, and an empty shelf
+has no sales. So before you set your forecasts against each other, ask the
+simpler question: was the stock I asked for in the warehouse?

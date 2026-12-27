@@ -1,0 +1,593 @@
+{
+ "version": "Turkish edition 9e32eb62f000",
+ "parameters": [
+  {
+   "name": "store",
+   "label": "Store",
+   "values": [
+    "S033",
+    "S037",
+    "S041",
+    "S044",
+    "S004",
+    "S077",
+    "S006",
+    "S005"
+   ],
+   "value_labels": {
+    "S033": "Bursa 2 is opening",
+    "S037": "Antalya 1 is opening",
+    "S041": "Kocaeli 1 is opening",
+    "S044": "Adana 1 is opening",
+    "S004": "Istanbul 4 is closing",
+    "S077": "Kars 1 is closing",
+    "S006": "Istanbul 6 is closing",
+    "S005": "Istanbul 5 is closing"
+   },
+   "start": "S077"
+  },
+  {
+   "name": "decision",
+   "label": "Decision",
+   "values": [
+    "lumoda",
+    "cheap",
+    "rule",
+    "value"
+   ],
+   "value_labels": {
+    "lumoda": "Lumoda today",
+    "cheap": "set a share aside at the warehouse / reduce replenishment",
+    "rule": "the eight-week rule",
+    "value": "unit-by-unit value"
+   },
+   "start": "rule"
+  }
+ ],
+ "results": {
+  "S033|lumoda": {
+   "summary": {
+    "seasonal_moved": 538,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bursa 2 is opening",
+    "name": "Lumoda's decision",
+    "note": "The new store gets only what is left in the warehouse."
+   }
+  },
+  "S033|cheap": {
+   "summary": {
+    "seasonal_moved": 1059,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 8,
+    "continuity_profit_ktry": 3,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bursa 2 is opening",
+    "name": "set a share aside at the warehouse",
+    "note": "From the opening decision on, the new store's share is set aside at the warehouse and does not go to other stores. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S033|rule": {
+   "summary": {
+    "seasonal_moved": 1241,
+    "between_stores": 192,
+    "event_routes": 2,
+    "seasonal_revenue_ktry": 127,
+    "continuity_profit_ktry": -18,
+    "transport_gap_ktry": 3,
+    "net_gap_ktry": 123
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bursa 2 is opening",
+    "name": "the eight-week rule",
+    "note": "The warehouse gives first; stores that hold more than they need make up the rest of the seasonal stock. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S033|value": {
+   "summary": {
+    "seasonal_moved": 2931,
+    "between_stores": 2402,
+    "event_routes": 34,
+    "seasonal_revenue_ktry": 1109,
+    "continuity_profit_ktry": -102,
+    "transport_gap_ktry": 32,
+    "net_gap_ktry": 1077
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bursa 2 is opening",
+    "name": "unit-by-unit value",
+    "note": "Every unit goes where it will earn most by the end of the season; the new store does not open fuller than the chain's median store. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S037|lumoda": {
+   "summary": {
+    "seasonal_moved": 662,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Antalya 1 is opening",
+    "name": "Lumoda's decision",
+    "note": "The new store gets only what is left in the warehouse."
+   }
+  },
+  "S037|cheap": {
+   "summary": {
+    "seasonal_moved": 1370,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": -95,
+    "continuity_profit_ktry": -12,
+    "transport_gap_ktry": -2,
+    "net_gap_ktry": -93
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Antalya 1 is opening",
+    "name": "set a share aside at the warehouse",
+    "note": "From the opening decision on, the new store's share is set aside at the warehouse and does not go to other stores. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S037|rule": {
+   "summary": {
+    "seasonal_moved": 1805,
+    "between_stores": 452,
+    "event_routes": 3,
+    "seasonal_revenue_ktry": 176,
+    "continuity_profit_ktry": -47,
+    "transport_gap_ktry": 4,
+    "net_gap_ktry": 172
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Antalya 1 is opening",
+    "name": "the eight-week rule",
+    "note": "The warehouse gives first; stores that hold more than they need make up the rest of the seasonal stock. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S037|value": {
+   "summary": {
+    "seasonal_moved": 1408,
+    "between_stores": 722,
+    "event_routes": 23,
+    "seasonal_revenue_ktry": 231,
+    "continuity_profit_ktry": -46,
+    "transport_gap_ktry": 20,
+    "net_gap_ktry": 210
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Antalya 1 is opening",
+    "name": "unit-by-unit value",
+    "note": "Every unit goes where it will earn most by the end of the season; the new store does not open fuller than the chain's median store. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S041|lumoda": {
+   "summary": {
+    "seasonal_moved": 2253,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kocaeli 1 is opening",
+    "name": "Lumoda's decision",
+    "note": "The new store gets only what is left in the warehouse."
+   }
+  },
+  "S041|cheap": {
+   "summary": {
+    "seasonal_moved": 4560,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": -298,
+    "continuity_profit_ktry": -21,
+    "transport_gap_ktry": -1,
+    "net_gap_ktry": -297
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kocaeli 1 is opening",
+    "name": "set a share aside at the warehouse",
+    "note": "From the opening decision on, the new store's share is set aside at the warehouse and does not go to other stores. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S041|rule": {
+   "summary": {
+    "seasonal_moved": 5983,
+    "between_stores": 1571,
+    "event_routes": 5,
+    "seasonal_revenue_ktry": 1402,
+    "continuity_profit_ktry": -122,
+    "transport_gap_ktry": 15,
+    "net_gap_ktry": 1399
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kocaeli 1 is opening",
+    "name": "the eight-week rule",
+    "note": "The warehouse gives first; stores that hold more than they need make up the rest of the seasonal stock. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S041|value": {
+   "summary": {
+    "seasonal_moved": 3935,
+    "between_stores": 1673,
+    "event_routes": 25,
+    "seasonal_revenue_ktry": 2596,
+    "continuity_profit_ktry": -11,
+    "transport_gap_ktry": 17,
+    "net_gap_ktry": 2600
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kocaeli 1 is opening",
+    "name": "unit-by-unit value",
+    "note": "Every unit goes where it will earn most by the end of the season; the new store does not open fuller than the chain's median store. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S044|lumoda": {
+   "summary": {
+    "seasonal_moved": 2721,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Adana 1 is opening",
+    "name": "Lumoda's decision",
+    "note": "The new store gets only what is left in the warehouse."
+   }
+  },
+  "S044|cheap": {
+   "summary": {
+    "seasonal_moved": 5401,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": -206,
+    "continuity_profit_ktry": 43,
+    "transport_gap_ktry": -3,
+    "net_gap_ktry": -202
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Adana 1 is opening",
+    "name": "set a share aside at the warehouse",
+    "note": "From the opening decision on, the new store's share is set aside at the warehouse and does not go to other stores. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S044|rule": {
+   "summary": {
+    "seasonal_moved": 7068,
+    "between_stores": 1729,
+    "event_routes": 4,
+    "seasonal_revenue_ktry": 1277,
+    "continuity_profit_ktry": -40,
+    "transport_gap_ktry": 54,
+    "net_gap_ktry": 1225
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Adana 1 is opening",
+    "name": "the eight-week rule",
+    "note": "The warehouse gives first; stores that hold more than they need make up the rest of the seasonal stock. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S044|value": {
+   "summary": {
+    "seasonal_moved": 5140,
+    "between_stores": 2453,
+    "event_routes": 30,
+    "seasonal_revenue_ktry": 3010,
+    "continuity_profit_ktry": -44,
+    "transport_gap_ktry": 128,
+    "net_gap_ktry": 2883
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Adana 1 is opening",
+    "name": "unit-by-unit value",
+    "note": "Every unit goes where it will earn most by the end of the season; the new store does not open fuller than the chain's median store. Net is seasonal revenue less transport; the profit on the other products is shown separately. Every figure is the median of five scenarios."
+   }
+  },
+  "S004|lumoda": {
+   "summary": {
+    "seasonal_moved": 151,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 4 is closing",
+    "name": "Lumoda's decision",
+    "note": "Replenishment runs until the closure; what is left goes back to the warehouse."
+   }
+  },
+  "S004|cheap": {
+   "summary": {
+    "seasonal_moved": 108,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 6,
+    "continuity_profit_ktry": 17,
+    "transport_gap_ktry": -44,
+    "net_gap_ktry": 65
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 4 is closing",
+    "name": "reduce replenishment",
+    "note": "The store is sent only what it will sell before it closes; what is left goes back to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S004|rule": {
+   "summary": {
+    "seasonal_moved": 108,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 7,
+    "continuity_profit_ktry": 17,
+    "transport_gap_ktry": -43,
+    "net_gap_ktry": 65
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 4 is closing",
+    "name": "the eight-week rule",
+    "note": "Replenishment is reduced and the seasonal stock goes to stores that need it; the rest goes to the outlet if the season has less than eight weeks left, otherwise to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S004|value": {
+   "summary": {
+    "seasonal_moved": 108,
+    "between_stores": 89,
+    "event_routes": 17,
+    "seasonal_revenue_ktry": 6,
+    "continuity_profit_ktry": 17,
+    "transport_gap_ktry": -37,
+    "net_gap_ktry": 50
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 4 is closing",
+    "name": "unit-by-unit value",
+    "note": "Replenishment is reduced, and every seasonal unit goes to the store, the outlet or the warehouse, wherever it will earn most. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S077|lumoda": {
+   "summary": {
+    "seasonal_moved": 280,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kars 1 is closing",
+    "name": "Lumoda's decision",
+    "note": "Replenishment runs until the closure; what is left goes back to the warehouse."
+   }
+  },
+  "S077|cheap": {
+   "summary": {
+    "seasonal_moved": 167,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": -9,
+    "continuity_profit_ktry": 18,
+    "transport_gap_ktry": -46,
+    "net_gap_ktry": 34
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kars 1 is closing",
+    "name": "reduce replenishment",
+    "note": "The store is sent only what it will sell before it closes; what is left goes back to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S077|rule": {
+   "summary": {
+    "seasonal_moved": 167,
+    "between_stores": 67,
+    "event_routes": 1,
+    "seasonal_revenue_ktry": -28,
+    "continuity_profit_ktry": 18,
+    "transport_gap_ktry": -46,
+    "net_gap_ktry": 30
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kars 1 is closing",
+    "name": "the eight-week rule",
+    "note": "Replenishment is reduced and the seasonal stock goes to stores that need it; the rest goes to the outlet if the season has less than eight weeks left, otherwise to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S077|value": {
+   "summary": {
+    "seasonal_moved": 167,
+    "between_stores": 129,
+    "event_routes": 15,
+    "seasonal_revenue_ktry": -31,
+    "continuity_profit_ktry": 16,
+    "transport_gap_ktry": -39,
+    "net_gap_ktry": 29
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Kars 1 is closing",
+    "name": "unit-by-unit value",
+    "note": "Replenishment is reduced, and every seasonal unit goes to the store, the outlet or the warehouse, wherever it will earn most. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S006|lumoda": {
+   "summary": {
+    "seasonal_moved": 2730,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 6 is closing",
+    "name": "Lumoda's decision",
+    "note": "Replenishment runs until the closure; what is left goes back to the warehouse."
+   }
+  },
+  "S006|cheap": {
+   "summary": {
+    "seasonal_moved": 2355,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": -5,
+    "continuity_profit_ktry": -43,
+    "transport_gap_ktry": -97,
+    "net_gap_ktry": 49
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 6 is closing",
+    "name": "reduce replenishment",
+    "note": "The store is sent only what it will sell before it closes; what is left goes back to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S006|rule": {
+   "summary": {
+    "seasonal_moved": 2355,
+    "between_stores": 2355,
+    "event_routes": 7,
+    "seasonal_revenue_ktry": -19,
+    "continuity_profit_ktry": -47,
+    "transport_gap_ktry": -115,
+    "net_gap_ktry": 54
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 6 is closing",
+    "name": "the eight-week rule",
+    "note": "Replenishment is reduced and the seasonal stock goes to stores that need it; the rest goes to the outlet if the season has less than eight weeks left, otherwise to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S006|value": {
+   "summary": {
+    "seasonal_moved": 2355,
+    "between_stores": 1724,
+    "event_routes": 62,
+    "seasonal_revenue_ktry": 245,
+    "continuity_profit_ktry": -109,
+    "transport_gap_ktry": -66,
+    "net_gap_ktry": 203
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 6 is closing",
+    "name": "unit-by-unit value",
+    "note": "Replenishment is reduced, and every seasonal unit goes to the store, the outlet or the warehouse, wherever it will earn most. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S005|lumoda": {
+   "summary": {
+    "seasonal_moved": 1574,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": 0,
+    "continuity_profit_ktry": 0,
+    "transport_gap_ktry": 0,
+    "net_gap_ktry": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 5 is closing",
+    "name": "Lumoda's decision",
+    "note": "Replenishment runs until the closure; what is left goes back to the warehouse."
+   }
+  },
+  "S005|cheap": {
+   "summary": {
+    "seasonal_moved": 1495,
+    "between_stores": 0,
+    "event_routes": 0,
+    "seasonal_revenue_ktry": -4,
+    "continuity_profit_ktry": -28,
+    "transport_gap_ktry": -65,
+    "net_gap_ktry": 35
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 5 is closing",
+    "name": "reduce replenishment",
+    "note": "The store is sent only what it will sell before it closes; what is left goes back to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S005|rule": {
+   "summary": {
+    "seasonal_moved": 1495,
+    "between_stores": 1495,
+    "event_routes": 4,
+    "seasonal_revenue_ktry": -60,
+    "continuity_profit_ktry": -16,
+    "transport_gap_ktry": -75,
+    "net_gap_ktry": 19
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 5 is closing",
+    "name": "the eight-week rule",
+    "note": "Replenishment is reduced and the seasonal stock goes to stores that need it; the rest goes to the outlet if the season has less than eight weeks left, otherwise to the warehouse. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  },
+  "S005|value": {
+   "summary": {
+    "seasonal_moved": 1495,
+    "between_stores": 1048,
+    "event_routes": 55,
+    "seasonal_revenue_ktry": 132,
+    "continuity_profit_ktry": -45,
+    "transport_gap_ktry": -28,
+    "net_gap_ktry": 131
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Istanbul 5 is closing",
+    "name": "unit-by-unit value",
+    "note": "Replenishment is reduced, and every seasonal unit goes to the store, the outlet or the warehouse, wherever it will earn most. Net adds the profit on the other products to seasonal revenue and takes off transport. Every figure is the median of five scenarios."
+   }
+  }
+ }
+}

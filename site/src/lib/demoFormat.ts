@@ -72,10 +72,23 @@ const DECIMALS: Record<string, number> = {
   gap_to_today_mtry: 1,
   gap_to_corrected_mtry: 1,
   mean_delivery_days: 2,
+  // Opening and closing transfers: the report prints the gaps in thousand TRY as whole numbers
+  // (its DEMO table; cases/opening-closing-transfer/scenarios.py).
+  seasonal_revenue_ktry: 0,
+  continuity_profit_ktry: 0,
+  transport_gap_ktry: 0,
+  net_gap_ktry: 0,
 }
 
 /** Gaps whose plus is written too. The minus is written "−", as in the sales table. */
-const SIGNED = new Set(['gap_to_today_mtry', 'gap_to_corrected_mtry'])
+const SIGNED = new Set([
+  'gap_to_today_mtry',
+  'gap_to_corrected_mtry',
+  'seasonal_revenue_ktry',
+  'continuity_profit_ktry',
+  'transport_gap_ktry',
+  'net_gap_ktry',
+])
 
 /**
  * The locale for every number on a demo card. The Turkish site prints with
