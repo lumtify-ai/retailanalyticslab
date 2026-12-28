@@ -975,7 +975,10 @@ Phase 0 (glossary):
   style notes. The ones that matter: (1) "the money all of them left last year is TRY 53.8
   million" said the whole list where the report's figure is the spend of those who did not
   come; the English now says so. **The Turkish sentence ("hepsinin geçen yıl bıraktığı
-  para") has the same looseness**; the report wins, and the number itself is not stale.
+  para") had the same looseness**; the report wins, and the number itself is not stale.
+  The owner had it fixed in the Turkish article on 2026-12-28 ("gelmeyenlerin geçen yıl
+  bıraktığı para", Turkish commit a8d2984); the English sentence lost the "only" the
+  Turkish does not have.
   (2) "left" is kept for the hidden record: the loose Turkish "gitti" is "gone/went" in the
   body, and the promise in the second article reads 'that a customer "had left" on a given
   day is written only in the simulation's hidden record'. The titles "The probability of
