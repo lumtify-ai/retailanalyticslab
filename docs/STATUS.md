@@ -750,6 +750,67 @@ Phase 0 (glossary):
      both sites. The Turkish site's 504 tests pass with the new `ingilizce.json`, and the
      Turkish `main` was pushed (101f810), which its Workers Build published. Each of the 25
      new pages links to its page in the other language and back, checked live.
+17. **Lifetime Value (2026-12-29, branch `lifetime-value`, from `main` 715286e).** The series
+   the Turkish edition published the same day (Yaşam Boyu Değer, Turkish main 9893e0a): 6
+   articles, the series page, the demo and one glossary term, in the CRM stage.
+   - **Pin unchanged (86699f3):** `git diff --stat 86699f3..9893e0a -- veri` in the Turkish
+     repository is empty. The series reads three CRM tables (`receipt`, `receipt_line`,
+     `customer`) and one retail table (`product`), all already published in English, and the
+     hidden record the Customer Churn case extracts.
+   - **Glossary first:** `site.tsv` (the series, six articles, the demo), `terms.tsv`
+     (`lifetime-value`, "Lifetime value (LTV)") and 302 rows of `library.tsv` (kinds `ltv_*`).
+   - **Case code:** `cases/lifetime-value/` (package `lifetime_value`: the six modules of
+     `vakalar/ltv` and a new `ordering`; `report.py`, `scenarios.py`, `number_check.py`,
+     `site_demo.py`, `turkish_run.py`). The three Turkish unit-test files are ported (16
+     tests); `tests/test_ordering.py` is new.
+   - **Where the Turkish run is.** `cikti/analiz.json` and `cikti/rapor.txt` are in the
+     Turkish main checkout and, byte for byte the same, in the worktree `C:\Claude\pa-ltv`.
+     `turkish_run.py` reads the main checkout and falls back to the worktree
+     (`LUMODA_TR_LTV_CASE` overrides). Nothing is written to either.
+   - **The Turkish full run in English:** `turkish_run.py` translates the names in
+     `analiz.json` (kind `ltv_key`) and no number. The English report has the numbers of the
+     Turkish `rapor.txt`, line by line (265 lines).
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 8 passed; 7 minutes on the first run
+     and 15 on the last, on a busier machine): the SMALL world is built once with the generator, published in Turkish and
+     relabelled; the hidden record is extracted twice from one CRM simulation, by each
+     edition's Customer Churn case. Both editions run the whole case, each on its own tables
+     and a DuckDB connection with **one thread**: the newcomer table on four windows and
+     decision days, the scores and the weekly picks of every method (the tree model among
+     them), the whole `analysis.json`, the two reports line by line and the two demos. No
+     number disagreed at any point, on the first run.
+   - **The published English tables** (`pytest -m data`, 4 passed, 30 s): what needs no hidden
+     record (the two windows, the value of a year's arrivals over two years, the fallacy's
+     correlations, the cells of the first basket) is the Turkish full run's, counts exactly
+     and means to the nine digits the run is written with.
+   - **A full English run, once, by hand** (optional under rule B; cheap here, three
+     minutes): the Turkish hidden record written again with the English column and archetype
+     names, and `python -m lifetime_value.analysis` on the published English tables. The
+     result is the Turkish `analiz.json` with **no difference at all**, and the report
+     printed from it is the same file as the one printed from the Turkish run. Nothing of
+     that run is kept.
+   - **Series:** `/crm/lifetime-value/`: The big bag; What is a customer worth?; What the
+     first basket says; How long to wait?; The second year; How a value estimate's success is
+     measured. `tests/test_articles.py`: every number is in the Turkish `rapor.txt`, and each
+     article has exactly the numbers of its Turkish twin. **No stale Turkish figure was
+     found.**
+   - **Demo:** 36 results (6 first baskets × 2 channels × 3 states on day 90; opens on a
+     mid-price basket at full price, bought in a store, by a customer who came yesterday),
+     built from the Turkish run and compared with the Turkish site's file before it is
+     written. Four new card measures in `Demo.astro` and `demoFormat.ts`, all whole numbers
+     (remaining value as mean and for the median customer, the share who did not come again,
+     the share in the most valuable fifth). The other 20 demos did not change; the digest
+     test now holds this one's too.
+   - **Independent reading** of all English texts against the Turkish (one reader): no
+     number attached to the wrong thing, no sentence missing or added, no gendered pronoun,
+     em dash or date, every hedge and every confession as strong as in the Turkish. One
+     definition that had slipped back to what the Turkish edition's own review corrected,
+     six sentences that said something else in English, two words that changed a claim and
+     about twenty findings on wording, applied (decisions log).
+   - Site: 213 pages, 515 tests passed, 1 skipped. Case: 31 unit tests (the article
+     numbers and the demo among them), 4 on the published tables, 8 parity; glossary 78.
+     `port-status`: 249 pages paired; nothing in the Turkish edition is left unported.
+   - **Not done, waiting for the owner:** merging `lifetime-value` into `main`, pushing,
+     deploying and `npm run export-pairs`.
 
 ## Decisions log
 
@@ -1387,3 +1448,85 @@ Phase 0 (glossary):
   8th (44th under corrected interest, 13th in the zip). Left as in the Turkish. **For the
   Turkish edition (not changed from here):** "yedinci sıradan 44. sıraya" joins a fortnight's
   median to one day's position.
+- 2026-12-29: Lifetime Value names: series "Lifetime Value" (`crm/lifetime-value`, map id
+  `ltv`); articles `the-big-bag`, `what-is-a-customer-worth`, `what-the-first-basket-says`,
+  `how-long-to-wait`, `the-second-year`, `how-success-is-measured` ("How a value estimate's
+  success is measured"); demo "Lifetime value dial"; term `lifetime-value`. Case folder
+  `cases/lifetime-value`, package `lifetime_value`, glossary kinds `ltv_*` (302 rows of
+  `library.tsv`). Arms: `dice`, `basket`, `basket_contribution`, `pieces`, `dearest`,
+  `premium`, `table`, `tree`, `spend`, `table_came`, `hidden`, `knowing`. Environment
+  variables `LUMODA_TR_LTV_CASE`, `LUMODA_LTV_OUTPUT`, `LUMODA_LTV_REFEREE`,
+  `LUMODA_LTV_PARITY_WORK` (and the shared `LUMODA_CRM`, `LUMODA_RETAIL`,
+  `LUMODA_TR_SCENARIOS`).
+- 2026-12-29: Lifetime Value wording. "Kalan değer" is **remaining value**; "katkı"
+  **contribution**, as everywhere on the site; "kasadan geçen" what went through the till;
+  "ortadaki müşteri" the customer in the middle (the median customer on the demo card);
+  "kutu" a **box** in the prose (the code and the report say cell); "huy" the customer's
+  **temperament** (the report's hidden type); "elde tutma payı" the retention rate, "yıllık
+  kayıp payı" the annual churn rate; "klasik model" the classic model (Pareto/NBD); "kura"
+  by lot / the draw; "zar" the dice; "hoş geldin hediyesi" the welcome gift; "esnaf
+  lokantası" a small café that feeds the local tradespeople, and "Usta" **the cook**, as in
+  Demand Forecast, with no form of address and no pronoun. "Parça" is an **item** in the
+  prose and `pieces` in the code: a column called `items` would hide behind pandas'
+  `DataFrame.items` (as `since_first` in Customer Churn).
+- 2026-12-29: a site test holds the sentences of the Lifetime Value series that must be
+  neither stronger nor weaker than the Turkish (its design spec's sections on decisions and
+  the Turkish commit 5528f76, the corrections after its independent review): no gain claimed
+  for the gift, on the series page, in the articles and on every demo card ("these customers
+  left that money of their own accord"; "the table shows whom the gift goes to"); the costs
+  as assumptions; the expectation that failed (first year × retention against the classic
+  model, +34% and −12%), the explanation that was wrong (newcomers and old customers come
+  back at almost the same rate) and the fix that depends on the ruler (−6%, and −22% with
+  calendar-year retention; "do not hand it first prize"); that one question does nearly all
+  of it and that its row was added after the results; that the tree model cannot be told
+  from chance; that two of the three quarters are the customers of the main test; the guess
+  called a guess; the returns of the first basket in the target and the lead without them
+  (22.6%); the discount as a sign of who came, not a cause, and "not worthless"; that a week
+  and a month cannot be told apart; "may be" for whom the gift moves; the formula coming out
+  low; what was added afterwards; "these expectations were not blind" and "it does not count
+  as a clean test"; the recommendation as one question.
+- 2026-12-29: **the order of labels in Lifetime Value.** English labels sort differently
+  from Turkish ones, and the Turkish code lets labels sort as text in four places that reach
+  a number: the part that names a first basket when two parts are equally large (the later
+  label wins), the store of a first day with two receipts (the smaller id; `ONL` after every
+  store in Turkish), the codes the tree model sees for a text column (store, gender,
+  category, line, segment), and the order of a sum over archetypes. `lifetime_value.ordering`
+  (new in this edition) and `retail_analytics.order` put the English labels in the Turkish
+  order; `tests/test_ordering.py` proves each against the glossary, and the parity tests
+  compare the scores of the tree model exactly.
+- 2026-12-29: `-m data` in Lifetime Value means "this code on the published English tables
+  against the Turkish full run" (`tests/test_published.py`), not a run of the whole case: the
+  whole case needs the hidden record of a full CRM simulation, which this repository does
+  not extract at full scale. The full run by hand used the Turkish record under English
+  names, in a temporary folder, and is not a test.
+- 2026-12-29: in Lifetime Value the two editions agreed exactly even on six threads on the
+  full tables (the run is written with nine significant digits, which hides the last digits
+  of a parallel sum). **For the Turkish edition (not changed from here):** in `bedel` the sum
+  over the six cells of a month runs in the order DuckDB returns a `GROUP BY ALL` over text
+  keys, which is not fixed; nothing printed can change by it, but a rerun is not guaranteed
+  to repeat a number that sits exactly on the ninth digit's rounding edge.
+- 2026-12-29: independent reading of the English Lifetime Value texts against the Turkish.
+  **One definition restored:** the segment of a first basket is the one that took the most
+  money ("en çok para"), which with three segments need not be most of it. The Turkish
+  edition's own review had changed "paranın çoğu" for this reason, and the English had
+  "most of the money" in three places, the series' one recommended question among them. It
+  now reads "Which price segment took the most money" and "did premium take the biggest
+  share of the money?", and the site test forbids the old wording. **Two words that changed
+  a claim:** "only" in "only about a fifth of the newcomers" (the Turkish says premium
+  buyers are about as many as the list, not that they are few), and the term's definition,
+  which had lost "kazanç" (now "the profit a customer will leave", "over what period and
+  which profit", in the article, the term page and `terms.tsv`). **Applied on meaning:**
+  "to leave" for "bırakmak" in three places, as in Customer Churn ("give up" read as
+  persistence); "barely there to begin with" ("hardly ever" means seldom); "four fifths of
+  your new customers get nothing" (the pronoun pointed at the good customers on the list);
+  "you wait a year for each of them" ("waited on" means served); "a year on", not "within a
+  year"; "even that gets a little more than halfway". **On wording:** "remaining value" in
+  full in the demo's notes; the cook's lines in the story in the cook's own clipped voice
+  instead of passives; "spent the most" and "the biggest first shop" ("shop the most" reads
+  as most often); "your cash", not "your till", for "kasa" that cannot wait; "a clean test";
+  "when the table was built" for "learnt the table"; and a dozen plainer sentences. **Kept on
+  purpose:** "amount of the first basket" and "the dearest item", which follow the glossary
+  keys `amount` and `dearest`; the cook is not addressed by name in one line of the last
+  article ("Your regular hasn't come."); "in that top box", which settles what the Turkish
+  leaves to the reader; "20–30%" with an en dash, as number ranges are written in the other
+  series.
