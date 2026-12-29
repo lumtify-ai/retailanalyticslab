@@ -11756,3 +11756,305 @@ pr_scene_key	gun	day	product ranking: key that takes another English name inside
 pr_scene_key	urun	product	product ranking: key that takes another English name inside the scene section of analysis.json
 pr_value	liste	list	product ranking: name of a dial of the demo file
 pr_value	kural	rule	product ranking: name of a dial of the demo file
+ltv_module	ltv	lifetime_value	lifetime value: module (the first row is the package)
+ltv_module	sabitler	constants	lifetime value: module (the first row is the package)
+ltv_module	veri	data	lifetime value: module (the first row is the package)
+ltv_module	pareto	pareto	lifetime value: module (the first row is the package)
+ltv_module	yontemler	methods	lifetime value: module (the first row is the package)
+ltv_module	hakem	referee	lifetime value: module (the first row is the package)
+ltv_module	analiz	analysis	lifetime value: module (the first row is the package)
+ltv_module	rapor	report	lifetime value: module (the first row is the package)
+ltv_module	senaryolar	scenarios	lifetime value: module (the first row is the package)
+ltv_module	sayi_denetimi	number_check	lifetime value: module (the first row is the package)
+ltv_constant	KOK	root	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	CIKTI	output	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	VERI	data	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	CEKIRDEK	core	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	HAKEM	referee	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	GUN0	day0	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	OGRENME	learning	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	OLCUM	measurement	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	IKI_YIL	two_years	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	CEYREKLER	quarters	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	UFUK	horizon	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	PAY	share	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	INDIRIM_ESIK	discount_threshold	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	BEKLE	waits	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	SEGMENTLER	segments	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	BEDELLER	costs	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	HEDIYELER	gifts	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	TOHUM	seed	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	SEPET	basket	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	DAVRANIS	behaviour	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	SONUC	outcome	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	HUCRE	cell	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	GIZLI	hidden	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	AY	month	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	DILIM	slices	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	MN	million	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	KOSUL	cells	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	AD	name	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	SEG	segment_name	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	TIP	type_name	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	HEDEF	target	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	KANAL	channels	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	DURUM	statuses	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	NOT	note	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	OLCUT	measures	lifetime value: constant (in code UPPER_CASE)
+ltv_constant	YAZI	articles	lifetime value: constant (in code UPPER_CASE)
+ltv_function	baglan	connect	lifetime value: function or method
+ltv_function	kur	build_tables	lifetime value: function or method
+ltv_function	tablo	table	lifetime value: function or method
+ltv_function	baskin	dominant	lifetime value: function or method
+ltv_function	hucre_degeri	cell_value	lifetime value: function or method
+ltv_function	_sayisal	numeric	lifetime value: function or method
+ltv_function	agac	tree	lifetime value: function or method
+ltv_function	puanlar	scores	lifetime value: function or method
+ltv_function	sec	pick	lifetime value: function or method
+ltv_function	_izgara	grid	lifetime value: function or method
+ltv_function	_parcalar	parts	lifetime value: function or method
+ltv_function	_grupla	group	lifetime value: function or method
+ltv_function	ogren	learn	lifetime value: function or method
+ltv_function	kayip	loss	lifetime value: function or method
+ltv_function	gelmeme	absence	lifetime value: function or method
+ltv_function	ziyaret_beklentisi	expected_visits	lifetime value: function or method
+ltv_function	gun	day	lifetime value: function or method
+ltv_function	bagla	attach	lifetime value: function or method
+ltv_function	dogrula	verify	lifetime value: function or method
+ltv_function	ekle	add	lifetime value: function or method
+ltv_function	gorunurluk	visibility	lifetime value: function or method
+ltv_function	ad	name	lifetime value: function or method
+ltv_function	ozet	summary	lifetime value: function or method
+ltv_function	liste	listed	lifetime value: function or method
+ltv_function	deger	value	lifetime value: function or method
+ltv_function	yanilgi	fallacy	lifetime value: function or method
+ltv_function	haftalik	weekly	lifetime value: function or method
+ltv_function	iadesiz	without_returns	lifetime value: function or method
+ltv_function	listeler	lists	lifetime value: function or method
+ltv_function	ceyrekler	quarters	lifetime value: function or method
+ltv_function	hucreler	cells	lifetime value: function or method
+ltv_function	bekleme	waiting	lifetime value: function or method
+ltv_function	demo	demo	lifetime value: function or method
+ltv_function	ikinci_yil	second_year	lifetime value: function or method
+ltv_function	bedel	cost	lifetime value: function or method
+ltv_function	deney	experiment	lifetime value: function or method
+ltv_function	yuvarla	rounded	lifetime value: function or method
+ltv_function	main	main	lifetime value: function or method
+ltv_function	s	number	lifetime value: function or method
+ltv_function	y	percent	lifetime value: function or method
+ltv_function	hucre	cell_label	lifetime value: function or method
+ltv_function	uret	build	lifetime value: function or method
+ltv_column	mno	no	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	t0	first_day	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	hafta	week	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	yas	age	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	cinsiyet	gender	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	online	online	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	magaza	store	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	parca	pieces	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	cesit	products	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	tutar	amount	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	katki	contribution	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	indirim_payi	discount_share	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	pahali	dearest	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	kategori	category	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	line	line	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	segment	segment	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	ziyaret_n	visits_n	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	satis_n	sales_n	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	katki_n	contribution_n	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	son_n	last_n	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	kalan	remaining	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	kalan_ciro	remaining_revenue	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	kalan_ziyaret	remaining_visits	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	indirimli	discounted	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	gelmedi	absent	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	geldi	came	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	deger	value	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	arketip	archetype	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	ziyaret_hizi	visit_rate	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	terk_p	churn_p	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	kart_olasiligi	card_probability	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	f	r	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	yeni	newcomers	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	ilk	first_basket	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	hareket	movement	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	s0	first_lines	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	satir	lines	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	fid	rid	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	t	t	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	iade	is_return	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	magaza_id	store_id	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	g	day_no	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	urun_id	product_id	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	adet	units	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	indirim	discount	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	kayit	signup	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	iade0	first_returns	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	h_musteri	r_customer	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_column	h_fis	r_receipt	lifetime value: column of the newcomer table, of a working table or of the referee's extract
+ltv_key	hakem	referee	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	fis	receipts	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	fark	difference	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	pencere	windows	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ogrenme	learning	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	olcum	measurement	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	hafta	weeks	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ogrenme_kisi	learning_mean	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	deger	value	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	n	n	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sepet_ciro	basket_revenue	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sepet	basket	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yil1	year1	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yil2	year2	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ciro24	revenue24	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	brut24	gross24	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	iade24	returns24	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ortanca24	median24	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yuzdelik	percentiles	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ortalamanin_altinda	below_mean	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	pay	share	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gelmedi12	absent12	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gelmedi24	absent24	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	dilim	slices	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	q	q	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	katki	contribution	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gelen	coming	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yanilgi	fallacy	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tutar	amount	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	icinde	inside	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	disinda	outside	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	parca	pieces	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	pahali	dearest	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	liste	list	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	hepsi	all	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	toplam_mtl	total_mtry	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kisi	per_person	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gelmedi	absent	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	secilen	chosen	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	zar	dice	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sepet_katki	basket_contribution	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	premium	premium	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tablo	table	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	agac	tree	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gizli	hidden	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	bilen	knowing	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	korelasyon	correlation	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	mtl	mtry	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yari_aralik	half_width	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yuzde	pct	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ortak	shared	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ay	month	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	listede_kim	who_is_listed	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	indirimli	discounted	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	iadesiz	without_returns	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	iade_kisi	returns_per_person	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	dolu	big_bag	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tek	single	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ceyrek	quarters	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	hukum	verdict	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	hucre	cells	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kalan	remaining	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ortanca	median	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ziyaret	visits	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	premium_tam_parca	premium_full_pieces	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kanal	channel	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	magaza	store	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	online	online	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sahne	scene	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tip	types	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	aile_alisverisci	family_shopper	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gelip_gecen	passer_by	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	indirim_avcisi	bargain_hunter	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	klasik_temelci	classic_basics	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	online_tutkunu	online_devotee	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	premium_sadik	premium_loyal	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	trend_avcisi	trend_hunter	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tip_deger	type_value	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	indirim_farki	discount_gap	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	giris	entry	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	orta	mid	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ham	raw	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tip_sabit	type_held	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tip_sabit_tam	type_held_full	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tam	full	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	bekleme	waiting	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gecen_pay	elapsed_share	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kol	arms	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	harcama	spend	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tablo_geldi	table_came	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	geldi_pay	came_share	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	geldi	came	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gelmeyen	not_yet	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ikinci_yil	second_year	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ziyaret1	visits1	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ziyaret2	visits2	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	geldi2	came2	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	par	par	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ziyaret_beklenti	expected_visits	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	elde_tutma	retention	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yil1_sepetsiz	year1_less_basket	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tahmin	forecasts	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	aynen	same	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sapma	deviation	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	onda_pay	top_tenth_share	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	oran	retained	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	klasik	classic	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	oran_sepetsiz	retained_less_basket	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	onluk	deciles	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	takvim	calendar	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sepetsiz	less_basket	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yeni_eski	new_and_old	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tutma_yeni	retention_new	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tutma_eski	retention_old	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	takvim_yeni	calendar_new	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	takvim_eski	calendar_old	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	formul	formula	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yillik_katki	annual_contribution	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tutma23	retention23	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kayip23	loss23	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yil	years	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	uc_yil	three_years	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gun	days	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	toplam	total	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kidem	tenure	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ikinci	second	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ucuncu	third	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	bedel	cost	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ortalama_ogrenme	mean_learning	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ortalama	mean	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sepete	by_basket	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	alinan	acquired	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	birikim	cumulative	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	geri	payback	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	deney	experiment	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gun_sayisi	day_count	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	etki	effect	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	tl	in_try	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	grup	group	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	hediye	gift	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gereken_yuzde	required_pct	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	herkese	for_everyone	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gorunurluk	visibility	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	once	before	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gorunen	visible	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	demo	demo	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	durum	status	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ust	top_fifth	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	yeni	new	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kalan_ort_tl	remaining_mean_try	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	kalan_ortanca_tl	remaining_median_try	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	gelmeyen_yuzde	absent_pct	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ust_beste_yuzde	top_fifth_pct	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	surum	version	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	parametreler	parameters	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ad	name	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	etiket	label	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	degerler	values	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	deger_etiketleri	value_labels	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	baslangic	start	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	sonuclar	results	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	ozet	summary	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	satirlar	rows	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	soz	word	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)
+ltv_key	not	note	lifetime value: key of analysis.json or of the demo file (arm, cell, archetype and status names included)

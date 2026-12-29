@@ -1,0 +1,23 @@
+[project]
+name = "lifetime-value"
+version = "0.1.0"
+description = "Lifetime value case (Lumoda v4 CRM): what a new customer is worth, and when we can know it"
+requires-python = ">=3.11"
+dependencies = ["retail-analytics", "duckdb>=1.0", "pandas>=2.0", "numpy>=1.26", "pyarrow>=14",
+                "scipy>=1.10", "scikit-learn>=1.3,<1.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["lifetime_value*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+addopts = "-m 'not parity and not data'"
+markers = ["parity: runs the Turkish edition's case too and compares, exactly (needs the Turkish repository)",
+           "data: needs the published v4 CRM tables (data/output/en) and the Turkish full run"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
