@@ -1,0 +1,22 @@
+[project]
+name = "product-ranking"
+version = "0.1.0"
+description = "Product ranking case (Lumoda v4 CRM): which product should come first in an online list"
+requires-python = ">=3.11"
+dependencies = ["retail-analytics", "duckdb>=1.0", "pandas>=2.0", "numpy>=1.26", "pyarrow>=14", "scikit-learn>=1.3,<1.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["product_ranking*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+addopts = "-m 'not parity and not data'"
+markers = ["parity: runs the Turkish edition's case too and compares, exactly (needs the Turkish repository)",
+           "data: needs the published v4 tables or output/world.pkl"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

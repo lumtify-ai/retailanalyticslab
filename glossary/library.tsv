@@ -11401,3 +11401,358 @@ df_key	not	note	demand forecast: key of analysis.json or of the demo file (arms 
 df_budget_key	gercek	actual	demand forecast: key that takes another English name inside the budget section of analysis.json
 df_value	kategori	category	demand forecast: name of a dial of the demo file
 df_value	yontem	method	demand forecast: name of a dial of the demo file
+pr_module	sabitler	constants	product ranking: module
+pr_module	veri	data	product ranking: module
+pr_module	sira	position	product ranking: module
+pr_module	motor	engine	product ranking: module
+pr_module	yontemler	methods	product ranking: module
+pr_module	hakem	referee	product ranking: module
+pr_module	oyun	game	product ranking: module
+pr_module	kosu	runs	product ranking: module
+pr_module	analiz	analysis	product ranking: module
+pr_module	dunya_uret	world_build	product ranking: module
+pr_module	rapor	report	product ranking: module
+pr_module	senaryolar	scenarios	product ranking: module
+pr_module	sayi_denetimi	number_check	product ranking: module
+pr_constant	KOK	root	product ranking: constant (in code UPPER_CASE)
+pr_constant	CIKTI	output	product ranking: constant (in code UPPER_CASE)
+pr_constant	CRM	crm	product ranking: constant (in code UPPER_CASE)
+pr_constant	CEKIRDEK	core	product ranking: constant (in code UPPER_CASE)
+pr_constant	GUN0	day0	product ranking: constant (in code UPPER_CASE)
+pr_constant	GECMIS_BAS	history_start	product ranking: constant (in code UPPER_CASE)
+pr_constant	BAS	start	product ranking: constant (in code UPPER_CASE)
+pr_constant	SON	end	product ranking: constant (in code UPPER_CASE)
+pr_constant	AKISLAR	streams	product ranking: constant (in code UPPER_CASE)
+pr_constant	KOLLAR	arms	product ranking: constant (in code UPPER_CASE)
+pr_constant	TABAN	baseline	product ranking: constant (in code UPPER_CASE)
+pr_constant	MANSET	headline	product ranking: constant (in code UPPER_CASE)
+pr_constant	UZUN	length	product ranking: constant (in code UPPER_CASE)
+pr_constant	PENCERE	window	product ranking: constant (in code UPPER_CASE)
+pr_constant	YENI	new_days	product ranking: constant (in code UPPER_CASE)
+pr_constant	YERLER	places	product ranking: constant (in code UPPER_CASE)
+pr_constant	OZELLIKLER	features	product ranking: constant (in code UPPER_CASE)
+pr_constant	KOSULAR	runs	product ranking: constant (in code UPPER_CASE)
+pr_constant	HZ	prepared	product ranking: constant (in code UPPER_CASE)
+pr_constant	YARIYIL	half_years	product ranking: constant (in code UPPER_CASE)
+pr_constant	YAS	ages	product ranking: constant (in code UPPER_CASE)
+pr_constant	YENI_GUN	new_period	product ranking: constant (in code UPPER_CASE)
+pr_constant	CIFT	pairs	product ranking: constant (in code UPPER_CASE)
+pr_constant	YER	top	product ranking: constant (in code UPPER_CASE)
+pr_constant	SAHNE	scene	product ranking: constant (in code UPPER_CASE)
+pr_constant	SAHNE_KOL	scene_arms	product ranking: constant (in code UPPER_CASE)
+pr_constant	AD	arm_name	product ranking: constant (in code UPPER_CASE)
+pr_constant	DEMO_KOL	demo_arms	product ranking: constant (in code UPPER_CASE)
+pr_constant	HEDEF	target	product ranking: constant (in code UPPER_CASE)
+pr_constant	KURAL	rule	product ranking: constant (in code UPPER_CASE)
+pr_constant	NOT	note	product ranking: constant (in code UPPER_CASE)
+pr_constant	KOSUL	condition	product ranking: constant (in code UPPER_CASE)
+pr_function	ham_egri	raw_curve	product ranking: function, method or class
+pr_function	egri	curve	product ranking: function, method or class
+pr_function	gun	day	product ranking: function, method or class
+pr_function	tarih	date	product ranking: function, method or class
+pr_function	urunler	products	product ranking: function, method or class
+pr_function	liste_kaydi	list_record	product ranking: function, method or class
+pr_function	dolu_beden	sizes_in_stock	product ranking: function, method or class
+pr_function	Dunya	world	product ranking: function, method or class
+pr_function	hucreler	cells	product ranking: function, method or class
+pr_function	lumoda	lumoda	product ranking: function, method or class
+pr_function	dunya	load_world	product ranking: function, method or class
+pr_function	dogrula	verify	product ranking: function, method or class
+pr_function	Kayit	record	product ranking: function, method or class
+pr_function	bos	empty	product ranking: function, method or class
+pr_function	ekle	add	product ranking: function, method or class
+pr_function	Sonuc	result	product ranking: function, method or class
+pr_function	Yontem	method	product ranking: function, method or class
+pr_function	puan	score	product ranking: function, method or class
+pr_function	diz	arrange	product ranking: function, method or class
+pr_function	Rastgele	random	product ranking: function, method or class
+pr_function	Tiklama	clicks	product ranking: function, method or class
+pr_function	Oran	rate	product ranking: function, method or class
+pr_function	grup_ortalamasi	group_mean	product ranking: function, method or class
+pr_function	yayilim	spread	product ranking: function, method or class
+pr_function	Duzeltilmis	corrected	product ranking: function, method or class
+pr_function	ortalama	mean	product ranking: function, method or class
+pr_function	Kesif	exploration	product ranking: function, method or class
+pr_function	YerAyir	reserved	product ranking: function, method or class
+pr_function	yerlestir	place	product ranking: function, method or class
+pr_function	Agac	tree	product ranking: function, method or class
+pr_function	ver	give	product ranking: function, method or class
+pr_function	fermuarla	zip_up	product ranking: function, method or class
+pr_function	Fermuar	zip	product ranking: function, method or class
+pr_function	FermuarTiklama	zip_clicks	product ranking: function, method or class
+pr_function	FermuarBedenli	zip_sized	product ranking: function, method or class
+pr_function	Carpim	multiplied	product ranking: function, method or class
+pr_function	BedenliX	sized	product ranking: function, method or class
+pr_function	LumodaBedenli	lumoda_sized	product ranking: function, method or class
+pr_function	Kahin	oracle	product ranking: function, method or class
+pr_function	olc	measure	product ranking: function, method or class
+pr_function	oyna	play	product ranking: function, method or class
+pr_function	siralama	ranking	product ranking: function, method or class
+pr_function	hazirla	prepare	product ranking: function, method or class
+pr_function	gecmis	history	product ranking: function, method or class
+pr_function	yontem	method_of	product ranking: function, method or class
+pr_function	kos	run	product ranking: function, method or class
+pr_function	main	main	product ranking: function, method or class
+pr_function	ozet	summary	product ranking: function, method or class
+pr_function	yukle	load	product ranking: function, method or class
+pr_function	tpg	clicks_per_100	product ranking: function, method or class
+pr_function	goreli	relative	product ranking: function, method or class
+pr_function	uygunluk	eligible	product ranking: function, method or class
+pr_function	sira_olculeri	position_measures	product ranking: function, method or class
+pr_function	yeni_maske	new_mask	product ranking: function, method or class
+pr_function	liste_turleri	list_kinds	product ranking: function, method or class
+pr_function	deney	experiment	product ranking: function, method or class
+pr_function	gorunen	top_sales	product ranking: function, method or class
+pr_function	tiklama_satis	clicks_and_sales	product ranking: function, method or class
+pr_function	iki_liste	two_lists	product ranking: function, method or class
+pr_function	sahne	scene	product ranking: function, method or class
+pr_function	s	number	product ranking: function, method or class
+pr_function	y	percent	product ranking: function, method or class
+pr_function	ara	interval	product ranking: function, method or class
+pr_function	liste_adi	list_label	product ranking: function, method or class
+pr_function	demo	demo	product ranking: function, method or class
+pr_function	uret	build	product ranking: function, method or class
+pr_function	ilerleme	progress	product ranking: function, method or class
+pr_field	hz	prepared	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	option_id	option_id	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	sabit	click_constant	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	tohum	seed	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	bas	first	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	son	last	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	listeler	lists	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	olculen	measured	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	tik	clicks	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	gos	impressions	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	etkin	effective	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	satis	sales	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	egri	curve	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	beklenen	expected	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	bedenli	sized	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	agirlik	weight	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	tik_option	option_clicks	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	gerceklesen	realised	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	satis_sira	sales_by_position	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	sira	positions	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	ad	name	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	grup	group	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	onsel	prior	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	dolu	in_stock	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	ic	inner	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	model	model	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	ay	month	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	carpan	multiplier	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	kat	categorical	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	x	features	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	r	rng	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	dn	world	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	u	products	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	kayit	record	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_field	denetim	check	product ranking: field of World, Record, Result or of a method, or a key of the prepared inputs
+pr_world	hz	prepared	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	O	options	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	listeler	list_names	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	kat_liste	category_list	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	arama_liste	search_list	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	liste_turu	list_kind	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	satin	sales	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	fis_sayisi	receipts	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	stoklu	in_stock	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	md_oran	markdown_rate	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	penceresi	window	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	z	appeal	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	tercih	preference	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	ind_a	discount_taste	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	option_id	option_id	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	w_a	archetype_weights	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	kampanya	promotion	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	pencere	published_window	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	tohum	seed	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_world	sabit	click_constant	product ranking: key of the hidden world record (world.pkl); the generator's own names on the Turkish side
+pr_view	gun	day	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	satis7	sales7	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	lansman_gun	launch_day	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	h_l	list	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	h_s	position	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	h_o	option	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	ilgi	interest	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	w_l	list_share	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	V_top	views	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_outcome	liste	list	product ranking: a day's outcome as the engine hands it on (the cell's list)
+pr_outcome	sira	position	product ranking: a day's outcome as the engine hands it on (the cell's position)
+pr_outcome	option	option	product ranking: a day's outcome as the engine hands it on (the cell's option; the generator's own word)
+pr_view	gosterim	impressions	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	tiklama	clicks	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	satin_alma	purchases	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_view	enjekte	injected	product ranking: what the engine hands on from the generator's objects (the day's view, its cells, its outcome)
+pr_column	gun	day	product ranking: column of a frame of the case
+pr_column	liste	list_name	product ranking: column of a frame of the case
+pr_column	sira	position	product ranking: column of a frame of the case
+pr_column	option_id	option_id	product ranking: column of a frame of the case
+pr_column	gosterim	impressions	product ranking: column of a frame of the case
+pr_column	tiklama	clicks	product ranking: column of a frame of the case
+pr_column	satin_alma	purchases	product ranking: column of a frame of the case
+pr_column	listede	listed	product ranking: column of a frame of the case
+pr_column	etkin	effective	product ranking: column of a frame of the case
+pr_column	ad	name	product ranking: column of a frame of the case
+pr_column	renk	colour	product ranking: column of a frame of the case
+pr_column	cinsiyet	gender	product ranking: column of a frame of the case
+pr_column	ust	category	product ranking: column of a frame of the case
+pr_column	alt	subcategory	product ranking: column of a frame of the case
+pr_column	line	line	product ranking: column of a frame of the case
+pr_column	sezon	season	product ranking: column of a frame of the case
+pr_column	kumas	fabric	product ranking: column of a frame of the case
+pr_column	kalip	fit	product ranking: column of a frame of the case
+pr_column	desen	pattern	product ranking: column of a frame of the case
+pr_column	detay	detail	product ranking: column of a frame of the case
+pr_column	renk_kodu	colour_code	product ranking: column of a frame of the case
+pr_column	segment	segment	product ranking: column of a frame of the case
+pr_column	fiyat	price	product ranking: column of a frame of the case
+pr_column	model	model	product ranking: column of a frame of the case
+pr_column	beden_sayisi	size_count	product ranking: column of a frame of the case
+pr_column	goreli_fiyat	relative_price	product ranking: column of a frame of the case
+pr_column	dolu	in_stock	product ranking: column of a frame of the case
+pr_column	hiz	rate	product ranking: column of a frame of the case
+pr_column	ilgi	interest	product ranking: column of a frame of the case
+pr_column	ilgi_sirasi	interest_rank	product ranking: column of a frame of the case
+pr_column	online_satis	online_sales	product ranking: column of a frame of the case
+pr_column	tur	kind	product ranking: column of a frame of the case
+pr_column	oturum	sessions	product ranking: column of a frame of the case
+pr_column	siparis	orders	product ranking: column of a frame of the case
+pr_column	goruntuleme	list_views	product ranking: column of a frame of the case
+pr_column	ort	mean	product ranking: column of a frame of the case
+pr_column	kare	square	product ranking: column of a frame of the case
+pr_column	bos	empty	product ranking: column of a frame of the case
+pr_column	net	net	product ranking: column of a frame of the case
+pr_column	iade	returned	product ranking: column of a frame of the case
+pr_key	denetim	check	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	satir	rows	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fark	difference	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	egri	curve	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ham	raw	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	duzeltilmis	corrected	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gizli	hidden	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sapma_en_cok_yuzde	max_deviation_pct	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	kol	arm	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	lumoda	lumoda	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	tpg	clicks_per_100	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	medyan	median	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	en_az	lowest	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	en_cok	highest	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	arti	positive	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	n	n	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gercek	realised	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	bedenli	sized	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	bedenli_fark	sized_difference	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	bedensiz	unsized	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gorunen	top_sales	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yeni	new	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yeni_fark	new_difference	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	oteki	other	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	oteki_fark	other_difference	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	tavan_payi	ceiling_share	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yariyil	half_year	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yariyil10	half_year_top10	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	tur	kind	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	kategori	category	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	arama	search	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	liste	list	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ilk10	top10	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yas_kahine_gore	age_vs_oracle	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yas_lumodaya_gore	age_vs_lumoda	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sira	position	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gorunmeyen_gun	unlisted_days	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	uygun_gun	eligible_days	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gorunmeyen_yuzde	unlisted_pct	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yeni_uygun_gun	new_eligible_days	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yeni_gorunmeyen_yuzde	new_unlisted_pct	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ilk5_degisen	top5_changes	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yeni_ortanca_sira	new_median_position	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	rastgele	random	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	tiklama	clicks	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	oran	rate	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	kesif	exploration	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	agac	tree	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yer_ayir	reserved	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	lumoda_bedenli	lumoda_sized	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	duzeltilmis_bedenli	corrected_sized	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fermuar	zip	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fermuar_tiklama	zip_clicks	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fermuar_bedenli	zip_sized	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	carpim	multiplied	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	kahin	oracle	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	kahin_bedenli	oracle_sized	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	cift	pairs	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	hukum	verdict	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	trafik	traffic	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	goruntuleme_gun	views_per_day	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gun	days	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	deney	experiment	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	oturum	sessions	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	siparis	orders	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	goruntuleme	list_views	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	siparis_orani	order_rate	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	oturum_gun	sessions_per_day	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sepet_ort	basket_mean	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sepet_iade_tam	fully_returned	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ciro_kat	revenue_factor	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fark_1	difference_1	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fark_2	difference_2	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fark_5	difference_5	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	fark_10	difference_10	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	oturum_kol	sessions_per_arm	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ciro_gun	revenue_days	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	tiklama_satis	clicks_and_sales	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yuz_tiklamada_alim	purchases_per_100_clicks	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	genel	overall	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	uyum	agreement	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ilk10_ortak	top10_shared	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	alim_dagilim	purchase_spread	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	urun	products	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sahne	scene	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gunler	by_day	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	beden	sizes	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	online_satis	online_sales	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	uzunluk	length	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	gosterim	impressions	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	satis	purchases	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	kol_sira	arm_positions	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	liste14	list_day14	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	pantolon	trousers	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	etkin	effective	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ilgi	interest	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ilgi_sirasi	interest_rank	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ad	name	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	liste_ilgi_ortalamasi	list_mean_interest	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ilk_iki_hafta	first_fortnight	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	option_id	option_id	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	iki_liste	two_lists	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	urun_gun	product_days	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ayni_sira	same_position	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	arama_bolu_kategori	search_over_category	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	farkli_sira_arama_ustte	search_higher_pct	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	liste_turleri	list_kinds	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	pay	share	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	yeni_gelenler	new_in	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	indirim	sale	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sahne_tiklama	scene_clicks	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sahne_sira	scene_position	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sira_payi	top_click_share	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	tiklama_100	clicks_100	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	tiklama_farki_yuzde	click_difference_pct	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ilk10_satis_yuzde	top10_sales_pct	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	bedenli_tiklama_100	sized_clicks_100	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	ozet	summary	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_scenario	satirlar	rows	product ranking: demo file key
+pr_key	soz	word	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	not	note	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	surum	version	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	parametreler	parameters	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	sonuclar	results	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	etiket	label	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	degerler	values	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	deger_etiketleri	value_labels	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_key	baslangic	start	product ranking: key of analysis.json or of the demo file (arm names included)
+pr_scene_key	gun	day	product ranking: key that takes another English name inside the scene section of analysis.json
+pr_scene_key	urun	product	product ranking: key that takes another English name inside the scene section of analysis.json
+pr_value	liste	list	product ranking: name of a dial of the demo file
+pr_value	kural	rule	product ranking: name of a dial of the demo file
