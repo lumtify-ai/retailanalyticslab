@@ -1,0 +1,192 @@
+---
+title: From forecast to buy
+type: explainer
+order: 5
+summary: >-
+  We have five forecasts. The best turned out to be not the one that rewrites
+  the plan but the one that corrects the error the plan always makes in the
+  same direction. But a forecast is not an order. If you expect a hundred
+  people, how many plates do you make?
+author: Sabri Suyunu
+status: published
+---
+
+You have forecast how much the customer will want. So how much are you going to buy? The two
+numbers look the same, and they are not. In this article we first race our forecasts against one
+another, then turn the winner into an order.
+
+## Who knew better?
+
+This time the question is not monthly. How many units of each category will be wanted over the
+season? Skirts, jumpsuits, jumpers, each on its own. We write the forecast on the decision day, and
+when the season is over we compare it with the true demand in the hidden record. We add up the
+units we were out by and divide by total demand. The table is from the data set we published.
+
+| Forecast | Second summer | Second winter | Third summer | Third winter |
+|---|---:|---:|---:|---:|
+| Last year's sales | 37.0% | 35.7% | 48.3% | 45.1% |
+| Last year's demand × growth | 18.6% | 22.5% | 31.9% | 32.1% |
+| Tree model | 21.8% | 21.6% | 33.1% | 25.5% |
+| Lumoda's plan | 14.4% | 14.6% | 22.1% | 16.3% |
+| The plan, corrected | 13.0% | 10.5% | 17.2% | 14.8% |
+
+The first row is the list Pelin made in a lunch break. In the second row we counted the empty
+shelves back in and added growth on top, and the error shrinks. We did not take out last year's
+promotions in this row; at category level we did not attempt that. Both rows are behind: the long
+plan Pelin spends three weeks on beats them both.
+
+"So those three weeks weren't wasted," says Pelin.
+
+"They weren't," says Pars. "You looked at this year's products. We looked at last year's."
+
+The skirts of the third summer are a good example. Last year's rebuilt demand, with its growth, said
+128.9 thousand. Pelin's plan said 196.3 thousand. In the event 254.4 thousand were wanted. In both
+summers there were nineteen kinds of skirt, counting colours. What changed was the skirts
+themselves, and that could not have been in last year's record.
+
+Here we have to stop and say something. The program that writes Lumoda's plan knows from inside the
+simulation which store and which category is strong. A real planner does not know that much. Your
+plan may rank lower in this comparison. So take the method of comparison from it, not the ranking.
+
+The tree model fell behind for the same reason. We showed it this year's products: colour, fabric,
+price, the week of launch. It wrote however much products with those features had been wanted in
+the past. And it had between one and four seasons to learn from. It is like asking someone who has
+worked two seasons in a store about the season to come.
+
+## Always wrong in the same direction
+
+Rather than rewrite the plan, we can ask a different question: how is the plan wrong?
+
+If your kitchen scales show everything fifty grams light, you do not need new scales. You add fifty
+grams. For that, the scales have to be wrong in the same direction every time.
+
+We look at the plan's past. For every season that has finished, we divide the demand we rebuilt by
+that season's plan. On the decision day of the third summer we have three finished seasons. In all
+three, demand came out above the plan: by 3%, 12% and 5%.
+
+"You've never written too much," says Banu.
+
+"If I write too much it sits in the warehouse and everyone sees it," says Pelin. "If I write too
+little, nobody sees."
+
+What Pelin says is true of many chains. In Lumoda's plan there is a plainer reason as well. The plan
+is written as if everything will sell at the ticket price all season. The customer who comes for a
+promotion is in nobody's sums.
+
+Whichever the reason, the correction is a single number.
+
+```python
+# demand_forecast/forecast.py (simplified)
+plan     = lumoda_initial_buy / 0.93      # how much demand did the plan think there would be?
+bias     = finished_seasons.demand.sum() / finished_seasons.plan.sum()
+forecast = plan * bias                    # the same multiplier for every category
+```
+
+The code is short, but one detail matters. We measure the bias against the demand we rebuilt, not
+against sales. Had we measured it against sales, the plan would always seem to have written too
+much, because sales cannot exceed the goods bought. Every season we would be telling Pelin "write a
+little less". The empty shelves we wrestled with in the second article earn their keep here.
+
+In the third summer the multiplier on the last line is 1.064. It reduces the error in all four
+seasons. It leaves the plan's own proportions alone: which category is bigger, and by how much.
+
+But what it takes off is not the whole gap. In the third summer the plan was 22% below true demand,
+and we added 6%. There are two reasons. The demand we rebuilt is itself short, as we saw in the
+second article. And that summer's May had twenty promotion days. A single multiplier drawn from
+past seasons cannot know that; the calendar has to be looked at separately.
+
+## Why not a separate one for each category?
+
+"I've got a problem with jumpers," says Pelin. "I always write too few. What if we gave them a
+multiplier of their own?"
+
+It makes sense. We tried it. At the decision for the third summer the records backed Pelin: the plan
+had written too few jumpers and too many skirts. So we scaled jumpers up and skirts down.
+
+That summer only slightly more jumpers were wanted than the plan had, and we had scaled them up a
+great deal. Far more skirts were wanted than the plan had, and we had scaled them down. In all four
+seasons, correcting category by category came out worse than correcting with a single number.
+
+Three seasons are very few for one category. If jumpers do well one summer, that is not a habit of
+the plan; it is that summer being cool. Add all the categories together and flukes like that cancel
+out, leaving the plan's own habit. If you have little data, correct few things.
+
+Pelin's problem with jumpers is not groundless all the same. We write it in the diary, not in the
+multiplier: if jumpers are still coming out short two seasons from now, it will be discussed again.
+Until then it is an observation, not a rule.
+
+## How many plates for a hundred people?
+
+Now to the real question. A forecast is a number in the middle. Demand is as likely to come in above
+it as below. If you buy exactly that number, the goods will run short in roughly one season out of
+two.
+
+Is that bad? It depends which error costs more.
+
+At Lumoda, goods that cost a hundred lira bring close to two hundred lira into the till. Goods you
+overbuy and cannot sell lose you the hundred lira you paid, and that only if you never sell them at
+all. Some of it comes back from what you sell in the markdown. Goods you underbuy lose you the
+hundred lira you would have made. And on top of that the customer leaves empty-handed.
+
+Think of it as the toss of a coin. Your forecast is a hundred, but demand has an even chance of
+coming out at eighty or at a hundred and twenty. What changes if you buy a hundred and twenty and
+not a hundred? If eighty are wanted you are left with twenty more pieces. If a hundred and twenty
+are wanted, twenty more customers find what they came for. The decision is a comparison of those
+two twenties. If your margin equals the cost price and leftover goods are worthless, the two are
+equal: stay at the forecast. If you can get part of the leftover goods back in the markdown, go a
+little above. If your margin is small, stay below.
+
+It is the same for the cook in the canteen. The cost of too many beans is a handful of beans. The
+cost of too few is ten people going hungry. So a good cook makes a little more than expected.
+
+Someone selling fresh fish does the opposite. Fish left over in the evening is waste, and the
+margin is thin. However good the forecast, the fishmonger buys below it.
+
+## Why does Lumoda buy below?
+
+Lumoda's rule is like the fishmonger's: if it thinks demand will be a hundred, it buys ninety-three.
+It does so on purpose. It will place the other seven as a repeat order during the season. It will
+add to the product that takes off, and not to the one that does not.
+
+"Clever," says Banu. "You haven't tied the money up."
+
+"If the goods arrive in time," says Pars.
+
+The repeat order sets off in the middle of the season. Remember the terracotta skirt of the second
+article. By the time the second delivery arrived, the skirt had been selling from half-empty shelves
+for weeks. The customers of those weeks did not wait.
+
+In this series we left the ninety-three rule alone from the start. We applied the same rule to every
+method, or we would not have known whether a difference came from the forecast or from the rule.
+Only Pelin's list buys the sales figure itself, because the list already says "whatever we sold".
+
+We held one more thing fixed. When a category's order grows, every style in it grows by the same
+ratio, as long as the supplier's machines can keep up. Which skirt gets more and which less stays as
+it is in Pelin's plan. This series does not pick styles; it decides the category's total.
+
+Next to these we put methods that ask for no measurement at all. Take Lumoda's plan and scale every
+category up by 10%. Then 20%, then 30%. In the last article we will see what they bring. They
+surprised us more than anything else.
+
+You can try out what changes category by category [in the demo](/assortment/demand-forecast/demo/).
+Pick a category and a forecast, and watch how the order and the leftover goods move.
+
+## What is hard in your own data
+
+To measure the plan's error, the old plans have to be kept. In most chains the plan file is updated
+during the season and its first version is lost. At the end of the season you are left with a plan
+that looks flawless, because it has been corrected to match what happened. Lock the decision-day
+file and keep it. That is the cheapest advice in this article.
+
+If you correct the plan, the planner changes too. Someone who knows the multiplier will be added may
+write a lower number to begin with next season. Do not hide the multiplier; measure it together and
+recalculate it every season.
+
+Then there is the supplier. A bigger order cannot always be placed; the machines have a limit. We
+stopped the initial order at the supplier's capacity for the season. In your business that limit may
+be the fabric itself.
+
+Lastly, read the profit from the right line. Once freight, customs duty and warehousing are added
+to the cost price, the cost of surplus goods grows. Once the markdown and returns are taken off the
+selling price, the cost of missing goods shrinks. How many plates you make depends on those two
+numbers; write both of them down together with accounts.

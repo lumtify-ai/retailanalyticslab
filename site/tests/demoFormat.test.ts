@@ -130,6 +130,13 @@ describe('demoValue', () => {
     expect(demoValue('repeat_gap_units', -13040)).toBe('−13,040')
   })
 
+  it('prints the demand forecast gap in per cent, the initial order in units and the leftover goods in million TRY, all signed', () => {
+    expect(demoValue('forecast_gap_pct', -52)).toBe('−52')
+    expect(demoValue('initial_buy_gap_units', 13040)).toBe('+13,040')
+    expect(demoValue('leftover_gap_mtry', -11.5)).toBe('−11.5')
+    expect(demoValue('leftover_gap_mtry', 2)).toBe('+2.0')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],

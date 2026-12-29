@@ -73,6 +73,7 @@ series	transfer/kiriklik-transferi	Kırıklık transferi	transfer/broken-size-tr
 series	transfer/acma-kapama-transferi	Açma-Kapama Transferi	transfer/opening-closing-transfer	Opening and closing transfers	
 series	crm/musteri-terk	Müşteri Terk Tahmini	crm/customer-churn	Customer churn prediction	
 series	tedarik/tedarikci-performansi	Tedarikçi Performansı	sourcing/supplier-performance	Supplier performance	
+series	assortment/talep-tahmini	Talep Tahmini	assortment/demand-forecast	Demand forecast	
 page	sozluk	Sözlük	glossary	Glossary	
 page	kadro	Kadro	cast	Cast	
 page	veri-seti	Veri seti	dataset	Dataset	
@@ -207,6 +208,12 @@ article	tedarik/tedarikci-performansi/kim-gercekten-ucuz	Kim Gerçekten Ucuz	sou
 article	tedarik/tedarikci-performansi/hizin-degeri	Hızın Değeri	sourcing/supplier-performance/the-value-of-speed	The value of speed	
 article	tedarik/tedarikci-performansi/karar-nasil-verilir	Karar Nasıl Verilir	sourcing/supplier-performance/how-the-sourcing-decision-is-made	How the sourcing decision is made	
 article	tedarik/tedarikci-performansi/basari-nasil-olculur	Başarı Nasıl Ölçülür	sourcing/supplier-performance/how-success-is-measured	How the success of a supplier choice is measured	
+article	assortment/talep-tahmini/gecen-yil-ne-sattik	Geçen Yıl Ne Sattık	assortment/demand-forecast/what-did-we-sell-last-year	What did we sell last year?	
+article	assortment/talep-tahmini/satis-talep-degildir	Satış Talep Değildir	assortment/demand-forecast/sales-are-not-demand	Sales are not demand	
+article	assortment/talep-tahmini/gecen-yili-temizlemek	Geçen Yılı Temizlemek	assortment/demand-forecast/cleaning-up-last-year	Cleaning up last year	
+article	assortment/talep-tahmini/buyumeyi-kim-bilebilir	Büyümeyi Kim Bilebilir	assortment/demand-forecast/who-can-know-the-growth	Who can know the growth?	
+article	assortment/talep-tahmini/tahminden-alima	Tahminden Alıma	assortment/demand-forecast/from-forecast-to-buy	From forecast to buy	
+article	assortment/talep-tahmini/basari-nasil-olculur	Başarı Nasıl Ölçülür	assortment/demand-forecast/how-success-is-measured	How a demand forecast's success is measured	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -225,3 +232,4 @@ demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial
 demo	acma-kapama-transferi	Açma-Kapama Transferi demosu	opening-closing-transfer	Opening and closing transfers dial	
 demo	musteri-terk	Müşteri Terk Tahmini demosu	customer-churn	Customer churn dial	
 demo	tedarikci-performansi	Tedarikçi Performansı demosu	supplier-performance	Supplier performance dial	
+demo	talep-tahmini	Talep Tahmini demosu	demand-forecast	Demand forecast dial	

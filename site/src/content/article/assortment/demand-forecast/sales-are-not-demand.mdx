@@ -1,0 +1,196 @@
+---
+title: Sales are not demand
+type: explainer
+order: 2
+summary: >-
+  When the goods on the shelf run out, sales stop; the customers who want them
+  do not. From the sales of five seasons we count those customers back in, by
+  looking at the weeks in which a product's shelf stood empty.
+author: Sabri Suyunu
+status: published
+---
+
+How many people wanted a skirt last summer? The record on Pelin's desk answers a different
+question: how many skirts were sold last summer? The two numbers would only be the same if the
+shelves had never emptied and nobody had brought back what they bought. In this article we go from
+one to the other.
+
+## The skirt that came back
+
+Let us deal with the easy part first. Last summer 114,481 skirts were sold before the markdown
+began. Of those, 11,610 came back. So one in every ten skirts that went through the till returned to
+a store or to the warehouse.
+
+Where the returns come from matters too. Of the goods sold in stores, 6.5% come back. Online it is
+29%. The customer orders two sizes and sends one back. The till shows two sales, and there is one
+skirt in the wardrobe.
+
+"So which do we count?" says Pelin. "What was sold, or what didn't come back?"
+
+"It depends what you're asking," says Pars. "If it's how many people took a skirt off the shelf,
+what was sold. If it's how many skirts we're rid of, what didn't come back."
+
+A skirt that comes back is usually sold again. So when you are thinking about how many to order,
+the number net of returns looks the better one. But if you look at that number and say "that was
+last summer's demand", you have taken something off twice. Once for the returns. And once for what
+we are about to describe, which is bigger.
+
+## The eighth week
+
+We picked a terracotta mini skirt. Banu had 9,960 of them made. There is a promotion in the first
+weeks, so let us leave those aside. In the first full week after the promotion it sold 1,342. After
+that sales fell every week. In the eighth week, 153.
+
+"It went out of fashion," says Pelin. "It didn't last two months."
+
+"Look at the shelf," says Pars.
+
+In that eighth week the skirt was on only 40% of the shelves it had been on in its fullest week. It
+had run out store by store, size by size. A week later the second delivery arrives. Four fifths of
+the shelves fill up again and sales climb to 1,033. The week after, 1,263. There is no promotion in
+those two weeks either.
+
+The fashion had not passed. There was no skirt. In the sales record the two look the same: a
+falling line. If a café runs out of soup at two o'clock, soup sales after two are zero. It does not
+follow that "this neighbourhood doesn't eat soup after two".
+
+## Counting the empty shelf back in
+
+Think of a single store first. A skirt sat on the shelf from Monday to Thursday and eight were
+sold. On Friday morning it ran out. The week's report says eight. But if the skirt sold eight in
+four days it sells two a day, and had it stayed for seven days it would have sold fourteen. Six
+customers came on Friday, Saturday and Sunday and found the shelf empty.
+
+That is the whole idea of the calculation. We counted the days as equal, though a Saturday is
+busier than a Tuesday. And we looked at one store, though reading a rate from a store that sells
+two a week is a matter of luck. What we do below is apply the same division to the whole chain at
+once.
+
+Nobody writes down the customer who got away. But we know two things: how many days the goods were
+on the shelf in which store and in which size, and how fast they sold while they were there. From
+there the sum can be done backwards.
+
+We split a week's sales into four parts. The product's rate in that week. The store's strength,
+because a big store in a shopping centre sells more than a small one on the high street. The size's
+share, because M and XL do not sell in the same numbers. And how many days of that week the goods
+were on the shelf.
+
+```python
+# demand_forecast/demand.py (simplified)
+for _ in range(5):                 # the three correct one another
+    rate     = sales.sum(product, week) / (shelf_days * strength * share).sum(product, week)
+    strength = sales.sum(store)         / (shelf_days * rate * share).sum(store)
+    share    = sales.sum(size)          / (shelf_days * rate * strength).sum(size)
+demand = rate * (strength * share).sum(every_place_that_carries_the_product)
+```
+
+Why does the loop run five times? Because each of the three numbers is waiting for the others. To
+know the store's strength you need the product's rate, and to know the rate you need the store's
+strength. We start by taking them all as equal. The first round gives a rough rate, that rate
+corrects the strengths, and with the corrected strengths the rate is read again. It is like
+sketching a picture in rough outline and then improving it a little on every pass. After a few
+rounds the numbers hardly move.
+
+The last line is the heart of it. We learn the product's rate from the places that have the goods.
+Then we apply it to every place that ought to have them. If in a given week the terracotta skirt is
+left only in Bursa and in Antalya, we read its rate there, and write the same rate onto Ankara's
+empty shelf, with Ankara's strength.
+
+"And if there's none left anywhere?" says Pelin.
+
+"Then there's nothing to read," says Pars. "We look at the product's other weeks, the ones when it
+was on the shelf, and at how the other products of that season slowed down. We extend a line, in
+other words. Trust that one less."
+
+The distinction matters, because the two numbers look the same in the list. One has been measured,
+the other estimated. That is why Pars puts a small mark next to them: weeks read on the shelf in
+upright type, extended weeks in italics. When Pelin wants to dispute a product's number, the
+italic weeks are the first place to look.
+
+We set the limit like this: if the goods were left in fewer than a tenth of the places that carry
+them, we do not read that week's rate.
+
+For the terracotta skirt the result is 17,761 units. It had sold 15,397.
+
+## How close did we get?
+
+In a real chain you cannot see whether this calculation is right, because the customer who got away
+is written down nowhere. Lumoda is a synthetic chain. The simulation keeps a hidden record: how
+many people were expected to want that product in each store on each day. We did not use that
+record in the calculation; we opened it only at the end, to compare. The table is from the data set
+we published. The period up to the start of the markdown, in thousand units.
+
+| Season | Sold | What we rebuilt | True demand |
+|---|---:|---:|---:|
+| First summer | 989 | 1,197 | 1,277 |
+| First winter | 960 | 1,214 | 1,378 |
+| Second summer | 1,052 | 1,277 | 1,410 |
+| Second winter | 953 | 1,163 | 1,276 |
+| Third summer | 1,319 | 1,651 | 1,823 |
+
+Over the five seasons together, sales are 74% of true demand. So one in every four pieces that was
+wanted could not be sold, because it was not on the shelf. The total we rebuilt is 91%. We have
+closed two thirds of the gap, and one third is still out of sight.
+
+"Always short," says Banu. "Never over."
+
+"Never," says Pars. "Not in the total, at least. I don't know why that is, but I know which way it
+goes."
+
+We will keep that in mind. For a single product the figure can come out too high, but in our runs
+the season's total fell short every time. Read the demand we rebuilt as a cautious estimate, not as
+the truth itself.
+
+On single products the error is larger. Estimating one product's demand, we are out by 12% to 17%
+on average. Because the errors cancel one another out, at category level that comes down to between
+7% and 12%. So we will use this number when deciding on a category's total, not when deciding on a
+single product.
+
+## What can we still not see?
+
+The method knows nothing of a store the product was never sent to. If the terracotta skirt never
+went to Kars, whether anyone in Kars would have wanted it is not in this record.
+
+Then there is the customer who switches. A customer who cannot find the terracotta skirt sometimes
+buys the black one. The black one's sales swell, and the terracotta one's lost demand is counted
+as well. We have counted the same person twice. Our total still came out short, so this effect is
+not big enough to make up for the other shortfalls. We did not separate out where each shortfall
+comes from.
+
+Nor did we take out the weeks with a promotion, and we counted true demand at the promotion price
+too. A customer who comes for the discount is still a customer, but next year the same week may
+not have the same promotion. We will look at that in the next article.
+
+## Pelin's list
+
+Pelin deletes the column that held last summer's sales. For skirts it said 102,871, sales net of
+returns. In its place comes 125,361. Pelin fills the list in downwards, and not one line gets
+smaller.
+
+"Goods that run out pull sales down, never up," says Pars. "The error always goes the same way."
+
+"Do you know how many years I've been doing this?" says Pelin.
+
+This error feeds itself. You buy too little, the goods run out early, you sell little. The next
+year you look at those low sales and buy too little again. Each time the plan seems to have held,
+because you sold whatever you bought. It is like serving a smaller plate and saying "well, they
+finished it all".
+
+## What is hard in your own data
+
+The record of being on the shelf is clean at Lumoda: every Monday it says on how many days of the
+past week the goods were there. Most chains have no such record, only end-of-day stock. And that
+stock is not always right. A product the system shows two of may be lying under a box in the
+stockroom. For the customer that product does not exist, while the calculation says "it was on the
+shelf and nobody bought it", and shrinks the demand.
+
+The last odd piece is the same. A product with only an XS left is on the shelf, but it does not
+count as sellable. That is why calculating the sizes separately is essential. If you do not record
+sales by size, fix that first.
+
+If you have no record, start keeping one today. Writing to a file every night which product ran out
+in which store is enough, and next year that file will be the most valuable record you have.
+
+And then there are the small stores. If a product that sells one a week sells none for a week, that
+tells you nothing. Read the rate from the whole chain, not from a single store, and ask the store
+only for its strength.

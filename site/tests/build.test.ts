@@ -1489,11 +1489,12 @@ describe('the Returns Consolidation series', () => {
   })
 
   it('the demos of the other series did not change with the options and the drawing this series added', () => {
-    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's and Supplier Performance's from their own first builds too. If a demo is changed on purpose, renew only its own.
+    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's, Supplier Performance's and Demand Forecast's from their own first builds too. If a demo is changed on purpose, renew only its own.
     const BEFORE: Record<string, string> = {
       'block-transfer': 'df779847c8de7291',
       'broken-size-transfer': 'fbcfb30563f0aa75',
       'customer-churn': 'f4a4c17d82eb3bc6',
+      'demand-forecast': 'f97160cdca1e5eeb',
       'initial-allocation': '8fe2470cbab7a4c0',
       'life-cycle-curve': '79d8593e24a2e96b',
       'markdown-calendar': '7ea495668dc132d6',
@@ -2147,6 +2148,149 @@ describe('the Supplier Performance series', () => {
     expect(last).toContain('one that went to domestic suppliers first and one that chose the truly cheapest, and both had gained')
     // The series page says what the data does not hold.
     expect(plain(read(`${ROOT_PATH}index.html`))).toContain('has no negotiation, payment terms, short deliveries or working conditions at the supplier')
+  })
+})
+
+describe('the Demand Forecast series', () => {
+  const ROOT_PATH = 'assortment/demand-forecast/'
+  /** The six articles of the series, in order. */
+  const ARTICLES = [
+    'what-did-we-sell-last-year',
+    'sales-are-not-demand',
+    'cleaning-up-last-year',
+    'who-can-know-the-growth',
+    'from-forecast-to-buy',
+    'how-success-is-measured',
+  ]
+  const TYPES = ['story', 'explainer', 'explainer', 'explainer', 'explainer', 'results']
+  const source = (slug: string) => readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  /** An article's text with the typographic quotes of the page written straight, so a sentence can be quoted here as typed. */
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`)).replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+
+  it('the series is tied to its map id; the stage lists the series, the overview links to the demo', () => {
+    const page = readFileSync(join(__dirname, '../src/content/series/assortment/demand-forecast.md'), 'utf-8')
+    const { content, data } = matter(page)
+    expect(data).toMatchObject({ title: 'Demand Forecast', area: 'assortment', algorithms: ['mid-range-demand'], demo: true })
+    expect(findAlgorithm('mid-range-demand')?.stage.slug).toBe('assortment')
+    expect(read('assortment/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}index.html`)).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    // No date, year or season code on the page.
+    expect(page.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the series brings the glossary term like-for-like growth, which links back to it', () => {
+    const glossary = read('glossary/index.html')
+    expect(glossary).toContain('id="like-for-like-growth"')
+    expect(plain(glossary)).toContain('The change in the sales of the stores that were open in both periods')
+    expect(glossary).toContain(`href="/${ROOT_PATH}"`)
+  })
+
+  it('demo: 17 categories × 4 methods, opens on Skirt and last year\'s sales; cards and verdict from the scenario file; no script, no year', async () => {
+    const { default: data } = await import('../src/data/scenarios/demand-forecast.json')
+    const { demoValue } = await import('../src/lib/demoFormat')
+    const html = read(`${ROOT_PATH}demo/index.html`)
+    const [category, method] = data.parameters
+    expect([category.values.length, method.values.length]).toEqual([17, 4])
+    expect(Object.keys(data.results)).toEqual(category.values.flatMap((c) => method.values.map((m) => `${c}|${m}`)))
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => x.match(/value="([^"]+)"/)![1])
+    expect(checked).toEqual(['Skirt', 'last_sales'])
+    const LABEL: Record<string, string> = {
+      forecast_gap_pct: 'Forecast, against true demand (%)',
+      initial_buy_gap_units: 'Initial order, against Lumoda (units)',
+      leftover_gap_mtry: 'Goods left at the end of the season, against Lumoda (TRY million)',
+      gap_after_purchases_mtry: 'Gap after purchases are taken off (TRY million)',
+    }
+    for (const [key, { summary, verdict }] of Object.entries(data.results)) {
+      const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+      expect(start, key).toBeGreaterThan(-1)
+      const next = html.indexOf('<div class="demo-result"', start + 1)
+      const part = html.slice(start, next > -1 ? next : html.indexOf('<p class="demo-note">', start))
+      expect(Object.keys(summary), key).toEqual(Object.keys(LABEL))
+      for (const [measure, value] of Object.entries(summary)) {
+        expect(part, `${key}: ${measure}`).toContain(`<dt>${LABEL[measure].replace(/'/g, '&#39;')}</dt><dd>${demoValue(measure, value)}</dd>`)
+      }
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      // Every card says over what it was measured.
+      expect(verdict.note, key).toContain('The total of the three completed seasons, the median of five separate streams of customers.')
+      expect(plain(part), key).not.toMatch(/\bMDL\d/)
+    }
+    // The cheap fix says on its own card that asking for more is not buying more.
+    expect(data.results['Skirt|x110'].verdict.note).toContain("If the supplier's capacity is full, the increase comes out smaller")
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html.slice(html.indexOf('<div class="demo"'))).match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the articles: all six published, in order and in place, in the words of the site', () => {
+    expect(seriesOrder('assortment', 'demand-forecast')).toEqual(ARTICLES)
+    ARTICLES.forEach((slug, i) => {
+      const data = articleData(`${ROOT_PATH}${slug}.mdx`)
+      expect([data.status, data.order, data.type], slug).toEqual(['published', i + 1, TYPES[i]])
+      const src = source(slug)
+      expect((src.match(/<Lumtify\b/g) ?? []).length, slug).toBe(i === ARTICLES.length - 1 ? 1 : 0)
+      // Option ids stay out of the prose; so do dates, years and season codes.
+      expect(src.match(/\bMDL\d+\b|\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g), slug).toBeNull()
+      // The cast take no gendered pronoun (owner's decision, 2026-12-06).
+      expect(src.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
+      // Dialogue is in double quotes, not behind a dash.
+      expect(src.match(/^[—–-] /gm), slug).toBeNull()
+    })
+    const overview = read(`${ROOT_PATH}index.html`)
+    const spots = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(spots.every((spot) => spot > -1)).toBe(true)
+    expect([...spots].sort((a, b) => a - b)).toEqual(spots)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    expect(read(`${ROOT_PATH}${ARTICLES[4]}/index.html`)).toContain(`<a href="/${ROOT_PATH}demo/">`)
+  })
+
+  it('says that asking for more without measuring beat the headline, that asking is not buying, where rebuilt demand falls short and what was changed after the first results', () => {
+    const first = text('what-did-we-sell-last-year')
+    expect(first).toContain('13.1 million lira behind. On skirts alone, in a single summer')
+    expect(first).toContain('Sales are the smaller of the people who ask and the goods on the shelf')
+    const second = text('sales-are-not-demand')
+    // The rebuilt demand itself falls short.
+    expect(second).toContain('Over the five seasons together, sales are 74% of true demand')
+    expect(second).toContain('The total we rebuilt is 91%. We have closed two thirds of the gap, and one third is still out of sight')
+    expect(second).toContain("the season's total fell short every time. Read the demand we rebuilt as a cautious estimate, not as the truth itself")
+    expect(second).toContain('we counted true demand at the promotion price too')
+    const third = text('cleaning-up-last-year')
+    expect(third).toContain('The error rose from 12.2% to 12.8%')
+    expect(third).toContain('We took it that we knew this year\'s promotion calendar seven months in advance')
+    const fourth = text('who-can-know-the-growth')
+    expect(fourth).toContain('That is a more honest answer than a single number. It is still wrong. The truth fell far outside the range')
+    expect(fourth).toContain('Worse than the 8.8% of our four-step calculation')
+    expect(fourth).toContain('We tried with a history of between six months and two years, and that is as much as we can say')
+    const fifth = text('from-forecast-to-buy')
+    expect(fifth).toContain('The program that writes Lumoda\'s plan knows from inside the simulation which store and which category is strong')
+    expect(fifth).toContain('In the third summer the plan was 22% below true demand, and we added 6%')
+    expect(fifth).toContain('The demand we rebuilt is itself short, as we saw in the second article')
+    expect(fifth).toContain('correcting category by category came out worse than correcting with a single number')
+    const last = text('how-success-is-measured')
+    // Asking for 10% more without measuring beats the headline method.
+    expect(last).toContain('we gained TRY 15.5 million over three seasons. What would have happened if we had measured nothing and asked for 10% more of every category? 21.3 million')
+    expect(last).toContain('A flat 10% increase will come out close to the headlineClose, but ahead of it: +21.3')
+    // Asking for more is not buying more: capacity cuts the increase.
+    expect(last).toContain("Asking for more is not buying more. Once the supplier's machines were full, the increase stopped there. The order that asked for 10% more in fact grew by 4.9%. Our correction had grown the order by 3.0%")
+    expect(last).toContain('The cheap fix is not cleverer; it bought more goods')
+    expect(last).toContain('The gain is 49.5 million, three times ours')
+    // Leftover goods at cost, and the whole chain.
+    expect(last).toContain('The gain fell to 35.8 million, behind that of 30%')
+    expect(last).toContain('45.9 million at 10% more, 136.6 million at 50% more')
+    expect(last).toContain('the gain of our correction comes down to 8.3 million and that of the smallest flat increase to 14.2 million')
+    expect(last).toContain('Ours stayed positive in all five trials; the flat increases did not')
+    // The data alone does not say how much more to buy.
+    expect(last).toContain('this calculation does not say on its own how much more to buy')
+    expect(last).toContain('It is caution that gives this number, not the data')
+    // What was chosen before the runs, what was added after the first results, and the measure that was corrected.
+    expect(last).toContain('We had chosen the headline method at the start, and we did not change it when we saw the results')
+    expect(last).toContain('We also added scaling up by half and the scaled-up perfect forecast after the first results')
+    expect(last).toContain('we had first counted true demand at the ticket price')
+    expect(last).toContain('we moved to demand with promotions and played the perfect forecast again. The money measure and the headline did not change')
+    expect(last).toContain('our data is cut off before that season ends')
+    // The series page says what the data does not hold.
+    expect(plain(read(`${ROOT_PATH}index.html`))).toContain('The fashion sense, the competitors and the weather forecast on a real planner')
   })
 })
 
@@ -2987,6 +3131,7 @@ describe('site-wide promises', () => {
       'transfer/opening-closing-transfer/how-success-is-measured/index.html',
       'crm/customer-churn/how-success-is-measured/index.html',
       'sourcing/supplier-performance/how-success-is-measured/index.html',
+      'assortment/demand-forecast/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

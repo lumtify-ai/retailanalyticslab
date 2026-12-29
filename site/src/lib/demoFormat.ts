@@ -87,6 +87,11 @@ const DECIMALS: Record<string, number> = {
   revenue_gap_mtry: 1,
   gap_after_purchases_mtry: 1,
   repeat_gap_units: 0,
+  // Demand forecast: the report prints the forecast gap in whole per cent, the initial order in units and the
+  // leftover goods in million TRY to one decimal (its DEMO table; cases/demand-forecast/scenarios.py).
+  forecast_gap_pct: 0,
+  initial_buy_gap_units: 0,
+  leftover_gap_mtry: 1,
 }
 
 /** Gaps whose plus is written too. The minus is written "−", as in the sales table. */
@@ -101,6 +106,9 @@ const SIGNED = new Set([
   'revenue_gap_mtry',
   'gap_after_purchases_mtry',
   'repeat_gap_units',
+  'forecast_gap_pct',
+  'initial_buy_gap_units',
+  'leftover_gap_mtry',
 ])
 
 /**

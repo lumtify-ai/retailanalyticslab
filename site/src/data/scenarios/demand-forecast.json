@@ -1,0 +1,1019 @@
+{
+ "version": "Turkish edition 75a18cb9b54c",
+ "parameters": [
+  {
+   "name": "category",
+   "label": "Which category?",
+   "values": [
+    "Shirt",
+    "Skirt",
+    "T-shirt",
+    "Jumpsuit",
+    "Jumper",
+    "Shorts",
+    "Blouse",
+    "Dress",
+    "Sweatshirt",
+    "Jeans",
+    "Trousers",
+    "Jacket",
+    "Coat",
+    "Trench Coat",
+    "Bag",
+    "Scarf",
+    "Belt"
+   ],
+   "value_labels": {
+    "Shirt": "Shirt",
+    "Skirt": "Skirt",
+    "T-shirt": "T-shirt",
+    "Jumpsuit": "Jumpsuit",
+    "Jumper": "Jumper",
+    "Shorts": "Shorts",
+    "Blouse": "Blouse",
+    "Dress": "Dress",
+    "Sweatshirt": "Sweatshirt",
+    "Jeans": "Jeans",
+    "Trousers": "Trousers",
+    "Jacket": "Jacket",
+    "Coat": "Coat",
+    "Trench Coat": "Trench Coat",
+    "Bag": "Bag",
+    "Scarf": "Scarf",
+    "Belt": "Belt"
+   },
+   "start": "Skirt"
+  },
+  {
+   "name": "method",
+   "label": "What should the order be based on?",
+   "values": [
+    "last_sales",
+    "rebuilt",
+    "bias",
+    "x110"
+   ],
+   "value_labels": {
+    "last_sales": "last year's sales",
+    "rebuilt": "last year's rebuilt demand, with growth",
+    "bias": "Lumoda's plan, corrected by its measured error",
+    "x110": "Lumoda's plan, a flat 10% more"
+   },
+   "start": "last_sales"
+  }
+ ],
+ "results": {
+  "Shirt|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -38,
+    "initial_buy_gap_units": -86940,
+    "leftover_gap_mtry": -8.6,
+    "gap_after_purchases_mtry": -6.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Shirt|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -18,
+    "initial_buy_gap_units": -32160,
+    "leftover_gap_mtry": -5.8,
+    "gap_after_purchases_mtry": 4.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Shirt|bias": {
+   "summary": {
+    "forecast_gap_pct": -12,
+    "initial_buy_gap_units": 5540,
+    "leftover_gap_mtry": 0.5,
+    "gap_after_purchases_mtry": 1.2
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Shirt|x110": {
+   "summary": {
+    "forecast_gap_pct": -8,
+    "initial_buy_gap_units": 9600,
+    "leftover_gap_mtry": 1.1,
+    "gap_after_purchases_mtry": 1.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Skirt|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -48,
+    "initial_buy_gap_units": -115400,
+    "leftover_gap_mtry": -19.1,
+    "gap_after_purchases_mtry": -13.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Skirt|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -33,
+    "initial_buy_gap_units": -73500,
+    "leftover_gap_mtry": -10.2,
+    "gap_after_purchases_mtry": -11.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Skirt|bias": {
+   "summary": {
+    "forecast_gap_pct": -11,
+    "initial_buy_gap_units": 10620,
+    "leftover_gap_mtry": 3.0,
+    "gap_after_purchases_mtry": -1.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Skirt|x110": {
+   "summary": {
+    "forecast_gap_pct": -7,
+    "initial_buy_gap_units": 16620,
+    "leftover_gap_mtry": 2.5,
+    "gap_after_purchases_mtry": -0.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "T-shirt|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -48,
+    "initial_buy_gap_units": -97930,
+    "leftover_gap_mtry": -1.7,
+    "gap_after_purchases_mtry": -6.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "T-shirt|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -22,
+    "initial_buy_gap_units": -12950,
+    "leftover_gap_mtry": 0.5,
+    "gap_after_purchases_mtry": -2.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "T-shirt|bias": {
+   "summary": {
+    "forecast_gap_pct": -14,
+    "initial_buy_gap_units": 3790,
+    "leftover_gap_mtry": 0.1,
+    "gap_after_purchases_mtry": 0.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "T-shirt|x110": {
+   "summary": {
+    "forecast_gap_pct": -10,
+    "initial_buy_gap_units": 5790,
+    "leftover_gap_mtry": 0.1,
+    "gap_after_purchases_mtry": 0.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumpsuit|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -49,
+    "initial_buy_gap_units": -60880,
+    "leftover_gap_mtry": -6.1,
+    "gap_after_purchases_mtry": -34.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumpsuit|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -29,
+    "initial_buy_gap_units": -9710,
+    "leftover_gap_mtry": -1.3,
+    "gap_after_purchases_mtry": -21.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumpsuit|bias": {
+   "summary": {
+    "forecast_gap_pct": -25,
+    "initial_buy_gap_units": 6450,
+    "leftover_gap_mtry": 1.0,
+    "gap_after_purchases_mtry": 1.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumpsuit|x110": {
+   "summary": {
+    "forecast_gap_pct": -22,
+    "initial_buy_gap_units": 14730,
+    "leftover_gap_mtry": 2.6,
+    "gap_after_purchases_mtry": 1.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumper|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -41,
+    "initial_buy_gap_units": -53540,
+    "leftover_gap_mtry": -4.4,
+    "gap_after_purchases_mtry": -10.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumper|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -1,
+    "initial_buy_gap_units": 45450,
+    "leftover_gap_mtry": 4.2,
+    "gap_after_purchases_mtry": 0.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumper|bias": {
+   "summary": {
+    "forecast_gap_pct": -16,
+    "initial_buy_gap_units": 10090,
+    "leftover_gap_mtry": 1.0,
+    "gap_after_purchases_mtry": 0.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jumper|x110": {
+   "summary": {
+    "forecast_gap_pct": -13,
+    "initial_buy_gap_units": 14630,
+    "leftover_gap_mtry": 1.5,
+    "gap_after_purchases_mtry": 0.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Shorts|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -41,
+    "initial_buy_gap_units": -83050,
+    "leftover_gap_mtry": -4.1,
+    "gap_after_purchases_mtry": -6.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Shorts|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -22,
+    "initial_buy_gap_units": -30630,
+    "leftover_gap_mtry": -1.4,
+    "gap_after_purchases_mtry": -1.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Shorts|bias": {
+   "summary": {
+    "forecast_gap_pct": -9,
+    "initial_buy_gap_units": 6420,
+    "leftover_gap_mtry": 0.4,
+    "gap_after_purchases_mtry": 0.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Shorts|x110": {
+   "summary": {
+    "forecast_gap_pct": -5,
+    "initial_buy_gap_units": 8770,
+    "leftover_gap_mtry": 0.5,
+    "gap_after_purchases_mtry": 0.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Blouse|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -28,
+    "initial_buy_gap_units": -77420,
+    "leftover_gap_mtry": -6.6,
+    "gap_after_purchases_mtry": -4.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Blouse|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": 1,
+    "initial_buy_gap_units": -2870,
+    "leftover_gap_mtry": 0.6,
+    "gap_after_purchases_mtry": -1.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Blouse|bias": {
+   "summary": {
+    "forecast_gap_pct": 5,
+    "initial_buy_gap_units": 9910,
+    "leftover_gap_mtry": 0.8,
+    "gap_after_purchases_mtry": -0.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Blouse|x110": {
+   "summary": {
+    "forecast_gap_pct": 10,
+    "initial_buy_gap_units": 16460,
+    "leftover_gap_mtry": 1.8,
+    "gap_after_purchases_mtry": -0.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Dress|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -32,
+    "initial_buy_gap_units": -33630,
+    "leftover_gap_mtry": -6.0,
+    "gap_after_purchases_mtry": -4.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Dress|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -7,
+    "initial_buy_gap_units": 15770,
+    "leftover_gap_mtry": 2.8,
+    "gap_after_purchases_mtry": 1.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Dress|bias": {
+   "summary": {
+    "forecast_gap_pct": -13,
+    "initial_buy_gap_units": 6310,
+    "leftover_gap_mtry": 0.6,
+    "gap_after_purchases_mtry": 1.2
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Dress|x110": {
+   "summary": {
+    "forecast_gap_pct": -9,
+    "initial_buy_gap_units": 9760,
+    "leftover_gap_mtry": 1.1,
+    "gap_after_purchases_mtry": 1.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Sweatshirt|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -40,
+    "initial_buy_gap_units": -28320,
+    "leftover_gap_mtry": -2.4,
+    "gap_after_purchases_mtry": -3.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Sweatshirt|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -14,
+    "initial_buy_gap_units": 22720,
+    "leftover_gap_mtry": 0.6,
+    "gap_after_purchases_mtry": 2.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Sweatshirt|bias": {
+   "summary": {
+    "forecast_gap_pct": -21,
+    "initial_buy_gap_units": 6810,
+    "leftover_gap_mtry": -0.1,
+    "gap_after_purchases_mtry": 1.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Sweatshirt|x110": {
+   "summary": {
+    "forecast_gap_pct": -19,
+    "initial_buy_gap_units": 11510,
+    "leftover_gap_mtry": 0.1,
+    "gap_after_purchases_mtry": 2.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jeans|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -45,
+    "initial_buy_gap_units": -67990,
+    "leftover_gap_mtry": -11.4,
+    "gap_after_purchases_mtry": -19.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jeans|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -12,
+    "initial_buy_gap_units": 560,
+    "leftover_gap_mtry": 0.8,
+    "gap_after_purchases_mtry": -3.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jeans|bias": {
+   "summary": {
+    "forecast_gap_pct": -7,
+    "initial_buy_gap_units": 12260,
+    "leftover_gap_mtry": 2.7,
+    "gap_after_purchases_mtry": 1.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jeans|x110": {
+   "summary": {
+    "forecast_gap_pct": -3,
+    "initial_buy_gap_units": 20990,
+    "leftover_gap_mtry": 5.0,
+    "gap_after_purchases_mtry": 2.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trousers|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -23,
+    "initial_buy_gap_units": -10690,
+    "leftover_gap_mtry": -2.0,
+    "gap_after_purchases_mtry": -7.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trousers|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": 21,
+    "initial_buy_gap_units": 33280,
+    "leftover_gap_mtry": 4.2,
+    "gap_after_purchases_mtry": 0.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trousers|bias": {
+   "summary": {
+    "forecast_gap_pct": -7,
+    "initial_buy_gap_units": 5050,
+    "leftover_gap_mtry": 0.7,
+    "gap_after_purchases_mtry": 0.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trousers|x110": {
+   "summary": {
+    "forecast_gap_pct": -3,
+    "initial_buy_gap_units": 7140,
+    "leftover_gap_mtry": 1.0,
+    "gap_after_purchases_mtry": 1.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jacket|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -19,
+    "initial_buy_gap_units": -7420,
+    "leftover_gap_mtry": -5.6,
+    "gap_after_purchases_mtry": 1.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jacket|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": 18,
+    "initial_buy_gap_units": 18280,
+    "leftover_gap_mtry": 5.6,
+    "gap_after_purchases_mtry": 1.2
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jacket|bias": {
+   "summary": {
+    "forecast_gap_pct": -1,
+    "initial_buy_gap_units": 4980,
+    "leftover_gap_mtry": 0.5,
+    "gap_after_purchases_mtry": 1.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Jacket|x110": {
+   "summary": {
+    "forecast_gap_pct": 3,
+    "initial_buy_gap_units": 8380,
+    "leftover_gap_mtry": 2.1,
+    "gap_after_purchases_mtry": 1.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Coat|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -46,
+    "initial_buy_gap_units": -28900,
+    "leftover_gap_mtry": -5.7,
+    "gap_after_purchases_mtry": -16.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Coat|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -23,
+    "initial_buy_gap_units": -5190,
+    "leftover_gap_mtry": -1.6,
+    "gap_after_purchases_mtry": -2.2
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Coat|bias": {
+   "summary": {
+    "forecast_gap_pct": -13,
+    "initial_buy_gap_units": 7360,
+    "leftover_gap_mtry": 2.4,
+    "gap_after_purchases_mtry": 2.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Coat|x110": {
+   "summary": {
+    "forecast_gap_pct": -10,
+    "initial_buy_gap_units": 10030,
+    "leftover_gap_mtry": 3.3,
+    "gap_after_purchases_mtry": 3.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trench Coat|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -50,
+    "initial_buy_gap_units": -34890,
+    "leftover_gap_mtry": -5.6,
+    "gap_after_purchases_mtry": -17.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trench Coat|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -30,
+    "initial_buy_gap_units": -17180,
+    "leftover_gap_mtry": -2.6,
+    "gap_after_purchases_mtry": -7.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trench Coat|bias": {
+   "summary": {
+    "forecast_gap_pct": -9,
+    "initial_buy_gap_units": 5920,
+    "leftover_gap_mtry": 1.6,
+    "gap_after_purchases_mtry": 1.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Trench Coat|x110": {
+   "summary": {
+    "forecast_gap_pct": -6,
+    "initial_buy_gap_units": 9530,
+    "leftover_gap_mtry": 2.4,
+    "gap_after_purchases_mtry": 2.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Bag|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -46,
+    "initial_buy_gap_units": -5980,
+    "leftover_gap_mtry": -0.4,
+    "gap_after_purchases_mtry": -1.2
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Bag|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -12,
+    "initial_buy_gap_units": 4820,
+    "leftover_gap_mtry": 0.1,
+    "gap_after_purchases_mtry": 0.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Bag|bias": {
+   "summary": {
+    "forecast_gap_pct": -22,
+    "initial_buy_gap_units": 1530,
+    "leftover_gap_mtry": 0.2,
+    "gap_after_purchases_mtry": 0.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Bag|x110": {
+   "summary": {
+    "forecast_gap_pct": -19,
+    "initial_buy_gap_units": 2620,
+    "leftover_gap_mtry": 0.3,
+    "gap_after_purchases_mtry": 0.2
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Scarf|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -47,
+    "initial_buy_gap_units": -5590,
+    "leftover_gap_mtry": -0.3,
+    "gap_after_purchases_mtry": -0.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Scarf|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -28,
+    "initial_buy_gap_units": 70,
+    "leftover_gap_mtry": -0.1,
+    "gap_after_purchases_mtry": 0.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Scarf|bias": {
+   "summary": {
+    "forecast_gap_pct": -23,
+    "initial_buy_gap_units": 1950,
+    "leftover_gap_mtry": 0.1,
+    "gap_after_purchases_mtry": 0.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Scarf|x110": {
+   "summary": {
+    "forecast_gap_pct": -21,
+    "initial_buy_gap_units": 2650,
+    "leftover_gap_mtry": 0.2,
+    "gap_after_purchases_mtry": 0.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Belt|last_sales": {
+   "summary": {
+    "forecast_gap_pct": -39,
+    "initial_buy_gap_units": -3310,
+    "leftover_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": -0.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "last year's sales",
+    "note": "It orders the units that sold before the markdown in the same season last year and did not come back. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Belt|rebuilt": {
+   "summary": {
+    "forecast_gap_pct": -20,
+    "initial_buy_gap_units": -90,
+    "leftover_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "last year's rebuilt demand, with growth",
+    "note": "It puts back the sales lost while the shelf was empty and adds growth on top: the measured growth where it could be measured, the target where it could not. It does not take out last year's promotions. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Belt|bias": {
+   "summary": {
+    "forecast_gap_pct": -16,
+    "initial_buy_gap_units": 460,
+    "leftover_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "Lumoda's plan, corrected by its measured error",
+    "note": "It takes each category's share from Lumoda's plan. It measures how far the plan fell short in past seasons and scales every category up by the same ratio. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  },
+  "Belt|x110": {
+   "summary": {
+    "forecast_gap_pct": -12,
+    "initial_buy_gap_units": 850,
+    "leftover_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "Lumoda's plan, a flat 10% more",
+    "note": "It measures nothing and asks for 10% more than Lumoda in every category. If the supplier's capacity is full, the increase comes out smaller. The total of the three completed seasons, the median of five separate streams of customers."
+   }
+  }
+ }
+}

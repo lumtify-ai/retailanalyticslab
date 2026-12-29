@@ -1,0 +1,207 @@
+---
+title: Who can know the growth?
+type: explainer
+order: 4
+summary: >-
+  After the clean-up a single number shifts the whole budget up or down. We
+  measured it, wrote a range for it, and the truth fell outside the range. The
+  tree model could not tell either. What should you write when you do not know
+  a number?
+author: Sabri Suyunu
+status: published
+---
+
+How much will we grow next summer? Pelin's budget has a single cell set aside for that question,
+and every line is multiplied by that cell. In this article we ask who can write what in that cell,
+and on the strength of what.
+
+Let us first see how much the cell matters. In the last article we cleaned up last year and brought
+the error down to 8.8%. Had the right number been written in the growth cell, with nothing else
+touched, it would have been 7.1%. In the third summer the difference is larger still: 7.1% again,
+where we had 12.4%. Close to half of that summer's error came from a single cell.
+
+## The cake and the slices
+
+The budget holds two separate questions. How big will the cake be? How will the cake be sliced?
+
+The slices, that is the share of online or the share of a month once its promotions have been
+taken out, move less from year to year. Once last year is cleaned up we find the slices more or
+less. Not perfectly, and most of the error that remains comes from there. But at least there is
+somewhere to look.
+
+For the size of the cake there is nowhere to look. And when the wrong number goes into the cell the
+error is of another kind: every line is wrong at the same moment, in the same direction. If you are
+wrong on a slice, what March has too many of makes up to some extent for what May is short of. If
+you are wrong on the cake, every shelf is short and nobody has a surplus.
+
+## The average of six months
+
+Let us take the decision for the third summer. We have a year and a half of sales. We can compare
+the first six months of this year with the same months of last year.
+
+To make the comparison fair we set two rules. Only stores that stayed open in both years are
+counted. And the effect of promotions is taken out of both sides. This is called like-for-like
+growth. A newly opened store grows your revenue, but the same store will not open again next
+summer.
+
+```python
+# demand_forecast/monthly.py (simplified)
+base = sales / promotion_multiplier
+same = (opening < start_of_data) & closing.isna() & refit.isna()
+growth = base[this_year, same].sum() / base[last_year, same].sum()
+```
+
+The result: 2.9%. Pelin hesitates before writing it in the cell.
+
+"Our target was six."
+
+"We measured it, and it didn't even come to three," says Pars.
+
+Pelin writes three. That summer comes and goes. Looking back, the number that should have been
+written in the cell turns out to be 16.9%.
+
+## Let us write a range
+
+Pars's first correction is to write a range in place of a single number. Each of the six months has
+a growth of its own. The worst month is 3.6% below last year, the best 7.6% above. So let us say
+"three per cent, but somewhere between minus four and plus eight".
+
+That is a more honest answer than a single number. It is still wrong. The truth fell far outside
+the range.
+
+Let us look at all four decisions. The table is from the data set we published.
+
+| Decision | What we wrote in the cell | Where it came from | What should have been written |
+|---|---:|---|---:|
+| Second summer | +6.0% | target | +2.7% |
+| Second winter | +6.0% | target | +13.0% |
+| Third summer | +2.9% | six months measured | +16.9% |
+| Third winter | +8.1% | twelve months measured | +11.7% |
+
+At two decisions we were three or four points out, at the other two seven and fourteen. At the last
+decision the truth stayed inside the range. But at that decision the months we measured were spread
+between a fall of 3.7% and a rise of 21.7%. A range that wide covers every answer, and so it tells
+nobody anything.
+
+"Then let's measure over a longer period," says Pelin.
+
+"With what?" says Pars. "To measure growth you have to see the same month twice. With a year and a
+half of records only six months have been lived through twice."
+
+A long history would help, but it would not solve everything either. The growth of three years ago
+describes the collection and the stores of three years ago.
+
+A range drawn from a short history knows only what happened in that short history. It is like
+watching the sea for six months and saying "the waves are half a metre at most". You have not seen
+a storm; you have measured the waves you saw.
+
+## Where did this growth come from?
+
+"What happened to my stores that summer?" says Pelin. "Did more people come through the door, or
+did the goods on the rail take off?"
+
+"Both," says Pars.
+
+More than two thirds of sales come from products like T-shirts and jeans that stay on the shelf all
+year. Those grew by 15.8%. Nothing about them is new; they simply sold more. That summer's new
+products, meanwhile, grew by 19.3%.
+
+Look inside the new products and the picture gets more tangled still. By the hidden record, demand
+for skirts went from 130.1 thousand to 254.4 thousand, almost doubling. Shirts went from 185.2
+thousand to 194.5 thousand, in other words almost stood still. Some of it comes from promotions,
+some from that year's styles.
+
+This is where you can see why the cell is hard. The record of the past six months could not have
+shown that the new products would take off, because those products were not on the rail yet. It
+could have shown that the old products would grow, but it did not. This number, which averaged three
+per cent, jumped in the autumn, a few months after our decision. On the decision day we could not
+have seen that.
+
+## Does the tree model know?
+
+Pelin's niece is studying artificial intelligence at university. On hearing about this at a family
+dinner the niece's eyes lit up. "You do this by hand?"
+
+That question is asked in every planning meeting these days. And it is mostly answered without
+trying: either "of course it's better" or "our business doesn't work like that". Neither is a
+measurement.
+
+We tried it. We gave the same sales to a tree model. A tree model is a method that splits the past
+with thousands of small questions like "is it a weekend, is there a promotion, is the store big"
+and learns the average of each compartment. It saw the calendar, the promotions, the store and the
+category. We filled the growth cell with the same number for it too.
+
+Over the four seasons its error came out at 10.1%. Worse than the 8.8% of our four-step
+calculation. Whisper the right level to both and the tree comes down to 8.0%, the simple
+calculation to 7.1%. The order does not change.
+
+"What am I going to tell my niece?" says Pelin.
+
+"That the model isn't bad," says Pars. "That the data is short."
+
+A tree model splits and averages what it has seen. It cannot write a level it has not seen. If the
+history is a year or two, each week has been lived through twice at most, and what the model
+learns from that week is more or less the sentence "this week was like this last year". We knew
+that already. If you have five years, hundreds of stores and a proper promotion record, the result
+may change. We tried with a history of between six months and two years, and that is as much as we
+can say.
+
+## Who can know?
+
+What is left is the knowledge that is not in the record. Is there anyone who has it?
+
+"I'd thought the skirts would take off," says Banu.
+
+"Who did you tell?"
+
+"Nobody. You didn't ask."
+
+Banu goes to the trade fairs and sees what the supplier is sewing for its other customers. What Banu
+knows may be real knowledge. It may also be hindsight, because afterwards everyone remembers having
+known in advance which product would take off. The way to tell the two apart is to have the forecast
+written down before the season starts.
+
+And do not ask for a number. Ask: "Will skirts go up clearly on last year, stay the same, or go
+down?" Put the answer in the file with its date. Two seasons on you will see in which categories
+Banu knows better than the measurement. Listen to Banu there. In the others do not, and show Banu
+that too. Not to embarrass anyone. Knowing who is useful on which question does more good than
+taking everybody's average.
+
+At Lumoda we could not test this. The synthetic chain has no Banu, and no record of Banu's instinct.
+
+## What should we write in the cell?
+
+We suggest writing three things.
+
+First, a number. Like-for-like growth if you can measure it, the target if you cannot. Neither is
+very good. Had we always used the target at our four decisions, the error in the summer we measured
+would have been smaller.
+
+Second, a range. But a range drawn from your past decisions, not from the months. How big has the
+difference been so far between the number you wrote in the cell and the number that should have been
+written? In our runs it was seven points in the second winter and fourteen in the third summer.
+Write your margin of error as wide as your errors have been.
+
+Third, what you will do if you are wrong. If growth comes in above what you expected, which product
+will you reorder? If it comes in below, which one will you stop? When the weather forecast says it
+may or may not rain, nobody buys half an umbrella. They put the folding one in the bag.
+
+If nobody can know the growth, how is an order placed? In the next article we will see a surprising
+side of this: Lumoda's plan, it turns out, knew better than last year's sales that skirts would
+rise.
+
+## What is hard in your own data
+
+Defining the same store is harder than it looks. Is a store that moved, was enlarged, or had six
+months of metro construction outside its door the same store? Write the rule once and do not
+change it to suit the result. When growth comes out low, dropping a few stores from the list is
+very easy.
+
+Price rises get mixed into growth too. Lumoda has no inflation, and we count units. A chain that
+measures by revenue can take a price rise for growth. Measure in units and carry price on a
+separate line. Once the two are mixed, nobody can say which one changed.
+
+Lastly, do not let the target and the forecast sit in the same cell. Write them on separate lines,
+and add underneath who wrote each. The target is the number you want to happen. The forecast is the
+number you think will happen. In many chains one number comes out of the budget meeting, and
+everyone takes it for the other.
