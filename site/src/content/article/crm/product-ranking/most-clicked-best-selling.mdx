@@ -1,0 +1,130 @@
+---
+title: Most clicked, best selling
+type: explainer
+order: 5
+summary: >-
+  Clicks went up by more than half, but the best sellers came down from the top
+  of the list. We lace the two rankings together and look at how much of each
+  we can keep, and at the product with no sizes left.
+author: Sabri Suyunu
+status: published
+---
+
+Is the most clicked product the best selling product? In the third article we ordered the list by clicks and the numbers came out very well. Then Ece looked for the black trousers and found them at position 44. In this article we look at why they went down there, and order the list once more.
+
+## The black trousers
+
+In the women's bottoms list there is a pair of plain black high-waisted trousers. Around the time the burgundy skirt came out they were seventh. In two weeks they got 764 clicks. In the same list the burgundy skirt, around position 33, got 3,055. The interest of the trousers is 1.2. The average of the list is 14.2.
+
+Going by clicks, these trousers have no business being high up.
+
+In the same two weeks they sold 613 online. The skirt, 275.
+
+"Everybody has a pair in the wardrobe," says Banu. "When they wear out you buy another. You don't even look at the photo."
+
+"Plenty look at the skirt, few buy it," says Ece.
+
+"Everybody looks at the skirt. I look at it too. I've nowhere to wear it."
+
+This is not the oddity of one product. In Lumoda's online shop there are 7.6 purchases to a hundred clicks on average. In the Basic line, which the trousers belong to, 11.5; in the seasonal collection 5.9. But do not derive a rule that "a basic product is clicked little and sells a lot": in the NOS line, which stays on the shelf every season, it is 5.2. The difference lies in the product more than in the line. Taking the products one by one, a tenth of them have more than 37.2 purchases to a hundred clicks.
+
+We put the ten best selling products of women's tops next to the ten that get the most interest. They have no product in common. Not one.
+
+The rule is not as harsh as that in every list. In the closest list, unisex bottoms, six of the ten products are shared. But in no list did we see anything that would let you say "the most clicked is the best seller anyway".
+
+Let us add a caveat here. At Lumoda both the sales and the clicks are produced by a rule. Both rules start from the product's appeal, and then each adds its own sums on top. That the two come so far apart may be peculiar to our data; in a real shop they may stand closer to each other. In the last article we describe how to look at how close they are in your own record.
+
+## What do we give, what do we get?
+
+The top positions are limited. To put one product there you bring another down. The table of clicks showed what we gained; it did not show what we gave.
+
+To see that we set a second measure. Every day we look at the units sold online and ask: how many of them were of a product that stood in the first ten positions of the list that day? In Lumoda's list, 55.8%. More than half of what the customer buys stands at the head of the list.
+
+Ordered by corrected interest, it falls to 38.1%. The best list by clicks has pushed a good many of the products the customer actually buys downwards.
+
+"So would sales have fallen?" says Ece.
+
+"I don't know," says Pars. "Our data doesn't know either."
+
+Here we need to stop and speak plainly. In Lumoda's simulation how many units will be sold is settled before the list is ordered. Whichever ranking we put in, sales do not change. In a real shop, if you bring the trousers down from seventh to position 44, some customers will not search for them and will leave. How many leave, we cannot learn from this data. That is why we write no money in this series. The second measure is not a forecast, it is a precaution. The smaller it gets, the less we know about what we are getting into.
+
+## The zip
+
+We have two rankings. One of the best sellers, one of the products that get the most interest. Both have a case.
+
+"What if we showed one in the morning and the other in the afternoon?" says Ece.
+
+"A customer who comes in twice on the same day would find the shop had moved," says Pars. "Let's put both in the same list."
+
+The simplest compromise is to take turns: the best seller in first place, the product with the most interest in second, the second best seller in third. A product that is in both rankings is written once, and when its turn comes the next product of that ranking is taken. Like the teeth of a zip.
+
+```python
+# product_ranking/methods.py (simplified)
+def zip_up(best_selling, most_interest):
+    a, b, ranking = iter(best_selling), iter(most_interest), []
+    while len(ranking) < len(best_selling):
+        for source in (a, b):                     # one from each in turn; skip a product already taken
+            product = next((p for p in source if p not in ranking), None)
+            if product is not None:
+                ranking.append(product)
+    return ranking
+```
+
+There is one more way. Multiplying the two numbers: the product's interest times the sales of the last seven days. What is good at both rises; what is good at only one stays in the middle.
+
+| List | Clicks | Share of units sold from the first 10 | Clicks on a size in stock |
+|---|---:|---:|---:|
+| Lumoda | 84.7 | 55.8% | 79.2 |
+| Corrected interest | 133.2 | 38.1% | 110.7 |
+| Zip | 114.0 | 49.1% | 97.5 |
+| Interest × sales | 113.7 | 50.2% | 103.4 |
+
+The zip keeps more than half of the gain in clicks: 34.6% more than Lumoda. The fall of the best sellers from the top shrinks to less than half: a drop of close to eighteen points becomes one of seven. Interest × sales lands in almost the same place.
+
+We had not written these two rows at the start. We added them when we saw, in the first two-month trial, how little clicks had to do with sales, and then we ran the two years. We did not change our headline. Our recommendation, though, looks at this table.
+
+"Did we need to work out the position's share at all, then?" says Ece. "What if we put raw clicks on one side of the zip?"
+
+We tried that too, adding it after we had seen the two-month results of the others. The zip built with corrected interest brings 3.5% more clicks in total. For new products the difference is large: 36.3%. The same answer as in the third article. If you are in a hurry, start with raw clicks; if you have many new products, apply the correction.
+
+## The product with no sizes left
+
+The last column of the table looks at another question. The customer clicked, the page opened, the size is not there. Who did that click help?
+
+We looked at how many of the clicked product's sizes are in the warehouse. In Lumoda's list 6.5% of the clicks fall on a size that is not there. With corrected interest, 16.9%. The customer still likes the product that has run out and clicks it, and we keep the liked product high up. A list that looks at sales avoids this mistake without being told to. A product whose sizes have gone cannot sell, and what cannot sell goes down.
+
+We also tried putting a rule into Lumoda's list by hand: a product with fewer than half its sizes left goes to the end. Clicks on a size in stock went up by only 0.3%. Sales were already doing that job.
+
+In the list that looks at interest, though, it works. Multiply the product's interest by the share of its sizes in the warehouse and you give up 3.4% of the total clicks, and clicks on a size in stock go up by 3.6%. This column of the table is also where interest × sales beats the zip most clearly. Sales are built into it, so a product that has run out of sizes comes down by itself.
+
+We put the same correction on the interest side of the zip too; this was another trial we added afterwards. Clicks on a size in stock went up a little, and the total went down by more than that. It still did not catch up with interest × sales.
+
+Which you want is a matter of preference. A customer who clicks a product with no size may be annoyed and leave. That customer may also press the "tell me when it's back" button and return. If you have such a button, keeping the liked product high up is not wasted. If you do not, bring it down.
+
+## Which one should we set up?
+
+"Give me one," says Ece. "There's the Monday meeting."
+
+By the table, interest × sales is one step ahead. It is level with the zip on clicks, keeps the best sellers a little higher up, and is better at weeding out products with no sizes left. The only place where the zip is better is the new product: under interest × sales new products get 11.9% fewer clicks. The reason is plain: a new product has no sales, and it is multiplied by a tiny number. Banu's worry of the first day comes back.
+
+We would start with the zip. The reason is not the table but how easy it is to explain. "One position from the best sellers, one from the products with the most interest." You say that in a meeting and everyone understands. When somebody asks "why is my product sixth", the answer is one sentence. For interest × sales you would have to open a page.
+
+"What if the board asks why clicks are up 35% and not 57%?" says Ece.
+
+"You say we gave the difference to the black trousers," says Pars. "They sell every week."
+
+The decision may come out differently in your list. On [the demo page](/crm/product-ranking/demo/) choose a list and a rule and see how the two measures move. In women's tops the trade-off is very sharp. In accessories the list is short, and whichever rule you put in, the best sellers are in the first ten anyway.
+
+Ece opens the zipped list. Grey shorts in first place. A pair of jeans in second. The black trousers a little further down. And the burgundy skirt at position sixteen.
+
+"Sixteen," says Banu. "That'll do. Where would you have put it?"
+
+"I don't put it anywhere," says Ece, laughing. "The zip does."
+
+## What is hard in your data
+
+In your shop, sales depend on the list. That means a loop we did not see at Lumoda. What is at the top sells, and what sells stays at the top. So the "best seller" ranking itself carries the position's share too. You may need to correct sales just as you correct clicks. The calculation is the same, with sales put in place of clicks, but because sales are sparser it needs a longer record.
+
+Take care when you look at purchases per hundred clicks. There is the customer who sees a product somewhere and buys it another day without searching. There is the one who lands straight on the product page from an advert. Their clicks do not show in the list; their purchases do. The interest of the black trousers may have come out lower than it is.
+
+There are returns too. If the dress that is clicked a lot sells a lot and comes back a lot, it is worth asking what it is doing at the top of the list. Count sales net of returns. And because returns come late, the sales of the last few days always look better than they are; do not forget that either.

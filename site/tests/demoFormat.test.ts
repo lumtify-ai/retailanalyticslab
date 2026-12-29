@@ -137,6 +137,14 @@ describe('demoValue', () => {
     expect(demoValue('leftover_gap_mtry', 2)).toBe('+2.0')
   })
 
+  it('prints the product ranking clicks to one decimal, the click difference signed and the shares whole', () => {
+    expect(demoValue('clicks_100', 114)).toBe('114.0')
+    expect(demoValue('click_difference_pct', 35)).toBe('+35')
+    expect(demoValue('click_difference_pct', 0)).toBe('0')
+    expect(demoValue('top10_sales_pct', 49)).toBe('49')
+    expect(demoValue('sized_clicks_100', 97.5)).toBe('97.5')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],

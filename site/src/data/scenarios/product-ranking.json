@@ -1,0 +1,983 @@
+{
+ "version": "Turkish edition 7b93ada2ffc3",
+ "parameters": [
+  {
+   "name": "list",
+   "label": "Which list?",
+   "values": [
+    "Men's Accessories",
+    "Women's Accessories",
+    "Men's Bottoms",
+    "Women's Bottoms",
+    "Unisex Bottoms",
+    "Men's Outerwear",
+    "Women's Outerwear",
+    "Women's Dresses and Jumpsuits",
+    "Men's Tops",
+    "Women's Tops",
+    "Unisex Tops"
+   ],
+   "value_labels": {
+    "Men's Accessories": "Men's Accessories",
+    "Women's Accessories": "Women's Accessories",
+    "Men's Bottoms": "Men's Bottoms",
+    "Women's Bottoms": "Women's Bottoms",
+    "Unisex Bottoms": "Unisex Bottoms",
+    "Men's Outerwear": "Men's Outerwear",
+    "Women's Outerwear": "Women's Outerwear",
+    "Women's Dresses and Jumpsuits": "Women's Dresses and Jumpsuits",
+    "Men's Tops": "Men's Tops",
+    "Women's Tops": "Women's Tops",
+    "Unisex Tops": "Unisex Tops"
+   },
+   "start": "Women's Bottoms"
+  },
+  {
+   "name": "rule",
+   "label": "What should the list be ordered by?",
+   "values": [
+    "lumoda",
+    "clicks",
+    "corrected",
+    "zip",
+    "zip_sized",
+    "multiplied"
+   ],
+   "value_labels": {
+    "lumoda": "sales of the last 7 days (Lumoda)",
+    "clicks": "clicks of the last 7 days",
+    "corrected": "corrected interest",
+    "zip": "zip: one best seller, one with most interest",
+    "zip_sized": "zip, sizes in stock first",
+    "multiplied": "interest × sales"
+   },
+   "start": "lumoda"
+  }
+ ],
+ "results": {
+  "Men's Accessories|lumoda": {
+   "summary": {
+    "clicks_100": 12.8,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 99,
+    "sized_clicks_100": 12.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Accessories",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Accessories|clicks": {
+   "summary": {
+    "clicks_100": 15.2,
+    "click_difference_pct": 19,
+    "top10_sales_pct": 98,
+    "sized_clicks_100": 15.2
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Accessories",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Accessories|corrected": {
+   "summary": {
+    "clicks_100": 15.5,
+    "click_difference_pct": 22,
+    "top10_sales_pct": 98,
+    "sized_clicks_100": 15.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Accessories",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Accessories|zip": {
+   "summary": {
+    "clicks_100": 14.1,
+    "click_difference_pct": 11,
+    "top10_sales_pct": 98,
+    "sized_clicks_100": 14.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Accessories",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Accessories|zip_sized": {
+   "summary": {
+    "clicks_100": 14.1,
+    "click_difference_pct": 11,
+    "top10_sales_pct": 98,
+    "sized_clicks_100": 14.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Accessories",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Accessories|multiplied": {
+   "summary": {
+    "clicks_100": 13.7,
+    "click_difference_pct": 7,
+    "top10_sales_pct": 98,
+    "sized_clicks_100": 13.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Accessories",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Accessories|lumoda": {
+   "summary": {
+    "clicks_100": 35.8,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 92,
+    "sized_clicks_100": 35.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Accessories",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Accessories|clicks": {
+   "summary": {
+    "clicks_100": 42.3,
+    "click_difference_pct": 18,
+    "top10_sales_pct": 87,
+    "sized_clicks_100": 42.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Accessories",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Accessories|corrected": {
+   "summary": {
+    "clicks_100": 43.3,
+    "click_difference_pct": 21,
+    "top10_sales_pct": 87,
+    "sized_clicks_100": 43.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Accessories",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Accessories|zip": {
+   "summary": {
+    "clicks_100": 39.5,
+    "click_difference_pct": 10,
+    "top10_sales_pct": 90,
+    "sized_clicks_100": 39.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Accessories",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Accessories|zip_sized": {
+   "summary": {
+    "clicks_100": 39.5,
+    "click_difference_pct": 10,
+    "top10_sales_pct": 90,
+    "sized_clicks_100": 39.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Accessories",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Accessories|multiplied": {
+   "summary": {
+    "clicks_100": 40.5,
+    "click_difference_pct": 13,
+    "top10_sales_pct": 91,
+    "sized_clicks_100": 40.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Accessories",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Bottoms|lumoda": {
+   "summary": {
+    "clicks_100": 80.8,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 65,
+    "sized_clicks_100": 72.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Bottoms",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Bottoms|clicks": {
+   "summary": {
+    "clicks_100": 123.6,
+    "click_difference_pct": 53,
+    "top10_sales_pct": 48,
+    "sized_clicks_100": 100.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Bottoms",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Bottoms|corrected": {
+   "summary": {
+    "clicks_100": 126.2,
+    "click_difference_pct": 56,
+    "top10_sales_pct": 47,
+    "sized_clicks_100": 101.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Bottoms",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Bottoms|zip": {
+   "summary": {
+    "clicks_100": 112.2,
+    "click_difference_pct": 39,
+    "top10_sales_pct": 57,
+    "sized_clicks_100": 92.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Bottoms",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Bottoms|zip_sized": {
+   "summary": {
+    "clicks_100": 109.7,
+    "click_difference_pct": 36,
+    "top10_sales_pct": 59,
+    "sized_clicks_100": 93.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Bottoms",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Bottoms|multiplied": {
+   "summary": {
+    "clicks_100": 105.9,
+    "click_difference_pct": 31,
+    "top10_sales_pct": 58,
+    "sized_clicks_100": 90.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Bottoms",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Bottoms|lumoda": {
+   "summary": {
+    "clicks_100": 117.5,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 59,
+    "sized_clicks_100": 110.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Bottoms",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Bottoms|clicks": {
+   "summary": {
+    "clicks_100": 155.0,
+    "click_difference_pct": 32,
+    "top10_sales_pct": 44,
+    "sized_clicks_100": 133.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Bottoms",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Bottoms|corrected": {
+   "summary": {
+    "clicks_100": 158.5,
+    "click_difference_pct": 35,
+    "top10_sales_pct": 42,
+    "sized_clicks_100": 134.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Bottoms",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Bottoms|zip": {
+   "summary": {
+    "clicks_100": 143.0,
+    "click_difference_pct": 22,
+    "top10_sales_pct": 53,
+    "sized_clicks_100": 124.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Bottoms",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Bottoms|zip_sized": {
+   "summary": {
+    "clicks_100": 140.0,
+    "click_difference_pct": 19,
+    "top10_sales_pct": 55,
+    "sized_clicks_100": 126.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Bottoms",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Bottoms|multiplied": {
+   "summary": {
+    "clicks_100": 143.3,
+    "click_difference_pct": 22,
+    "top10_sales_pct": 56,
+    "sized_clicks_100": 130.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Bottoms",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Bottoms|lumoda": {
+   "summary": {
+    "clicks_100": 70.8,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 66.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Bottoms",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Bottoms|clicks": {
+   "summary": {
+    "clicks_100": 72.7,
+    "click_difference_pct": 3,
+    "top10_sales_pct": 96,
+    "sized_clicks_100": 67.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Bottoms",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Bottoms|corrected": {
+   "summary": {
+    "clicks_100": 73.2,
+    "click_difference_pct": 3,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 68.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Bottoms",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Bottoms|zip": {
+   "summary": {
+    "clicks_100": 72.0,
+    "click_difference_pct": 2,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 67.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Bottoms",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Bottoms|zip_sized": {
+   "summary": {
+    "clicks_100": 71.6,
+    "click_difference_pct": 1,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 67.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Bottoms",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Bottoms|multiplied": {
+   "summary": {
+    "clicks_100": 72.2,
+    "click_difference_pct": 2,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 68.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Bottoms",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Outerwear|lumoda": {
+   "summary": {
+    "clicks_100": 26.5,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 93,
+    "sized_clicks_100": 16.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Outerwear",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Outerwear|clicks": {
+   "summary": {
+    "clicks_100": 30.2,
+    "click_difference_pct": 14,
+    "top10_sales_pct": 91,
+    "sized_clicks_100": 17.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Outerwear",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Outerwear|corrected": {
+   "summary": {
+    "clicks_100": 31.5,
+    "click_difference_pct": 19,
+    "top10_sales_pct": 92,
+    "sized_clicks_100": 18.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Outerwear",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Outerwear|zip": {
+   "summary": {
+    "clicks_100": 28.7,
+    "click_difference_pct": 8,
+    "top10_sales_pct": 93,
+    "sized_clicks_100": 17.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Outerwear",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Outerwear|zip_sized": {
+   "summary": {
+    "clicks_100": 28.2,
+    "click_difference_pct": 6,
+    "top10_sales_pct": 93,
+    "sized_clicks_100": 17.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Outerwear",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Outerwear|multiplied": {
+   "summary": {
+    "clicks_100": 29.8,
+    "click_difference_pct": 12,
+    "top10_sales_pct": 93,
+    "sized_clicks_100": 18.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Outerwear",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Outerwear|lumoda": {
+   "summary": {
+    "clicks_100": 24.1,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 84,
+    "sized_clicks_100": 17.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Outerwear",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Outerwear|clicks": {
+   "summary": {
+    "clicks_100": 39.2,
+    "click_difference_pct": 63,
+    "top10_sales_pct": 71,
+    "sized_clicks_100": 27.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Outerwear",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Outerwear|corrected": {
+   "summary": {
+    "clicks_100": 40.5,
+    "click_difference_pct": 68,
+    "top10_sales_pct": 69,
+    "sized_clicks_100": 28.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Outerwear",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Outerwear|zip": {
+   "summary": {
+    "clicks_100": 31.5,
+    "click_difference_pct": 31,
+    "top10_sales_pct": 81,
+    "sized_clicks_100": 22.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Outerwear",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Outerwear|zip_sized": {
+   "summary": {
+    "clicks_100": 30.9,
+    "click_difference_pct": 28,
+    "top10_sales_pct": 82,
+    "sized_clicks_100": 23.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Outerwear",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Outerwear|multiplied": {
+   "summary": {
+    "clicks_100": 33.7,
+    "click_difference_pct": 40,
+    "top10_sales_pct": 81,
+    "sized_clicks_100": 24.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Outerwear",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Dresses and Jumpsuits|lumoda": {
+   "summary": {
+    "clicks_100": 71.6,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 82,
+    "sized_clicks_100": 57.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Dresses and Jumpsuits",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Dresses and Jumpsuits|clicks": {
+   "summary": {
+    "clicks_100": 111.3,
+    "click_difference_pct": 55,
+    "top10_sales_pct": 51,
+    "sized_clicks_100": 80.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Dresses and Jumpsuits",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Dresses and Jumpsuits|corrected": {
+   "summary": {
+    "clicks_100": 114.5,
+    "click_difference_pct": 60,
+    "top10_sales_pct": 50,
+    "sized_clicks_100": 81.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Dresses and Jumpsuits",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Dresses and Jumpsuits|zip": {
+   "summary": {
+    "clicks_100": 94.5,
+    "click_difference_pct": 32,
+    "top10_sales_pct": 76,
+    "sized_clicks_100": 70.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Dresses and Jumpsuits",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Dresses and Jumpsuits|zip_sized": {
+   "summary": {
+    "clicks_100": 90.4,
+    "click_difference_pct": 26,
+    "top10_sales_pct": 77,
+    "sized_clicks_100": 72.5
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Dresses and Jumpsuits",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Dresses and Jumpsuits|multiplied": {
+   "summary": {
+    "clicks_100": 90.0,
+    "click_difference_pct": 26,
+    "top10_sales_pct": 78,
+    "sized_clicks_100": 69.4
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Dresses and Jumpsuits",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Tops|lumoda": {
+   "summary": {
+    "clicks_100": 109.2,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 64,
+    "sized_clicks_100": 102.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Tops",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Tops|clicks": {
+   "summary": {
+    "clicks_100": 152.6,
+    "click_difference_pct": 40,
+    "top10_sales_pct": 41,
+    "sized_clicks_100": 136.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Tops",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Tops|corrected": {
+   "summary": {
+    "clicks_100": 154.6,
+    "click_difference_pct": 42,
+    "top10_sales_pct": 40,
+    "sized_clicks_100": 135.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Tops",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Tops|zip": {
+   "summary": {
+    "clicks_100": 135.9,
+    "click_difference_pct": 24,
+    "top10_sales_pct": 55,
+    "sized_clicks_100": 120.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Tops",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Tops|zip_sized": {
+   "summary": {
+    "clicks_100": 134.1,
+    "click_difference_pct": 23,
+    "top10_sales_pct": 56,
+    "sized_clicks_100": 122.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Tops",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Men's Tops|multiplied": {
+   "summary": {
+    "clicks_100": 143.4,
+    "click_difference_pct": 31,
+    "top10_sales_pct": 54,
+    "sized_clicks_100": 131.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Men's Tops",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Tops|lumoda": {
+   "summary": {
+    "clicks_100": 87.5,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 32,
+    "sized_clicks_100": 85.7
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Tops",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Tops|clicks": {
+   "summary": {
+    "clicks_100": 165.8,
+    "click_difference_pct": 89,
+    "top10_sales_pct": 17,
+    "sized_clicks_100": 139.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Tops",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Tops|corrected": {
+   "summary": {
+    "clicks_100": 175.0,
+    "click_difference_pct": 100,
+    "top10_sales_pct": 14,
+    "sized_clicks_100": 142.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Tops",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Tops|zip": {
+   "summary": {
+    "clicks_100": 140.9,
+    "click_difference_pct": 61,
+    "top10_sales_pct": 25,
+    "sized_clicks_100": 119.3
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Tops",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Tops|zip_sized": {
+   "summary": {
+    "clicks_100": 134.0,
+    "click_difference_pct": 53,
+    "top10_sales_pct": 27,
+    "sized_clicks_100": 124.1
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Tops",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Women's Tops|multiplied": {
+   "summary": {
+    "clicks_100": 137.1,
+    "click_difference_pct": 57,
+    "top10_sales_pct": 26,
+    "sized_clicks_100": 128.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Women's Tops",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Tops|lumoda": {
+   "summary": {
+    "clicks_100": 45.7,
+    "click_difference_pct": 0,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 42.0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Tops",
+    "name": "sales of the last 7 days (Lumoda)",
+    "note": "Whatever sold most online in the last seven days goes to the top. A new product starts at the bottom. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Tops|clicks": {
+   "summary": {
+    "clicks_100": 48.5,
+    "click_difference_pct": 6,
+    "top10_sales_pct": 95,
+    "sized_clicks_100": 42.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Tops",
+    "name": "clicks of the last 7 days",
+    "note": "Whatever was clicked most in the last seven days goes to the top. The position's share is not taken out. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Tops|corrected": {
+   "summary": {
+    "clicks_100": 49.0,
+    "click_difference_pct": 7,
+    "top10_sales_pct": 95,
+    "sized_clicks_100": 42.8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Tops",
+    "name": "corrected interest",
+    "note": "Clicks are divided by impressions and by the share of the position the product stood in. A product that has been seen little leans on the average of its category. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Tops|zip": {
+   "summary": {
+    "clicks_100": 47.7,
+    "click_difference_pct": 4,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 42.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Tops",
+    "name": "zip: one best seller, one with most interest",
+    "note": "One position goes to a best seller, the next to a product of high corrected interest. A product in both rankings is written once. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Tops|zip_sized": {
+   "summary": {
+    "clicks_100": 47.1,
+    "click_difference_pct": 3,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 42.9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Tops",
+    "name": "zip, sizes in stock first",
+    "note": "The same as the zip, but a product's interest is multiplied by the share of its sizes that the warehouse holds. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  },
+  "Unisex Tops|multiplied": {
+   "summary": {
+    "clicks_100": 46.7,
+    "click_difference_pct": 2,
+    "top10_sales_pct": 97,
+    "sized_clicks_100": 42.6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Unisex Tops",
+    "name": "interest × sales",
+    "note": "Corrected interest is multiplied by the sales of the last seven days. A product that is good at both rises. The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown."
+   }
+  }
+ }
+}

@@ -1489,7 +1489,7 @@ describe('the Returns Consolidation series', () => {
   })
 
   it('the demos of the other series did not change with the options and the drawing this series added', () => {
-    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's, Supplier Performance's and Demand Forecast's from their own first builds too. If a demo is changed on purpose, renew only its own.
+    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's, Supplier Performance's, Demand Forecast's and Product Ranking's from their own first builds too. If a demo is changed on purpose, renew only its own.
     const BEFORE: Record<string, string> = {
       'block-transfer': 'df779847c8de7291',
       'broken-size-transfer': 'fbcfb30563f0aa75',
@@ -1500,6 +1500,7 @@ describe('the Returns Consolidation series', () => {
       'markdown-calendar': '7ea495668dc132d6',
       'network-design': 'b287817eb64dfd3f',
       'opening-closing-transfer': '2409bdf9c8723be4',
+      'product-ranking': '8cb8d8023416a5c4',
       'returns-consolidation': 'c6bd12ad29917b2a',
       'route-optimisation': '219265d5f5665f68',
       'size-and-pack': 'a0939dbe126d733d',
@@ -2291,6 +2292,164 @@ describe('the Demand Forecast series', () => {
     expect(last).toContain('our data is cut off before that season ends')
     // The series page says what the data does not hold.
     expect(plain(read(`${ROOT_PATH}index.html`))).toContain('The fashion sense, the competitors and the weather forecast on a real planner')
+  })
+})
+
+describe('the Product Ranking series', () => {
+  const ROOT_PATH = 'crm/product-ranking/'
+  /** The six articles of the series, in order. */
+  const ARTICLES = [
+    'how-far-down-is-the-skirt',
+    'position-or-product',
+    'correcting-the-clicks',
+    'where-does-a-new-product-go',
+    'most-clicked-best-selling',
+    'how-success-is-measured',
+  ]
+  const TYPES = ['story', 'explainer', 'explainer', 'explainer', 'explainer', 'results']
+  const source = (slug: string) => readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  /** An article's text with the typographic quotes of the page written straight, so a sentence can be quoted here as typed. */
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`)).replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+
+  it('the series is tied to its map id; the stage lists the series, the overview links to the demo', () => {
+    const page = readFileSync(join(__dirname, '../src/content/series/crm/product-ranking.md'), 'utf-8')
+    const { content, data } = matter(page)
+    expect(data).toMatchObject({ title: 'Product Ranking', area: 'crm', algorithms: ['product-ranking'], demo: true })
+    expect(findAlgorithm('product-ranking')?.stage.slug).toBe('crm')
+    expect(read('crm/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}index.html`)).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    // No date, year or season code on the page.
+    expect(page.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it("demo: 11 lists × 6 rules, opens on Women's Bottoms and Lumoda's rule; cards and verdict from the scenario file; no script, no year", async () => {
+    const { default: data } = await import('../src/data/scenarios/product-ranking.json')
+    const { demoValue } = await import('../src/lib/demoFormat')
+    const html = read(`${ROOT_PATH}demo/index.html`)
+    const [list, rule] = data.parameters
+    expect([list.values.length, rule.values.length]).toEqual([11, 6])
+    expect(Object.keys(data.results)).toEqual(list.values.flatMap((l) => rule.values.map((r) => `${l}|${r}`)))
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => x.match(/value="([^"]+)"/)![1])
+    expect(checked).toEqual(["Women's Bottoms", 'lumoda'])
+    const LABEL: Record<string, string> = {
+      clicks_100: 'Clicks per 100 list views',
+      click_difference_pct: 'Click difference, against Lumoda (%)',
+      top10_sales_pct: 'Share of units sold from the first 10 positions (%)',
+      sized_clicks_100: 'Clicks on a size in stock, per 100 list views',
+    }
+    for (const [key, { summary, verdict }] of Object.entries(data.results)) {
+      const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+      expect(start, key).toBeGreaterThan(-1)
+      const next = html.indexOf('<div class="demo-result"', start + 1)
+      const part = html.slice(start, next > -1 ? next : html.indexOf('<p class="demo-note">', start))
+      expect(Object.keys(summary), key).toEqual(Object.keys(LABEL))
+      for (const [measure, value] of Object.entries(summary)) {
+        expect(part, `${key}: ${measure}`).toContain(`<dt>${LABEL[measure].replace(/'/g, '&#39;')}</dt><dd>${demoValue(measure, value)}</dd>`)
+      }
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      // Every card says over what it was measured, and that it shows no money.
+      expect(verdict.note, key).toContain('The average of two years, the median of five separate click streams. The ranking does not move sales, so no money is shown.')
+      expect(plain(part), key).not.toMatch(/\bMDL\d|\bTRY\b|lira/)
+    }
+    // Lumoda's own rule is the yardstick: its click difference is nil in every list.
+    for (const l of list.values) expect(data.results[`${l}|lumoda`].summary.click_difference_pct, l).toBe(0)
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html.slice(html.indexOf('<div class="demo"'))).match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the articles: all six published, in order and in place, in the words of the site', () => {
+    expect(seriesOrder('crm', 'product-ranking')).toEqual(ARTICLES)
+    ARTICLES.forEach((slug, i) => {
+      const data = articleData(`${ROOT_PATH}${slug}.mdx`)
+      expect([data.status, data.order, data.type], slug).toEqual(['published', i + 1, TYPES[i]])
+      const src = source(slug)
+      expect((src.match(/<Lumtify\b/g) ?? []).length, slug).toBe(i === ARTICLES.length - 1 ? 1 : 0)
+      // Option ids stay out of the prose; so do dates, years and season codes. Nothing here is replenishment.
+      expect(src.match(/\bMDL\d+\b|\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b|replenish/gi), slug).toBeNull()
+      // The cast take no gendered pronoun (owner's decision, 2026-12-06).
+      expect(src.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
+      // Dialogue is in double quotes, not behind a dash; no em dash anywhere.
+      expect(src.match(/^[—–-] |—/gm), slug).toBeNull()
+    })
+    const overview = read(`${ROOT_PATH}index.html`)
+    const spots = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(spots.every((spot) => spot > -1)).toBe(true)
+    expect([...spots].sort((a, b) => a - b)).toEqual(spots)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    expect(read(`${ROOT_PATH}${ARTICLES[4]}/index.html`)).toContain(`<a href="/${ROOT_PATH}demo/">`)
+  })
+
+  it('claims no money, names the price of reserving places, gives revenue its longer experiment and says what was added after the trials', () => {
+    // No money: the ranking does not move sales in this data.
+    expect(plain(read(`${ROOT_PATH}index.html`)).replace(/[‘’]/g, "'")).toContain('In Lumoda\'s data the ranking does not change sales. This series measures clicks and makes no claim about money')
+    for (const slug of ARTICLES) expect(text(slug), slug).not.toMatch(/\bTRY\b|\blira\b/)
+    const first = text('how-far-down-is-the-skirt')
+    expect(first).toContain('The ten products on that page hardly change from one week to the next')
+    const second = text('position-or-product')
+    // The same position in both lists: the list itself makes no difference here, and that need not hold elsewhere.
+    expect(second).toContain('In the category list they got 5.19 clicks per hundred impressions. In search, 5.20')
+    expect(second).toContain('That need not be so for you')
+    expect(second).toContain('It is as if the exam questions came out of the lecture notes')
+    expect(second).toContain('So trust the method, not the numbers')
+    const third = text('correcting-the-clicks')
+    // The headline, over what it was measured, and the expectation that failed.
+    expect(third).toContain('the list ordered by corrected interest gets 57.2% more clicks than Lumoda\'s. We played the same two years five times, and each time only the luck of the clicks changed')
+    expect(third).toContain('Most of the gain does not come from the correction')
+    expect(third).toContain('"It will come out worse than Lumoda\'s current list."')
+    expect(third).toContain('Our expectation did not hold')
+    expect(third).toContain('Raw clicks would have recognised the burgundy skirt too, but after close on two weeks')
+    expect(third).toContain('We cannot say it will be so on every site')
+    const fourth = text('where-does-a-new-product-go')
+    // The price of reserving places is paid by the other products.
+    expect(fourth).toContain('So who paid the price? The other products. Their clicks went down by 1.2%. Because what the new products brought was more than that, the total went up by 0.9%')
+    expect(fourth).toContain('Had we reserved the first four positions the sums might have changed; we did not try that')
+    expect(fourth).toContain('We had written that it would help the new product. It did not')
+    expect(fourth).toContain('We did not try it at that scale, so we say "may", not "will"')
+    expect(fourth).toContain('what it takes from the others is small')
+    expect(fourth).not.toMatch(/harms? (nobody|no one)|at no cost/)
+    const fifth = text('most-clicked-best-selling')
+    // Basic is given with NOS; both rules start from the product's appeal.
+    expect(fifth).toContain('In the Basic line, which the trousers belong to, 11.5; in the seasonal collection 5.9. But do not derive a rule')
+    expect(fifth).toContain('in the NOS line, which stays on the shelf every season, it is 5.2')
+    expect(fifth).toContain('Both rules start from the product\'s appeal, and then each adds its own sums on top')
+    expect(fifth).toContain('may be peculiar to our data')
+    expect(fifth).toContain('Whichever ranking we put in, sales do not change')
+    expect(fifth).toContain('That is why we write no money in this series. The second measure is not a forecast, it is a precaution')
+    // What was added after the trial, and what later still.
+    expect(fifth).toContain('We had not written these two rows at the start. We added them when we saw, in the first two-month trial')
+    expect(fifth).toContain('We did not change our headline. Our recommendation, though, looks at this table')
+    expect(fifth).toContain('We tried that too, adding it after we had seen the two-month results of the others')
+    expect(fifth).toContain('this was another trial we added afterwards')
+    expect(fifth).toContain('It still did not catch up with interest × sales')
+    // The recommendation is not the row that leads the table.
+    expect(fifth).toContain('By the table, interest × sales is one step ahead')
+    expect(fifth).toContain('under interest × sales new products get 11.9% fewer clicks')
+    expect(fifth).toContain('We would start with the zip. The reason is not the table but how easy it is to explain')
+    const last = text('how-success-is-measured')
+    expect(last).toContain('What changed over the five runs was only the luck of the clicks. The customers, the products and the sales were the same every time, so we cannot count it as five separate shops')
+    expect(last).toContain('If you saw no money in these articles, that is the reason')
+    // Revenue per visit needs about twice the time; the table gives both.
+    expect(last).toContain('The differences below are relative: a difference of 10% means eleven orders in place of ten')
+    expect(last.replace(/\s/g, '')).toContain('10%0.71.55%3.06.12%18.638.01%74.5151.8')
+    expect(last).toContain('Looking at revenue needs twice as long again')
+    expect(last).toContain('An effect of 5% you will see within days. An effect of 1% takes months')
+    expect(last).toContain('Leave it at least two full weeks')
+    expect(last).toContain('Let the number you look at be revenue per visit, net of returns. Returns come late')
+    expect(last).toContain('Then the visits of one person resemble one another, and the days in the table grow a little longer')
+    // The confession, and that the recommendation is not the headline.
+    expect(last).toContain('We added the zip and interest × sales after a two-month trial')
+    expect(last).toContain('Later still, after seeing the trial results of all of them, we added two versions of the zip: one with raw clicks and one that looks at sizes')
+    expect(last).toContain('We did not change the headline, that is, the measure of clicks and corrected interest. But our recommendation is not the method in the headline')
+    expect(last).toContain('It came out 52.1% better')
+    expect(last).toContain('If it loses, the best sellers needed to be high up after all; go back to the old list')
+    expect(last).toContain('either the difference is too small to be seen in that time, or your customers buy because they know what they are looking for')
+    expect(last).toContain('try interest × sales as well; it is better at weeding out the product whose sizes have gone')
+    // What the measurement leaves out.
+    expect(last).toContain('Do not expect to come this close to the ceiling on a real site')
+    expect(last).toContain('In its first days the burgundy skirt had got most of its clicks from there')
   })
 })
 
@@ -3132,6 +3291,7 @@ describe('site-wide promises', () => {
       'crm/customer-churn/how-success-is-measured/index.html',
       'sourcing/supplier-performance/how-success-is-measured/index.html',
       'assortment/demand-forecast/how-success-is-measured/index.html',
+      'crm/product-ranking/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

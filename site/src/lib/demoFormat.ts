@@ -92,6 +92,12 @@ const DECIMALS: Record<string, number> = {
   forecast_gap_pct: 0,
   initial_buy_gap_units: 0,
   leftover_gap_mtry: 1,
+  // Product ranking: the report prints clicks per 100 list views to one decimal and the click difference and the
+  // share of sales in whole per cent (its DEMO table; cases/product-ranking/scenarios.py).
+  clicks_100: 1,
+  click_difference_pct: 0,
+  top10_sales_pct: 0,
+  sized_clicks_100: 1,
 }
 
 /** Gaps whose plus is written too. The minus is written "−", as in the sales table. */
@@ -109,6 +115,7 @@ const SIGNED = new Set([
   'forecast_gap_pct',
   'initial_buy_gap_units',
   'leftover_gap_mtry',
+  'click_difference_pct',
 ])
 
 /**

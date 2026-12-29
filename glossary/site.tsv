@@ -74,6 +74,7 @@ series	transfer/acma-kapama-transferi	Açma-Kapama Transferi	transfer/opening-cl
 series	crm/musteri-terk	Müşteri Terk Tahmini	crm/customer-churn	Customer churn prediction	
 series	tedarik/tedarikci-performansi	Tedarikçi Performansı	sourcing/supplier-performance	Supplier performance	
 series	assortment/talep-tahmini	Talep Tahmini	assortment/demand-forecast	Demand forecast	
+series	crm/urun-siralama	Ürün Sıralama	crm/product-ranking	Product ranking	
 page	sozluk	Sözlük	glossary	Glossary	
 page	kadro	Kadro	cast	Cast	
 page	veri-seti	Veri seti	dataset	Dataset	
@@ -214,6 +215,12 @@ article	assortment/talep-tahmini/gecen-yili-temizlemek	Geçen Yılı Temizlemek	
 article	assortment/talep-tahmini/buyumeyi-kim-bilebilir	Büyümeyi Kim Bilebilir	assortment/demand-forecast/who-can-know-the-growth	Who can know the growth?	
 article	assortment/talep-tahmini/tahminden-alima	Tahminden Alıma	assortment/demand-forecast/from-forecast-to-buy	From forecast to buy	
 article	assortment/talep-tahmini/basari-nasil-olculur	Başarı Nasıl Ölçülür	assortment/demand-forecast/how-success-is-measured	How a demand forecast's success is measured	
+article	crm/urun-siralama/etek-kacinci-sirada	Etek Kaçıncı Sırada	crm/product-ranking/how-far-down-is-the-skirt	How far down is the skirt?	
+article	crm/urun-siralama/sira-mi-urun-mu	Sıra mı, Ürün mü	crm/product-ranking/position-or-product	The position or the product?	
+article	crm/urun-siralama/tiklamayi-duzeltmek	Tıklamayı Düzeltmek	crm/product-ranking/correcting-the-clicks	Correcting the clicks	
+article	crm/urun-siralama/yeni-urun-nereye	Yeni Ürün Nereye	crm/product-ranking/where-does-a-new-product-go	Where does a new product go?	
+article	crm/urun-siralama/cok-tiklanan-cok-satan	Çok Tıklanan, Çok Satan	crm/product-ranking/most-clicked-best-selling	Most clicked, best selling	
+article	crm/urun-siralama/basari-nasil-olculur	Başarı Nasıl Ölçülür	crm/product-ranking/how-success-is-measured	How a ranking's success is measured	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -233,3 +240,4 @@ demo	acma-kapama-transferi	Açma-Kapama Transferi demosu	opening-closing-transfe
 demo	musteri-terk	Müşteri Terk Tahmini demosu	customer-churn	Customer churn dial	
 demo	tedarikci-performansi	Tedarikçi Performansı demosu	supplier-performance	Supplier performance dial	
 demo	talep-tahmini	Talep Tahmini demosu	demand-forecast	Demand forecast dial	
+demo	urun-siralama	Ürün Sıralama demosu	product-ranking	Product ranking dial	

@@ -1,0 +1,121 @@
+---
+title: Correcting the clicks
+type: explainer
+order: 3
+summary: >-
+  We have learnt the position's share. Now we correct each product's clicks for
+  its place and order the list again. Clicks go up by more than half. Yet most
+  of the gain does not come from the correction.
+author: Sabri Suyunu
+status: published
+---
+
+If a product gets 279 clicks at position 33, is that good or bad? You cannot answer without knowing its place. In the last article we found the position's share. In this one we take it out of the clicks, order the list again by the number that is left and see how many clicks it brings.
+
+## The skirt's due
+
+The calculation is a single division. We take the clicks the product got, divide by its impressions, and divide again by the share of the position it stood at. The number that comes out says this: had this product stood at position one, how many people in a hundred impressions would have clicked? We will call it the product's interest.
+
+For the burgundy skirt's first two weeks the interest comes out at 20.6. The average of the products in the same list is 14.2. The skirt is well above average. Ordered by interest, it would be tenth in the list. It spent most of those two weeks around position 33.
+
+"I told you," says Banu.
+
+"You did," says Ece. "But every buyer says it about their own product. This time we have a number."
+
+The shorts at the top of the list are better than average too, with an interest of 17.0. They just have not earned first place: in the order of interest they are fourteenth. They stand there because they sell a lot. Keep that in mind; it will come back in the fifth article.
+
+We should add that interest is not an absolute mark. There is no sense in putting the skirt's number next to that of an evening bag. Everyone competes in their own list. It is also the mark of that week: the interest of a product that is marked down rises, and that of one whose season has passed falls. That is why we work it out afresh every morning.
+
+## Evidence worth two clicks
+
+A new problem comes up. A product that came onto the list yesterday stood near the bottom, was shown fifty times and got two clicks. In the calculation its interest looks very high. With one click fewer it would have looked half as high.
+
+"It's like running a survey with two people," says Pars. "If both liked it, you call it one hundred per cent satisfaction."
+
+The answer is an old habit: keep what you know little about close to the average. If a product has a long record, we trust its own number. If the record is short, we lean on the average of its category. If we know nothing about a skirt, we take it for an ordinary skirt. As the record builds up, the skirt earns its own number.
+
+```python
+# product_ranking/methods.py (simplified)
+seen     = impressions * share[position]        # impressions that were really looked at
+interest = (clicks.last_28_days() + strength) / (seen.last_28_days() + strength / category_average)
+ranking  = products.sort(interest, descending=True)
+```
+
+The number we call `strength` sets how far we lean. We did not set it by hand. If the products are very different from one another, the average says little and the number gets smaller. If they are alike, it grows. The record itself tells us.
+
+We look back four weeks. Anything shorter would be noisy; anything longer would carry last season's taste. This is a choice, and we did not try other lengths. If the interest a coat got in winter is still in the calculation in April, the list stays in winter.
+
+"And if the product really is bad?" says Ece. "By leaning it on the average, aren't we favouring that one too?"
+
+"For a few days," says Pars. "The more it's shown, the more its own number weighs, and down it goes. The average is a place to start, not a right for life."
+
+## The list that feeds itself
+
+Changing the list changes tomorrow's record too. The product you put at the top today is clicked more tomorrow. So you cannot test a ranking by looking at the past record. That record is the record of another list.
+
+Nor did we do it that way. Every method lived the two years from the start. In the morning it looked at its own record and ordered the list; in the evening it wrote down the clicks of that list. The next morning it woke up with that record. The customers, the products and the traffic are the same in all of them. We can only do this in a synthetic chain.
+
+To keep the comparison fair we also held one thing fixed. A well-ordered list may bring more people, but we do not know that. So we left the number of people who open each list as it is at Lumoda. Only the order of the products changes.
+
+The method that first came to Ece's mind is in the race too: the clicks of the last seven days in place of the sales of the last seven days. No correction at all. We were afraid of this one. What is at the top gets clicked, what is clicked stays at the top, and the list freezes as it was on the first day, we thought. Before the runs we had written, "It will come out worse than Lumoda's current list."
+
+## How many clicks did it bring?
+
+The numbers are the clicks per hundred list views. In one view a customer may click several products.
+
+| What the list is ordered by | Clicks | Against Lumoda |
+|---|---:|---:|
+| The dice | 72.6 | −14.3% |
+| Lumoda: sales of 7 days | 84.7 | |
+| Clicks of 7 days | 128.8 | +52.1% |
+| Clicks ÷ impressions | 130.5 | +54.1% |
+| Corrected interest | 133.2 | +57.2% |
+| The best that can be reached | 133.6 | +57.8% |
+
+There is a cheat in the last row. It is a list that reads the customer's hidden interest from the record. No method can beat it; it shows how far there is still to go. Corrected interest very nearly touches it.
+
+This is our headline: the list ordered by corrected interest gets 57.2% more clicks than Lumoda's. We played the same two years five times, and each time only the luck of the clicks changed. It is ahead in all five, and in each of the four half-years.
+
+But read the table with care. Most of the gain does not come from the correction. It comes from giving up looking at sales and looking at clicks. The seven-day clicks, with no correction at all, have covered 90% of the way. The freezing we feared did not happen either. Our expectation did not hold.
+
+"Why didn't it freeze?" says Ece.
+
+"The products are very different from one another," says Pars. "A product that is liked a lot gets more clicks even at position five than an ordinary product at the very top. A week later it has overtaken it. The place matters, but not enough to hide a good product."
+
+We cannot say it will be so on every site. If you sell products that are very much alike, say nothing but white T-shirts, the difference in interest between them is small. Then the place decides who is in front, and the freezing we feared really can happen. The more alike the products, the more the correction is worth.
+
+## So what is the correction for?
+
+In total, little. Corrected interest is only 3.4% ahead of raw clicks. If you have one site and little time, you can start with raw clicks.
+
+The difference is concentrated elsewhere. The clicks of newly launched products in their first four weeks are 40.9% higher with the correction. In other words the correction hardly touches the old hands of the list. Their record is long already, and their places are already right. But it does not keep a little-known product waiting. Raw clicks would have recognised the burgundy skirt too, but after close on two weeks. Ask Banu how much of a skirt's season goes by in the first two weeks.
+
+Look at the dice row too. Lumoda's list is only 16.7% ahead of a list ordered at random. Seen from the side of clicks, today's rule knows very little. That does not mean the rule is bad. The rule counts sales, not clicks. That the two are such different things is something we too saw in this table.
+
+We also looked at where the gain is concentrated. In the category lists the rise is 62.3%, in the search lists 44.6%. A search list is short. In a list of twenty products everything is already in view, and the return on ordering shrinks. The longer the list, the more ranking is worth. If your site has an "all products" page five hundred products long, start there.
+
+## Ece's celebration
+
+Seeing the number, Ece sits up straight.
+
+"More than half," says Ece. "I'm switching it on tomorrow morning."
+
+"Don't," says Pars.
+
+"Why?"
+
+"We haven't looked at what came down from the top of the list. Room at the top is limited. If the skirt went up, something came down. Don't switch it on without asking what came down and why it was up there."
+
+Ece opens the new list. There are attractive products at the top, some of which Ece would like to buy too. Coloured jeans, a beige midi skirt, the same in white, the same in burgundy. Ece looks for the black trousers that sell by the armful every week, and scrolls, and scrolls, and finds them at position 44.
+
+"In the old list these were eighth," says Ece.
+
+We come to the trousers two articles from now. First there is Banu's question: where does a product we know nothing about go on its first morning?
+
+## What is hard in your data
+
+We made every method live the two years again. You cannot. All you have is the record of today's list, and it does not say exactly what another list would bring. A ranking that looks good in the past record may come out dull when it goes live. So try it on a small share of the traffic; the last article says how.
+
+Not all clicks are people either. Price-scraping bots, sellers who open their own product every morning to look at it, a thumb that lands in the wrong place. Banu searched for the skirt every morning for ten days. On a small site Banu alone could have carried a product upwards. Do not count the second click by the same person on the same product on the same day, and take the company's own computers out of the record.
+
+Promotions muddy the record too. A product that is marked down is clicked a lot that week, and when the markdown ends its interest lives on in the record for four more weeks. If you cannot keep the markdown days apart, shorten the time you look back over.

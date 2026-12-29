@@ -1,0 +1,128 @@
+---
+title: The position or the product?
+type: explainer
+order: 2
+summary: >-
+  The product at the top of the list is clicked a lot. Because it is good, or
+  because it is at the top? When the same product stands in two lists on the
+  same day, the question can be answered.
+author: Sabri Suyunu
+status: published
+---
+
+Why is the product at the top of a list clicked so much? It may be because it is attractive. It may also be because it is at the top. Most of the time both are true, and the record shows a single number. In this article we split that number in two.
+
+## Who gets that far down?
+
+A rough look first. Lumoda's category lists have 48 positions. Of all clicks, 45% go to the first five positions and 63% to the first ten. What is left for the bottom half of the list is a seventh of the clicks.
+
+Part of that is natural. The best sellers are at the top, and people may really want them. But think of the last time you scrolled a list on your phone right to the end. Part of it is the thumb getting tired.
+
+"Can't we just add up and divide?" says Ece. "I take the average clicks of each position. This many for position one, this many for position ten. The difference is the position's."
+
+"Are the products at position one the same products as the ones at position ten?" says Pars.
+
+They are not. Good products rise to position one. Compare the two averages and you have measured the effect of the position and the quality of the product together. If the pupils in the front row of a school get better marks, that may not be the front row's doing. Perhaps the hard workers sit at the front.
+
+The proper way to measure it is to move the pupils round by drawing lots. It is the same in an online shop: you shuffle the list for a while, and the same product stands third one day and twentieth the next. It works very well, but it has a price. For a while the customer sees the favourites low down and the products nobody looks at high up. Ece pulled a face on hearing it.
+
+"You want me to shuffle the list in the best week of the year?"
+
+"If we have to," said Pars. "Let's look at what we've got first."
+
+## An experiment made by accident
+
+We have something cheaper to hand. The burgundy skirt stands in the "women's bottoms" list, and also in the list of those who type "skirt" and search. The same day, the same photo, the same price. Only its position differs.
+
+Nobody did this as an experiment. But we can read it as one. The difference between the two lists cannot come from the product, because the product is the same.
+
+In one year of Lumoda's record a product stood in two lists at once on the same day 85,393 times. In most of them its position in search is the higher one, because that list is shorter.
+
+"My objection stands," says Ece. "Somebody who types skirt and searches wants a skirt. Everything is clicked more in that list."
+
+"We can look," says Pars. "Find the days on which it stood at the same position in both lists."
+
+That gives 9,704 records. The same product, the same day, and the same position too. The only difference left is the list. In the category list they got 5.19 clicks per hundred impressions. In search, 5.20.
+
+So at Lumoda the list itself makes no difference. What makes the difference is the position. That need not be so for you, and we come back to it at the end of the article. What matters is that the objection can be tested. Had Ece been right, those two numbers would have come out apart.
+
+## Two unknowns, in turn
+
+The idea of the calculation is this. The clicks a product gets are three things multiplied together: how many times it was shown, how much people like the product, and how many people get down as far as the position it stands at. We know the first. We do not know the other two.
+
+If one were known, the other would be easy. If we knew the share of each position, we would find the product's interest by dividing. If we knew the products' interest, we would find the share of each position. Since we know neither, we start from one of them.
+
+```python
+# product_ranking/position.py (simplified)
+share = [1, 1, 1, ...]                     # at first every position counts the same
+for _ in range(rounds):
+    interest = clicks.sum(product, day) / (impressions * share[position]).sum(product, day)
+    share    = clicks.sum(position)     / (impressions * interest).sum(position)
+    share    = share / share[1]            # position one is 1
+```
+
+In the first round we count every position as equal and write down a rough interest for each product. With that interest the share of each position is put right. With the corrected share the interests are worked out again. After a few rounds the numbers settle.
+
+There is one detail. We work out the interest not once per product but separately for each day of the product. The skirt may have been marked down on Monday; on Tuesday it may have been seen on somebody famous. On that day it is clicked more in both lists at once. Comparing day with day, that swing is on both sides and does not get into the position's share.
+
+For this to work there must be products that stand in two lists at once. If a product always stood at the same position, not even the calculation could tell whether its interest is high or its place is good. The burgundy skirt builds a bridge between 33 and 10. Another product builds one between 4 and 2. When thousands of bridges join up, all the positions are tied to one another.
+
+## The position's share
+
+The table counts position one as 1. The others are the clicks the same product would get if it were put there, as a ratio of the first.
+
+| Position | Dividing straight through | Following the same product |
+|---:|---:|---:|
+| 1 | 1.000 | 1.000 |
+| 2 | 0.763 | 0.721 |
+| 5 | 0.472 | 0.413 |
+| 10 | 0.239 | 0.254 |
+| 24 | 0.103 | 0.133 |
+| 33 | 0.086 | 0.103 |
+| 48 | 0.068 | 0.077 |
+
+Read the right-hand column. Move a product from position one to position two and more than a quarter of its clicks go. At position ten a quarter is left. At the end of the list, a thirteenth.
+
+The two columns look alike, but they are not the same. Rough division shows the top positions brighter than they are and the bottom ones darker than they are. At position 24 it is out by about a quarter. The reason is plain too: the products standing low down really do get a little less interest, and rough division blames the position for it.
+
+"That's not much of a difference," says Ece.
+
+"Not at the top of the list," says Pars. "But where does a new product come in?"
+
+At the bottom. Where the error is large.
+
+This has a practical consequence. A team working with the rough number divides the clicks of a product at position 24 by a share that is smaller than the true one, and sees the product as better than it is. Every product at the bottom comes out a little bright, and the ones at the top a little dull. Then the team orders the list by that and cannot understand why things keep shooting up from the bottom.
+
+Now back to the burgundy skirt. It was at position 33 in bottoms and tenth in search. By the table, position ten brings about two and a half times the clicks of position 33. The skirt's click rate in search was a little more than twice its rate in bottoms. Not much is left to explain. The skirt was the same skirt in both places.
+
+"So the two in a hundred impressions we talked about wasn't a bad mark," says Ece.
+
+"For a product standing at that position it's even a good one," says Pars. "Before you read the mark, look at where the exam was sat."
+
+## Did we get it right?
+
+On a real site you cannot get an answer to that; nobody writes down where the customer's eye rested. Lumoda is a synthetic chain. There is a rule that produces the clicks, and in that rule the position's share is written out plainly. We did not use it in the calculation; we opened it at the end to compare.
+
+The share we found by following the same product is at most 1.5% away from the hidden rule, over all 48 positions. The two lie almost on top of each other.
+
+That it comes out so well is partly down to the data being kind. In Lumoda's rule position and interest really are multiplied together, and our calculation assumes exactly that. It is as if the exam questions came out of the lecture notes. Real customers are messier. So trust the method, not the numbers: take your own share from your own record.
+
+## Ece's page
+
+Ece opens the page for the Monday meeting. "Most clicked." Ece adds an empty column beside it and heads it "share of its place".
+
+"What will come out when you divide by that?" says Banu.
+
+"I don't know," says Ece. "Maybe the same ten products again. Then at least I can say they earned it."
+
+There is another lesson here. That information was in Ece's record all along. Nobody measured anything new; we only put two lists side by side. In companies what is missing is usually not data but somebody who notices that the same thing is standing in two places.
+
+## What is hard in your data
+
+First, the record of the position. Most sites write down which product was clicked, and not the position it stood at when it was clicked. Without the position nothing in this article can be done. Start writing it down today. The name of the list, the position and the day are enough.
+
+Second, what an impression means. At Lumoda all the products count as shown when the list opens. Some systems count when the product comes onto the screen. Then those who did not scroll down have already dropped out of the record, and the position's share does not come out as steep. Mix the two definitions up and you make the same correction twice.
+
+Third, the screen itself. On a phone the products come two to a row, on a computer four to a row. Position five is in the third row on one and in the second on the other. Take the shares separately.
+
+Fourth, Ece's objection. In your shop, the customer who searches may really be more decided. We looked at products standing at the same position and saw there was no difference. Look at that first yourselves. If there is a difference, give the list a share as well; the calculation runs the same way.
