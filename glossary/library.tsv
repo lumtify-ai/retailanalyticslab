@@ -11122,3 +11122,282 @@ sup_value	kategori	category	supplier performance: name of a demo dial, or a job 
 sup_value	kural	rule	supplier performance: name of a demo dial, or a job of the game
 sup_value	kos	run	supplier performance: name of a demo dial, or a job of the game
 sup_value	ata	assign	supplier performance: name of a demo dial, or a job of the game
+df_module	sabitler	constants	demand forecast: module
+df_module	veri	data	demand forecast: module
+df_module	talep	demand	demand forecast: module
+df_module	tahmin	forecast	demand forecast: module
+df_module	aylik	monthly	demand forecast: module
+df_module	hakem	referee	demand forecast: module
+df_module	simulasyon	engine	demand forecast: module
+df_module	oyun	game	demand forecast: module
+df_module	analiz	analysis	demand forecast: module
+df_module	rapor	report	demand forecast: module
+df_module	senaryolar	scenarios	demand forecast: module
+df_module	sayi_denetimi	number_check	demand forecast: module
+df_constant	KARAR	decision	demand forecast: constant (in code UPPER_CASE)
+df_constant	ONCEKI	previous	demand forecast: constant (in code UPPER_CASE)
+df_constant	OLCUM_SEZONLARI	measured_seasons	demand forecast: constant (in code UPPER_CASE)
+df_constant	ACIK_SEZON	open_season	demand forecast: constant (in code UPPER_CASE)
+df_constant	AYLAR	months	demand forecast: constant (in code UPPER_CASE)
+df_constant	YOLLAR	paths	demand forecast: constant (in code UPPER_CASE)
+df_constant	TALEP_TOHUM_TABANI	demand_seed_base	demand forecast: constant (in code UPPER_CASE)
+df_constant	ALIM_ORANI	buy_ratio	demand forecast: constant (in code UPPER_CASE)
+df_constant	HEDEF_BUYUME	target_growth	demand forecast: constant (in code UPPER_CASE)
+df_constant	EN_AZ_PAY	min_share	demand forecast: constant (in code UPPER_CASE)
+df_constant	TUR	rounds	demand forecast: constant (in code UPPER_CASE)
+df_constant	GECIKME	lag	demand forecast: constant (in code UPPER_CASE)
+df_constant	EN_AZ_GUN	min_days	demand forecast: constant (in code UPPER_CASE)
+df_constant	KOMSU_GUN	neighbour_days	demand forecast: constant (in code UPPER_CASE)
+df_constant	BASLANGIC	start	demand forecast: constant (in code UPPER_CASE)
+df_constant	BITIS	end	demand forecast: constant (in code UPPER_CASE)
+df_constant	GUNLER	days	demand forecast: constant (in code UPPER_CASE)
+df_constant	ADIMLAR	steps	demand forecast: constant (in code UPPER_CASE)
+df_constant	CIKTI	output	demand forecast: constant (in code UPPER_CASE)
+df_constant	ALIMLAR	buys_file	demand forecast: constant (in code UPPER_CASE)
+df_constant	PAKET	package	demand forecast: constant (in code UPPER_CASE)
+df_constant	KOSULAR	runs	demand forecast: constant (in code UPPER_CASE)
+df_constant	DUZ	flat	demand forecast: constant (in code UPPER_CASE)
+df_constant	YONTEMLER	methods	demand forecast: constant (in code UPPER_CASE)
+df_constant	KAHINLER	oracles	demand forecast: constant (in code UPPER_CASE)
+df_constant	KOLLAR	arms	demand forecast: constant (in code UPPER_CASE)
+df_constant	SEZONLAR	seasons	demand forecast: constant (in code UPPER_CASE)
+df_constant	OLCUM	closed	demand forecast: constant (in code UPPER_CASE)
+df_constant	SEZON	season	demand forecast: constant (in code UPPER_CASE)
+df_constant	KOL_ADI	arm_name	demand forecast: constant (in code UPPER_CASE)
+df_constant	ADIM	step	demand forecast: constant (in code UPPER_CASE)
+df_constant	DEMO_KOL	demo_arms	demand forecast: constant (in code UPPER_CASE)
+df_constant	HEDEF	target	demand forecast: constant (in code UPPER_CASE)
+df_constant	NOT	note	demand forecast: constant (in code UPPER_CASE)
+df_constant	KOSUL	condition	demand forecast: constant (in code UPPER_CASE)
+df_function	kapanan_sezonlar	closed_seasons	demand forecast: function, method or class
+df_function	pencere_hucreleri	window_cells	demand forecast: function, method or class
+df_function	ilk_alim	initial_buy	demand forecast: function, method or class
+df_function	option_bilgisi	option_info	demand forecast: function, method or class
+df_function	gunluk_satis	daily_sales	demand forecast: function, method or class
+df_function	magazalar	stores	demand forecast: function, method or class
+df_function	kampanyalar	promotions	demand forecast: function, method or class
+df_function	mfp	mfp	demand forecast: function, method or class
+df_function	acik_mi	is_open	demand forecast: function, method or class
+df_function	kod	code	demand forecast: function, method or class
+df_function	oran	ratio	demand forecast: function, method or class
+df_function	oran_s	ratio_s	demand forecast: function, method or class
+df_function	carpanlar	factors	demand forecast: function, method or class
+df_function	geri_kur	rebuild	demand forecast: function, method or class
+df_function	Bilgi	info	demand forecast: function, method or class
+df_function	geri_kurulan	rebuilt	demand forecast: function, method or class
+df_function	ogren	learn	demand forecast: function, method or class
+df_function	sapma	bias	demand forecast: function, method or class
+df_function	agac	tree	demand forecast: function, method or class
+df_function	tahmin	forecast	demand forecast: function, method or class
+df_function	alim	buy	demand forecast: function, method or class
+df_function	kup	cube	demand forecast: function, method or class
+df_function	oranlar	rates	demand forecast: function, method or class
+df_function	kampanya_etkisi	promotion_effect	demand forecast: function, method or class
+df_function	kampanya_carpani	promotion_multiplier	demand forecast: function, method or class
+df_function	ayni_magaza	same_stores	demand forecast: function, method or class
+df_function	buyume_ayrinti	growth_detail	demand forecast: function, method or class
+df_function	buyume	growth	demand forecast: function, method or class
+df_function	aylar	months	demand forecast: function, method or class
+df_function	topla	aggregate	demand forecast: function, method or class
+df_function	Butce	budget	demand forecast: function, method or class
+df_function	gercek	actual	demand forecast: function, method or class
+df_function	gereken_buyume_dv	needed_growth_by_kind	demand forecast: function, method or class
+df_function	plan	plan	demand forecast: function, method or class
+df_function	gercek_talep	true_demand	demand forecast: function, method or class
+df_function	kategori	category	demand forecast: function, method or class
+df_function	talep_tohumu	demand_seed	demand forecast: function, method or class
+df_function	kod_ozeti	code_digest	demand forecast: function, method or class
+df_function	ozet	summary	demand forecast: function, method or class
+df_function	kos	run	demand forecast: function, method or class
+df_function	alimlar_yaz	write_buys	demand forecast: function, method or class
+df_function	alimlar	buys	demand forecast: function, method or class
+df_function	carpan	multiplier	demand forecast: function, method or class
+df_function	hata	error	demand forecast: function, method or class
+df_function	geri_kurma	rebuilding	demand forecast: function, method or class
+df_function	iade_kanal	returns_by_channel	demand forecast: function, method or class
+df_function	ornek_option	example_option	demand forecast: function, method or class
+df_function	kampanya_gunleri	promotion_days	demand forecast: function, method or class
+df_function	butce	budget_measures	demand forecast: function, method or class
+df_function	oz	digest	demand forecast: function, method or class
+df_function	para	money	demand forecast: function, method or class
+df_function	fark	gap	demand forecast: function, method or class
+df_function	main	main	demand forecast: function, method or class
+df_function	sayi	number	demand forecast: function, method or class
+df_function	yuzde	percent	demand forecast: function, method or class
+df_function	mn	million	demand forecast: function, method or class
+df_function	tablo	table	demand forecast: function, method or class
+df_function	bolum	section	demand forecast: function, method or class
+df_function	oku	read	demand forecast: function, method or class
+df_function	demo_satirlari	demo_rows	demand forecast: function, method or class
+df_function	uret	build	demand forecast: function, method or class
+df_field	sezon	season	demand forecast: field of Info or of Budget
+df_field	gecmis	history	demand forecast: field of Info or of Budget
+df_field	ilk	initial	demand forecast: field of Info or of Budget
+df_field	optionlar	options	demand forecast: field of Info or of Budget
+df_field	buyume	growth	demand forecast: field of Info or of Budget
+df_field	olculdu	measured	demand forecast: field of Info or of Budget
+df_field	ay	months	demand forecast: field of Info or of Budget
+df_field	m	stores	demand forecast: field of Info or of Budget
+df_field	ust	categories	demand forecast: field of Info or of Budget
+df_field	esneklik	elasticity	demand forecast: field of Info or of Budget
+df_field	bf	black_friday	demand forecast: field of Info or of Budget
+df_field	buyume_gunluk	growth_daily	demand forecast: field of Info or of Budget
+df_field	adimlar	steps	demand forecast: field of Info or of Budget
+df_field	magaza_dv	stores_by_kind	demand forecast: field of Info or of Budget
+df_column	sezon	season	demand forecast: column of a frame or of a query
+df_column	alt	subcategory	demand forecast: column of a frame or of a query
+df_column	ust	category	demand forecast: column of a frame or of a query
+df_column	beden	size	demand forecast: column of a frame or of a query
+df_column	lansman	launch	demand forecast: column of a frame or of a query
+df_column	indirim	markdown	demand forecast: column of a frame or of a query
+df_column	magaza	store	demand forecast: column of a frame or of a query
+df_column	hafta	week	demand forecast: column of a frame or of a query
+df_column	gun	days	demand forecast: column of a frame or of a query
+df_column	satis	sales	demand forecast: column of a frame or of a query
+df_column	iade	returns	demand forecast: column of a frame or of a query
+df_column	yas	age	demand forecast: column of a frame or of a query
+df_column	ilk	initial	demand forecast: column of a frame or of a query
+df_column	segment	segment	demand forecast: column of a frame or of a query
+df_column	renk	colour	demand forecast: column of a frame or of a query
+df_column	kumas	fabric	demand forecast: column of a frame or of a query
+df_column	kalip	fit	demand forecast: column of a frame or of a query
+df_column	desen	pattern	demand forecast: column of a frame or of a query
+df_column	cinsiyet	gender	demand forecast: column of a frame or of a query
+df_column	dalga	wave	demand forecast: column of a frame or of a query
+df_column	fiyat	price	demand forecast: column of a frame or of a query
+df_column	pencere	window	demand forecast: column of a frame or of a query
+df_column	tarih	date	demand forecast: column of a frame or of a query
+df_column	devamli	continuity	demand forecast: column of a frame or of a query
+df_column	adet	units	demand forecast: column of a frame or of a query
+df_column	tip	type	demand forecast: column of a frame or of a query
+df_column	bolge	region	demand forecast: column of a frame or of a query
+df_column	m2	sqm	demand forecast: column of a frame or of a query
+df_column	acilis	opening	demand forecast: column of a frame or of a query
+df_column	kapanis	closing	demand forecast: column of a frame or of a query
+df_column	tadilat_bas	refit_start	demand forecast: column of a frame or of a query
+df_column	tadilat_son	refit_end	demand forecast: column of a frame or of a query
+df_column	olay	event	demand forecast: column of a frame or of a query
+df_column	talep	demand	demand forecast: column of a frame or of a query
+df_column	raf_payi	shelf_share	demand forecast: column of a frame or of a query
+df_column	kesir	fraction	demand forecast: column of a frame or of a query
+df_column	tam	full	demand forecast: column of a frame or of a query
+df_column	egri	curve	demand forecast: column of a frame or of a query
+df_column	hiz	rate	demand forecast: column of a frame or of a query
+df_column	yaz	summer	demand forecast: column of a frame or of a query
+df_column	bu	this	demand forecast: column of a frame or of a query
+df_column	gecen	last	demand forecast: column of a frame or of a query
+df_column	gercek	true_demand	demand forecast: column of a frame or of a query
+df_column	liste	ticket	demand forecast: column of a frame or of a query
+df_column	plan	plan	demand forecast: column of a frame or of a query
+df_column	alis	cost	demand forecast: column of a frame or of a query
+df_column	ciro	revenue	demand forecast: column of a frame or of a query
+df_column	satilan	sold	demand forecast: column of a frame or of a query
+df_column	satilan_tam	sold_full_price	demand forecast: column of a frame or of a query
+df_column	rpt	repeat	demand forecast: column of a frame or of a query
+df_column	alinan	bought	demand forecast: column of a frame or of a query
+df_column	alim	purchases	demand forecast: column of a frame or of a query
+df_column	kalan	leftover	demand forecast: column of a frame or of a query
+df_column	net	net	demand forecast: column of a frame or of a query
+df_column	net_kalan	net_leftover	demand forecast: column of a frame or of a query
+df_column	ay	month	demand forecast: column of a frame or of a query
+df_column	kanal	channel	demand forecast: column of a frame or of a query
+df_key	geri	rebuilding	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	iade	returns	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	ornek	example	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kampanya_gun	promotion_days	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	butce	budget	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	butce_toplam	budget_total	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kategori	category	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	para	money	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	T	decision_day	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	option	options	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	option_id	option_id	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	satis	sales	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	talep	demand	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	ilk	initial	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	gercek	true_demand	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	liste	ticket	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	plan	plan	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	raf_payi	shelf_share	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	hata_satis	error_sales	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	hata_talep	error_demand	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	hata_plan	error_plan	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	option_hata_satis	option_error_sales	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	option_hata_talep	option_error_demand	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	hata	error	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	sapma	bias	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	mağaza	store	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	online	online	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	ad	name	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	hafta	weeks	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	esneklik	elasticity	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	bf	black_friday	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	buyume	growth	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	olculdu	measured	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	ay_buyume	monthly_growth	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	gereken_buyume	needed_growth	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	gereken_dv	needed_by_kind	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	pay_devamli	continuity_share	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	tahmin	forecast	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	ay	months	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kanal	channel	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	gecen	last_year	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kampanya	promotion	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	magaza	stores	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	agac	tree	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	hedefle	target	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	buyume_bilinse	growth_known	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	agac_duzey_bilinse	tree_level_known	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	alim	purchases	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	satir	rows	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	sapma_kat	bias_range	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	hata_liste	error_ticket	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	son	overall	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	sezon	season	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	en_az	lowest	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	en_cok	highest	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kol	arm	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	demo	demo	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	taban	baseline	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	cift	pairs	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	demo_sezon	demo_season	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	taban_kat	baseline_category	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	cift_butun	pairs_whole	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	yogun	concentration	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	medyan	median	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	arti	positive	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	n	n	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	yol	paths	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	net	net	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	net_kalan	net_leftover	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	ciro	revenue	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kalan	leftover	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	rpt	repeat	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	satilan	sold	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	satilan_tam	sold_full_price	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	alinan	bought	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	olcum	closed	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	devamli	continuity	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	butun	whole_chain	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	lumoda	lumoda	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	gecen_satis	last_sales	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	gecen_buyume	last_growth	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	temiz	rebuilt	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	sapma_kategori	bias_category	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	x090	x090	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	x110	x110	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	x120	x120	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	x130	x130	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	x150	x150	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kahin_toplam	oracle_total	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kahin	oracle	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kahin_x120	oracle_x120	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	tahmin_farki_yuzde	forecast_gap_pct	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	ilk_alim_farki_adet	initial_buy_gap_units	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	kalan_farki_mtl	leftover_gap_mtry	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	alim_sonrasi_fark_mtl	gap_after_purchases_mtry	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	soz	word	demand forecast: key of analysis.json or of the demo file (arms included)
+df_key	not	note	demand forecast: key of analysis.json or of the demo file (arms included)
+df_budget_key	gercek	actual	demand forecast: key that takes another English name inside the budget section of analysis.json
+df_value	kategori	category	demand forecast: name of a dial of the demo file
+df_value	yontem	method	demand forecast: name of a dial of the demo file
