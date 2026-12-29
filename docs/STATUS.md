@@ -625,6 +625,57 @@ Phase 0 (glossary):
    - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
      go live; the owner decides).
 
+15. **Demand Forecast (2026-12-29, branch `demand-forecast`, from `supplier-performance`
+   a21020b).** The second of the two series of the Turkish main b52bfe1: 6 articles, the
+   series page, the demo and one glossary term, in the assortment stage.
+   - **Pin unchanged (86699f3):** `git diff --stat 86699f3..b52bfe1 -- veri` is empty (and
+     still empty against the Turkish main of the day, 7b00844).
+   - **Case code:** `cases/demand-forecast/` (package `demand_forecast`: the nine modules of
+     `vakalar/talep-tahmini` and a new `ordering`; `report.py`, `scenarios.py`,
+     `number_check.py`, `site_demo.py`, `turkish_run.py`). `engine.py` is the one door to the
+     generator; it also reads the hidden demand, which the Turkish `hakem` reads itself, so
+     that `referee.py` and the forecast modules import no generator. The three Turkish
+     unit-test files are ported. No full English run (seventy-five runs of the chain).
+   - **The Turkish full run in English:** `turkish_run.py` translates the names in
+     `analiz.json` (glossary kinds `df_key`, `df_budget_key`, `df_value` and the published
+     value lists) and no number. The English report has the numbers of the Turkish
+     `rapor.txt`, line by line (458 lines).
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 9 passed, 16 minutes): the SMALL
+     world is built once with the generator, published in Turkish and relabelled. Both
+     editions run the whole case, each on its own tables: every read of the published tables
+     on each of the four decision days, the rebuilt demand and everything learnt on a decision
+     day, every arm's category forecast (the tree model included), the monthly budget (the
+     promotion effect, growth, the four steps, its tree model, the actual sales and Lumoda's
+     plan), the hidden demand, every arm's buy and the multiplier of every option, all 30 runs
+     of the chain per edition (15 arms on two paths), `analysis.json` and the two reports.
+     Both use a DuckDB connection with **one thread**. The parity tests held at the first
+     complete run; the only failures on the way were three SQL aliases of mine that DuckDB
+     reads as interval units and two guards of my own tests.
+   - **Series:** `/assortment/demand-forecast/`: What did we sell last year?; Sales are not
+     demand; Cleaning up last year; Who can know the growth?; From forecast to buy; How a
+     demand forecast's success is measured. `tests/test_articles.py`: every number is in the
+     Turkish `rapor.txt`, and each article has exactly the numbers of its Turkish twin. **No
+     stale Turkish figure was found.**
+   - **Demo:** 68 results (17 categories, 4 methods; opens on Skirt and last year's sales),
+     built from the Turkish run and compared with the Turkish site's file before it is
+     written. Three new card measures in `Demo.astro` and `demoFormat.ts` (the forecast gap in
+     whole per cent, the initial order in units, leftover goods in million TRY to one decimal,
+     all signed). The other 18 demos did not change; the digest test now holds this one's too.
+   - **New page besides the series:** glossary term "Like-for-like growth".
+   - **Independent reading** of all English texts against the Turkish (one reader): no
+     omission, no addition, no wrong number, no gendered pronoun, dash, date or season code;
+     the five protected claims equally strong. Six findings on meaning and about thirty
+     smaller ones, applied (decisions log).
+   - Site: 197 pages, 505 tests passed, 1 skipped. Case: 30 unit tests, 1 on the published
+     tables, 9 parity; glossary 78. `port-status`: 232 pages paired; the 9 pages of this
+     series are done. It now lists 8 more, all of **a series the Turkish edition published
+     while this one was being ported** (Ürün Sıralama, CRM stage, Turkish main 7b00844: 6
+     articles, the series page and a demo). It was not part of this request and is not
+     started; none of the sources of the two series ported here changed between b52bfe1 and
+     7b00844.
+   - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
+     go live; the owner decides).
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -1115,3 +1166,57 @@ Phase 0 (glossary):
   list has no second proven supplier on SMALL: `score`, `narrow` and `total_narrow` assign as
   Lumoda does. Their costs are still compared (the cost matrices are equal), and on the full
   tables their assignments are equal between the editions.
+- 2026-12-29: Demand Forecast names: series "Demand Forecast" (`assortment/demand-forecast`);
+  articles What did we sell last year?, Sales are not demand, Cleaning up last year, Who can
+  know the growth?, From forecast to buy, How a demand forecast's success is measured (the
+  Turkish last title is the bare "Başarı Nasıl Ölçülür"; the English one names its subject,
+  as in every series); demo "Demand forecast dial"; term "Like-for-like growth" (aliases
+  like-for-like, LFL, same-store growth, the last for "birebir büyüme"). Arms: `last_sales`,
+  `last_growth`, `rebuilt` (temiz), `tree`, `bias` (sapma, the headline), `bias_category`,
+  `x090`…`x150`, `oracle_total`, `oracle`, `oracle_x120` (kahin). Glossary kinds `df_*`
+  (279 rows); `df_budget_key` holds the one key that takes another English name inside the
+  budget section (`gercek` is the hidden true demand everywhere else and the actual sales
+  there).
+- 2026-12-29: Demand Forecast wording. "Geri kurmak / geri saymak" is **to rebuild demand**
+  and, for the act on an empty shelf, **to count back in**; the number is always "rebuilt
+  demand". "Raf" is shelf and "askı" rail, as in the Turkish. "Etiket fiyatı" is the
+  **ticket price** (the plan's assumption that nothing sells in a promotion); "full price"
+  stays the period before the markdown. "Sapma" is the plan's **bias**; "manşet" the headline
+  method; "ucuz çözüm" the cheap fix; "pay" an allowance; "akış" a stream of customers.
+  "Model" (a garment) is **style** in this series, because the same articles speak of the
+  tree model. "Bayram" is "the religious holidays". Pelin's "yeğen" is a niece: English has
+  to choose, and no pronoun follows.
+- 2026-12-29: one dialogue line of the Turkish story is merged. The Turkish has two
+  consecutive lines ("Bu yaz bu kadar etek mi alacağız?" / "Neden geçen yaz?") with no reply
+  between them; in English they are one turn of Banu's. Nothing is added. The Turkish
+  probably dropped a reply of Pelin's there; that is for the Turkish edition to decide.
+- 2026-12-29: a site test holds the sentences of the Demand Forecast series that must be
+  neither stronger nor weaker than the Turkish: that asking for 10% more without measuring
+  beat the headline (21.3 against 15.5); that asking for more is not buying more (the order
+  grew 4.9%, the correction's 3.0%); that the rebuilt demand itself falls short (91%, "a
+  cautious estimate"); that true demand was first counted at the ticket price and moved to
+  demand with promotions, with the perfect forecast played again, and that 50% more and the
+  scaled-up perfect forecast were added after the first results; and that the calculation
+  does not say on its own how much more to buy.
+- 2026-12-29: **the order of ids and labels in Demand Forecast.** English ids and labels sort
+  differently (`ONL` between `M…` and `S…`; Skirt after Shirt). The reads of the published
+  tables, the options and store cells of the rebuilt demand, every sum by category and the
+  category codes of the tree model follow the Turkish order (`ordering.py`; five new lists
+  for colour, fabric, fit, pattern and gender, proven against the glossary by a test). The
+  rebuilt demand groups with `sort=False` and arranges explicitly, so its result does not
+  depend on the order of its input rows (a test shuffles them).
+- 2026-12-29: the SMALL parity of Demand Forecast runs two paths (0 and 1), not five (60 runs
+  of the chain in all), and on the SMALL world for every place the Turkish case builds the
+  full one. **What SMALL does not exercise:** supplier capacity hardly binds there (asking
+  for 10% more grows the order 10.3%, for 50% more 50.1%), so the cut that separates asking
+  from buying is not seen. That cut is made inside the pinned generator, which both editions
+  call; no ported code takes part in it.
+- 2026-12-29: independent reading of the English Demand Forecast texts against the Turkish.
+  Applied: (1) "some online when they belonged in the stores" (the direction was reversed);
+  (2) "positive" for "artıda" where "ahead" could be read as ahead of the flat increases;
+  (3) "ranking" for "sıra" where "order" means the purchase order; (4) "left the
+  ninety-three rule alone from the start" ("at the outset" implied a later change);
+  (5) "Nothing about them is new" (the year-round products, not the whole collection);
+  (6) "style" for a garment model; and smaller ones (the bottom of the pot, "in our runs" for
+  "bizde", "hindsight", "came out too high", "the same proportion less"). Kept on purpose:
+  ticket price, the two verbs for rebuilding, the niece, the merged line.
