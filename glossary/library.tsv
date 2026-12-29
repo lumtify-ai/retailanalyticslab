@@ -10764,3 +10764,361 @@ cc_value	kural	rule	customer churn: group of a closure, demo dial or step of the
 cc_value	puan	score	customer churn: group of a closure, demo dial or step of the analysis
 cc_value	kararlilik	stability	customer churn: group of a closure, demo dial or step of the analysis
 cc_value	olcu	measure	customer churn: group of a closure, demo dial or step of the analysis
+sup_module	sabitler	constants	supplier performance: module
+sup_module	veri	data	supplier performance: module
+sup_module	karne	scorecard	supplier performance: module
+sup_module	secim	selection	supplier performance: module
+sup_module	kapasite	capacity	supplier performance: module
+sup_module	hakem	referee	supplier performance: module
+sup_module	simulasyon	engine	supplier performance: module
+sup_module	oyun	game	supplier performance: module
+sup_module	analiz	analysis	supplier performance: module
+sup_module	rapor	report	supplier performance: module
+sup_module	senaryolar	scenarios	supplier performance: module
+sup_module	sayi_denetimi	number_check	supplier performance: module
+sup_function	baglan	connect	supplier performance: function, method or class
+sup_function	temiz_satis	clean_sales	supplier performance: function, method or class
+sup_function	tedarikciler	suppliers	supplier performance: function, method or class
+sup_function	teslimler	deliveries	supplier performance: function, method or class
+sup_function	modeller	models	supplier performance: function, method or class
+sup_function	_kapanan_sezonlar	closed_seasons	supplier performance: function, method or class
+sup_function	rpt_gecmisi	repeat_history	supplier performance: function, method or class
+sup_function	indirimin_bedeli	cost_of_markdown	supplier performance: function, method or class
+sup_function	karne	scorecard	supplier performance: function, method or class
+sup_function	uzman	specialist	supplier performance: function, method or class
+sup_function	AdilFiyat	like_for_like_price	supplier performance: function, method or class
+sup_function	endeks	index	supplier performance: function, method or class
+sup_function	carpan	multiplier	supplier performance: function, method or class
+sup_function	urun_duzeyi	product_level	supplier performance: function, method or class
+sup_function	kopru	bridges	supplier performance: function, method or class
+sup_function	ham_fiyat	raw_price	supplier performance: function, method or class
+sup_function	puan	score	supplier performance: function, method or class
+sup_function	Bilgi	info_class	supplier performance: function, method or class
+sup_function	hizin_degeri	value_of_speed	supplier performance: function, method or class
+sup_function	ogren	learn	supplier performance: function, method or class
+sup_function	hiz_tablosu	speed_table	supplier performance: function, method or class
+sup_function	denenmis	proven	supplier performance: function, method or class
+sup_function	bedel	cost	supplier performance: function, method or class
+sup_function	ilk_asim	initial_overrun	supplier performance: function, method or class
+sup_function	kol_bedeli	arm_cost	supplier performance: function, method or class
+sup_function	ata	assign	supplier performance: function, method or class
+sup_function	KapasiteliRPT	capacity_repeat	supplier performance: function, method or class
+sup_function	beklenen_rpt	expected_repeat	supplier performance: function, method or class
+sup_function	pay_ayiran_atama	reserving_assignment	supplier performance: function, method or class
+sup_function	ata_yuklu	assign_loaded	supplier performance: function, method or class
+sup_function	atama	assignment	supplier performance: function, method or class
+sup_function	kos	run	supplier performance: function, method or class
+sup_function	gercek	truth	supplier performance: function, method or class
+sup_function	talep_tohumu	demand_seed	supplier performance: function, method or class
+sup_function	karar_gunu	decision_day	supplier performance: function, method or class
+sup_function	lumoda_dunyasi	lumoda_world	supplier performance: function, method or class
+sup_function	karar_optionlari	decision_options	supplier performance: function, method or class
+sup_function	sapma	deviation	supplier performance: function, method or class
+sup_function	dunya	world	supplier performance: function, method or class
+sup_function	kod_ozeti	code_digest	supplier performance: function, method or class
+sup_function	UzagaRptYok	no_far_repeat	supplier performance: function, method or class
+sup_function	ozet	summary	supplier performance: function, method or class
+sup_function	bilgi	info	supplier performance: function, method or class
+sup_function	girdi	inputs	supplier performance: function, method or class
+sup_function	_atama_yeri	assignment_path	supplier performance: function, method or class
+sup_function	_ozet	digest	supplier performance: function, method or class
+sup_function	_uyum	agreement	supplier performance: function, method or class
+sup_function	karne_bolumu	scorecard_section	supplier performance: function, method or class
+sup_function	fiyat_bolumu	price_section	supplier performance: function, method or class
+sup_function	hiz_bolumu	speed_section	supplier performance: function, method or class
+sup_function	Olcu	measure	supplier performance: function, method or class
+sup_function	topla	total	supplier performance: function, method or class
+sup_function	fark	gap	supplier performance: function, method or class
+sup_function	sonuc_bolumu	result_section	supplier performance: function, method or class
+sup_function	dokum	breakdown	supplier performance: function, method or class
+sup_function	atama_bolumu	assignment_section	supplier performance: function, method or class
+sup_function	sahne_maskesi	scene_mask	supplier performance: function, method or class
+sup_function	sahne	scene	supplier performance: function, method or class
+sup_function	ornek	example	supplier performance: function, method or class
+sup_function	aday_kapasite	candidate_capacity	supplier performance: function, method or class
+sup_function	tek_model	one_model	supplier performance: function, method or class
+sup_function	kapasite_bolumu	capacity_section	supplier performance: function, method or class
+sup_function	kendi_bedeli	own_cost	supplier performance: function, method or class
+sup_function	duyarlilik	sensitivity	supplier performance: function, method or class
+sup_function	sayi	number	supplier performance: function, method or class
+sup_function	yuzde	percent	supplier performance: function, method or class
+sup_function	mn	million	supplier performance: function, method or class
+sup_function	tablo	table	supplier performance: function, method or class
+sup_function	bolum	section	supplier performance: function, method or class
+sup_function	oku	read	supplier performance: function, method or class
+sup_function	demo_satirlari	demo_rows	supplier performance: function, method or class
+sup_function	uret	build	supplier performance: function, method or class
+sup_constant	KARAR_TARIHI	decision_date	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	OLCUM_SEZONLARI	measured_seasons	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	ACIK_SEZON	open_season	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	YOLLAR	paths	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	TALEP_TOHUM_TABANI	demand_seed_base	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	TESLIM_TOHUMU	delivery_seed	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	EN_UZUN_SAPMA	longest_deviation	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	TESLIM_PAYI	delivery_lead	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	PUAN_AGIRLIK	score_weights	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	fiyat	price	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	kalite	quality	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	gecikme	delay	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	EN_AZ_MODEL	min_models	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	UZMANLIK	specialism	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	ALAN	field	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	KOLLAR	arms	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	MANSET	headline	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	KOSULAR	runs	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	OLCEKLER	scales	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	PAKET	package	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	CIKTI	output	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	ILK_K	first_k	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	KOL_ADI	arm_name	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	DEMO_KOL	demo_arms	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	HEDEF	target	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	KURALLAR	rules	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	NOT	note	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	KOSUL	condition	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	YAZI	articles	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_constant	KOK	root	supplier performance: constant (in code UPPER_CASE) or a key of one
+sup_column	plan	planned	supplier performance: column of a frame or of a query
+sup_column	gercek	actual	supplier performance: column of a frame or of a query
+sup_column	sapma	deviation	supplier performance: column of a frame or of a query
+sup_column	numune	sample_size	supplier performance: column of a frame or of a query
+sup_column	hatali	defective	supplier performance: column of a frame or of a query
+sup_column	alt	subcategory	supplier performance: column of a frame or of a query
+sup_column	kumas	fabric	supplier performance: column of a frame or of a query
+sup_column	segment	price_segment	supplier performance: column of a frame or of a query
+sup_column	alis	cost	supplier performance: column of a frame or of a query
+sup_column	option_sayisi	option_count	supplier performance: column of a frame or of a query
+sup_column	fiyat_sayisi	price_count	supplier performance: column of a frame or of a query
+sup_column	beden_sayisi	size_count	supplier performance: column of a frame or of a query
+sup_column	adet	units	supplier performance: column of a frame or of a query
+sup_column	tip	type	supplier performance: column of a frame or of a query
+sup_column	sezon	season	supplier performance: column of a frame or of a query
+sup_column	dalga	wave	supplier performance: column of a frame or of a query
+sup_column	lansman	launch	supplier performance: column of a frame or of a query
+sup_column	indirim	markdown	supplier performance: column of a frame or of a query
+sup_column	mense	origin	supplier performance: column of a frame or of a query
+sup_column	ilk	initial	supplier performance: column of a frame or of a query
+sup_column	rpt	repeat	supplier performance: column of a frame or of a query
+sup_column	satilan	sold	supplier performance: column of a frame or of a query
+sup_column	ek_adet	extra_units	supplier performance: column of a frame or of a query
+sup_column	ek_fiyat	extra_price	supplier performance: column of a frame or of a query
+sup_column	saglam	sound	supplier performance: column of a frame or of a query
+sup_column	ilk_saglam	initial_sound	supplier performance: column of a frame or of a query
+sup_column	rpt_saglam	repeat_sound	supplier performance: column of a frame or of a query
+sup_column	rpt_gun	repeat_day	supplier performance: column of a frame or of a query
+sup_column	teslim	deliveries	supplier performance: column of a frame or of a query
+sup_column	hatali_orani	defect_rate	supplier performance: column of a frame or of a query
+sup_column	sapma_en_cok	max_deviation	supplier performance: column of a frame or of a query
+sup_column	gec_payi	late_share	supplier performance: column of a frame or of a query
+sup_column	lansmani_gecen	past_launch	supplier performance: column of a frame or of a query
+sup_column	asim_gun	overrun_days	supplier performance: column of a frame or of a query
+sup_column	yanlis_oran	wrong_rate	supplier performance: column of a frame or of a query
+sup_column	gec	late	supplier performance: column of a frame or of a query
+sup_column	gec7	late7	supplier performance: column of a frame or of a query
+sup_column	asim	overrun	supplier performance: column of a frame or of a query
+sup_column	yanlis	wrong	supplier performance: column of a frame or of a query
+sup_column	kazanc	gain	supplier performance: column of a frame or of a query
+sup_column	ilk_tutar	initial_value	supplier performance: column of a frame or of a query
+sup_column	alis_rpt	repeat_cost	supplier performance: column of a frame or of a query
+sup_column	model	model	supplier performance: column of a frame or of a query
+sup_column	ted	supplier	supplier performance: column of a frame or of a query
+sup_column	liste	list_price	supplier performance: column of a frame or of a query
+sup_column	ciro	revenue	supplier performance: column of a frame or of a query
+sup_column	ciro_indirimsiz	revenue_full_price	supplier performance: column of a frame or of a query
+sup_column	satilan_indirimsiz	sold_full_price	supplier performance: column of a frame or of a query
+sup_column	alinan_ilk	bought_initial	supplier performance: column of a frame or of a query
+sup_column	alinan_rpt	bought_repeat	supplier performance: column of a frame or of a query
+sup_column	alinan	bought	supplier performance: column of a frame or of a query
+sup_column	ilk_teslim	initial_delivery	supplier performance: column of a frame or of a query
+sup_column	rpt_teslim	repeat_delivery	supplier performance: column of a frame or of a query
+sup_column	oran	rate	supplier performance: column of a frame or of a query
+sup_field	ted	suppliers	supplier performance: field of a class
+sup_field	karne	scorecard	supplier performance: field of a class
+sup_field	fiyat	price	supplier performance: field of a class
+sup_field	modeller	models	supplier performance: field of a class
+sup_field	rpt	repeat	supplier performance: field of a class
+sup_field	hiz	speed	supplier performance: field of a class
+sup_field	gec	late	supplier performance: field of a class
+sup_field	sutunlar	columns	supplier performance: field of a class
+sup_field	oran	ratio	supplier performance: field of a class
+sup_field	etki	effect	supplier performance: field of a class
+sup_field	gurultu	noise	supplier performance: field of a class
+sup_field	hata	error	supplier performance: field of a class
+sup_field	uzmanlik_indirimi	specialist_discount	supplier performance: field of a class
+sup_field	model_sayisi	model_count	supplier performance: field of a class
+sup_field	ic	inner	supplier performance: field of a class
+sup_field	karar	decision	supplier performance: field of a class
+sup_field	kalan	remaining	supplier performance: field of a class
+sup_field	olcum	measured	supplier performance: field of a class
+sup_field	kapali	closed	supplier performance: field of a class
+sup_field	moq	moq	supplier performance: field of a class
+sup_field	alt	subcategory	supplier performance: field of a class
+sup_field	mense	origin	supplier performance: field of a class
+sup_engine	tedarikci_idx	supplier_index	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	gizli_tedarikci	hidden_suppliers	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	sapma_surekli	continuous_deviation	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	ilk_siparisler	initial_orders	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	gerceklesen_gun	actual_day	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	hatali	defective	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	numune	sample_size	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	gecikme_parametre_t	delay_parameter	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	gecikme_beklenen_gun	expected_delay_days	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	hatali_orani	defect_rate	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	maliyet_carpani	cost_multiplier	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	kapasite_sezon_adet	season_capacity_units	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	tam	full	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_engine	kucuk	small	supplier performance: the generator's world or hidden supplier profile, as the engine names it
+sup_key	karar_option	decision_options	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	yol	paths	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	siparis_toplam	orders_total	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	karne	scorecard	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	fiyat	price	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hiz	speed	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	atama	assignment	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	sonuc	result	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	dokum	breakdown	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	sahne	scene	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	duyarlilik	sensitivity	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ornek	example	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	aday	candidates	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kapasite	capacity	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kendi_bedeli	own_cost	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tek_model	one_model	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	demo	demo	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	teslim	deliveries	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	adet	units	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hatali	defective	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hatali_orani	defect_rate	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tasan_pay	overflow_share	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tasan_ornek	overflow_example	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	numune	sample_size	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	uyum	agreement	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	yanlis	wrong	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	sapma	deviation	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	yalniz_mense	origin_only	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	sapma_uzak	deviation_far	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ogrenme	learning	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	yeten	enough	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	mense	origin	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	en_cok	max	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ilk_siparis	initial_order	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	n	n	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	lansmani_gecen	past_launch	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	satirlar	rows	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tedarikci_id	supplier_id	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	sapma_en_cok	max_deviation	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	gec_payi	late_share	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	asim_gun	overrun_days	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	yanlis_oran	wrong_rate	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ad	name	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	puan	score	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	model	model	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	gurultu	noise	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	uzmanlik	specialism	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	uzmanlik_gercek	specialism_truth	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ham	raw	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	adil	like_for_like	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kopru	bridges	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tek_tedarikcili	single_supplier	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hata	error	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	gercek	truth	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ana_kategori	main_subcategory	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	taban	base	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kategori	by_subcategory	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	carpan	multiplier	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	sezon	seasons	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hucre	cells	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	dalga	wave	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	option	options	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	rptli	with_repeat	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	rpt_adet	repeat_units	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ek_adet	extra_units	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	rpt_alis	repeat_cost	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kazanc	gain	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ilk_tutar	initial_value	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	oran	ratio	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	gec_gelen	late_arrivals	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	zamaninda	on_time	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	gec	late	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	p28	p28	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hepsi	all	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	gun_basina	per_day	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ilk28_payi	first28_share	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	fiyat_once	price_before	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	fiyat_sonra	price_after	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	alis	cost	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	rpt_hafta	repeat_order_weeks	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	degisen	changed	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kol	arm	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	olcum	measured	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	karar_disi	outside_decision	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ikili	pairs	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	medyan	median	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	arti	plus	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	duzey	level	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ciro	revenue	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	alim	purchases	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	net	net	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hatali_tl	defective_try	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	alinan	bought	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	rpt	repeat	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	rpt_tl	repeat_try	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	satilan	sold	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kalan_tl	leftover_try	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	net_kalan	net_with_leftover	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	uzak_rpt	far_repeat	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	uzak	far	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	degisen_karar	changed_decision	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	net_arti	net_plus	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	alt	subcategory	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	eski	old	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	yeni	new	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	lumoda	lumoda	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	birim_eski	unit_old	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	birim_yeni	unit_new	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	fark	gap	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	gecikme_yok	no_delay_cost	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hiz_yari	speed_half	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	hiz_bir_bucuk	speed_one_and_half	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	yerli	domestic	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	denenmis	proven	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	toplam	total	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	aday_dar	candidates_narrow	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	aday_genis	candidates_wide	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tek_adayli_dar	single_candidate_narrow	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	aday_disi	not_candidate	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	denenmemis	unproven	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	dolu	full	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tedarikci	suppliers	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ana	main	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	asan	over	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ust	excess	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	pay_genis	reserved_vs_wide	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	pay_atama	reserved_assignment	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	renk	colours	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	tam	whole	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	pay	share	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kalan	rest	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kalan_arti	rest_plus	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	oynayan	moved	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	iyi	better	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	iyi_yol	better_paths	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	lumoda_rptsiz	lumoda_no_far_repeat	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	dar	narrow	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	genis	wide	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	toplam_dar	total_narrow	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	genis_rptsiz	wide_no_far_repeat	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	toplam_rptsiz	total_no_far_repeat	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kahin_fiyat	oracle_price	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	kahin_toplam	oracle_total	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	toplam_pay	total_reserved	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	alim_farki_mtl	purchases_gap_mtry	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	ciro_farki_mtl	revenue_gap_mtry	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	alim_sonrasi_fark_mtl	gap_after_purchases_mtry	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	rpt_farki_adet	repeat_gap_units	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	soz	word	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_key	not	note	supplier performance: key of analysis.json or of the demo file (arms included)
+sup_value	kategori	category	supplier performance: name of a demo dial, or a job of the game
+sup_value	kural	rule	supplier performance: name of a demo dial, or a job of the game
+sup_value	kos	run	supplier performance: name of a demo dial, or a job of the game
+sup_value	ata	assign	supplier performance: name of a demo dial, or a job of the game

@@ -1,0 +1,23 @@
+[project]
+name = "supplier-performance"
+version = "0.1.0"
+description = "Supplier performance case (Lumoda v4): scorecard, like-for-like price, total cost, and the choice tested in the chain"
+requires-python = ">=3.11"
+dependencies = ["retail-analytics", "initial-allocation", "duckdb>=1.0", "pandas>=2.0", "numpy>=1.26", "scipy>=1.10", "pyarrow>=14"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["supplier_performance*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+addopts = "-m 'not parity and not data'"
+markers = ["parity: runs the Turkish edition's case too and compares, exactly (needs the Turkish repository)",
+           "data: needs the published v4 tables (the English lumoda-v4.duckdb)"]
+filterwarnings = ["ignore:.*generic.*unit:DeprecationWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
