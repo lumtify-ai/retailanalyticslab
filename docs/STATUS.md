@@ -747,10 +747,9 @@ Phase 0 (glossary):
      205 pages). The same deploy published Supplier Performance and Demand Forecast, which
      were on `main` but answered 404 until then. `export-pairs`: 204 pairs, 25 of them new
      (eight for each of the three series and the Sourcing area page); all 25 answer 200 on
-     both sites. The English pages already link to their Turkish pages.
-     **Open:** the new `site/src/data/ingilizce.json` is written in the Turkish checkout but
-     not committed or pushed there, so the Turkish pages do not link to the 25 English pages
-     yet; the Turkish site's tests have not been run with it (the owner decides).
+     both sites. The Turkish site's 504 tests pass with the new `ingilizce.json`, and the
+     Turkish `main` was pushed (101f810), which its Workers Build published. Each of the 25
+     new pages links to its page in the other language and back, checked live.
 
 ## Decisions log
 
