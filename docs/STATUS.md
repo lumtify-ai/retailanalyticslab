@@ -622,8 +622,8 @@ Phase 0 (glossary):
    - Site: 189 pages, 499 tests passed, 1 skipped. Case: 36 unit tests, 1 on the published
      tables, 10 parity; glossary 78. `port-status`: 223 pages paired, 9 left, all of the
      Demand Forecast series.
-   - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
-     go live; the owner decides).
+   - **Live (2026-12-29):** on `main` and pushed (dc68c3b); published with the deploy of
+     entry 16, which also ran `export-pairs`.
 
 15. **Demand Forecast (2026-12-29, branch `demand-forecast`, from `supplier-performance`
    a21020b).** The second of the two series of the Turkish main b52bfe1: 6 articles, the
@@ -673,8 +673,8 @@ Phase 0 (glossary):
      articles, the series page and a demo). It was not part of this request and is not
      started; none of the sources of the two series ported here changed between b52bfe1 and
      7b00844.
-   - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
-     go live; the owner decides).
+   - **Live (2026-12-29):** on `main` and pushed (dc68c3b); published with the deploy of
+     entry 16, which also ran `export-pairs`.
 
 16. **Product Ranking (2026-12-29, branch `product-ranking`, from `demand-forecast`
    dc68c3b).** The series the Turkish edition published while Demand Forecast was being
@@ -742,8 +742,15 @@ Phase 0 (glossary):
    - Site: 205 pages, 510 tests passed, 1 skipped. Case: 28 unit tests (the article numbers
      and the demo among them), 2 on the published tables, 8 parity; glossary 78.
      `port-status`: 240 pages paired; nothing in the Turkish edition is left unported.
-   - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
-     go live; the owner decides).
+   - **Live (2026-12-29, owner approved):** `product-ranking` fast-forwarded into `main`
+     (bfc7ff8), pushed, deployed to Cloudflare Workers (`npx wrangler deploy` from `site/`,
+     205 pages). The same deploy published Supplier Performance and Demand Forecast, which
+     were on `main` but answered 404 until then. `export-pairs`: 204 pairs, 25 of them new
+     (eight for each of the three series and the Sourcing area page); all 25 answer 200 on
+     both sites. The English pages already link to their Turkish pages.
+     **Open:** the new `site/src/data/ingilizce.json` is written in the Turkish checkout but
+     not committed or pushed there, so the Turkish pages do not link to the 25 English pages
+     yet; the Turkish site's tests have not been run with it (the owner decides).
 
 ## Decisions log
 
