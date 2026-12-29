@@ -676,6 +676,75 @@ Phase 0 (glossary):
    - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
      go live; the owner decides).
 
+16. **Product Ranking (2026-12-29, branch `product-ranking`, from `demand-forecast`
+   dc68c3b).** The series the Turkish edition published while Demand Forecast was being
+   ported (Ürün Sıralama, Turkish main 7b00844): 6 articles, the series page and the demo, in
+   the CRM stage. No new glossary term.
+   - **Pin unchanged (86699f3):** `git diff --stat 86699f3..HEAD -- veri` in the Turkish
+     repository is empty. The series reads the CRM layer (`online_list_daily`,
+     `online_event`, `receipt_line`) and two retail tables (`product`, `dc_stock`), all
+     already published in English.
+   - **Case code:** `cases/product-ranking/` (package `product_ranking`: the ten modules
+     of `vakalar/urun-siralama` and a new `ordering`; `report.py`, `scenarios.py`,
+     `number_check.py`, `site_demo.py`, `turkish_run.py`). `engine.py` and `world_build.py`
+     are the two doors to the generator's click engine; its own names stop there. The two
+     Turkish unit-test files are ported (seven tests of the methods, two of the engine on the
+     published tables).
+   - **Where the Turkish run is.** The Turkish main checkout holds the case code but no
+     output; the full run (`analiz.json`, `rapor.txt`, the hidden world record `dunya.pkl`
+     and the 80 kept runs) is in the worktree it was made in, `C:\Claude\pa-siralama`.
+     `turkish_run.py` reads the main checkout and falls back to that worktree
+     (`LUMODA_TR_PR_CASE` overrides). Nothing is written to either.
+   - **The Turkish full run in English:** `turkish_run.py` translates the names in
+     `analiz.json` (glossary kinds `pr_key`, `pr_scene_key`, `pr_value` and the published
+     value lists) and no number. The English report has the numbers of the Turkish
+     `rapor.txt`, line by line (305 lines). `turkish_run.py --world` puts the hidden world
+     record in English the same way (keys, option ids, list names; no array).
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 8 passed, 13 minutes from an empty
+     work folder): the SMALL world (20
+     stores and the online channel, 357 options) is built once with the generator, published
+     in Turkish and relabelled; the hidden world record is extracted twice from one CRM
+     simulation, once by each edition's code. Both editions run the whole case, each on its
+     own tables: the world record, every read of the published tables, the engine's
+     rebuilding of the published list, the learnt share of the position, the constants and
+     arms, all 80 runs per edition (16 arms × 5 click streams, every kept array), and
+     `analysis.json`. Both use a DuckDB connection with **one thread**. No number
+     disagreed at any point; the failures on the way were an SQL alias of mine that DuckDB
+     reads as a keyword (`days`), wrong guesses at Turkish constant names in the test, two
+     guards of my own tests set for the full world, and the report on SMALL (decisions log:
+     what SMALL does not exercise).
+   - **A full English run, once, by hand** (optional under rule B; cheap here because the
+     hidden record came from the Turkish run and a run takes seconds): on the published
+     English tables,
+     with the converted world record, the engine rebuilds the learning year of the published
+     list with 0 differences in 186,486 rows, and `runs` and `analysis` give the Turkish full
+     run's `analiz.json` number for number, except six numbers that follow from one sum of
+     money, at 3 in 10¹² (decisions log: the cause is the Turkish run's threads, not the
+     port). The English report printed from this run is the same file as the one printed from
+     the Turkish run.
+   - **Series:** `/crm/product-ranking/`: How far down is the skirt?; The position or the
+     product?; Correcting the clicks; Where does a new product go?; Most clicked, best
+     selling; How a ranking's success is measured. `tests/test_articles.py`: every number is
+     in the Turkish `rapor.txt`, and each article has exactly the numbers of its Turkish twin.
+     **No stale Turkish figure was found.**
+   - **Demo:** 66 results (11 category lists, 6 rules; opens on Women's Bottoms and Lumoda's
+     rule), built from the Turkish run and compared with the Turkish site's file before it is
+     written. Four new card measures in `Demo.astro` and `demoFormat.ts` (clicks per 100 list
+     views and clicks on a size in stock to one decimal, the click difference in whole per
+     cent and signed, the share of units sold from the first 10 positions in whole per cent).
+     No card shows money. The other 19 demos did not change; the digest test now holds this
+     one's too.
+   - **Independent reading** of all English texts against the Turkish (one reader): no
+     sentence missing or added, every number, table cell and speaker the same, no gendered
+     pronoun, em dash, date or product id, every hedge and every confession of what was added
+     after the trials as strong as in the Turkish. Two added words that changed a claim and
+     about fifty findings on wording and terms, applied (decisions log).
+   - Site: 205 pages, 510 tests passed, 1 skipped. Case: 28 unit tests (the article numbers
+     and the demo among them), 2 on the published tables, 8 parity; glossary 78.
+     `port-status`: 240 pages paired; nothing in the Turkish edition is left unported.
+   - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
+     go live; the owner decides).
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -1220,3 +1289,95 @@ Phase 0 (glossary):
   (6) "style" for a garment model; and smaller ones (the bottom of the pot, "in our runs" for
   "bizde", "hindsight", "came out too high", "the same proportion less"). Kept on purpose:
   ticket price, the two verbs for rebuilding, the niece, the merged line.
+- 2026-12-29: Product Ranking names: series "Product Ranking" (`crm/product-ranking`);
+  articles `how-far-down-is-the-skirt`, `position-or-product`, `correcting-the-clicks`,
+  `where-does-a-new-product-go`, `most-clicked-best-selling`, `how-success-is-measured`; demo
+  "Product ranking dial". Case folder `cases/product-ranking`, package `product_ranking`,
+  glossary kinds `pr_*` (355 rows of `library.tsv`). Arms: `lumoda`, `random`, `clicks`,
+  `rate`, `corrected`, `exploration`, `tree`, `reserved`, `lumoda_sized`, `corrected_sized`,
+  `zip`, `zip_clicks`, `zip_sized`, `multiplied`, `oracle`, `oracle_sized`. Environment
+  variables `LUMODA_TR_PR_CASE`, `LUMODA_PR_OUTPUT`, `LUMODA_PR_TRIAL`,
+  `LUMODA_PR_PARITY_WORK` (and the shared `LUMODA_CRM`, `LUMODA_RETAIL`,
+  `LUMODA_TR_SCENARIOS`).
+- 2026-12-29: Product Ranking wording. "Sıra" is a **position** (and "sıralama" the
+  ranking); "sıranın payı" **the position's share**; "ilgi" **interest**, "düzeltilmiş ilgi"
+  corrected interest; "gösterim" impressions; "liste açılışı" a list view; "fermuar" **the
+  zip**; "çarpım" **interest × sales** wherever it names the method (the verb "multiply" is
+  kept for the sums themselves); "yer ayırmak" reserving
+  places; "keşif" exploration; "bedeni bulunan tıklama" clicks on a size in stock; "zar" the
+  dice; "kura" by lot / the draw; "yeni gelenler" the New in page; "yarıyıl" a half-year;
+  "akış" a click stream; "yüz tıklamaya satış" purchases to a hundred clicks; "manşet" the
+  headline; the report's verdict HELD / DID NOT HOLD. "Börek" stays börek (cheese and
+  spinach); Veli's mother takes no pronoun. "Yönetim" is the board.
+- 2026-12-29: a site test holds the sentences of the Product Ranking series that must be
+  neither stronger nor weaker than the Turkish (its design spec's section on decisions and
+  the Turkish commit 22a5fdc, the corrections after its independent review): no claim about
+  money, on the series page, in the articles and on every demo card (the ranking does not
+  move sales in this data); the headline with what the five runs were (only the luck of the
+  clicks changed, "we cannot count it as five separate shops"); that most of the gain does
+  not come from the correction and that the expectation about raw clicks did not hold
+  (+52.1%); the price of reserving places (the other products lose 1.2% while the total
+  rises 0.9%; "what it takes from the others is small", never "harms nobody"); Basic's 11.5
+  given with NOS's 5.2 and "do not derive a rule"; that the sales and the click rule both
+  start from the product's appeal; the experiment table with both columns and "twice as long
+  again" for revenue per visit; that the zip, interest × sales and the second
+  measure were added after a two-month trial, and the zip with raw clicks and the zip with
+  sizes later still, after the trial results of all arms; that interest × sales is one step
+  ahead in the table and the zip is recommended for ease of explaining and for new products;
+  and that the recommendation is not the headline method.
+- 2026-12-29: **the order of ids and list names in Product Ranking.** English names sort
+  differently (`category:` before `search:` where `kategori:` comes after `arama:`; Women
+  between Men and Unisex only because the list says so; colour codes such as BUR and BRD).
+  The reads of the published tables, the cells of a list, the report's rows and the demo's
+  choices follow the Turkish order (`ordering.py`; a test proves it against the glossary and
+  the generator's own constants). The generator's click engine is called with its own list
+  names (`engine.PREPARED`); the case's names are put on at that door.
+- 2026-12-29: **what the SMALL world does not exercise in Product Ranking.** (1) Its lists
+  are 15 positions long, not 48, so positions 16 to 48 of the position's share are nil in
+  both editions and the report, which divides by the share of positions 33 and 48, stops
+  there in both (the Turkish `rapor.py` with a division by zero, this one the same, after the
+  same 24 lines with the same numbers). The analysis behind the rest of the report and the
+  cells of the demo are compared whole on SMALL; the report as a whole is compared on the
+  Turkish full run (305 lines). (2) The story's skirt is not in the SMALL range; the test
+  gives both editions the same scene (the Collection product launched in the measured two
+  years with most clicks in its category list in its first fortnight). (3) The demo has two lists on SMALL (Women's Bottoms and Tops; eleven on the full
+  world). **For the Turkish edition (not changed from here):** `rapor.py` assumes lists of
+  at least 48 positions.
+- 2026-12-29: **the full tables, by hand: one sum of money differs in its last digits, and
+  the port is not the cause.** With one thread the English `analysis` on the full English
+  tables repeats itself exactly and equals the Turkish full run's `analiz.json` everywhere
+  except the mean basket of the experiment table (962.3224586003975 against the Turkish
+  run's 962.3224585978652) and the five numbers worked out from it (the revenue factor and
+  the four revenue-per-visit day counts; 151.82565891089516 against 151.82565891172388).
+  The same query on the same English table with eight threads gave …5978668 and then
+  …5978458: DuckDB adds the receipts up in an order that changes with its threads, and the
+  Turkish case reads through the default connection with its own threads. Nothing printed
+  changes (the report rounds to one decimal). **For the Turkish edition (not changed from
+  here):** a rerun of `analiz.py` is not guaranteed to repeat the last digits of `deney`;
+  `SET threads=1` would make it so. The comparison is a one-off, not a test: it needs the
+  Turkish run's hidden record and the full tables.
+- 2026-12-29: independent reading of the English Product Ranking texts against the Turkish.
+  **Two words that changed a claim, removed:** "about" in "revenue needs about twice as long
+  again" (the Turkish gives no hedge: "iki katı daha lazım") and "exactly" in the last
+  article's "our calculation assumes the same". Applied on meaning: the searchers, not the
+  people looking at trousers, click more (the order of two sentences); "moves it again" for
+  "yine taşır"; "today as well"; "This many for position one" ("So much for" dismisses in
+  English); "every position" counted as equal in the first round; "marked down" for
+  "indirime giren" (the glossary's markdown; "promotion" stays for "kampanya"); "click rate"
+  where "pay" is clicks per hundred impressions and not the position's share; "the
+  position's share" also where the Turkish says "yerin payı"; **interest × sales** as the
+  one name of the method (the article had "multiplying" beside it); best sellers in the
+  plural; the confession about the two later versions of the zip rewritten so that it cannot
+  be misread; "ninety thousand list views"; a product's attributes for "künye"; "if it were
+  up to us"; "personalised list"; "the manager"; "sibling" for "kardeş"; bots. On the demo:
+  "What should the list be ordered by?", "one with most interest", "in both rankings", "one
+  position". And some thirty plainer phrasings. **Kept on purpose:** "We asked the coin" for
+  "Kuraya sorduk" (Ece tosses a coin; "the draw" is not said of a coin); the article title
+  "How a ranking's success is measured" (the pattern of the other series); one "said Pars",
+  past in the Turkish too; "record" for "kayıt" and "stands at a position" throughout.
+- 2026-12-29: the black trousers are seventh in one Product Ranking article and eighth in
+  another, in both editions, and the report backs both: their median position over the
+  skirt's first fortnight is 7.0, and in Lumoda's list of the day the articles show they are
+  8th (44th under corrected interest, 13th in the zip). Left as in the Turkish. **For the
+  Turkish edition (not changed from here):** "yedinci sıradan 44. sıraya" joins a fortnight's
+  median to one day's position.
