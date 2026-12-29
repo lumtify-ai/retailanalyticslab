@@ -1,0 +1,125 @@
+---
+title: What the first basket says
+type: explainer
+order: 3
+summary: >-
+  Does a customer who buys a lot on the first day go on buying a lot? The size
+  of the basket says next to nothing about that; the product in it does. We
+  rebuild Ece's gift list with a table of six rows.
+author: Sabri Suyunu
+status: published
+---
+
+Does a customer who buys a lot on the first day buy a lot afterwards too? Ece's gift list rests on that assumption. It will pick a fifth of the seven thousand new customers who come in a week, starting from the biggest basket. In this article we test that list and look for a better one to put in its place.
+
+## The number that proves itself
+
+Ece had checked the assumption before. Ece lined the customers up by the total contribution they left in a year and put the amount of the first basket next to it. The two rose together.
+
+We can measure how closely the two move together with a single number. If two rankings are exactly the same it comes to 1, and if they have nothing to do with each other, 0. In Ece's comparison it is 0.44. Not bad. Rather good, in fact, for a piece of information this simple.
+
+Then we take the first basket out of the total. Only the following year is left. The same number falls to 0.07.
+
+"Where did it go?" says Ece.
+
+"It was barely there to begin with," says Pars. "You were comparing the first basket with the first basket. It is inside the total. Count the shoes when you measure height and whoever has the highest heels comes out tall."
+
+The number of items speaks more plainly still. Those who started with a single item have a remaining value of TRY 1,937 on average. Those who started with five or more items, 2,060. A customer who leaves six times the money on the first day leaves almost the same afterwards.
+
+## Inside the basket
+
+Let us leave how much the basket came to and look at what it was. We sort the first purchase with two questions. Which price segment took the most money: entry, mid or premium? And is there a discount in the basket? We do not count a discount of less than five per cent.
+
+Two questions, six boxes. We take the customers whose first purchase is at least a year old and write down what the people in each box left on average in that year. That is the whole calculation.
+
+```python
+# lifetime_value/methods.py (simplified)
+box = ['segment', 'discounted']
+# earlier_arrivals: those whose first purchase is at least a year old
+value = earlier_arrivals.groupby(box).remaining.mean()   # a table of six rows
+
+def the_list(this_week):
+    scored = this_week.join(value.rename('score'), on=box)
+    ranked = scored.sort_values(['score', 'amount'], ascending=False)
+    return ranked.head(len(ranked) // 5)           # one fifth; on a tie, the bigger basket
+```
+
+Why did we keep the boxes so few? We could have added colour, category, the time of day. Every new question splits the boxes, fewer customers fall into each, and the average is left to chance. Even the smallest of the six boxes had 10,081 customers in it when the table was built. And Ece can recite this table from memory, and explain it to a store manager over the phone.
+
+At the top of the six boxes is premium at full price. Among this year's customers the remaining value of that box is TRY 3,847 on average. At the bottom are discounted entry-price products, at 1,236. There is a threefold difference between them, and we read it off the customer's first receipt.
+
+The order of the boxes in between says something too. A customer who bought premium on discount leaves TRY 2,236, and one who bought mid-segment at full price leaves 1,806. So the customer who bought premium on discount is still worth more than the one who bought mid-segment at full price. It is not so in the other two segments; there the discount makes more difference than the segment does.
+
+Premium buyers are about a fifth of the newcomers as it is. So in practice the rule comes down to one sentence: give it to the customer whose first basket is mostly premium.
+
+## The lists side by side
+
+We built every list in the same way. A fifth of each week's arrivals are picked, for six months. In total 38,211 people. Then we looked at what these people left in the year after the first day.
+
+| What is the list based on? | Remaining contribution, million TRY | Per person, TRY |
+|---|---:|---:|
+| By lot | 76.3 | 1,996 |
+| Amount of the first basket (Ece) | 104.1 | 2,723 |
+| The dearest item in the basket | 119.9 | 3,138 |
+| Only "is it premium?" | 129.8 | 3,398 |
+| The six-box table | 131.0 | 3,429 |
+| Tree model | 133.9 | 3,504 |
+| Knowing the future | 271.1 | 7,095 |
+
+Ece's list is better than the draw. There is premium among the big baskets too, and that is what pulls the list up. The table, though, reaches TRY 27.0 million more than Ece's list, which is 25.9%. Close on half the people on the two lists are different.
+
+Look inside the two lists and the difference shows. The people Ece picked bought four items on average on the first day, and half of them were mostly premium. The people the table picked bought fewer items on the first day, and nearly all of them were premium. The amount of the first receipt is smaller as well. Anybody standing at the till and watching would have preferred Ece's list.
+
+"So the customer who gets a candle will walk away from the till with a smaller bag than mine do," says Ece. "The cashiers will be cross with me."
+
+"Don't give the cashier the list, give them the question," says Pars. "'Did premium take the biggest share of the money?' Anyone who looks at the receipt can see that."
+
+Do not read the money as "what we gained". The candle and the mug are part of the story; there is no gift in the data set. These customers left that money of their own accord. The table shows whom the gift goes to.
+
+Look at the fourth row. Taking the premium baskets first and ordering them by amount reaches nearly all the money the table reaches. The discount question adds very little to the list. We added this row after we had seen the results, but it is also what we would suggest you try first. If your product record has no segment, look at the dearest item; even that gets a little more than halfway there.
+
+In the last row but one is machine learning. It saw the store, the category, the age, the channel, whatever we had. It added 2.2% on top of the table. The swing from week to week is bigger than that difference, so we cannot tell it from chance. It is too little to turn a spreadsheet into a software project.
+
+Nor do the differences belong to one period. We set the same test with the arrivals of three separate quarters. The table is ahead of Ece's list in all three, and its smallest lead is 23.7%. Two of those quarters are the very customers above; one is new.
+
+## Why does the big bag mislead?
+
+Even among those who buy premium, value falls as the basket grows. Those who bought a single premium item at full price leave TRY 4,638. Those who bought three or more items, 3,234.
+
+We have a guess, and no record in our data that shows it. A basket of many items is often finishing a job. School has started, somebody has moved house, there is a wedding. Once the job is done, the customer does not come for a long time. The one who buys a single item may not be meeting a need at all, but trying out a shop.
+
+The hidden record shows something else: who it is that came. Every Lumoda customer has a temperament, and it is not published in the data. Of the full-price premium box, 49% are of one temperament: the customer who buys premium, comes often and is slow to leave. Among all newcomers they are a minority. A single shirt picks them out of the crowd.
+
+"Did you put that in the data on purpose?" says Ece.
+
+"We put it in so that customers would have a temperament," says Pars. "I didn't know either that this much of it could be read off the first receipt. In yours the trace may be fainter. You will see that from your own receipts."
+
+Returns play a part as well. More items come back from a big basket too, and we take them off the remaining value. Had we not counted the returns of the first basket at all, the table would still be ahead, and the difference would come down to 22.6%.
+
+One warning, too, for those who will apply the rule. Not everybody who buys premium is valuable. Even in the full-price premium box, one person in five does not come again for a whole year. Once more it is a small number of customers that pulls the box's average up. We are not saying we are right about each person on the list, only that we are right more often than the draw and the big basket. You will be wrong about one person and right about a thousand.
+
+## Arriving on a discount
+
+Let us go back to the table's second question. In every segment, the customer who arrives on a discount leaves less than the one who arrives at full price. In premium the difference is TRY 1,610.
+
+It is tempting to draw a conclusion at once. The discount spoils the customer, gets them used to it, and they never buy at full price again. You hear that sentence at every trade meeting.
+
+Looked at with the hidden record, something else appears. When customers of the same temperament are compared with one another, the difference in premium comes down to TRY 158. Nearly all of the difference comes not from what the discount does but from who the discounted basket belongs to. In the other two segments most of the difference is of this kind as well. A customer who looks for a low price picks the discounted product. The discount did not change them much; it showed us who they were.
+
+The two give the same number but call for two different decisions. If the discount spoils the customer, you cut the discount. If it only shows who the customer is, you know what they will leave and spend accordingly. Even the customer who arrives with a discounted entry-price product leaves TRY 1,236 in a year. Not worthless. Just not as much as the other.
+
+On [the demo page](/crm/lifetime-value/demo/) pick the first basket yourself, and look at the customer in the middle next to the average. The gap between the two shows how wrong you can be about a single person.
+
+## What we still do not know
+
+The table is good. Even so, it reaches less than half of what knowing the future would. Had we shown the tree model the hidden record as well, that is, the customer's temperament and how often they come, it would have risen to 206.5 million. Beyond that nobody could know.
+
+So the first receipt sets the door ajar; it does not open it. The customer will open the door, by coming again. In the next article we wait for that.
+
+## What is hard in your data
+
+Your price segment may not be defined. If the product record does not say "premium", look at the price within the category. An expensive pair of socks and a cheap coat sell for the same price, and the two do not say the same thing. Watch for this when you use the dearest-item rule too.
+
+If whom you give the gift to changes the customer's behaviour, your table will have gone wrong a year on. You gave gifts to those who bought premium, and they came more often. Next year the table will say "those who buy premium are valuable". You will be measuring your own handiwork. Leave a small group without the gift and build the table from them.
+
+Last, this list is not there to shut anybody out. For the customer who gets no candle the door is the same door. We are putting people in order because the budget is limited.

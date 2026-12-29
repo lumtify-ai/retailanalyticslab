@@ -1,0 +1,560 @@
+{
+ "version": "Turkish edition b401253a5c93",
+ "parameters": [
+  {
+   "name": "basket",
+   "label": "What was in the first basket?",
+   "values": [
+    "entry-full",
+    "entry-discounted",
+    "mid-full",
+    "mid-discounted",
+    "premium-full",
+    "premium-discounted"
+   ],
+   "value_labels": {
+    "entry-full": "entry-price product, at full price",
+    "entry-discounted": "entry-price product, discounted",
+    "mid-full": "mid-price product, at full price",
+    "mid-discounted": "mid-price product, discounted",
+    "premium-full": "premium product, at full price",
+    "premium-discounted": "premium product, discounted"
+   },
+   "start": "mid-full"
+  },
+  {
+   "name": "channel",
+   "label": "Where was it bought?",
+   "values": [
+    "store",
+    "online"
+   ],
+   "value_labels": {
+    "store": "in a store",
+    "online": "online"
+   },
+   "start": "store"
+  },
+  {
+   "name": "status",
+   "label": "What happened next?",
+   "values": [
+    "new",
+    "came",
+    "absent"
+   ],
+   "value_labels": {
+    "new": "came yesterday, we do not know yet",
+    "came": "came again within 90 days",
+    "absent": "not seen for 90 days"
+   },
+   "start": "new"
+  }
+ ],
+ "results": {
+  "entry-full|store|new": {
+   "summary": {
+    "remaining_mean_try": 1561,
+    "remaining_median_try": 587,
+    "absent_pct": 34,
+    "top_fifth_pct": 15
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, at full price",
+    "name": "in a store, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "entry-full|store|came": {
+   "summary": {
+    "remaining_mean_try": 1779,
+    "remaining_median_try": 794,
+    "absent_pct": 31,
+    "top_fifth_pct": 26
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, at full price",
+    "name": "in a store, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "entry-full|store|absent": {
+   "summary": {
+    "remaining_mean_try": 726,
+    "remaining_median_try": 0,
+    "absent_pct": 54,
+    "top_fifth_pct": 10
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, at full price",
+    "name": "in a store, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "entry-full|online|new": {
+   "summary": {
+    "remaining_mean_try": 1755,
+    "remaining_median_try": 885,
+    "absent_pct": 23,
+    "top_fifth_pct": 19
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, at full price",
+    "name": "online, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "entry-full|online|came": {
+   "summary": {
+    "remaining_mean_try": 1764,
+    "remaining_median_try": 1008,
+    "absent_pct": 27,
+    "top_fifth_pct": 28
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, at full price",
+    "name": "online, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "entry-full|online|absent": {
+   "summary": {
+    "remaining_mean_try": 792,
+    "remaining_median_try": 0,
+    "absent_pct": 50,
+    "top_fifth_pct": 10
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, at full price",
+    "name": "online, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "entry-discounted|store|new": {
+   "summary": {
+    "remaining_mean_try": 1232,
+    "remaining_median_try": 378,
+    "absent_pct": 35,
+    "top_fifth_pct": 12
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, discounted",
+    "name": "in a store, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "entry-discounted|store|came": {
+   "summary": {
+    "remaining_mean_try": 1320,
+    "remaining_median_try": 452,
+    "absent_pct": 36,
+    "top_fifth_pct": 19
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, discounted",
+    "name": "in a store, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "entry-discounted|store|absent": {
+   "summary": {
+    "remaining_mean_try": 620,
+    "remaining_median_try": 0,
+    "absent_pct": 55,
+    "top_fifth_pct": 8
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, discounted",
+    "name": "in a store, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "entry-discounted|online|new": {
+   "summary": {
+    "remaining_mean_try": 1251,
+    "remaining_median_try": 438,
+    "absent_pct": 31,
+    "top_fifth_pct": 12
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, discounted",
+    "name": "online, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "entry-discounted|online|came": {
+   "summary": {
+    "remaining_mean_try": 1442,
+    "remaining_median_try": 650,
+    "absent_pct": 30,
+    "top_fifth_pct": 21
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, discounted",
+    "name": "online, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "entry-discounted|online|absent": {
+   "summary": {
+    "remaining_mean_try": 558,
+    "remaining_median_try": 0,
+    "absent_pct": 54,
+    "top_fifth_pct": 6
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Entry-price product, discounted",
+    "name": "online, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "mid-full|store|new": {
+   "summary": {
+    "remaining_mean_try": 1778,
+    "remaining_median_try": 729,
+    "absent_pct": 31,
+    "top_fifth_pct": 17
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, at full price",
+    "name": "in a store, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "mid-full|store|came": {
+   "summary": {
+    "remaining_mean_try": 2037,
+    "remaining_median_try": 942,
+    "absent_pct": 30,
+    "top_fifth_pct": 28
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, at full price",
+    "name": "in a store, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "mid-full|store|absent": {
+   "summary": {
+    "remaining_mean_try": 793,
+    "remaining_median_try": 0,
+    "absent_pct": 51,
+    "top_fifth_pct": 10
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, at full price",
+    "name": "in a store, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "mid-full|online|new": {
+   "summary": {
+    "remaining_mean_try": 1861,
+    "remaining_median_try": 1006,
+    "absent_pct": 21,
+    "top_fifth_pct": 20
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, at full price",
+    "name": "online, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "mid-full|online|came": {
+   "summary": {
+    "remaining_mean_try": 1857,
+    "remaining_median_try": 1072,
+    "absent_pct": 26,
+    "top_fifth_pct": 28
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, at full price",
+    "name": "online, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "mid-full|online|absent": {
+   "summary": {
+    "remaining_mean_try": 830,
+    "remaining_median_try": 0,
+    "absent_pct": 48,
+    "top_fifth_pct": 11
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, at full price",
+    "name": "online, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "mid-discounted|store|new": {
+   "summary": {
+    "remaining_mean_try": 1444,
+    "remaining_median_try": 517,
+    "absent_pct": 34,
+    "top_fifth_pct": 14
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, discounted",
+    "name": "in a store, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "mid-discounted|store|came": {
+   "summary": {
+    "remaining_mean_try": 1574,
+    "remaining_median_try": 629,
+    "absent_pct": 33,
+    "top_fifth_pct": 22
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, discounted",
+    "name": "in a store, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "mid-discounted|store|absent": {
+   "summary": {
+    "remaining_mean_try": 726,
+    "remaining_median_try": 0,
+    "absent_pct": 54,
+    "top_fifth_pct": 9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, discounted",
+    "name": "in a store, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "mid-discounted|online|new": {
+   "summary": {
+    "remaining_mean_try": 1554,
+    "remaining_median_try": 816,
+    "absent_pct": 22,
+    "top_fifth_pct": 16
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, discounted",
+    "name": "online, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "mid-discounted|online|came": {
+   "summary": {
+    "remaining_mean_try": 1560,
+    "remaining_median_try": 934,
+    "absent_pct": 26,
+    "top_fifth_pct": 24
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, discounted",
+    "name": "online, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "mid-discounted|online|absent": {
+   "summary": {
+    "remaining_mean_try": 700,
+    "remaining_median_try": 0,
+    "absent_pct": 48,
+    "top_fifth_pct": 9
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Mid-price product, discounted",
+    "name": "online, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "premium-full|store|new": {
+   "summary": {
+    "remaining_mean_try": 4049,
+    "remaining_median_try": 2084,
+    "absent_pct": 21,
+    "top_fifth_pct": 39
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, at full price",
+    "name": "in a store, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "premium-full|store|came": {
+   "summary": {
+    "remaining_mean_try": 4237,
+    "remaining_median_try": 2564,
+    "absent_pct": 20,
+    "top_fifth_pct": 52
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, at full price",
+    "name": "in a store, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "premium-full|store|absent": {
+   "summary": {
+    "remaining_mean_try": 1513,
+    "remaining_median_try": 342,
+    "absent_pct": 44,
+    "top_fifth_pct": 22
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, at full price",
+    "name": "in a store, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "premium-full|online|new": {
+   "summary": {
+    "remaining_mean_try": 3426,
+    "remaining_median_try": 1962,
+    "absent_pct": 17,
+    "top_fifth_pct": 37
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, at full price",
+    "name": "online, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "premium-full|online|came": {
+   "summary": {
+    "remaining_mean_try": 3528,
+    "remaining_median_try": 2207,
+    "absent_pct": 20,
+    "top_fifth_pct": 47
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, at full price",
+    "name": "online, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "premium-full|online|absent": {
+   "summary": {
+    "remaining_mean_try": 1612,
+    "remaining_median_try": 494,
+    "absent_pct": 41,
+    "top_fifth_pct": 24
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, at full price",
+    "name": "online, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "premium-discounted|store|new": {
+   "summary": {
+    "remaining_mean_try": 2332,
+    "remaining_median_try": 821,
+    "absent_pct": 30,
+    "top_fifth_pct": 23
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, discounted",
+    "name": "in a store, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "premium-discounted|store|came": {
+   "summary": {
+    "remaining_mean_try": 2607,
+    "remaining_median_try": 1077,
+    "absent_pct": 31,
+    "top_fifth_pct": 34
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, discounted",
+    "name": "in a store, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "premium-discounted|store|absent": {
+   "summary": {
+    "remaining_mean_try": 970,
+    "remaining_median_try": 0,
+    "absent_pct": 52,
+    "top_fifth_pct": 13
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, discounted",
+    "name": "in a store, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  },
+  "premium-discounted|online|new": {
+   "summary": {
+    "remaining_mean_try": 1889,
+    "remaining_median_try": 886,
+    "absent_pct": 23,
+    "top_fifth_pct": 20
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, discounted",
+    "name": "online, came yesterday, we do not know yet",
+    "note": "Remaining value is the contribution of the 364 days after the first day; the first basket is not in it."
+   }
+  },
+  "premium-discounted|online|came": {
+   "summary": {
+    "remaining_mean_try": 2075,
+    "remaining_median_try": 1076,
+    "absent_pct": 24,
+    "top_fifth_pct": 30
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, discounted",
+    "name": "online, came again within 90 days",
+    "note": "Here remaining value starts on day 91; the money left in the first 90 days is not in it."
+   }
+  },
+  "premium-discounted|online|absent": {
+   "summary": {
+    "remaining_mean_try": 965,
+    "remaining_median_try": 0,
+    "absent_pct": 49,
+    "top_fifth_pct": 13
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Premium product, discounted",
+    "name": "online, not seen for 90 days",
+    "note": "Here remaining value starts on day 91. Roughly half of these customers do not come before the year is out either."
+   }
+  }
+ }
+}

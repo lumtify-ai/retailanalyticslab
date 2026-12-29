@@ -1,0 +1,132 @@
+---
+title: The second year
+type: explainer
+order: 5
+summary: >-
+  What does the second year bring from a customer whose first year we know?
+  Writing last year down again overshoots twofold, because the first basket is
+  in it. We look at a simple multiplication, a classic customer model and the
+  textbook formula.
+author: Sabri Suyunu
+status: published
+---
+
+If we know a customer's first year from start to finish, should the second year not be easy to estimate? What we hold now is not a single receipt but a record of twelve months. In this article we take 144,119 customers who have completed a year, estimate the following year in several different ways and compare each with what happened.
+
+## Writing down the same again
+
+The method used most in budget meetings is the simplest. These customers left TRY 2,810 a head last year; let us write the same for this year.
+
+What happened was 1,375. Less than half.
+
+Not because the customers took offence. The first year has the first purchase in it, and that does not come again. On the first day all of them were at the door, which is why they are on the list in the first place. Those who came to the door in the following year were 43%. More than half did not drop in once in a whole year.
+
+"Is it normal for this many people to go?" says Ece.
+
+"In retail it is," says Pars. "They tried us. Some said 'that will do', some said 'I'll come again' and didn't. We had counted every new customer as a loyal one without asking anybody."
+
+## Multiplying by the retention rate
+
+The second method tries to put that right. The chain has a retention rate: of the customers who come in a period, how many come again in the following year? At Lumoda it is 66%. Let us multiply the first year by that.
+
+The result is 1,845. Still 34% too high.
+
+Before the run we had written that this would come out close to a classic customer model. It did not. Our first explanation was ready: that 66% includes the old customers too, they are loyal, and the new ones are quicker to leave. A nice explanation. We counted, and it is not true. The newcomers and the old customers came back at almost the same rate.
+
+The cause lies elsewhere. That 66% counts people, and we multiplied money by it. The first year's money has the first basket in it, and that does not come again. With the first basket taken out, the same multiplication gives TRY 1,290. Only 6% below what happened.
+
+"Is that all?" says Ece. "One subtraction?"
+
+"Don't cheer yet," says Pars. "We could have measured the retention rate another way. Looked at from calendar year to calendar year it comes to 54%. Multiply by that and the same sum falls 22% short."
+
+"Which is right?"
+
+"Both are measured correctly. When two people in a meeting give two different retention rates, most of the time nobody is wrong; they are using different rulers. But estimate money with a rate that counts people and your result will depend on the ruler."
+
+## The classic model
+
+The third method is an old customer model called Pareto/NBD. It makes two assumptions: everybody comes at their own rate, and anybody may leave one day. The model looks at the dates of each customer's visits and weighs two things at once: how often did they come, and are they still with us?
+
+```python
+# lifetime_value/pareto.py (simplified)
+def expected_visits(rate, dropout, still_with_us, period):
+    # the chance of having left builds up a little each month, and visits thin out
+    effective_period = (1 - exp(-dropout * period)) / dropout
+    return still_with_us * rate * effective_period
+
+value = expected_visits(...) * contribution_per_visit
+```
+
+The rate and the dropout are not written on the customer. The model estimates them from the spread of all the customers, and for a customer who has come little it leans on the average. We worked out the contribution per visit with the same caution. A customer who came once and bought something very expensive is not assumed to buy like that on every visit.
+
+The result is TRY 1,205. That is 12% below what happened.
+
+| Method | Per person, TRY | Deviation | Share of the best tenth |
+|---|---:|---:|---:|
+| The same as the first year | 2,810 | +104% | 39% |
+| First year × retention | 1,845 | +34% | 39% |
+| The same, less the first basket | 1,290 | −6% | 39% |
+| Classic model | 1,205 | −12% | 42% |
+| Actual | 1,375 | | 61% |
+
+We added the third row after we had seen the results. With the other definition of the retention rate it would not look this good, so do not hand it first prize.
+
+The first two columns look at the second year's total. The last column answers a different question. We picked the tenth that each method found most valuable and looked at how much of the total second-year contribution those people left. Multiplying by the retention rate shrinks everybody by the same number and does not change the order. That is why the first two rows are the same.
+
+None of them comes near the last row. The number there is the share we would have found had we picked the second year's best tenth with hindsight. Even a year's record says only this much about who will buy a lot the following year. A customer who marries, moves house or starts a job during the year cannot be seen in last year's receipts.
+
+"Then what do we need the classic model for?" says Ece. "The subtraction came closer."
+
+"It came closer on these customers," says Pars. "Had we measured the rate another way it would not have. You do not hand the model a rate; it finds one from the visit dates. And it earns its keep if you are going to rank the list from top to bottom. One customer has come a lot but has been away for months, another has come little but was here last week. Multiplication cannot tell the two apart. The model can."
+
+We measured that as well. The agreement between the order of the estimate and the order of what happened is 0.42 for last year's spend and 0.56 for the classic model. If you are only going to pick the top tenth the difference is small; it shows in the last column of the table.
+
+## The fall of the best customer
+
+Let us also look group by group. We set aside the most valuable tenth of the first year. They left TRY 10,639 a head. In the second year, 5,407.
+
+The group that spent the most has halved. Two numbers that look very bad side by side in a report. A CRM team that sees this takes fright. "We are losing our best customers." A campaign at once, a meeting, a consultant.
+
+Yet everybody halved. Across all customers, too, the second year is half the first. The first basket dropped out for everyone.
+
+Take the first basket out and a second effect is left. The top group kept 59% of what is left, and all customers 70%. The best fell a little further. That is because we chose this group by looking at their best year. There are truly good customers among them. There are also those who shopped heavily once that year and then went back to their usual ways.
+
+In the bottom tenth the opposite happens. Those who left almost nothing in the first year left twice as much in the second. We had chosen them by their worst year too, and some of them are people who returned their first basket.
+
+"So if I run a campaign for the best customers and say 'they fell' the year after?"
+
+"Your campaign looks like a failure. Run it for the worst and say 'they rose' and it looks like a success. In neither case do you know the campaign's share."
+
+The classic model allows for this fall of its own accord. It wrote less than half of last year against the top group, a little too gloomy but in the right direction.
+
+## The textbook formula
+
+Look up lifetime value on the internet and you meet a division: divide the customer's annual contribution by the annual churn rate. At Lumoda a customer leaves TRY 2,399 a year on average. By calendar year, 46% of those who come in one year do not come in the next. Divide and you get TRY 5,239.
+
+Is the formula's number right? We can follow the customers who came in the first month of the record for close on three years. They left TRY 5,518 a head. They passed the money the formula calls "a whole lifetime" before three years were up, and they are still coming. This group is also a little better than the average. So the formula has come out low here.
+
+A new customer leaves four fifths of the formula's number in the first two years. When the rest will come, the formula does not say. There is no date next to it; it says "one day".
+
+"Marketing tells me 'our customer is worth five thousand, we can put two thousand of it into advertising'," says Ece. "Is that right?"
+
+"It may be. Ask when that two thousand comes back."
+
+And ask whom it is for. The annual contribution in the formula's numerator is the average of all customers, the old ones included. A newcomer leaves more in the first year, because of the first basket. The formula does not separate the two.
+
+## Which should we use?
+
+Do not write last year down again. If one method is to be struck out, it is this one.
+
+If you have two years of record, measure the share of the money, not of the people. Those who came for the first time two years ago: what percentage of the first year did they leave in the second? At Lumoda it is 49%. Multiply this year's new customer by that. A spreadsheet is enough. We did not enter this in the contest, because on the day of the test we did not yet have the second year that the ratio needs.
+
+If your record is short, or if you are going to rank customers one by one, try the classic model. It works with a year of visit dates.
+
+If you are going to use the formula, write "over how many years" next to it. And which customers you put into it.
+
+## What is hard in your data
+
+The second year is not the same in every company. If you opened stores that year, customers come more of their own accord, and the model cannot know it. If you closed stores, those who want to come cannot.
+
+One of the classic model's assumptions is that a customer's rate does not change. A family with a baby comes a lot for two years and then moves on to another age group. A student who finishes university starts buying shirts. Lumoda's customer does not grow up; yours does.
+
+In businesses where the leaving date is known, subscriptions or insurance, you do not need this model. You know when the customer left and you count directly. In retail nobody announces their going, and all the model's trouble comes from that silence.

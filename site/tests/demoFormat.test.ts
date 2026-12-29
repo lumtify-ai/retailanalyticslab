@@ -145,6 +145,13 @@ describe('demoValue', () => {
     expect(demoValue('sized_clicks_100', 97.5)).toBe('97.5')
   })
 
+  it('prints the lifetime value cards as whole numbers', () => {
+    expect(demoValue('remaining_mean_try', 4049)).toBe('4,049')
+    expect(demoValue('remaining_median_try', 0)).toBe('0')
+    expect(demoValue('absent_pct', 21)).toBe('21')
+    expect(demoValue('top_fifth_pct', 39)).toBe('39')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],

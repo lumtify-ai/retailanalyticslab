@@ -1489,7 +1489,7 @@ describe('the Returns Consolidation series', () => {
   })
 
   it('the demos of the other series did not change with the options and the drawing this series added', () => {
-    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's, Supplier Performance's, Demand Forecast's and Product Ranking's from their own first builds too. If a demo is changed on purpose, renew only its own.
+    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's, Supplier Performance's, Demand Forecast's, Product Ranking's and Lifetime Value's from their own first builds too. If a demo is changed on purpose, renew only its own.
     const BEFORE: Record<string, string> = {
       'block-transfer': 'df779847c8de7291',
       'broken-size-transfer': 'fbcfb30563f0aa75',
@@ -1497,6 +1497,7 @@ describe('the Returns Consolidation series', () => {
       'demand-forecast': 'f97160cdca1e5eeb',
       'initial-allocation': '8fe2470cbab7a4c0',
       'life-cycle-curve': '79d8593e24a2e96b',
+      'lifetime-value': 'c8178ff374ecef4f',
       'markdown-calendar': '7ea495668dc132d6',
       'network-design': 'b287817eb64dfd3f',
       'opening-closing-transfer': '2409bdf9c8723be4',
@@ -2453,6 +2454,188 @@ describe('the Product Ranking series', () => {
   })
 })
 
+describe('the Lifetime Value series', () => {
+  const ROOT_PATH = 'crm/lifetime-value/'
+  /** The six articles of the series, in order. */
+  const ARTICLES = [
+    'the-big-bag',
+    'what-is-a-customer-worth',
+    'what-the-first-basket-says',
+    'how-long-to-wait',
+    'the-second-year',
+    'how-success-is-measured',
+  ]
+  const TYPES = ['story', 'explainer', 'explainer', 'explainer', 'explainer', 'results']
+  const source = (slug: string) => readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  /** An article's text with the typographic quotes of the page written straight, so a sentence can be quoted here as typed. */
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`)).replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+
+  it('the series is tied to its map id; the stage lists the series, the overview links to the demo', () => {
+    const page = readFileSync(join(__dirname, '../src/content/series/crm/lifetime-value.md'), 'utf-8')
+    const { content, data } = matter(page)
+    expect(data).toMatchObject({ title: 'Lifetime Value', area: 'crm', algorithms: ['ltv'], demo: true })
+    expect(findAlgorithm('ltv')?.stage.slug).toBe('crm')
+    expect(read('crm/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}index.html`)).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    // No date, year or season code on the page.
+    expect(page.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('demo: 6 baskets × 2 channels × 3 states, opens on a mid-price basket at full price; cards and verdict from the scenario file; no script, no year', async () => {
+    const { default: data } = await import('../src/data/scenarios/lifetime-value.json')
+    const { demoValue } = await import('../src/lib/demoFormat')
+    const html = read(`${ROOT_PATH}demo/index.html`)
+    const [basket, channel, status] = data.parameters
+    expect([basket, channel, status].map((p) => p.values.length)).toEqual([6, 2, 3])
+    expect(Object.keys(data.results)).toEqual(basket.values.flatMap((b) => channel.values.flatMap((c) => status.values.map((s) => `${b}|${c}|${s}`))))
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => x.match(/value="([^"]+)"/)![1])
+    expect(checked).toEqual(['mid-full', 'store', 'new'])
+    const LABEL: Record<string, string> = {
+      remaining_mean_try: 'Remaining value, mean (TRY)',
+      remaining_median_try: 'Remaining value, the median customer (TRY)',
+      absent_pct: 'Did not come again (%)',
+      top_fifth_pct: 'In the most valuable fifth (%)',
+    }
+    for (const [key, { summary, verdict }] of Object.entries(data.results)) {
+      const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+      expect(start, key).toBeGreaterThan(-1)
+      const next = html.indexOf('<div class="demo-result"', start + 1)
+      const part = html.slice(start, next > -1 ? next : html.indexOf('<p class="demo-note">', start))
+      expect(Object.keys(summary), key).toEqual(Object.keys(LABEL))
+      for (const [measure, value] of Object.entries(summary)) {
+        expect(part, `${key}: ${measure}`).toContain(`<dt>${LABEL[measure].replace(/'/g, '&#39;')}</dt><dd>${demoValue(measure, value)}</dd>`)
+      }
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      // Every card says what its remaining value covers; none says that a gift earns anything.
+      expect(verdict.note, key).toMatch(/^(Remaining value is the contribution of the 364 days after the first day; the first basket is not in it\.|Here remaining value starts on day 91)/)
+      expect(plain(part), key).not.toMatch(/\bMDL\d|\b(gift|candle|earn|gain)/i)
+    }
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html.slice(html.indexOf('<div class="demo"'))).match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the articles: all six published, in order and in place, in the words of the site', () => {
+    expect(seriesOrder('crm', 'lifetime-value')).toEqual(ARTICLES)
+    ARTICLES.forEach((slug, i) => {
+      const data = articleData(`${ROOT_PATH}${slug}.mdx`)
+      expect([data.status, data.order, data.type], slug).toEqual(['published', i + 1, TYPES[i]])
+      const src = source(slug)
+      expect((src.match(/<Lumtify\b/g) ?? []).length, slug).toBe(i === ARTICLES.length - 1 ? 1 : 0)
+      // Option ids stay out of the prose; so do dates, years and season codes. Nothing here is replenishment.
+      expect(src.match(/\bMDL\d+\b|\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b|replenish/gi), slug).toBeNull()
+      // The cast take no gendered pronoun (owner's decision, 2026-12-06).
+      expect(src.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
+      // Dialogue is in double quotes, not behind a dash; no em dash anywhere.
+      expect(src.match(/^[—–-] |—/gm), slug).toBeNull()
+    })
+    const overview = read(`${ROOT_PATH}index.html`)
+    const spots = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(spots.every((spot) => spot > -1)).toBe(true)
+    expect([...spots].sort((a, b) => a - b)).toEqual(spots)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    expect(read(`${ROOT_PATH}${ARTICLES[2]}/index.html`)).toContain(`<a href="/${ROOT_PATH}demo/">`)
+    // The two series this one leans on are linked where the Turkish edition links them.
+    expect(read(`${ROOT_PATH}${ARTICLES[3]}/index.html`)).toContain('<a href="/crm/customer-churn/">')
+    expect(read(`${ROOT_PATH}${ARTICLES[5]}/index.html`)).toContain('<a href="/crm/product-ranking/how-success-is-measured/">')
+  })
+
+  it('claims no gain from the gift, calls the costs assumptions, says which expectation failed and what was added after the results', () => {
+    // No gain: the data has no gift. The list measures whom it reaches.
+    expect(plain(read(`${ROOT_PATH}index.html`)).replace(/[‘’]/g, "'")).toContain('Lumoda\'s data has neither advertising spend nor a welcome gift. This series measures which customer leaves what; it does not measure what the gift changes')
+    for (const slug of ARTICLES) expect(text(slug), slug).not.toMatch(/the (gift|candle|list|table) (earns|earned|gains|gained|brings in|brought in)\b/i)
+    const first = text('the-big-bag')
+    // The first day is set aside, and the two receipts are the two ends, picked.
+    expect(first).toContain('The first day is set aside. Pars looks only at what they left in the year that followed')
+    expect(first).toContain('left TRY 1,782 on average in the following year')
+    expect(first).toContain('That money is in the till. It\'s in the till whether you hand over the candle or not')
+    expect(first).toContain('I picked them. I took the two ends so the difference would show')
+    expect(first).toContain('Some buy premium and never come again. Some start with a T-shirt and keep coming for years')
+    expect(first).toContain('Lifetime value is the estimate, made today, of the profit a customer will leave from now on')
+    const second = text('what-is-a-customer-worth')
+    // The measure: contribution, one year, the first basket out and its returns in.
+    expect(second).toContain('So the measure of this series is remaining value: the contribution the customer will leave in the year after the first day. The first basket is not in it')
+    expect(second).toContain('The returns of the first basket, on the other hand, are inside the remaining value')
+    expect(second).toContain('That customer left 2,227. About half the average')
+    expect(second).toContain('On remaining value they draw: TRY 2,023 and TRY 2,000')
+    expect(second).toContain('We know this from the hidden record; you have no such record')
+    expect(second).toContain('At Lumoda prices do not rise in general, so we simply added up')
+    const third = text('what-the-first-basket-says')
+    // The fallacy, the headline, and what the money is not.
+    expect(third).toContain('In Ece\'s comparison it is 0.44')
+    expect(third).toContain('The same number falls to 0.07')
+    expect(third).toContain('The table, though, reaches TRY 27.0 million more than Ece\'s list, which is 25.9%')
+    expect(third).toContain('Do not read the money as "what we gained". The candle and the mug are part of the story; there is no gift in the data set. These customers left that money of their own accord. The table shows whom the gift goes to')
+    // One question does nearly all of it; that row came after the results. The tree cannot be told from chance.
+    expect(third).toContain('Taking the premium baskets first and ordering them by amount reaches nearly all the money the table reaches. The discount question adds very little to the list. We added this row after we had seen the results')
+    expect(third).toContain('It added 2.2% on top of the table. The swing from week to week is bigger than that difference, so we cannot tell it from chance')
+    expect(third).toContain('Two of those quarters are the very customers above; one is new')
+    // A guess is called a guess; the returns of the first basket are in the target, and the lead without them is given.
+    expect(third).toContain('We have a guess, and no record in our data that shows it')
+    expect(third).toContain('In yours the trace may be fainter')
+    expect(third).toContain('Had we not counted the returns of the first basket at all, the table would still be ahead, and the difference would come down to 22.6%')
+    expect(third).toContain('We are not saying we are right about each person on the list, only that we are right more often than the draw and the big basket')
+    // The discount is an observation about who came, not a cause; and the discounted customer is not worthless.
+    expect(third).toContain('the difference in premium comes down to TRY 158. Nearly all of the difference comes not from what the discount does but from who the discounted basket belongs to')
+    expect(third).toContain('The discount did not change them much; it showed us who they were')
+    expect(third).toContain('Not worthless. Just not as much as the other')
+    expect(third).toContain('Even so, it reaches less than half of what knowing the future would')
+    const fourth = text('how-long-to-wait')
+    // A week and a month cannot be told apart; three months costs; the gift's effect is not known.
+    expect(fourth.replace(/\s/g, '')).toContain('Firstday31%131.0133.9Day731%136.7138.9Day3035%136.2142.3Day6042%124.6136.7Day9049%119.8128.0')
+    expect(fourth).toContain('Waiting a week improves the list by 4.3%. Waiting a month, by 3.9%. We cannot say there is a real difference between the two')
+    expect(fourth).toContain('The table that waits three months is 8.6% behind the one that does not wait at all')
+    expect(fourth).toContain('Leaving aside the lists that know the future or the hidden record, this is the one that reaches the most money of all those we tried')
+    expect(fourth).toContain('That is on the average. Look at the customers in the middle of each box and they are level, with the one who came back slightly ahead')
+    expect(fourth).toContain('they may be the people for whom the gift is most likely to change something')
+    expect(fourth).toContain('We say "may be" because we do not know. There is no gift in our data. We do not have a single row showing that a customer who has not come back will come back for a candle')
+    const fifth = text('the-second-year')
+    // The expectation that failed, the explanation that was wrong, and the fix that depends on the ruler.
+    expect(fifth).toContain('The result is 1,845. Still 34% too high')
+    expect(fifth).toContain('Before the run we had written that this would come out close to a classic customer model. It did not')
+    expect(fifth).toContain('A nice explanation. We counted, and it is not true. The newcomers and the old customers came back at almost the same rate')
+    expect(fifth).toContain('That 66% counts people, and we multiplied money by it')
+    expect(fifth).toContain('Only 6% below what happened')
+    expect(fifth).toContain('Looked at from calendar year to calendar year it comes to 54%. Multiply by that and the same sum falls 22% short')
+    expect(fifth).toContain('But estimate money with a rate that counts people and your result will depend on the ruler')
+    expect(fifth).toContain('That is 12% below what happened')
+    expect(fifth).toContain('We added the third row after we had seen the results. With the other definition of the retention rate it would not look this good, so do not hand it first prize')
+    expect(fifth).toContain('It came closer on these customers')
+    // The best customers fall with everybody; the formula comes out low and gives no date.
+    expect(fifth).toContain('Yet everybody halved')
+    expect(fifth).toContain('In neither case do you know the campaign\'s share')
+    expect(fifth).toContain('They left TRY 5,518 a head. They passed the money the formula calls "a whole lifetime" before three years were up, and they are still coming')
+    expect(fifth).toContain('So the formula has come out low here')
+    expect(fifth).toContain('measure the share of the money, not of the people')
+    expect(fifth).toContain('We did not enter this in the contest')
+    const last = text('how-success-is-measured')
+    // No gift in the data; the costs and the gift's price are assumptions.
+    expect(last).toContain('In Lumoda\'s data nobody was given a candle. The customers on the list left that money of their own accord. Would the gift have brought them more often? None of our tables says')
+    expect(last).toContain('The costs are our assumption; Lumoda\'s advertising spend is not in the record')
+    expect(last).toContain('This is the weakest link in the sum')
+    expect(last.replace(/\s/g, '')).toContain('1002.9%40,686562005.8%10,171143008.7%4,5216')
+    expect(last).toContain('A cheap gift needs only a small effect to pay for itself, and a small effect is hard to see')
+    expect(last).toContain('The customer who leaves the most may not be the customer the gift moves the most')
+    // The expectation that failed, what was added afterwards, and that the expectations were not blind.
+    expect(last).toContain('All three held')
+    expect(last).toContain('It did not. The first basket was in it, and on top of that the way we measured the retention rate changed the result a great deal. We understood both only after we had seen the results')
+    expect(last).toContain('The sum that takes out the first basket, the list that looks only at premium and the sum that follows the first month\'s arrivals for close on three years were added afterwards')
+    expect(last).toContain('These expectations were not blind. Before starting the series we made a small preliminary measurement on the same customers, and chose the six boxes after seeing it')
+    expect(last).toContain('Even so it does not count as a clean test. The table\'s real test will be in your data')
+    // The recommendation is one question; the six boxes only when the amount has to be written down too.
+    expect(last).toContain('Ask the new customer\'s first receipt one question: did premium take the biggest share of the money? That is enough to choose the list')
+    // The segment of a basket is the one that took the most money, which need not be most of it.
+    expect(text('what-the-first-basket-says')).toContain('Which price segment took the most money: entry, mid or premium?')
+    for (const slug of ARTICLES) expect(text(slug), slug).not.toMatch(/most of the money (go|went)/)
+    expect(last).toContain('If you leave nobody out, you will never know')
+    // What the measurement leaves out.
+    expect(last).toContain('That the premium signal came out this strong is partly the work of the world we built. In yours the order may stay the same and the gaps may close')
+    expect(last).toContain('The value of a customer who comes from a store is lower here than it really is')
+  })
+})
+
 describe('a published series on the map', () => {
   // On the Turkish site these were written per series (block transfer, store
   // grouping, size and pack, markdown calendar, broken-size transfer, broken
@@ -3292,6 +3475,7 @@ describe('site-wide promises', () => {
       'sourcing/supplier-performance/how-success-is-measured/index.html',
       'assortment/demand-forecast/how-success-is-measured/index.html',
       'crm/product-ranking/how-success-is-measured/index.html',
+      'crm/lifetime-value/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',

@@ -1,0 +1,118 @@
+---
+title: What is a customer worth?
+type: explainer
+order: 2
+summary: >-
+  The money that goes through the till is not the customer's value. We take off
+  returns and the cost of the goods, fix the period, and look at why the average
+  misleads. We end with the measure the rest of the series uses.
+author: Sabri Suyunu
+status: published
+---
+
+What is a customer worth? Ask three people and you get three different numbers. One gives you what went through the till, one gives you the profit, and one says "they've been with us ten years". Before we start estimating, let us decide what we are going to estimate. In this article we take the 331,220 people who came to Lumoda for the first time within one year and follow them for two years.
+
+## Through the till, left in hand
+
+On Ece's screen there is a "total spend" column next to every customer. For these people it averages TRY 8,104. That is the money that went through the till in two years.
+
+Some of it came back. The customer bought the dress, tried it on at home, returned it. And out of what is left, the cost of the goods has to come off. We bought the T-shirt from somebody too.
+
+| In two years, per customer | TRY |
+|---|---:|
+| Through the till | 8,104 |
+| Returns | −1,146 |
+| Net sales | 6,958 |
+| Cost of goods | −2,844 |
+| **Contribution** | **4,114** |
+
+Whenever we say "value" in this series, we mean the last row. Its name is **contribution**: net sales less the cost price of the goods. It is about half of what went through the till.
+
+"What difference does that make?" says Ece. "Whoever buys a lot still buys a lot. The order won't change."
+
+"The order changes a little," says Pars. "Someone who buys on discount and someone who buys at full price may leave the same money, but what stays with you is not the same. The real point is elsewhere, though. You are going to spend something on this customer. What will you compare that spend with? Compare it with what went through the till and you will be twice as generous."
+
+Picture a customer who orders a parcel every week, sends half of it back, and bought the half that stays on discount. In the "total spend" column that customer sits near the top. In the contribution column you have to look a long way down. Putting the two columns side by side and looking at the twenty customers whose rank changes most is worth an afternoon of a CRM team's time.
+
+There are things contribution leaves out as well. The store's rent, the staff, delivery, advertising. Writing those against each customer is a job of its own, and our data does not have them. If you do have them, add at least the cost of delivery and of returns. Both vary a great deal from one customer to the next, and both get forgotten in the argument because they are not on the receipt. That is when the value of a customer who keeps ordering online and sending things back really changes.
+
+## How many years?
+
+"Lifetime" sounds very long. Who is going to wait a customer's whole life?
+
+Let us start from the first day. The average customer leaves a contribution of TRY 832 on the first purchase. By the end of the first year the total is 2,748. By the end of the second, 4,114.
+
+So a fifth of the two years' money comes on the first day and two thirds of it in the first year. The customers thin out over time. In the first two and a half months, four in ten had come again. Towards the end of the two years, over a stretch of the same length, that is down to two in ten.
+
+Which period should you choose? The longer you look, the bigger the value, but the later you get your answer. To measure three-year value you wait three years. Meanwhile your stores, your prices and your customers change.
+
+We chose one year, for two reasons. Every season passes within a year, so the customer who bought summer clothes and the one who bought a coat are on equal terms. And a year later we can see whether we were wrong. We look at the second year in a separate article, because things change there.
+
+"What if we took the time the customer stays with us?" says Ece. "Measure each customer by their own lifetime."
+
+"Do you know when they left?"
+
+"No. Nobody tells us."
+
+"Then we set the period. The same one for everybody. Otherwise you compare someone who came three years ago with someone who came last month and take the older one for the better customer. All you have done is watch them for longer."
+
+This mistake turns up in reports all the time. If you hear a sentence like "our most valuable customers are from our early years", ask first who was followed for how many years.
+
+## There is no average customer
+
+TRY 4,114 is an average. Let us line the customers up by the money they left and look at the one right in the middle. That customer left 2,227. About half the average.
+
+It may seem odd, but 69% of the customers are below the average. The reason is the ones at the top. The most valuable tenth bring 42% of the total contribution on their own. And there are the 22% who never came again in the two years, most of them at the bottom of the list. Their whole value is the first day.
+
+"So we can't say 'our customer leaves us four thousand lira'," says Ece.
+
+"For a thousand customers you can, and it will hold. For the one in front of you, you can't. The one in front of you will probably leave less and, just possibly, a great deal more."
+
+The distance between them is not small either. The customer standing at the edge of the bottom tenth left TRY 336 in two years. The one at the edge of the top tenth left 9,948. Both came in for the first time through the same door, in the same year.
+
+This spread shapes the rest of the series. If everybody were alike, it would not matter whom you gave the gift to. Because the money gathers in a small number of customers, it pays to recognise them early. For the same reason it is hard. That small number of customers do not arrive on the first day with it written on their foreheads.
+
+This gap between the average and the customer in the middle is the piece of information that gets lost most often in presentations. If you have to give a single number, give the average, because the budget adds up with it. But put a second number next to it, the customer in the middle. Then your listener does not go away thinking "most of our customers are like this". And the store manager does not expect four thousand lira from everybody who walks in.
+
+## Which value?
+
+One decision is left, and it matters more than all the others. At the moment we decide to do something for a new customer, the first purchase is over. That money is in the till. What we want to know is what comes after.
+
+So the measure of this series is **remaining value**: the contribution the customer will leave in the year after the first day. The first basket is not in it.
+
+```python
+# lifetime_value/data.py (simplified)
+def remaining_value(receipts, first_day):
+    total = 0
+    for r in receipts:                               # on a return, units and revenue are negative
+        day = (r.date - first_day).days
+        if 1 <= day <= 364:                          # the first day is not counted
+            total += r.revenue - r.units * r.cost_price
+    return total
+```
+
+There is no real difference between a customer who comes as the year runs out and one who comes the day after. We have to draw a line somewhere, and we draw it on the same day for everybody.
+
+The returns of the first basket, on the other hand, are inside the remaining value. If the customer bought five items on Monday and brought three of them back on Friday, Friday goes down as a minus. On the day we decided, we did not know that.
+
+Looked at with this definition, the numbers get smaller. The 191,126 new customers we will test on in this series have a remaining value of TRY 2,007 on average. Those who never come again within the year are 28%.
+
+"That's small," says Ece. "Four thousand would have looked nicer in the presentation."
+
+"Add the second year and the first day and it is four thousand," says Pars. "Both are right. Just write next to it what it is the value of. And which one you decide with."
+
+With the same measure we can look at one question straight away. Is the customer who comes online more valuable, or the one who comes from a store? Every company has this argument, and each side finds a number that proves it right. The store customer leaves more on the first day. The online customer comes more often in the year that follows, 3.7 times against the store customer's 2.4.
+
+On remaining value they draw: TRY 2,023 and TRY 2,000. The one who comes often buys little each time, the one who comes seldom buys a lot. Somebody looking at the number of visits would ask for budget for online, and somebody looking at the basket would ask for it for the stores. The right measure quietens both.
+
+Do not make light of this distinction. In the next article we will see how leaving the first basket inside the value fools us.
+
+## What is hard in your data
+
+The person you call a new customer may not be new. At Lumoda, 31% of those who scan a loyalty card in a store for the first time had shopped before without a card. We know this from the hidden record; you have no such record. The colleague at the till may simply have remembered to ask "do you have a card?" that day. For you it is day one, for the customer it is the tenth.
+
+Shopping without a card goes on afterwards too. Take the customers who first scanned a card in a store: of the days they came in during the following year, only 63% show in the record. If you work value out from the record you will find it smaller than it is, and smaller still for the store customer. Bear this in mind when you compare online with the stores.
+
+The same person may also have two records. A phone number in the store, an e-mail address on the site. That looks like two half customers, and both come out worthless. Do not start calculating value before you have merged the records.
+
+If prices are rising there is one more problem. A hundred lira two years ago and a hundred lira today are not the same. At Lumoda prices do not rise in general, so we simply added up. Before you add up two years, convert them into the money of one year. Otherwise your old customers look worthless merely because they are old.

@@ -75,6 +75,7 @@ series	crm/musteri-terk	Müşteri Terk Tahmini	crm/customer-churn	Customer churn
 series	tedarik/tedarikci-performansi	Tedarikçi Performansı	sourcing/supplier-performance	Supplier performance	
 series	assortment/talep-tahmini	Talep Tahmini	assortment/demand-forecast	Demand forecast	
 series	crm/urun-siralama	Ürün Sıralama	crm/product-ranking	Product ranking	
+series	crm/yasam-boyu-deger	Yaşam Boyu Değer	crm/lifetime-value	Lifetime value	
 page	sozluk	Sözlük	glossary	Glossary	
 page	kadro	Kadro	cast	Cast	
 page	veri-seti	Veri seti	dataset	Dataset	
@@ -221,6 +222,12 @@ article	crm/urun-siralama/tiklamayi-duzeltmek	Tıklamayı Düzeltmek	crm/product
 article	crm/urun-siralama/yeni-urun-nereye	Yeni Ürün Nereye	crm/product-ranking/where-does-a-new-product-go	Where does a new product go?	
 article	crm/urun-siralama/cok-tiklanan-cok-satan	Çok Tıklanan, Çok Satan	crm/product-ranking/most-clicked-best-selling	Most clicked, best selling	
 article	crm/urun-siralama/basari-nasil-olculur	Başarı Nasıl Ölçülür	crm/product-ranking/how-success-is-measured	How a ranking's success is measured	
+article	crm/yasam-boyu-deger/buyuk-poset	Büyük Poşet	crm/lifetime-value/the-big-bag	The big bag	
+article	crm/yasam-boyu-deger/bir-musteri-kac-lira	Bir Müşteri Kaç Lira	crm/lifetime-value/what-is-a-customer-worth	What is a customer worth?	
+article	crm/yasam-boyu-deger/ilk-sepet-ne-soyler	İlk Sepet Ne Söyler	crm/lifetime-value/what-the-first-basket-says	What the first basket says	
+article	crm/yasam-boyu-deger/ne-kadar-beklemeli	Ne Kadar Beklemeli	crm/lifetime-value/how-long-to-wait	How long to wait?	
+article	crm/yasam-boyu-deger/ikinci-yil	İkinci Yıl	crm/lifetime-value/the-second-year	The second year	
+article	crm/yasam-boyu-deger/basari-nasil-olculur	Başarı Nasıl Ölçülür	crm/lifetime-value/how-success-is-measured	How a value estimate's success is measured	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -241,3 +248,4 @@ demo	musteri-terk	Müşteri Terk Tahmini demosu	customer-churn	Customer churn di
 demo	tedarikci-performansi	Tedarikçi Performansı demosu	supplier-performance	Supplier performance dial	
 demo	talep-tahmini	Talep Tahmini demosu	demand-forecast	Demand forecast dial	
 demo	urun-siralama	Ürün Sıralama demosu	product-ranking	Product ranking dial	
+demo	yasam-boyu-deger	Yaşam Boyu Değer demosu	lifetime-value	Lifetime value dial	

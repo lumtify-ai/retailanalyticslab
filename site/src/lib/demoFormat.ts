@@ -98,6 +98,12 @@ const DECIMALS: Record<string, number> = {
   click_difference_pct: 0,
   top10_sales_pct: 0,
   sized_clicks_100: 1,
+  // Lifetime value: the report prints the remaining value in whole TRY and the shares in whole per cent
+  // (its DEMO table; cases/lifetime-value/scenarios.py).
+  remaining_mean_try: 0,
+  remaining_median_try: 0,
+  absent_pct: 0,
+  top_fifth_pct: 0,
 }
 
 /** Gaps whose plus is written too. The minus is written "−", as in the sales table. */
