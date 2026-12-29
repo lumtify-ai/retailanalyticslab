@@ -1,0 +1,178 @@
+---
+title: Who is really cheap?
+type: explainer
+order: 3
+summary: >-
+  Is the supplier with the lowest average cost price the cheapest supplier? We
+  explain how we compared one that makes shorts with one that makes jackets,
+  where the price can be read and where it cannot.
+author: Sabri Suyunu
+status: published
+---
+
+Which supplier is the cheapest? Banu's screen has a column for it: the average cost price of the
+models a supplier has made in the past. At the top sits Adana Pamuklu at TRY 158, at the bottom
+Corlu Giyim at TRY 647. One is four times the other. If we gave every order to Adana, would we get
+rich?
+
+"What does Adana make?" says Pars.
+
+"Shorts," says Banu.
+
+"And Corlu?"
+
+"Jackets. With a lining, shoulder pads and buttons."
+
+The column was showing not the supplier's price but what the supplier makes. It is rather like
+comparing the average selling price of a greengrocer and a jeweller and declaring the greengrocer
+the cheap one. What is more, the column is right there on the screen, sorted from smallest to
+largest. A sorted column feels like a decision already made.
+
+## What would the same product cost?
+
+The question we need to ask is a different one: if we had both of them make the same product, who
+would make it for less? No invoice has the answer, because we do not have the same product made by
+two suppliers at once.
+
+But there are clues. Marmara Konfeksiyon and Denizli Orme have both made shirts. Put shirts of the
+same fabric and the same price segment side by side and it starts to show who is cheaper. Denizli
+has made belts as well, and so has Tiruppur Ganga. That links Denizli and Tiruppur. Even if Marmara
+and Tiruppur have never made the same product, they can be compared through Denizli in between.
+
+It is a line of reasoning familiar from the football league. Two teams may never have met. If both
+have played a third, you have some idea of which is the stronger. The longer the chain, the weaker
+the idea, because there is a little luck in every link.
+
+The good thing about the links is that every new product in common strengthens the chain. If two
+suppliers are linked by a single shirt, a special button on that shirt can spoil the whole
+comparison. With twenty products in common, one button misleads nobody.
+
+The calculation does just this. It splits each model's cost price into four parts: product type,
+fabric, price segment and supplier. Take out the first three and what is left is the supplier's
+share. We call it the **like-for-like price**. It is not on any price list; it is worked out. 1
+means average, and 1.10 means a supplier that makes the same product 10% dearer than average. Then
+there is specialism. Having a knitter make a jumper is cheaper than having a knitter make a jacket.
+The calculation estimates this as a separate part too. It put the specialist's discount at 1.7%; the
+truth in the simulation is 7%. The records we have do not show that in full either.
+
+## The ranking changes
+
+Here are the two prices of five suppliers side by side. The last column is from the simulation's
+hidden record; we opened it to test the calculation. The table is from the data set we publish.
+
+| Supplier | Makes most | Average cost price (TRY) | Like-for-like price | True |
+|---|---|---:|---:|---:|
+| Adana Pamuklu | Shorts | 158 | 1.00 | 0.97 |
+| Saigon Lotus | T-shirts | 163 | 0.95 | 0.93 |
+| Kayseri Iplik | Skirts | 296 | 0.97 | 1.15 |
+| Ege Tekstil | Dresses, scarves | 369 | 1.14 | 1.09 |
+| Corlu Giyim | Jackets | 647 | 0.98 | 1.00 |
+
+Banu reads the table with a pen travelling between the two columns. The fourfold difference melts
+away. Adana with its shorts and Corlu with its jackets make the same product at almost the same
+price. Most of the suppliers that look cheap on average cost price were simply making cheap
+products.
+
+One name really does stand apart: Ege Tekstil. It makes the same product 14% dearer than average. On
+Banu's screen it had looked far cheaper than Corlu.
+
+When all the suppliers are compared with the hidden cost, the ranking by average cost price holds at
+0.31 and the ranking by like-for-like price at 0.49. Read it on the scale of the last article: 1 is
+identical, 0 is unrelated. For delay we had reached 0.93. On price we have improved, but we are only
+halfway there.
+
+## Why were we wrong about Kayseri?
+
+One line of the table stands out. We put Kayseri Iplik at 0.97; its true figure is 1.15. A supplier
+we took to be cheaper than average is one of the most expensive in the chain.
+
+"Is the calculation broken?" says Pelin.
+
+"Who has made the same product as Kayseri?" says Pars.
+
+Kayseri has made skirts. The only other one that makes skirts is Gaziantep Tekstil. And Gaziantep
+has made nothing but skirts. Both are in truth expensive. Put side by side, one looks a little
+cheaper than the other, and that is all. There is no third party to say that both are expensive. As
+far as the calculation is concerned, the skirt itself is an expensive product, nothing more.
+
+"So I could have taken Kayseri for cheap and given it more work," says Banu.
+
+"You would," says Pars. "And when the invoices came in you'd wonder why it turned out dear."
+
+Like two teams that only ever play each other. From their results you can say which of them is the
+better; you cannot say where they stand in the league.
+
+At Lumoda the suppliers fall into three such islands. The large island has 13 suppliers, and
+comparisons can be made within it. The second island has three, and the third has Kayseri and
+Gaziantep. There is no product in common between the islands, so the price difference between them
+cannot be read from the records. You cannot solve that by making the calculation bigger. You have to
+have Kayseri make a shirt, or ask it to quote for one. Deliberately having one product made by
+suppliers on two islands looks like an expense. What you get in return is a comparison you will use
+in every order from then on.
+
+For six products there is only one supplier that has made at least three models. Jeans always come
+from Tiruppur. What someone else would charge for jeans, the records do not say.
+
+## Not saying too much on too little data
+
+With some suppliers only five or six models have been made. If two of the five happened to come in
+cheap, the supplier looks very cheap. The calculation puts a brake on this: where the records are
+few it pulls the estimate towards the average, and where they are many it leaves it alone.
+
+We do this in everyday life too. If a newly opened shop has a single review and it is five stars, we
+do not believe it straight away. We trust the one with four and a half from hundreds of reviews
+more.
+
+Next to the estimate there is also a margin of error. For most suppliers it is roughly 0.04. The gap
+between Saigon and Adana in the table is only a little larger than that. Once the margin of error is
+taken into account, we cannot say for certain which of them is cheaper. Most of the list is like
+this, bunched together. What we can say is that Ege is dearer than this group.
+
+"Out of eighteen suppliers we've managed to pick out one?" says Banu.
+
+"On price, more or less," says Pars. "The difference among the rest is smaller than we can see."
+
+That sounds like bad news, but it is useful to know. Choosing between two suppliers the records
+cannot separate because one is 2% cheaper is tossing a coin. In that case the lines other than price
+should make the decision.
+
+A small habit follows from this as well. Write the price on the scorecard not as a single number but
+as a range: "between 0.91 and 0.99", say. If the ranges of two suppliers overlap, nobody in the
+meeting gets to say "that one is cheaper".
+
+## One more line beside the price
+
+The like-for-like price says what the supplier asks for. But what Banu pays for is not what Banu can
+sell. If a hundred units are bought and three turn out defective, the money for a hundred units is
+spread over ninety-seven products.
+
+Denizli Orme's like-for-like price is 1.02 and its defective goods 3.3%. Read as the cost of a
+product that can be sold, it rises to 1.05. Kayseri's defective goods are 0.8%, and its price hardly
+moves. The correction is small, but so is the difference between suppliers. It can change the
+ranking.
+
+Lumoda has no record of money for defective goods being recovered, so we count it as paid. If your
+contract lets you send them back, this item shrinks.
+
+Two larger items remain. If the goods come late, sales are lost. If the product takes off you will
+want to order again, and then how fast the supplier is starts to matter. The cost price says
+neither.
+
+"Shall I throw the price list in the bin?" says Banu.
+
+"Don't," says Pars. "Write next to it who makes what, and then look."
+
+## What is hard in your data
+
+Our models can be described with three facts: product type, fabric, price segment. A real shirt's
+collar shape, embroidery, buttons and wash change its price too. If those are not recorded, the
+calculation takes the supplier that makes embroidered shirts for an expensive one. If you have a
+cost breakdown for each product, compare that instead of the average price.
+
+The prices also come from different times. You cannot set an order placed when cotton was dear next
+to one placed when it was cheap. The same goes for the exchange rate. Lumoda has no inflation and no
+exchange rate; you would first have to bring the prices to the same day.
+
+The best source, though, is not past invoices but the quotes you did not take. If you asked three
+suppliers for a price and chose one, the prices of the other two are sitting in an email. Most
+chains do not keep them. Keep them: they are exactly the information missing here.

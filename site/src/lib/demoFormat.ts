@@ -81,6 +81,12 @@ const DECIMALS: Record<string, number> = {
   // Customer churn prediction: the report prints the spend in million TRY to one decimal
   // (its DEMO table; cases/customer-churn/scenarios.py).
   absent_spend_mtry: 1,
+  // Supplier performance: the report prints the gaps in million TRY to one decimal and the repeat order in units
+  // (its DEMO table; cases/supplier-performance/scenarios.py).
+  purchases_gap_mtry: 1,
+  revenue_gap_mtry: 1,
+  gap_after_purchases_mtry: 1,
+  repeat_gap_units: 0,
 }
 
 /** Gaps whose plus is written too. The minus is written "−", as in the sales table. */
@@ -91,6 +97,10 @@ const SIGNED = new Set([
   'continuity_profit_ktry',
   'transport_gap_ktry',
   'net_gap_ktry',
+  'purchases_gap_mtry',
+  'revenue_gap_mtry',
+  'gap_after_purchases_mtry',
+  'repeat_gap_units',
 ])
 
 /**

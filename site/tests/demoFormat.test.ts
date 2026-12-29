@@ -122,6 +122,14 @@ describe('demoValue', () => {
     expect(demoValue('absent_customers', 35310)).toBe('35,310')
   })
 
+  it('prints the supplier performance gaps in million TRY and the repeat order in units, all signed', () => {
+    for (const measure of ['purchases_gap_mtry', 'revenue_gap_mtry', 'gap_after_purchases_mtry']) {
+      expect(demoValue(measure, 4), measure).toBe('+4.0')
+      expect(demoValue(measure, -12.3), measure).toBe('−12.3')
+    }
+    expect(demoValue('repeat_gap_units', -13040)).toBe('−13,040')
+  })
+
   it('prints a measure not in the table as before', () => {
     for (const [measure, value] of [
       ['smallest_cluster', 7],

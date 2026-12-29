@@ -1,0 +1,1019 @@
+{
+ "version": "Turkish edition e55773de06c4",
+ "parameters": [
+  {
+   "name": "category",
+   "label": "Which category?",
+   "values": [
+    "Shirt",
+    "Jeans",
+    "T-shirt",
+    "Trousers",
+    "Blouse",
+    "Dress",
+    "Jumper",
+    "Sweatshirt",
+    "Jacket",
+    "Coat",
+    "Skirt",
+    "Shorts",
+    "Bag",
+    "Scarf",
+    "Jumpsuit",
+    "Trench Coat",
+    "Belt"
+   ],
+   "value_labels": {
+    "Shirt": "Shirt",
+    "Jeans": "Jeans",
+    "T-shirt": "T-shirt",
+    "Trousers": "Trousers",
+    "Blouse": "Blouse",
+    "Dress": "Dress",
+    "Jumper": "Jumper",
+    "Sweatshirt": "Sweatshirt",
+    "Jacket": "Jacket",
+    "Coat": "Coat",
+    "Skirt": "Skirt",
+    "Shorts": "Shorts",
+    "Bag": "Bag",
+    "Scarf": "Scarf",
+    "Jumpsuit": "Jumpsuit",
+    "Trench Coat": "Trench Coat",
+    "Belt": "Belt"
+   },
+   "start": "Dress"
+  },
+  {
+   "name": "rule",
+   "label": "How should the supplier be chosen?",
+   "values": [
+    "raw",
+    "narrow",
+    "total",
+    "lumoda_no_far_repeat"
+   ],
+   "value_labels": {
+    "raw": "lowest average cost price",
+    "narrow": "cheapest for the same product",
+    "total": "lowest total cost",
+    "lumoda_no_far_repeat": "same suppliers, no repeat order to the Far East"
+   },
+   "start": "total"
+  }
+ ],
+ "results": {
+  "Shirt|raw": {
+   "summary": {
+    "purchases_gap_mtry": -1.1,
+    "revenue_gap_mtry": -11.6,
+    "gap_after_purchases_mtry": -10.5,
+    "repeat_gap_units": -14360
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Shirt|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -1.0,
+    "revenue_gap_mtry": -2.4,
+    "gap_after_purchases_mtry": -1.4,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Shirt|total": {
+   "summary": {
+    "purchases_gap_mtry": -4.3,
+    "revenue_gap_mtry": -5.4,
+    "gap_after_purchases_mtry": -1.0,
+    "repeat_gap_units": -3070
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Shirt|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shirt",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jeans|raw": {
+   "summary": {
+    "purchases_gap_mtry": 10.9,
+    "revenue_gap_mtry": 19.8,
+    "gap_after_purchases_mtry": 8.9,
+    "repeat_gap_units": 23630
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jeans|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jeans|total": {
+   "summary": {
+    "purchases_gap_mtry": 25.4,
+    "revenue_gap_mtry": 32.3,
+    "gap_after_purchases_mtry": 6.8,
+    "repeat_gap_units": 32470
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jeans|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -7.9,
+    "revenue_gap_mtry": -2.1,
+    "gap_after_purchases_mtry": 5.8,
+    "repeat_gap_units": -16000
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jeans",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "T-shirt|raw": {
+   "summary": {
+    "purchases_gap_mtry": 2.7,
+    "revenue_gap_mtry": 0.4,
+    "gap_after_purchases_mtry": -2.4,
+    "repeat_gap_units": 16090
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "T-shirt|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -1.4,
+    "revenue_gap_mtry": -2.3,
+    "gap_after_purchases_mtry": -1.0,
+    "repeat_gap_units": -13330
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "T-shirt|total": {
+   "summary": {
+    "purchases_gap_mtry": -0.9,
+    "revenue_gap_mtry": -1.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": -10070
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "T-shirt|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -0.2,
+    "revenue_gap_mtry": -0.1,
+    "gap_after_purchases_mtry": 0.1,
+    "repeat_gap_units": -2230
+   },
+   "rows": [],
+   "verdict": {
+    "word": "T-shirt",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trousers|raw": {
+   "summary": {
+    "purchases_gap_mtry": 3.2,
+    "revenue_gap_mtry": 7.0,
+    "gap_after_purchases_mtry": 3.8,
+    "repeat_gap_units": 8250
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trousers|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trousers|total": {
+   "summary": {
+    "purchases_gap_mtry": 1.7,
+    "revenue_gap_mtry": 8.9,
+    "gap_after_purchases_mtry": 7.2,
+    "repeat_gap_units": 9770
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trousers|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -8.1,
+    "revenue_gap_mtry": -3.5,
+    "gap_after_purchases_mtry": 4.6,
+    "repeat_gap_units": -13920
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trousers",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Blouse|raw": {
+   "summary": {
+    "purchases_gap_mtry": 2.4,
+    "revenue_gap_mtry": -0.8,
+    "gap_after_purchases_mtry": -3.3,
+    "repeat_gap_units": 1760
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Blouse|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.2,
+    "revenue_gap_mtry": 1.0,
+    "gap_after_purchases_mtry": 0.7,
+    "repeat_gap_units": 1880
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Blouse|total": {
+   "summary": {
+    "purchases_gap_mtry": 6.4,
+    "revenue_gap_mtry": 4.1,
+    "gap_after_purchases_mtry": -2.3,
+    "repeat_gap_units": 18380
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Blouse|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Blouse",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Dress|raw": {
+   "summary": {
+    "purchases_gap_mtry": -7.3,
+    "revenue_gap_mtry": -2.6,
+    "gap_after_purchases_mtry": 4.7,
+    "repeat_gap_units": -7900
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Dress|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -24.5,
+    "revenue_gap_mtry": -32.0,
+    "gap_after_purchases_mtry": -7.2,
+    "repeat_gap_units": -45150
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Dress|total": {
+   "summary": {
+    "purchases_gap_mtry": -9.6,
+    "revenue_gap_mtry": -4.7,
+    "gap_after_purchases_mtry": 4.9,
+    "repeat_gap_units": -12420
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Dress|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -0.8,
+    "revenue_gap_mtry": -0.2,
+    "gap_after_purchases_mtry": 0.6,
+    "repeat_gap_units": -2180
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Dress",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumper|raw": {
+   "summary": {
+    "purchases_gap_mtry": 29.5,
+    "revenue_gap_mtry": 32.8,
+    "gap_after_purchases_mtry": 2.7,
+    "repeat_gap_units": 61700
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumper|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.1,
+    "revenue_gap_mtry": 0.1,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumper|total": {
+   "summary": {
+    "purchases_gap_mtry": 30.9,
+    "revenue_gap_mtry": 33.7,
+    "gap_after_purchases_mtry": 2.2,
+    "repeat_gap_units": 68810
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumper|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -2.8,
+    "revenue_gap_mtry": -0.8,
+    "gap_after_purchases_mtry": 2.0,
+    "repeat_gap_units": -11680
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumper",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Sweatshirt|raw": {
+   "summary": {
+    "purchases_gap_mtry": -2.2,
+    "revenue_gap_mtry": -6.4,
+    "gap_after_purchases_mtry": -4.2,
+    "repeat_gap_units": -21050
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Sweatshirt|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -2.8,
+    "revenue_gap_mtry": -1.9,
+    "gap_after_purchases_mtry": 0.8,
+    "repeat_gap_units": -3380
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Sweatshirt|total": {
+   "summary": {
+    "purchases_gap_mtry": 0.2,
+    "revenue_gap_mtry": 2.7,
+    "gap_after_purchases_mtry": 2.5,
+    "repeat_gap_units": 990
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Sweatshirt|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -1.5,
+    "revenue_gap_mtry": -0.9,
+    "gap_after_purchases_mtry": 0.6,
+    "repeat_gap_units": -8910
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Sweatshirt",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jacket|raw": {
+   "summary": {
+    "purchases_gap_mtry": -1.2,
+    "revenue_gap_mtry": 0.6,
+    "gap_after_purchases_mtry": 1.8,
+    "repeat_gap_units": -2280
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jacket|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -0.7,
+    "revenue_gap_mtry": -1.7,
+    "gap_after_purchases_mtry": -1.0,
+    "repeat_gap_units": -1200
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jacket|total": {
+   "summary": {
+    "purchases_gap_mtry": -7.1,
+    "revenue_gap_mtry": -2.1,
+    "gap_after_purchases_mtry": 5.4,
+    "repeat_gap_units": -5740
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jacket|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -4.9,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 4.9,
+    "repeat_gap_units": -8230
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jacket",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Coat|raw": {
+   "summary": {
+    "purchases_gap_mtry": 13.2,
+    "revenue_gap_mtry": 30.0,
+    "gap_after_purchases_mtry": 17.1,
+    "repeat_gap_units": 7540
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Coat|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Coat|total": {
+   "summary": {
+    "purchases_gap_mtry": 14.6,
+    "revenue_gap_mtry": 27.1,
+    "gap_after_purchases_mtry": 12.5,
+    "repeat_gap_units": 6200
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Coat|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -5.8,
+    "revenue_gap_mtry": -2.4,
+    "gap_after_purchases_mtry": 3.4,
+    "repeat_gap_units": -7350
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Coat",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Skirt|raw": {
+   "summary": {
+    "purchases_gap_mtry": -21.0,
+    "revenue_gap_mtry": -14.1,
+    "gap_after_purchases_mtry": 6.9,
+    "repeat_gap_units": -12640
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Skirt|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -0.1,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Skirt|total": {
+   "summary": {
+    "purchases_gap_mtry": -13.0,
+    "revenue_gap_mtry": -4.4,
+    "gap_after_purchases_mtry": 8.6,
+    "repeat_gap_units": -11700
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Skirt|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Skirt",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Shorts|raw": {
+   "summary": {
+    "purchases_gap_mtry": 3.2,
+    "revenue_gap_mtry": -3.5,
+    "gap_after_purchases_mtry": -6.7,
+    "repeat_gap_units": -6740
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Shorts|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.9,
+    "revenue_gap_mtry": 3.0,
+    "gap_after_purchases_mtry": 2.1,
+    "repeat_gap_units": 13490
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Shorts|total": {
+   "summary": {
+    "purchases_gap_mtry": -0.6,
+    "revenue_gap_mtry": -6.7,
+    "gap_after_purchases_mtry": -6.0,
+    "repeat_gap_units": -14310
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Shorts|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Shorts",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Bag|raw": {
+   "summary": {
+    "purchases_gap_mtry": -0.2,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.2,
+    "repeat_gap_units": -480
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Bag|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -0.1,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.1,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Bag|total": {
+   "summary": {
+    "purchases_gap_mtry": 0.3,
+    "revenue_gap_mtry": 1.0,
+    "gap_after_purchases_mtry": 0.7,
+    "repeat_gap_units": 3210
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Bag|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -0.4,
+    "revenue_gap_mtry": -0.3,
+    "gap_after_purchases_mtry": 0.1,
+    "repeat_gap_units": -1560
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Bag",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Scarf|raw": {
+   "summary": {
+    "purchases_gap_mtry": -0.9,
+    "revenue_gap_mtry": -1.8,
+    "gap_after_purchases_mtry": -0.9,
+    "repeat_gap_units": -4020
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Scarf|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Scarf|total": {
+   "summary": {
+    "purchases_gap_mtry": -1.0,
+    "revenue_gap_mtry": -0.2,
+    "gap_after_purchases_mtry": 0.9,
+    "repeat_gap_units": -80
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Scarf|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Scarf",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumpsuit|raw": {
+   "summary": {
+    "purchases_gap_mtry": 4.9,
+    "revenue_gap_mtry": -0.7,
+    "gap_after_purchases_mtry": -5.4,
+    "repeat_gap_units": 8640
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumpsuit|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumpsuit|total": {
+   "summary": {
+    "purchases_gap_mtry": 4.4,
+    "revenue_gap_mtry": 18.1,
+    "gap_after_purchases_mtry": 13.7,
+    "repeat_gap_units": 17310
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Jumpsuit|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Jumpsuit",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trench Coat|raw": {
+   "summary": {
+    "purchases_gap_mtry": 8.8,
+    "revenue_gap_mtry": 16.1,
+    "gap_after_purchases_mtry": 7.2,
+    "repeat_gap_units": 9340
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trench Coat|narrow": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": 0.0,
+    "repeat_gap_units": 0
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trench Coat|total": {
+   "summary": {
+    "purchases_gap_mtry": 5.6,
+    "revenue_gap_mtry": 14.2,
+    "gap_after_purchases_mtry": 8.6,
+    "repeat_gap_units": 2630
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Trench Coat|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -7.1,
+    "revenue_gap_mtry": -1.8,
+    "gap_after_purchases_mtry": 5.3,
+    "repeat_gap_units": -10530
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Trench Coat",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Belt|raw": {
+   "summary": {
+    "purchases_gap_mtry": 0.1,
+    "revenue_gap_mtry": 0.0,
+    "gap_after_purchases_mtry": -0.1,
+    "repeat_gap_units": -790
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "lowest average cost price",
+    "note": "It looks at the average cost price of everything a supplier makes, and not at what the supplier makes. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Belt|narrow": {
+   "summary": {
+    "purchases_gap_mtry": -0.4,
+    "revenue_gap_mtry": -0.6,
+    "gap_after_purchases_mtry": -0.2,
+    "repeat_gap_units": -1980
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "cheapest for the same product",
+    "note": "It looks at what a supplier charges for the same product, at its defective goods and at its delays, and chooses only among the suppliers proven in that category. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Belt|total": {
+   "summary": {
+    "purchases_gap_mtry": 0.0,
+    "revenue_gap_mtry": 0.4,
+    "gap_after_purchases_mtry": 0.4,
+    "repeat_gap_units": 200
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "lowest total cost",
+    "note": "Next to price, defective goods and delay it puts what the repeat order has earned in the past. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  },
+  "Belt|lumoda_no_far_repeat": {
+   "summary": {
+    "purchases_gap_mtry": -0.2,
+    "revenue_gap_mtry": -0.2,
+    "gap_after_purchases_mtry": 0.1,
+    "repeat_gap_units": -1880
+   },
+   "rows": [],
+   "verdict": {
+    "word": "Belt",
+    "name": "same suppliers, no repeat order to the Far East",
+    "note": "Lumoda's suppliers stay as they are; only the products that come from the Far East get no repeat order. The total of the two completed seasons, the median of five separate futures, against Lumoda's habit."
+   }
+  }
+ }
+}

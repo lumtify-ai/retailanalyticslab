@@ -1,0 +1,193 @@
+---
+title: How the sourcing decision is made
+type: explainer
+order: 5
+summary: >-
+  Once defective goods, delay and speed are written next to the price, the
+  cheapest supplier for the same dress changes with the week. We add up the
+  cost, ask who is a candidate, allow for capacity and hand out the orders.
+author: Sabri Suyunu
+status: published
+---
+
+If Ningbo makes a dress for TRY 100, Ege Tekstil makes the same one for TRY 112. Who do you give the
+order to? In the first article there were four question marks on Banu's board: price, delay,
+defective goods, speed. Each of the four now has a number. In this article we add them up.
+
+## Four items, one cost
+
+What we call the total cost is what a dress really costs us. We start with the like-for-like price,
+that is, what the supplier charges for the same product. We add the money for the goods that turn
+out defective. We write a small cost for every day past the day the product is due in store. Last we
+put in speed: if the repeat order placed when a product takes off earned money in the past we take
+it off the cost, and if it lost money we add it on.
+
+For a dress that will go into the stores in the last wave of the season the sum looks like this, all
+in TRY. Four of the six candidates are in the table. The table is from the data set we publish.
+
+| Who | Like-for-like | Defects | Late | Speed | Cost |
+|---|---:|---:|---:|---:|---:|
+| Bursa | 95 | +2 | 0 | −12 | 85 |
+| Cairo | 96 | +1 | 0 | 0 | 97 |
+| Ege | 112 | +1 | 0 | −12 | 101 |
+| Ningbo | 100 | +3 | +2 | 0 | 105 |
+
+"So Ege is cheaper than Ningbo," says Banu.
+
+"For this dress it is," says Pars. "In the last wave. The repeat order that would come three months
+later isn't placed anyway, and the one that comes in five weeks makes money."
+
+Banu puts a finger on the first row. Bursa is cheaper than all of them. We have never had it make a
+dress. We will come back to this row in a moment.
+
+## The same dress, another week
+
+Change the wave and the ranking changes too. In the second wave Ningbo stays at TRY 105 and Ege
+rises to TRY 107. The return on speed is smaller there, and not enough to close Ege's price gap. In
+the first wave both get dearer, but Ningbo far more so: TRY 129 against Ege's TRY 116.
+
+"Why does it get dearer?" says Banu. "The dress is the same dress."
+
+"Because in the first wave the repeat order lost money," says Pars. "A little at the domestic
+suppliers, a lot in the Far East. When the Far East's second batch came, more than half of it went
+unsold. We wrote that money on top of the dress."
+
+"And if we don't place it?"
+
+"Then that item goes. We tried that too, and we'll come to it in the last article."
+
+In the first article Banu had asked "for which ones is buying cheap right?" Between these two
+suppliers the answer in this sum is: in the middle wave. There is no single "good supplier"; there
+is a sum that changes week by week. It is like comparing a taxi with a bus. Which is cheaper depends
+on what time it is and whether you have somewhere to be.
+
+Do not lean on these numbers too hard. The cost of speed comes from a single season. The two-lira
+difference in the middle wave could have gone the other way had the season run a little differently.
+But the table moves the conversation from "that one's cheap, this one's dear" to which item puts
+whom in front.
+
+## Who is a candidate?
+
+Let us go back to Bursa's row. Bursa Dokuma has made T-shirts and shorts, and no dresses. But its
+fabric is the same kind of fabric and its machines the same kind of machines. Do you give it a
+dress?
+
+"I wouldn't," says Banu. "I'd see a sample first."
+
+"How many samples would it take to convince you?"
+
+"If they make it well, one."
+
+We made two separate lists of candidates. The narrow list has the suppliers that have made at least
+three models of that product type. To the wide list we added those whose specialism covers the
+product. The narrow list gives 1.8 candidates per product on average, the wide list 5.2. On the
+narrow list there is nobody to choose between for 37% of the products: there is a single candidate.
+
+Looking at the narrow list, Banu recognises a familiar habit. The trench coat has always gone to the
+same place, because it has always gone there. Nobody made a bad choice; no choice was made.
+
+The difference looks trivial, but it is what will decide the race. Keeping a scorecard where there
+is one candidate is like rating the restaurants in a town with one restaurant.
+
+## If everyone wants the best
+
+If Bursa is the cheapest, let us give all the dresses to Bursa. The shirts too, and the blouses.
+That is more than Bursa can make in a season. Every supplier has a capacity. The planner knows it;
+it is not in the table we publish.
+
+So we cannot pick the cheapest product by product. Should Bursa's last free machine take the dress
+or the shirt? It is the cheapest place for both. For the answer you have to look at the second-best
+option of each. If the shirt has another good supplier, the machine goes to the dress. It is like
+seating a wedding: the best table goes not to the guest you like most but to the one you cannot seat
+anywhere else.
+
+This is not a job to do by hand. We set up a calculation that looks at all the products at once and
+makes the sum of the costs as small as it can. The calculation fits the initial orders into
+capacity. It reserves no room for the repeat order that will come later.
+
+```python
+# supplier_performance/selection.py (simplified)
+cost = like_for_like / (1 - defect_rate) + cost_per_day * overrun_days - value_of_speed[origin, wave]
+milp(cost * order_value, integrality=1, constraints=[
+    one_supplier_per_product,
+    units_at_supplier <= capacity,      # per season
+])
+```
+
+Lumoda's current allocation is also a solution this calculation would accept. So by its own measure
+the calculation cannot choose worse than Lumoda. If its measure is wrong it will choose worse, and
+that we can see only by playing the season.
+
+## Where did the orders go?
+
+With the wide candidate list and the total cost, 81% of the products whose decision was ours changed
+supplier. The domestic share rose from 38% to 55%, and the Far East's fell from a half to under a
+third. Nowhere in the calculation does it say "choose domestic". Run the same calculation without
+the speed line and the domestic share does not rise; it falls to 32%. So what pulls the orders
+closer to home is not price but speed.
+
+Let us look at the dresses. Banu's objection turned out right: none of them stayed at Ege. But they
+did not all go to Ningbo either. Bursa, Adana, Cairo and Ningbo shared them more or less equally,
+and a few fell to Chittagong.
+
+"I took baklava to Ege," says Banu.
+
+"They got shorts," says Pelin. "So they got something."
+
+## What did the money say?
+
+We played the same two seasons again under each rule. The customers, the weather, the luck of
+delivery and the ticket price are the same under every rule. We did not lower the ticket because the
+cost price fell. The measure is the money from sales less the money paid to the suppliers. Goods
+left at the end of the season are worth nothing in this sum. We will see in the last article how
+much that changes the result. What we compare against is Lumoda's own habit.
+
+Looking only at price, defective goods and delay, and choosing from the narrow list, we lost TRY 7.0
+million. Purchases fell, and revenue fell further still. The dresses of the first article are from
+this rule. And almost all of that loss comes from the same linen dress. Take it out and the rule
+neither gains nor loses. Running the same rule with the wide list, we gained 23.9 million.
+
+Adding speed as well took the gain to 65.5 million. That is about 7% of what is left in Lumoda's
+till. This time we paid the suppliers not less but more: 52 million more. Sales, though, rose by
+118.2 million.
+
+"So we didn't save," says Banu.
+
+"We didn't," says Pars. "We earned."
+
+This gain has one big condition: that when a product takes off, the supplier has a free machine to
+sew it on. Once the repeat order takes capacity too, the gain falls by more than half. We will come
+back to this in the last article.
+
+The difference between saving and earning changes buying's scorecard as well. Until now Banu's
+success has been measured by how far the cost price came down. By that measure this allocation is a
+bad year: more was paid. Looked at together with sales, the same year is, if that condition holds,
+the best of the rules we built from the published records.
+
+Using the same cost with the narrow list, though, the gain stayed at 2.9 million. However good the
+calculation, it is no use if there is nobody to choose between. Almost all of the gain comes from
+allowing new pairings: suppliers that have never or hardly ever made that product but whose
+specialism fits. In this allocation two thirds of the products went to such a supplier. In a real
+chain you would not do that in one season, and you should not. You can see the products one by one
+on the [demo page](/sourcing/supplier-performance/demo/).
+
+We did not win everywhere. In shirts, blouses and shorts Lumoda's habit came out better than ours.
+The calculation knew about the loss in shorts from the start: it gave the room at Bursa and Cairo,
+which would make them cheapest, to other products, and shorts were left with Chittagong and Ege. In
+shirts and blouses it expected a gain, and was wrong.
+
+## What is hard in your data
+
+"Can make it" comes easily to us. At Lumoda a supplier whose specialism fits makes the product at
+the expected price and with the expected defects the first time. In reality the first batch usually
+comes slow and flawed. Before counting on a new pairing, try it with a small order, and write a
+learning allowance next to the cost.
+
+Capacity is not a single number either. The supplier says "we'll make it" to you, and has said
+"we'll make it" to two other chains the same week. Do not write down the capacity it quotes as it
+stands; use the units it actually delivered to you in its busiest month. That number is usually
+smaller.
+
+And there is dependence. The calculation may pile most of the work onto the same three suppliers
+every season. If one of those three closes, no item of the total cost will warn you. Set the largest
+share that can go to one supplier yourself.

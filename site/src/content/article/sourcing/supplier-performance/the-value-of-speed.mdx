@@ -1,0 +1,186 @@
+---
+title: The value of speed
+type: explainer
+order: 4
+summary: >-
+  What is a nearby supplier's speed worth in lira? We look for the cost of goods
+  that come late and of the repeat order that does not arrive in time. One
+  turns out smaller than we expected; the other depends on where the order is
+  placed.
+author: Sabri Suyunu
+status: published
+---
+
+If the domestic supplier delivers in five weeks and the one in the Far East in thirteen, what are
+the eight weeks in between worth? Banu's first answer is "a lot". Pelin's is "it depends on the
+product". In this article we look at speed from two sides: the initial order arriving on its day,
+and being able to order again when a product takes off.
+
+A reminder first. Lumoda earns its money not from the goods that enter the warehouse but from the
+goods that are sold. A fast supplier is worth nothing in itself. Speed is worth money only if it
+gets the goods there for the day they will sell, or gives one more chance when the product takes
+off.
+
+## The window waits, the goods don't come
+
+Of the initial orders that came from the Far East, 25% arrived after the day the product was due in
+the stores. Among the domestic suppliers and in Egypt there is no such order at all, because the
+week's allowance is enough for them.
+
+What happens to a product that comes late? We looked at the products that came from the Far East in
+a season that has closed. The products that came on time sold 34% of the initial buy in the first
+four weeks, the late ones 32%. By the end of the season both had cleared almost all of the goods.
+
+"Is that all the difference there is?" says Banu. "I've had no end of rows over empty windows."
+
+"In this season, that's all," says Pars. "The late product is only a few days late as it is. The
+customer buys a T-shirt next week as well."
+
+There is something here that does not show, though. If the sale missed at the start of the season is
+made at the end, it is made at a markdown. At Lumoda a product sells for TRY 779 on average before
+the markdown and for TRY 428 after it. If we assume that the sales of a late day slip to the
+markdown in full, each day costs 1.4% of the product's cost price. If the sale is not lost but only
+slips to the markdown, this is an upper bound. Some of it is sold at full price the following week.
+
+A delivery from Dhaka Meghna overruns the week's allowance by 2.3 days on average. Even at the upper
+bound that means 3.3% added to the cost price. It is not money to be sniffed at, but it is not
+enough on its own to justify changing supplier either.
+
+For a comparison, think back to the last article. The supplier we found dearest made the same
+product dearer than average by about four times this.
+
+## A second chance
+
+The other face of speed is the repeat order, RPT as the trade calls it. The product sells faster
+than expected, Banu rings the supplier and says "one more batch". The domestic suppliers deliver in
+4–6 weeks. Egypt takes 8 weeks, the Far East 12–15 weeks.
+
+Lumoda's rule places a repeat order of half the initial buy for a product that is selling fast. In
+the closed season this rule gave a repeat order to more than half of the domestic products and to a
+quarter of the Far East products.
+
+This is how we worked out what the repeat order earned. From the units the product sold over the
+season we took away the sound units of the initial buy. What is left is goods that could not have
+been sold without the repeat order. We multiplied that by the average selling price after the goods
+arrived, and then took off the whole purchase cost of the repeat order. Unsold goods are goods that
+have been paid for too.
+
+```python
+# supplier_performance/selection.py (simplified)
+extra_sales = min(sold - initial_sound, repeat_sound)
+gain = extra_sales * price_after_repeat - repeat_units * cost
+value_of_speed = gain.sum() / (initial_buy * cost).sum()   # per origin and launch wave
+```
+
+This calculation is a little hard on the repeat order, and we do that knowingly. We put no value at
+all on the goods left over. Some of them will be sold next year or go to the outlet, but this
+season's records do not say what they will fetch.
+
+The last line divides the gain by the money spent on the initial buy. That puts speed in the same
+language as the cost price: how many more lira did the product I bought from a domestic supplier for
+100 lira bring me, thanks to the repeat order?
+
+## The same rule, two different results
+
+The collection goes into the stores in three waves during the season. The wave matters, because it
+sets how much of the season is left. The table is from the data set we publish.
+
+| Origin | Wave | RPT units | Share sold | Gain (TRY million) | As a share of the initial buy |
+|---|---|---:|---:|---:|---:|
+| Domestic | First | 47,730 | 51% | −1.7 | −3.0% |
+| Domestic | Second | 47,030 | 55% | +2.4 | +5.4% |
+| Domestic | Third | 67,180 | 73% | +7.0 | +12.2% |
+| Egypt | First | 31,860 | 64% | +0.1 | +0.5% |
+| Egypt | Second | 39,750 | 43% | −2.3 | −11.9% |
+| Far East | First | 39,380 | 43% | −7.6 | −23.9% |
+
+We left out the empty rows. Egypt got no repeat order in the third wave and the Far East none in the
+last two, because the goods do not arrive within the season.
+
+Banu looks at the last row.
+
+"More than half of the repeat orders we gave the Far East went unsold," says Banu.
+
+"Paid for, and sitting in the warehouse," says Pelin. "And these were the products that were selling
+well."
+
+The product was selling well on the day the order was placed. When the goods came three months
+later, the season had turned. In the middle of summer your ice-cream freezer is emptying, you order
+another freezer-load, and the lorry comes in October. The ice cream is the same ice cream, and you
+were right when you placed the order.
+
+Egypt sits between the two. Eight weeks is in time for the first wave and late for the second. The
+same supplier counts as fast at the start of the season and slow in the middle. The supplier has not
+changed; the weeks left have. So there is no such thing as a "fast supplier"; there are orders that
+arrive in time for the calendar and orders that do not.
+
+For the domestic suppliers the pattern is the reverse of what we expected. The first wave, with the
+most time, lost money, and the third wave, with the least, made money. This table does not say why.
+It comes from a single season, and each of the six rows has a few dozen products at most. One or two
+products doing very well can turn a row positive. It is too little to say that speed is sure to pay
+at the domestic suppliers.
+
+## Two separate questions
+
+There is an easy mistake to make in reading this table. "The Far East loses 24 lira on goods worth
+100 lira, so let's move the orders to domestic suppliers." But that money is lost not to the
+supplier's slowness but to placing a repeat order with a supplier known to be slow. If you do not
+place it, the whole loss is wiped out. And without changing a single supplier.
+
+"So we look at our own rule first," says Banu.
+
+"That's the cheap fix," says Pars. "No repeat order for a product that comes from far away, and
+that's all. Then we look at the expensive fix: having a product that might take off made nearby from
+the start. Let's not choose the expensive one without putting the two side by side."
+
+That is why both arms will go into the race. One leaves the suppliers as they are and only stops
+repeat orders to the Far East. The other takes what speed earns and loses into account when choosing
+the supplier.
+
+We have a confession to make as well. While building the table we also looked at the two seasons
+after this one. The pattern was similar: the Far East's first wave lost money, and the last waves at
+the domestic suppliers made money. The numbers that go into the calculation come from this table
+alone, but in choosing the shape of the table we had seen the others too. We will come back to this
+in the last article.
+
+## Banu's phone
+
+"I was happy when I placed those orders last summer," says Banu. "The product was selling, I rang
+the supplier, and they said 'we'll make it'."
+
+"And they did," says Pelin. "The goods came. We can't put anything on their scorecard either; they
+delivered more or less in the week they said."
+
+"They came. Nobody asked me 'will it sell when it gets here?' And I asked the supplier 'when?' and
+didn't look at the calendar."
+
+This is not one person's carelessness. On the day the order is placed the report is green and the
+rate of sale is high. The loss shows up three months later, in another report, under "stock on
+hand". If nobody puts the two reports side by side, the same order is placed again next summer.
+
+## Which product needs speed?
+
+If we knew beforehand that a product would take off, we would not need speed at all; we would place
+a large initial order. Speed is insurance against what we do not know. For a white T-shirt that
+sells the same number every year, paying for insurance is a waste. For a dress being tried for the
+first time, the insurance may be worth the money.
+
+In Lumoda's data we did not draw this line product by product. Our calculation looks only at origin
+and wave, so it writes the same premium for all the domestic products of a season. If you have
+several seasons, splitting by product type would be a good first step.
+
+## What is hard in your data
+
+Separating out the sales the repeat order brought is hard. We put everything above the initial buy
+down to the repeat order. But if the last goods left in the warehouse went to the store that was
+waiting for the repeat order, some of it would have sold without the repeat order too. In your
+chain, transfers and returns will muddy this calculation further.
+
+The lead time the supplier quotes and the one you live through are not the same either. If the
+fabric is not ready, five weeks become eight. Put into the calculation not the promised lead time
+but the time past repeat orders actually took to arrive.
+
+Speed has one more return, which does not show in our data. You place the order with a nearby
+supplier later, so on the decision day you know the weather and the fashion better. At Lumoda the
+plan does not change with the supplier. So the value of speed we have written here may be
+undercounted for the nearby supplier.

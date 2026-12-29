@@ -72,6 +72,7 @@ series	transfer/blok-transfer	Blok transfer	transfer/block-transfer	Block transf
 series	transfer/kiriklik-transferi	Kırıklık transferi	transfer/broken-size-transfer	Broken-size transfer	
 series	transfer/acma-kapama-transferi	Açma-Kapama Transferi	transfer/opening-closing-transfer	Opening and closing transfers	
 series	crm/musteri-terk	Müşteri Terk Tahmini	crm/customer-churn	Customer churn prediction	
+series	tedarik/tedarikci-performansi	Tedarikçi Performansı	sourcing/supplier-performance	Supplier performance	
 page	sozluk	Sözlük	glossary	Glossary	
 page	kadro	Kadro	cast	Cast	
 page	veri-seti	Veri seti	dataset	Dataset	
@@ -200,6 +201,12 @@ article	crm/musteri-terk/gitme-olasiligi	Gitme Olasılığı	crm/customer-churn/
 article	crm/musteri-terk/kimi-aramali	Kimi Aramalı	crm/customer-churn/who-to-call	Who to call?	
 article	crm/musteri-terk/neden-gidiyorlar	Neden Gidiyorlar	crm/customer-churn/why-they-leave	Why they leave	
 article	crm/musteri-terk/basari-nasil-olculur	Başarı Nasıl Ölçülür	crm/customer-churn/how-success-is-measured	How a churn list's success is measured	
+article	tedarik/tedarikci-performansi/ucuza-aldik	Ucuza Aldık	sourcing/supplier-performance/we-bought-it-cheap	We bought it cheap	
+article	tedarik/tedarikci-performansi/karne-nasil-tutulur	Karne Nasıl Tutulur	sourcing/supplier-performance/how-a-scorecard-is-kept	How a scorecard is kept	
+article	tedarik/tedarikci-performansi/kim-gercekten-ucuz	Kim Gerçekten Ucuz	sourcing/supplier-performance/who-is-really-cheap	Who is really cheap?	
+article	tedarik/tedarikci-performansi/hizin-degeri	Hızın Değeri	sourcing/supplier-performance/the-value-of-speed	The value of speed	
+article	tedarik/tedarikci-performansi/karar-nasil-verilir	Karar Nasıl Verilir	sourcing/supplier-performance/how-the-sourcing-decision-is-made	How the sourcing decision is made	
+article	tedarik/tedarikci-performansi/basari-nasil-olculur	Başarı Nasıl Ölçülür	sourcing/supplier-performance/how-success-is-measured	How the success of a supplier choice is measured	
 demo	beden-koli	Beden ve Koli demosu	size-and-pack	Size and pack dial	demo scenario file: site/src/data/senaryolar/<tr>.json → site/src/data/scenarios/<en>.json
 demo	blok-transfer	Blok Transfer demosu	block-transfer	Block transfer dial	
 demo	depodan-magazaya	Depodan Mağazaya demosu	warehouse-to-store	Warehouse to store dial	
@@ -217,3 +224,4 @@ demo	transfer-getirisi	Transfer getirisi demosu	transfer-profit	Transfer profit 
 demo	yasam-egrisi	Yaşam Eğrisi demosu	life-cycle-curve	Life-cycle curve dial	
 demo	acma-kapama-transferi	Açma-Kapama Transferi demosu	opening-closing-transfer	Opening and closing transfers dial	
 demo	musteri-terk	Müşteri Terk Tahmini demosu	customer-churn	Customer churn dial	
+demo	tedarikci-performansi	Tedarikçi Performansı demosu	supplier-performance	Supplier performance dial	

@@ -49,3 +49,4 @@ aktarma	Aktarma	Cross-dock	cross-dock	a distribution point that holds no stock; 
 ana-hat	Ana hat	Linehaul	linehaul	transport from the main DC to a regional facility; one word everywhere (the table is linehaul_tariff), never trunk
 musteri-terki	Müşteri terki (churn)	Customer churn	customer-churn	a customer leaving for good; in retail nobody announces it, it is estimated from silence. Aliases: churn, customer attrition
 kontrol-grubu	Kontrol grubu	Control group	control-group	customers chosen at random and left out of a campaign on purpose
+tedarikci-karnesi	Tedarikçi karnesi	Supplier scorecard	supplier-scorecard	a summary of a supplier's past deliveries: lateness, defective goods and what it charges for the same product. Aliases: vendor scorecard, supplier performance

@@ -1,0 +1,184 @@
+---
+title: How a scorecard is kept
+type: explainer
+order: 2
+summary: >-
+  What goes on a supplier's scorecard, and after how many deliveries can it be
+  trusted? We count delay and defective goods, and show how a defect count
+  divided by the wrong number spoils the scorecard.
+author: Sabri Suyunu
+status: published
+---
+
+How do you tell whether a supplier is any good? Banu carries a sentence about each of them: "the Far
+East delivers late", "Denizli's workmanship is clean", "we've had no trouble with Saigon". In this
+article we set the sentences aside and look at the records. The scorecard we are after has two
+lines: did the goods come on the promised day, and how much of what came was defective?
+
+Price is not in this article. It is thought to be the easiest number to read, and it is not. We have
+given it an article of its own.
+
+## The promised day
+
+Every order has two dates: the day the goods were planned to be delivered and the day they actually
+came. The difference is the delay. Goods that come early are written as a minus.
+
+Up to the decision day Lumoda has 2,518 deliveries. Let us look at origin first. The domestic
+suppliers arrive exactly on the day on average, and their worst delivery was three days late. The
+two suppliers in Egypt run about two days late. The Far East's average is over five days, and its
+worst delivery was three weeks late.
+
+"So I was right," says Banu. "The Far East delivers late."
+
+"Which one?" says Pars.
+
+Inside the Far East the difference is large. Dhaka Meghna's average delay is close to twice Saigon
+Lotus's. Both sit on the Far East line. Origin is a good first guess, but it is not the scorecard
+itself.
+
+The average is not enough on its own either. Lumoda plans the delivery of the initial order for a
+week before the day the product goes into the stores. Goods six days late upset nobody; goods eight
+days late leave the window empty. So we add a second column to the scorecard: what share of
+deliveries were more than seven days late? At Saigon it is one delivery in nine, at Dhaka two in
+five. Their averages were three and a half days apart; in the delay that hurts, the difference is
+close to fourfold.
+
+Then there are the goods that come early. Ege Tekstil's goods are usually in the warehouse before
+their day. It is a good habit, but it needs care when the average is worked out. If one delivery
+comes five days early and another five days late, the average is zero, and the window has still been
+left empty once. Showing that is one of the jobs of the second column.
+
+## How much of what came was defective?
+
+Every delivery that enters the warehouse goes through quality control. The record holds three
+numbers: units delivered, sample inspected, defective units.
+
+Pelin works out a ratio straight away: defective over sample. The inspector looks at the sample, and
+finds the defects there, surely?
+
+The first lines are convincing. Ege Tekstil comes out at 14%. A little high, but possible. Then
+comes Malatya Konfeksiyon.
+
+"A hundred and two per cent," says Pelin. "More defective goods than we looked at."
+
+"Look at the deliveries one by one," says Pars.
+
+In one delivery 13,070 units arrived, a sample of 293 units was inspected, and the defective column
+says 312. So that column holds not the defects in the sample but the defective goods in the whole
+delivery. The right denominator is the units delivered. And the rate is not 106% but 2.4%.
+
+What warned us here was the rate above a hundred. In one delivery in every four the defective count
+was larger than the sample. Had all the deliveries been small, the rates would have looked
+reasonable and nobody would have gone back to check. The wrong denominator does not only inflate the
+number, it spoils the ranking too. The sample does not grow as fast as the delivery does, so a
+supplier that ships large batches looks worse than it is.
+
+Before you work out a rate in your own records, ask: who fills in this column, and what do they
+count?
+
+## The scorecard
+
+Four of the scorecard's eighteen lines are below. The table is from the data set we publish.
+
+| Supplier | Origin | Average delay (days) | More than seven days late | Defective goods |
+|---|---|---:|---:|---:|
+| Denizli Orme | Domestic | 0.1 | 0% | 3.3% |
+| Alexandria Delta | Egypt | 2.3 | 0% | 1.0% |
+| Saigon Lotus | Far East | 3.8 | 11% | 2.1% |
+| Dhaka Meghna | Far East | 7.3 | 41% | 1.7% |
+
+Banu stops at the first line.
+
+"I had Denizli down as a clean maker."
+
+"They deliver on the day," says Pars. "I think that's what you remember."
+
+Delay catches the eye. The window stays empty, the phones ring, the supplier's name sticks in the
+mind. Defective goods are set aside quietly in the warehouse. Three in every hundred of Denizli's
+products turned out defective, and nobody told Banu. No report says so either: the warehouse knows
+the goods that were set aside, buying knows the order, and the two have never come together on the
+same screen.
+
+The table has another side. Dhaka delivers late, but its defective goods are half of Denizli's. The
+domestic average and the Far East average are the same: 2.2%. "Goods from nearby are clean" is not
+something this data lets you say.
+
+## After how many deliveries should you believe it?
+
+You have worked with a new supplier five times. Can you look at its scorecard and say anything?
+
+Lumoda is a synthetic chain, and each supplier's true tendency to be late and to make defects is
+written inside the simulation. Our methods do not see it; we open it afterwards to compare. We
+ranked the suppliers by the scorecard, and again by the true tendency. How alike are the two
+rankings? If they are identical, 1; if they have nothing to do with each other, 0.
+
+With the whole record the ranking by delay holds at 0.93 and the ranking by defective goods at 0.89.
+The real question is what happens with fewer records. Looking only at the first five deliveries,
+delay stays almost where it was, at 0.91. Defective goods fall to 0.80.
+
+"So five deliveries are enough?" says Banu.
+
+"Wait," says Pars. "What would we get if we looked at no deliveries at all and ranked them by origin
+alone?"
+
+It comes out at 0.89. So most of that high number comes from already knowing that the Far East
+delivers late. When only the six suppliers in the Far East are ranked among themselves, the first
+five deliveries hold at 0.26 and the whole record at 0.66. Five deliveries tell a domestic supplier
+from a Far East one; they may not be enough to tell Dhaka from Saigon.
+
+If the difference is large, a few deliveries are enough. If one supplier always delivers on the day
+and another always a week late, you do not need a hundred deliveries to see it. Think of two newly
+opened restaurants. If the food always arrives in twenty minutes at one and always in an hour at the
+other, you can tell them apart by the third visit. Working out whether the same restaurant has got
+five minutes faster takes months.
+
+Defective goods are a little harder, because one supplier's deliveries are not like one another. One
+batch comes out spotless; in the next, twice the average is set aside as defective. If one bad batch
+falls among the five deliveries, the supplier looks worse than it is. If all five happen to be good,
+it looks better than it is, and that is the harder one to notice.
+
+What follows in practice: start filling in the scorecard straight away, but do not choose between
+two close suppliers on the first five or ten deliveries. That many shows only the large differences.
+
+The wrong denominator, though, does not mend itself as the records pile up. Even with all the
+deliveries its ranking by defective goods stays at 0.77, which does not beat the first five
+deliveries read with the right denominator.
+
+## The pull of a single score
+
+Everyone who sees a scorecard wants the same thing: a single score. We made one too. Out of a
+hundred points we gave forty to price, thirty to defective goods and thirty to delay. Kayseri Iplik
+scored 91 and came first. Marmara Konfeksiyon was left on 25.
+
+The score has two troubles. The first is the weights. Where did forty, thirty, thirty come from? We
+chose them. Someone else would give half to price, the ranking might change, and there is nothing to
+say who is right.
+
+The second is worse: the score hides two different things that look the same. Ege Tekstil and Cairo
+Nile have the same score, 76. Ege delivers before its day, but is expensive. Cairo is cheap, and
+almost every delivery is a day or two late. For a product that is needed in a hurry, the same score
+means two different decisions.
+
+"Management wants a score," says Pelin.
+
+"Let's give them one," says Pars. "But let's not place the order by the score. Does anyone know what
+one point is worth in lira?"
+
+Nobody does. The lines of the scorecard can be turned into money: we know what the defective goods
+cost, and we can work out the sales lost to goods that came late. The rest of the series does that.
+But first there is the line thought to be the easiest: who is cheaper?
+
+## What is hard in your data
+
+The planned delivery day can change. The supplier rings and says "it will slip two weeks", and
+someone corrects the date in the system. The goods make the new day, and no delay shows on the
+scorecard. Keep the day first promised in a separate column. If you do not have it for the past, you
+will have to go through the order emails.
+
+The delay is not always the supplier's fault either. If you were late approving the fabric, or late
+paying, the days still go on the supplier's scorecard. Lumoda has no such record; if you have a
+comments column, read it.
+
+Short deliveries belong on the scorecard too. There are chains that order a thousand units and
+receive nine hundred. In our data the units ordered always arrive in full, so our scorecard has no
+such line. Yours should.

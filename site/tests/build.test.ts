@@ -381,10 +381,10 @@ describe('glossary term pages', () => {
   })
 
   it('a stage page with a search title carries it in <title>; its H1 stays the name on the map', () => {
-    // On the Turkish site: RPT, replenishment, markdown, collection, warehousing and CRM. The rule
+    // On the Turkish site: RPT, replenishment, markdown, collection, warehousing, CRM and sourcing. The rule
     // is generic: any area whose frontmatter has `searchTitle`.
     const withSearchTitle = areaEntries().filter((a) => typeof a.data.searchTitle === 'string')
-    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'crm', 'markdown', 'replenishment', 'rpt', 'warehousing'])
+    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'crm', 'markdown', 'replenishment', 'rpt', 'sourcing', 'warehousing'])
     for (const { id, data } of withSearchTitle) {
       const html = read(`${id}/index.html`)
       expect(html, id).toContain(`<title>${escapeHtml(String(data.searchTitle))} · retailanalyticslab.com</title>`)
@@ -1489,7 +1489,7 @@ describe('the Returns Consolidation series', () => {
   })
 
   it('the demos of the other series did not change with the options and the drawing this series added', () => {
-    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's from its own first build too. If a demo is changed on purpose, renew only its own.
+    // The digests are from the build before this series; Returns Consolidation's own is from the build before Network Design, Network Design's from the build before Opening and Closing Transfers, that one's from its own first build, and Customer Churn's and Supplier Performance's from their own first builds too. If a demo is changed on purpose, renew only its own.
     const BEFORE: Record<string, string> = {
       'block-transfer': 'df779847c8de7291',
       'broken-size-transfer': 'fbcfb30563f0aa75',
@@ -1504,6 +1504,7 @@ describe('the Returns Consolidation series', () => {
       'size-and-pack': 'a0939dbe126d733d',
       'sku-rationalisation': '408d3110a23f62ef',
       'store-grouping': '99545c1b75cce559',
+      'supplier-performance': '46360436188728ac',
       'transfer-profit': '63f97db23f2d5fd2',
       'warehouse-picking': '31ad305d505337ae',
       'warehouse-slotting': '362c9428e1f49c4d',
@@ -1999,6 +2000,153 @@ describe('the Customer Churn Prediction series', () => {
     expect(last).toContain('It did not hold: 66% had left')
     // The series page says the same.
     expect(plain(read(`${ROOT_PATH}index.html`))).toContain('it does not measure how many customers the message brings back')
+  })
+})
+
+describe('the Supplier Performance series', () => {
+  const ROOT_PATH = 'sourcing/supplier-performance/'
+  /** The six articles of the series, in order. */
+  const ARTICLES = [
+    'we-bought-it-cheap',
+    'how-a-scorecard-is-kept',
+    'who-is-really-cheap',
+    'the-value-of-speed',
+    'how-the-sourcing-decision-is-made',
+    'how-success-is-measured',
+  ]
+  const TYPES = ['story', 'explainer', 'explainer', 'explainer', 'explainer', 'results']
+  const source = (slug: string) => readFileSync(join(ARTICLE_ROOT, ROOT_PATH, `${slug}.mdx`), 'utf-8')
+  const plain = (html: string) =>
+    html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  /** An article's text with the typographic quotes of the page written straight, so a sentence can be quoted here as typed. */
+  const text = (slug: string) => plain(read(`${ROOT_PATH}${slug}/index.html`)).replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+
+  it('the series is tied to its map id; the stage lists the series, the overview links to the demo', () => {
+    const page = readFileSync(join(__dirname, '../src/content/series/sourcing/supplier-performance.md'), 'utf-8')
+    const { content, data } = matter(page)
+    expect(data).toMatchObject({ title: 'Supplier Performance', area: 'sourcing', algorithms: ['supplier-performance'], demo: true })
+    expect(findAlgorithm('supplier-performance')?.stage.slug).toBe('sourcing')
+    expect(read('sourcing/index.html')).toContain(`href="/${ROOT_PATH}"`)
+    expect(read(`${ROOT_PATH}index.html`)).toContain(`href="/${ROOT_PATH}demo/"`)
+    expect(content.trim()).toMatch(/^[^.]+\?/)
+    // No date, year or season code on the page.
+    expect(page.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the first sourcing series brings its area page and a glossary term; Banu is the buyer', () => {
+    const area = plain(read('sourcing/index.html'))
+    expect(area).toContain('Sourcing and production is the stage that decides who makes the planned product, at what price and by when')
+    expect(area).toContain('This stage looks at a single question: which product should be made by whom?')
+    expect(read('glossary/index.html')).toContain('id="supplier-scorecard"')
+    const cast = plain(read('cast/index.html'))
+    expect(cast).toContain('Banu')
+    expect(cast).toContain('Buyer')
+  })
+
+  it('demo: 17 categories × 4 selection rules, opens on Dress and the total cost; cards and verdict from the scenario file; no script, no year', async () => {
+    const { default: data } = await import('../src/data/scenarios/supplier-performance.json')
+    const { demoValue } = await import('../src/lib/demoFormat')
+    const html = read(`${ROOT_PATH}demo/index.html`)
+    const [category, rule] = data.parameters
+    expect([category.values.length, rule.values.length]).toEqual([17, 4])
+    expect(Object.keys(data.results)).toEqual(category.values.flatMap((c) => rule.values.map((r) => `${c}|${r}`)))
+    const checked = [...html.matchAll(/<input[^>]*\bchecked\b[^>]*>/g)].map(([x]) => x.match(/value="([^"]+)"/)![1])
+    expect(checked).toEqual(['Dress', 'total'])
+    const LABEL: Record<string, string> = {
+      purchases_gap_mtry: 'Money spent on purchases, against Lumoda (TRY million)',
+      revenue_gap_mtry: 'Money from sales, against Lumoda (TRY million)',
+      gap_after_purchases_mtry: 'Gap after purchases are taken off (TRY million)',
+      repeat_gap_units: 'Repeat orders, against Lumoda (units)',
+    }
+    for (const [key, { summary, verdict }] of Object.entries(data.results)) {
+      const start = html.indexOf(`<div class="demo-result" data-key="${key}"`)
+      expect(start, key).toBeGreaterThan(-1)
+      const next = html.indexOf('<div class="demo-result"', start + 1)
+      const part = html.slice(start, next > -1 ? next : html.indexOf('<p class="demo-note">', start))
+      expect(Object.keys(summary), key).toEqual(Object.keys(LABEL))
+      for (const [measure, value] of Object.entries(summary)) {
+        expect(part, `${key}: ${measure}`).toContain(`<dt>${LABEL[measure].replace(/'/g, '&#39;')}</dt><dd>${demoValue(measure, value)}</dd>`)
+      }
+      expect(plain(part), key).toContain(`${verdict.word}: ${verdict.name}. ${verdict.note}`)
+      // The net gap is not the revenue gap less the purchases gap (each is its own median); their signs still have to agree.
+      expect(Math.abs(summary.revenue_gap_mtry - summary.purchases_gap_mtry - summary.gap_after_purchases_mtry), key).toBeLessThan(6)
+      // Every card says what the gap is against and over what it was measured.
+      expect(verdict.note, key).toContain("The total of the two completed seasons, the median of five separate futures, against Lumoda's habit.")
+      expect(plain(part), key).not.toMatch(/\bSUP\d\d\b|\bT(?:0\d|1[0-8])\b/)
+    }
+    expect(html).not.toMatch(SCRIPT_PATTERN)
+    expect(plain(html.slice(html.indexOf('<div class="demo"'))).match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
+  })
+
+  it('the articles: all six published, in order and in place, in the words of the site', () => {
+    expect(seriesOrder('sourcing', 'supplier-performance')).toEqual(ARTICLES)
+    ARTICLES.forEach((slug, i) => {
+      const data = articleData(`${ROOT_PATH}${slug}.mdx`)
+      expect([data.status, data.order, data.type], slug).toEqual(['published', i + 1, TYPES[i]])
+      const src = source(slug)
+      expect((src.match(/<Lumtify\b/g) ?? []).length, slug).toBe(i === ARTICLES.length - 1 ? 1 : 0)
+      // Supplier ids and model codes stay out of the prose (the names are used); so do dates, years and season codes.
+      expect(src.match(/\bSUP\d\d\b|\bT(?:0\d|1[0-8])\b|\bMDL\d+\b|\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g), slug).toBeNull()
+      // The published data set's names for the suppliers, not the Turkish spellings.
+      expect(src.match(/Denizli Örme|Çorlu|Kayseri İplik|Kahire|İskenderiye/g), slug).toBeNull()
+      // The cast take no gendered pronoun (owner's decision, 2026-12-06).
+      expect(src.match(/\b(he|she|his|her|him|hers|himself|herself)\b/gi), slug).toBeNull()
+    })
+    const overview = read(`${ROOT_PATH}index.html`)
+    const spots = ARTICLES.map((slug) => overview.indexOf(`href="/${ROOT_PATH}${slug}/"`))
+    expect(spots.every((spot) => spot > -1)).toBe(true)
+    expect([...spots].sort((a, b) => a - b)).toEqual(spots)
+    expect(read(`${ROOT_PATH}${ARTICLES[0]}/index.html`)).toContain('cast-box')
+    expect(read(`${ROOT_PATH}${ARTICLES[4]}/index.html`)).toContain(`<a href="/${ROOT_PATH}demo/">`)
+  })
+
+  it('says what the gain depends on, what leftover stock at cost does to it, where the loss comes from and how much of the scorecard is origin', () => {
+    const first = text('we-bought-it-cheap')
+    // The story's loss is one dress in two colours.
+    expect(first).toContain('For 12 of the 25 dresses Ningbo comes out better')
+    expect(first).toContain('Almost all of the loss, though, comes from a single model: a linen dress, in black and in khaki')
+    expect(first).toContain('"Some of it really is the lower price. Let\'s not pretend it isn\'t there."')
+    const second = text('how-a-scorecard-is-kept')
+    // How much of the scorecard's agreement is knowing the origin.
+    expect(second).toContain('the ranking by delay holds at 0.93')
+    expect(second).toContain('It comes out at 0.89. So most of that high number comes from already knowing that the Far East delivers late')
+    expect(second).toContain('the first five deliveries hold at 0.26 and the whole record at 0.66')
+    expect(second).toContain('they may not be enough to tell Dhaka from Saigon')
+    const third = text('who-is-really-cheap')
+    expect(third).toContain('the ranking by average cost price holds at 0.31 and the ranking by like-for-like price at 0.49')
+    expect(third).toContain('On price we have improved, but we are only halfway there')
+    expect(third).toContain('the price difference between them cannot be read from the records')
+    const fourth = text('the-value-of-speed')
+    expect(fourth).toContain('If the sale is not lost but only slips to the markdown, this is an upper bound')
+    expect(fourth).toContain('It is too little to say that speed is sure to pay at the domestic suppliers')
+    expect(fourth).toContain('in choosing the shape of the table we had seen the others too')
+    const fifth = text('how-the-sourcing-decision-is-made')
+    expect(fifth).toContain('we lost TRY 7.0 million')
+    expect(fifth).toContain('almost all of that loss comes from the same linen dress. Take it out and the rule neither gains nor loses')
+    // The gain's condition is said where the gain is first given.
+    expect(fifth).toContain('This gain has one big condition: that when a product takes off, the supplier has a free machine to sew it on')
+    expect(fifth).toContain('Once the repeat order takes capacity too, the gain falls by more than half')
+    expect(fifth).toContain('the same year is, if that condition holds, the best of the rules we built from the published records')
+    expect(fifth).toContain('In a real chain you would not do that in one season, and you should not')
+    const last = text('how-success-is-measured')
+    expect(last).toContain('The gain came out positive in all five. The lowest was 63.4 million, the highest 71.8')
+    expect(last).toContain('the median difference is 11.4 million')
+    // Leftover stock valued at cost.
+    expect(last).toContain("The free fix's gain of 27.1 million turned into a loss of 1.0 million. The combined rule's came down to 23.2 million. The total-cost rule's stayed at 68.2 million")
+    expect(last).toContain("You won't sell any of them at cost price")
+    // Full machines: the gain shrinks and the simple rule moves ahead.
+    expect(last).toContain("The total-cost rule's gain came down to 29.0 million. The simple combined rule's stayed at 50.2 million, and it moved ahead")
+    expect(last).toContain("the total-cost rule's gain rose to 46.7 million, and still did not pass the simple rule. Only if the goods left over are counted at cost price is it ahead")
+    expect(last).toContain('The loss, too, comes largely from the linen dress of the first article. With that model taken out it stays close to zero')
+    // What was added after the first results, and what was not changed.
+    expect(last).toContain('We added the full-machines test, the combined trial and the sum for leftover goods after seeing the first results')
+    expect(last).toContain('The headline number, though, is the number of the measure we wrote down at the start; we did not change it')
+    expect(last).toContain('There the total-cost rule is 3.4 million behind Lumoda')
+    expect(last).toContain('The risk of new pairings was not counted either')
+    // The rough rules played on the same seasons while exploring, named as they were.
+    expect(last).toContain('one that went to domestic suppliers first and one that chose the truly cheapest, and both had gained')
+    // The series page says what the data does not hold.
+    expect(plain(read(`${ROOT_PATH}index.html`))).toContain('has no negotiation, payment terms, short deliveries or working conditions at the supplier')
   })
 })
 
@@ -2838,6 +2986,7 @@ describe('site-wide promises', () => {
     'warehousing/network-design/what-does-a-day-cost/index.html',
       'transfer/opening-closing-transfer/how-success-is-measured/index.html',
       'crm/customer-churn/how-success-is-measured/index.html',
+      'sourcing/supplier-performance/how-success-is-measured/index.html',
       'range-plan/life-cycle-curve/how-success-is-measured/index.html',
       'assortment/size-and-pack/how-success-is-measured/index.html',
       'markdown/markdown-calendar/how-success-is-measured/index.html',
