@@ -579,6 +579,52 @@ Phase 0 (glossary):
      Build published. The 17 new pages answer 200 on both sites and each links to its
      page in the other language and back.
 
+14. **Supplier Performance (2026-12-29, branch `supplier-performance`, from `main` cb6216b).**
+   The first of the two series of the Turkish main b52bfe1 and the first series of the
+   sourcing stage: 6 articles, the series page, the demo, the Sourcing area page and one
+   glossary term.
+   - **Pin unchanged (86699f3):** `git diff --stat 86699f3..b52bfe1 -- veri` is empty.
+   - **Case code:** `cases/supplier-performance/` (package `supplier_performance`: the nine
+     modules of `vakalar/tedarikci-performans` and a new `ordering`; `report.py`,
+     `scenarios.py`, `number_check.py`, `site_demo.py`, `turkish_run.py`). `engine.py` is the
+     one door to the generator and reuses Initial allocation's English view of the world. The
+     five Turkish unit-test files are ported. No full English run (ninety runs of the chain).
+   - **The Turkish full run in English:** `turkish_run.py` translates the names in
+     `analiz.json` (glossary kinds `sup_key`, `sup_value` and the published value lists) and
+     no number. The English report has the numbers of the Turkish `rapor.txt`, line by line
+     (622 lines).
+   - **Parity, exact, no tolerance** (`pytest -m parity`, 10 passed): the SMALL world is built
+     once with the generator, published in Turkish and relabelled. Both editions run the whole
+     case, each on its own tables: what is learnt on the decision day (scorecard, models,
+     price model, repeat history, speed table, loss per day late), every rule's assignment,
+     the world an assignment builds, the referee's truth, all 36 runs of the chain per edition
+     (13 arms and the 5 capacity arms on two paths), `analysis.json` and the two reports. On SMALL no
+     supplier's machines fill up, so one more test leaves every supplier room for 1,500 units
+     a season in both editions and compares the run in which the repeat order is cut. Both
+     use a DuckDB connection with **one thread**. See the decisions log for the design-matrix
+     layout, the story's dresses on SMALL and the comparison on the full tables.
+   - **Series:** `/sourcing/supplier-performance/`: We bought it cheap; How a scorecard is
+     kept; Who is really cheap?; The value of speed; How the sourcing decision is made; How
+     the success of a supplier choice is measured. `tests/test_articles.py`: every number is
+     in the Turkish `rapor.txt`, and each article has exactly the numbers of its Turkish twin.
+     **No stale Turkish figure was found.**
+   - **Demo:** 68 results (17 categories, 4 selection rules; opens on Dress and the total
+     cost), built from the Turkish run and compared with the Turkish site's file before it is
+     written. Four new card measures in `Demo.astro` and `demoFormat.ts` (gaps in million TRY
+     to one decimal, the repeat order in units, all signed). The other 17 demos did not
+     change; the digest test now holds this one's too.
+   - **New pages besides the series:** `/sourcing/` has its definition and text (search
+     title); glossary term "Supplier scorecard".
+   - **Independent reading** of all English texts against the Turkish (one reader): no
+     omission, no addition beyond the allowed glosses, no wrong number, the four protected
+     claims equally strong. Four findings on meaning and about forty smaller ones applied
+     (decisions log).
+   - Site: 189 pages, 499 tests passed, 1 skipped. Case: 36 unit tests, 1 on the published
+     tables, 10 parity; glossary 78. `port-status`: 223 pages paired, 9 left, all of the
+     Demand Forecast series.
+   - **Not merged, not pushed, not deployed;** `export-pairs` not run (it runs when the pages
+     go live; the owner decides).
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -989,3 +1035,83 @@ Phase 0 (glossary):
   "bringing back 1.6% of those who would not come". (6) "narrow down to those who have given
   consent", since "set aside" means the control group in this series. (7) "management" for
   "yönetim", not "the board".
+- 2026-12-29: Supplier Performance names: series "Supplier Performance"
+  (`sourcing/supplier-performance`); articles `we-bought-it-cheap`, `how-a-scorecard-is-kept`,
+  `who-is-really-cheap`, `the-value-of-speed`, `how-the-sourcing-decision-is-made`,
+  `how-success-is-measured` (named "How the success of a supplier choice is measured" in
+  `site.tsv`, where names are one-to-one); demo "Supplier performance dial"; term **Supplier
+  scorecard** (aliases vendor scorecard, supplier performance). Case folder
+  `cases/supplier-performance`, package `supplier_performance`, glossary kinds `sup_*` (358
+  rows; `sp_` is Size and Pack's).
+- 2026-12-29: Supplier Performance wording. "Adil fiyat" is the **like-for-like price** (not
+  "fair price", which in English is a moral word); "toplam bedel" is the **total cost**, and
+  where it is the rule that acts ("gained", "is behind") **the total-cost rule**, so that a
+  gain is not read as a cost going up; "tekrar sipariş" is the **repeat order (RPT)**; "ilk
+  alım" the initial buy; "hatalı mal" defective goods; "dar/geniş liste" the narrow/wide list;
+  "bedava çözüm" **the free fix**; "basit birleşik kural" the simple combined rule; "dolu
+  makine" full machines; a product that "tutar" **takes off**; "denenmiş" proven. A supplier
+  **makes** a product ("sews" only where the machine is the point) and **delivers** late or on
+  the day; the wrong "bölen" is the wrong **denominator**; a "sıra" of suppliers is a
+  **ranking** (an "order" is a purchase order in this series). The Nearshore origin is
+  **Egypt** in the prose, as the Turkish says "Mısır"; suppliers carry the published data
+  set's names (Denizli Orme, Corlu Giyim, Kayseri Iplik, Cairo Nile, Alexandria Delta). Money
+  is "TRY 65.5 million" in narration and "lira" in speech. The proverb opens as "Cheap meat
+  makes a thin stew, as the Turkish saying has it"; baklava stays, and boyoz gets a gloss
+  ("the pastry Izmir eats for breakfast"). Arm names: `raw`, `score`, `narrow`, `wide`,
+  `total`, `total_narrow`, `domestic`, `lumoda_no_far_repeat`, `wide_no_far_repeat`,
+  `total_no_far_repeat`, `oracle_price`, `oracle_total`, `total_reserved`.
+- 2026-12-29: a site test holds the sentences of the Supplier Performance series that must be
+  no stronger and no weaker than the Turkish: the gain falling by more than half when the
+  repeat order takes capacity too (65.5 → 29.0) and the simple combined rule moving ahead
+  (50.2; 46.7 with room reserved, ahead only with leftover goods at cost); leftover stock at
+  cost (the free fix 27.1 → a loss of 1.0, the combined rule 23.2, the total-cost rule 68.2);
+  the story's loss coming from a single linen dress in two colours; the scorecard's 0.89 by
+  origin alone (0.26 and 0.66 inside the Far East); what was added after the first results,
+  what had been seen beforehand, and the unfinished third season.
+- 2026-12-29: `supplier_performance.ordering` is new in this edition: the origins and fabrics
+  in the order of their Turkish labels, and a group-by that walks its groups in that order.
+  The columns of the price model's design matrix, the groups of the speed table and the rows
+  of the report follow it; `tests/test_ordering.py` proves the lists against the glossary.
+- 2026-12-29: **a last-digit difference found on the full tables, and fixed in the port.** On
+  the SMALL world every assignment was equal from the first try, but on the full published
+  tables four rules differed from the assignments the Turkish full run saved (`raw` 29 options,
+  `wide` 4, `total` 16, `domestic` 128). Everything learnt was bit-equal; the product levels `X @ b` of the price model
+  were not (1e-15). The Turkish design matrix comes out of pandas laid out column by column;
+  the English one, built explicitly in `ordering` order, was laid out row by row, and the
+  matrix product adds up in the order of the layout. The English matrix is now column-major
+  (`order="F"`), the product levels are bit-equal and every assignment is equal between the
+  editions on the full tables too. No article had been written when this was found.
+- 2026-12-29: the comparison on the full tables is a one-off by hand, not a test (it needs the
+  Turkish full DuckDB): with one thread, what is learnt, every
+  rule's cost matrix and every assignment are equal between the editions. **For the Turkish
+  edition (not changed from here):** against the assignments its full run saved
+  (`cikti/atamalar`), seven of the nine rules repeat to the last option, but `genis` gives 4 other
+  options and `yerli` 112 on one thread (in both editions alike), and with its own threads
+  the Turkish code gave 6 other options under `toplam` and 103 under `yerli`. The loss per
+  day late differs in its last digits between two connections (DuckDB's threads), and where
+  two answers of the integer programme are near-equal that digit decides. The articles'
+  numbers are those of the saved run; a rerun of the Turkish case would not be guaranteed to
+  print the same last decimals for those arms.
+- 2026-12-29: the SMALL parity of Supplier Performance runs two paths (0 and 1), not five (72 runs of the chain in all). On SMALL no dress moves from Ege Tekstil to
+  Ningbo, so the Turkish `analiz.main()` itself fails there (the largest of an empty set);
+  both editions are given the measured dresses as the story's set, and a separate test shows
+  the two pickers themselves agree (both pick nothing). `LUMODA_SUP_PARITY_WORK` keeps the
+  runs in a folder so that an interrupted parity run can go on (the first full run was cut
+  off by the session ending, six runs short, and was resumed).
+- 2026-12-29: independent reading of the English Supplier Performance texts against the
+  Turkish. No high finding. Applied: (1) "toplam bedel" as an agent is "the total-cost rule"
+  (above); (2) the look-ahead confession names the rough rule as it was, "one that went to
+  domestic suppliers first" (the Turkish "önce yerli" is the rule's name, not a sequence
+  word); (3) "their worst delivery was three days late", not "the worst of them" (the report's
+  figure is a delivery, not a supplier); (4) "ranking" for "sıra"; and smaller ones: "proper
+  test" for "tam bir sınav", "only halfway there", "shoulder pads" for "vatka", "a phone call
+  not made", "some of them nobody will buy", lira in speech, "current" for "bugünkü", and the
+  sentences made clumsy by avoiding a pronoun for Banu.
+- 2026-12-29: **what the SMALL world does not exercise in Supplier Performance.** (1) No
+  supplier reaches its season capacity, so the five capacity runs equal the main runs there
+  and the rule that cuts the repeat order was compared without ever cutting. A parity test
+  now tightens the room left to 1,500 units per supplier and season in both editions; the
+  repeat order falls by more than a fifth and the two runs are still equal. (2) The narrow
+  list has no second proven supplier on SMALL: `score`, `narrow` and `total_narrow` assign as
+  Lumoda does. Their costs are still compared (the cost matrices are equal), and on the full
+  tables their assignments are equal between the editions.
