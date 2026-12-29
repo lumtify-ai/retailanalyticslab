@@ -815,9 +815,12 @@ Phase 0 (glossary):
      retailanalyticslab.com and carry the link to their Turkish page; the term is on the
      glossary page (it has no page of its own in either edition). `export-pairs`: 212 pairs,
      8 of them new (the series, its demo and the six articles), written to the Turkish
-     repository's `site/src/data/ingilizce.json`. **Waiting for the owner:** that file is
-     not committed in the Turkish repository, so the Turkish pages do not link to the
-     English ones yet; the Turkish site's tests have not been run with it.
+     repository's `site/src/data/ingilizce.json`. The Turkish site's 508 tests pass with
+     it, and the Turkish `main` was pushed (766a8a1), which its Workers Build published.
+     Each of the 8 new pages links to its page in the other language and back, checked
+     live. The Turkish checkout was on another session's branch at the time, so the file
+     was tested and committed in a temporary worktree of `main`, since removed; that
+     checkout and its branch were left as they were.
 
 ## Decisions log
 
