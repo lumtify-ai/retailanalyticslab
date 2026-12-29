@@ -809,8 +809,15 @@ Phase 0 (glossary):
    - Site: 213 pages, 515 tests passed, 1 skipped. Case: 31 unit tests (the article
      numbers and the demo among them), 4 on the published tables, 8 parity; glossary 78.
      `port-status`: 249 pages paired; nothing in the Turkish edition is left unported.
-   - **Not done, waiting for the owner:** merging `lifetime-value` into `main`, pushing,
-     deploying and `npm run export-pairs`.
+   - **Live (2026-12-29, owner approved):** `lifetime-value` fast-forwarded into `main`
+     (8b900b6), pushed, deployed to Cloudflare Workers (`npx wrangler deploy` from `site/`,
+     213 pages). The series page, the six articles and the demo answer 200 on
+     retailanalyticslab.com and carry the link to their Turkish page; the term is on the
+     glossary page (it has no page of its own in either edition). `export-pairs`: 212 pairs,
+     8 of them new (the series, its demo and the six articles), written to the Turkish
+     repository's `site/src/data/ingilizce.json`. **Waiting for the owner:** that file is
+     not committed in the Turkish repository, so the Turkish pages do not link to the
+     English ones yet; the Turkish site's tests have not been run with it.
 
 ## Decisions log
 
