@@ -958,7 +958,17 @@ Phase 0 (glossary):
      differs from the English articles, nothing of the Turkish pages is missing but the
      two deliberate omissions, every link resolves. Three small errors, seven points of
      strength or scope and a dozen wording findings, applied (decisions log).
-   - Site: 222 pages, 522 tests passed, 1 skipped; glossary 78. `port-status`: 251 pages paired, nothing unported and nothing edited later in Turkish.
+   - Site: 222 pages, 522 tests passed, 1 skipped; glossary 78. `port-status`: 251 pages paired; none of the five terms, the eleven articles or the
+     cover is listed any more.
+   - **What `port-status` does list at the end of the session is not this job's.** The
+     Turkish checkout moved to the branch `sozluk-ucuncu-dalga-2` while this ran, with
+     uncommitted work of another session: a new term (`abc-analizi`, no glossary row here)
+     and four entries that have become pages there (`cover`, `fiyat-esnekligi`, `aktarma`,
+     `kontrol-grubu`), which `port-status` reports as `page_tr` wrong (exit code 1). Nothing
+     was done about them: they are not committed in Turkish and can still change. When that
+     branch is merged, `page_tr` gets `yes` for the four, the cross-dock page gets its
+     hreflang link, and the hreflang test's list of pages without a Turkish page shrinks to
+     linehaul.
    - **Not done, waiting for the owner:** push of `main` (it holds entry 18, unpublished),
      merge of this branch, deploy, and `export-pairs` (which changes the Turkish
      repository's `ingilizce.json`).
