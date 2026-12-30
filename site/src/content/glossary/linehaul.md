@@ -60,7 +60,7 @@ gives the table and the conditions.
 **The last leg.** The last leg ends at a store. Linehaul ends at a facility,
 where the goods still have to be handled and loaded again.
 
-**Part load.** With [part load](/glossary/#part-load) a carrier moves your
+**Part load.** With [part load](/glossary/part-load/) a carrier moves your
 pallets in its own network and charges by the pallet. The carrier runs a
 linehaul of its own between its hubs, but you do not pay for the empty
 space.

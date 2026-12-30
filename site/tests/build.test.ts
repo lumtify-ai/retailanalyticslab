@@ -300,11 +300,44 @@ describe('glossary term pages', () => {
   // US and UK search volume of their question (docs/SEO.md). A new page joins
   // one of these lists on purpose.
   const THIRD_WAVE = ['lead-time', 'cross-dock', 'lifetime-value', 'linehaul', 'customer-churn']
+  // The Turkish edition's third wave: five pages there. Three were pages here
+  // already (lead time, customer churn, lifetime value) and were brought level
+  // with the Turkish pages; these two were short entries and became pages.
+  const TURKISH_THIRD_WAVE = ['like-for-like-growth', 'part-load']
+  const LATER_WAVES = [...SECOND_WAVE, ...THIRD_WAVE, ...TURKISH_THIRD_WAVE]
 
-  it('only the entries of the three waves have their own page, and the second and third wave all do', () => {
+  it('only the entries of the waves have their own page, and every wave after the first is complete', () => {
     const paged = pagedEntries().map((e) => e.id)
-    for (const id of paged) expect([...FIRST_WAVE, ...SECOND_WAVE, ...THIRD_WAVE]).toContain(id)
-    for (const id of [...SECOND_WAVE, ...THIRD_WAVE]) expect(paged).toContain(id)
+    for (const id of paged) expect([...FIRST_WAVE, ...LATER_WAVES]).toContain(id)
+    for (const id of LATER_WAVES) expect(paged).toContain(id)
+  })
+
+  it('no page links to the anchor of an entry that has a page; the five terms of the Turkish third wave carry their Lumoda figures', () => {
+    const anchors: string[] = []
+    const paged = pagedEntries().map((e) => e.id)
+    for (const { path, html } of allPages()) {
+      for (const id of paged) if (html.includes(`/glossary/#${id}"`)) anchors.push(`${path} → #${id}`)
+    }
+    expect(anchors).toEqual([])
+    const page = (id: string) =>
+      read(`glossary/${id}/index.html`)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&#39;/g, "'")
+        .replace(/\s+/g, ' ')
+    // Each figure is the published article's (cases/*/tests/test_articles.py hold those against the report).
+    expect(page('lead-time')).toContain('39,380 units of repeat orders went to the Far East. Of those, 43% were sold, and the orders lost TRY 7.6 million')
+    expect(page('lead-time')).toContain('25% of the initial orders from the Far East arrived after the day the product was due in the stores')
+    expect(page('like-for-like-growth')).toContain('The result was 2.9%')
+    expect(page('like-for-like-growth')).toContain('The number that should have been written was 16.9%')
+    expect(page('like-for-like-growth')).toContain('the result was 8.1%, and what should have been written was 11.7%')
+    expect(page('part-load')).toContain('The annual bill falls to TRY 39.0 million. That gain depends on two conditions')
+    expect(page('part-load')).toContain('is 3.82 times part load at the median delivery')
+    expect(page('customer-churn')).toContain('adds up to TRY 53.8 million')
+    expect(page('customer-churn')).toContain('it would have been TRY 60.6 million')
+    expect(page('lifetime-value')).toContain('gave TRY 2,810 a head. What happened was TRY 1,375')
+    expect(page('lifetime-value')).toContain('only 63% show in the record')
+    // Turkish-only disambiguations are not carried over.
+    expect(page('part-load')).not.toMatch(/medicine|medical/i)
   })
 
   it('a first-wave entry waiting for its article is written but switched off, and says so', () => {
@@ -2269,7 +2302,10 @@ describe('the Demand Forecast series', () => {
     const glossary = read('glossary/index.html')
     expect(glossary).toContain('id="like-for-like-growth"')
     expect(plain(glossary)).toContain('The change in the sales of the stores that were open in both periods')
-    expect(glossary).toContain(`href="/${ROOT_PATH}"`)
+    // The term has a page of its own now; the page links to the series and to the article.
+    const page = read('glossary/like-for-like-growth/index.html')
+    expect(page).toContain(`href="/${ROOT_PATH}"`)
+    expect(page).toContain(`href="/${ROOT_PATH}who-can-know-the-growth/"`)
   })
 
   it('demo: 17 categories × 4 methods, opens on Skirt and last year\'s sales; cards and verdict from the scenario file; no script, no year', async () => {

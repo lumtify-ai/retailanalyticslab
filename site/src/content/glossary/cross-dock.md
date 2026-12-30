@@ -76,7 +76,7 @@ cross-dock passes on what another site has picked.
 
 **Linehaul.** Linehaul is the journey to the cross-dock, not the building.
 
-**Part load.** With [part load](/glossary/#part-load) a carrier takes your
+**Part load.** With [part load](/glossary/part-load/) a carrier takes your
 pallets through its own hubs, together with other companies' goods. Those
 hubs work as cross-docks, but they are the carrier's. You pay a tariff, not a
 rent.

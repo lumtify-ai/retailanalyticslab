@@ -29,7 +29,7 @@ which holds none and sends out in the morning the goods that came in at night.
 
 Before a facility is opened, today's network comes under review: which goods
 should go on Lumoda's own lorry, and which with a
-[part-load](/glossary/#part-load) carrier, a haulier that carries the goods on
+[part-load](/glossary/part-load/) carrier, a haulier that carries the goods on
 the same vehicle as other companies' loads? Then Izmir, Ankara and Adana are
 tried one by one; the stores are assigned first to the facility that gets the
 goods there soonest, then to the one that does it most cheaply. The last
