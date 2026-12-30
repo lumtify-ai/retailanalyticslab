@@ -910,6 +910,59 @@ Phase 0 (glossary):
    - **Not done, waiting for the owner:** merge into `main`, push, deploy, and
      `export-pairs` (which changes the Turkish repository's `ingilizce.json`).
 
+19. **The Turkish third wave in English (2026-12-30, branch `glossary-third-wave`, from `main`
+   85fe21b).** The Turkish edition made five glossary entries pages of their own (Turkish
+   main eab8e10, commit de479a4); the owner asked for the English entries to be brought to
+   the same level.
+   - **Preconditions.** `glossary-wave-2-seo` was not merged when the job arrived; the
+     owner approved a local fast-forward of `main` to 85fe21b (**not pushed**), and this
+     branch starts there. Turkish `main` shows the third-wave commit for `parsiyel.md`.
+   - **Port status at the start** was shorter than the owner's list, because entry 18 had
+     already done part of it on the branch that was then unmerged: the eleven term links
+     were in, and lead time, customer churn and lifetime value were pages. Listed: two
+     terms only, `ayni-magaza-buyumesi` and `parsiyel`, both short entries here. The part
+     load link on the Network Design cover was still an anchor.
+   - **Glossary:** nothing to change. `terms.tsv` had the five rows, the English names and
+     `page_tr` = `yes` for all five since entry 18.
+   - **Two short entries became pages:** `/glossary/like-for-like-growth/` ("What are
+     like-for-like sales? LFL and same-store sales growth") and `/glossary/part-load/`
+     ("What is less than truckload (LTL)? Part load and groupage explained").
+   - **Three pages brought level, not rewritten:** lead time, customer churn, lifetime
+     value were read against the Turkish pages section by section. Added from the Turkish:
+     the parts of a lead time and the five-week example, production time and cycle time,
+     the 39,380 units and the note that the sum is hard on the repeat order, the cost of
+     waiting a week, the scorecard and the MOQ; the churn formula with its example, the
+     table of two customers silent for the same time, churn analysis, customers against
+     revenue, two records for one person, the season, the fifty-thousand list (TRY 53.8
+     against 60.6 million) and the control group; the worked LTV example and the
+     multiplication form, the till-to-contribution table, TRY 832 / 2,748 / 4,114, the
+     section "There is no average customer", past spend (TRY 2,810 against 1,375), CAC,
+     the 63% of visits that show in the record, and rising prices. What the English pages
+     had and the Turkish do not was kept where an English article backs it.
+   - **No number disagreed** between a Turkish page and the English article it comes from.
+     One scope is stated more exactly in English: the Turkish lead-time page says 39,380
+     units of repeat orders went to the Far East; the article's table has that figure for
+     the first wave of the collection (the Far East got no repeat order in the other two),
+     and the English page says "for the first wave".
+   - **Left out as Turkish-only:** "the word is also used in medicine" (part load) and the
+     "Termin" item (lead time). **Kept:** loan to value on the LTV page, because the
+     abbreviation is ambiguous in English too.
+   - **Links:** the Network Design cover and the cross-dock and linehaul pages now link to
+     `/glossary/part-load/`. No page links to the anchor of an entry that has a page; a
+     test checks every built page.
+   - **Tests:** the paged-entry list has a fourth group (`TURKISH_THIRD_WAVE`); a new test
+     holds eleven Lumoda figures of the five pages and that the Turkish-only sentence is
+     not there. The home-page shelf and the glossary index grew by themselves (19 terms).
+   - **Independent reading** of the five pages against the Turkish pages and the English
+     articles (one reader): no number or scope
+     differs from the English articles, nothing of the Turkish pages is missing but the
+     two deliberate omissions, every link resolves. Three small errors, seven points of
+     strength or scope and a dozen wording findings, applied (decisions log).
+   - Site: 222 pages, 522 tests passed, 1 skipped; glossary 78. `port-status`: 251 pages paired, nothing unported and nothing edited later in Turkish.
+   - **Not done, waiting for the owner:** push of `main` (it holds entry 18, unpublished),
+     merge of this branch, deploy, and `export-pairs` (which changes the Turkish
+     repository's `ingilizce.json`).
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -1662,3 +1715,35 @@ Phase 0 (glossary):
   because they change no text. **Spelling:** the site stays British; the American form
   goes into aliases and one "also spelled" mention, and the price of that is in
   `docs/SEO.md`.
+- 2026-12-30 (the Turkish third wave in English; all decided here, none asked): **Titles**
+  are built for English search, not translated. Like-for-like: the term stays "Like-for-like
+  growth" and the title carries the two searched names, British and American ("like-for-like
+  sales" 110 UK, "same-store sales" 480 US). Part load: the volume files have no row for LTL
+  or groupage and no call was made, so the title leads with "less than truckload (LTL)" as
+  the owner suggested, and the first paragraph says that Britain says part load or groupage
+  and that this site says part load; the term's name and slug do not change. Customer churn:
+  "What is churn rate? …", since churn rate is searched more than customer churn. Lead time
+  and lifetime value keep the titles of entry 18. **Aliases** added for the searched forms:
+  like-for-like sales, same-store sales, comparable sales; less than truckload, LTL.
+  **Turkish-only material left out:** the medical sense of "parsiyel", the "Termin" item,
+  and the sentences that give the Turkish name of an English term. **Kept though
+  Turkish-specific in origin:** loan to value. **"Kargo"** is "parcel carriers". **One
+  sentence added on part load that neither the Turkish page nor an article has:** American
+  LTL is mostly rated by weight and freight class, because the page opens with the American
+  name and then describes a per-pallet tariff, which is the British and European way.
+  **The reader's three errors, corrected:** "the days an order waits for approval do not
+  show on the supplier's scorecard" said the opposite of How a scorecard is kept (your own
+  late approval does go on the supplier's scorecard), rewritten from the article; "46%"
+  is "about 46%", as on the Turkish page, since 2,399 ÷ 0.46 is not 5,239 (**the English
+  article The second year has the bare 46% too; not changed here, to correct in both
+  editions' articles together**); the TRY 4,114 / 2,227 / 69% / 42% of "There is no average
+  customer" are said of "the same customers" (those who first came within one year), not
+  of Lumoda's customers at large (**the Turkish page has the same looseness**). **Strength
+  and scope:** "usually" and "mostly" for "çoğu zaman" where the first draft had "nearly
+  always"; "the pattern and often the fabric" in the lead-time definition; lateness is
+  measured against the agreed day, lead time is how long the order took; the 39,380 units
+  are the first wave's, "the only wave in which the Far East got one"; the churn
+  probability is read "chiefly" from three facts (two of the five methods see more); the
+  39%–42% and 61% are those of the test in The second year; "will look high" without
+  "always". **Kept against the reader's suggestion:** "the profit a customer will leave",
+  the series' own wording of the definition (decision of 2026-12-29).

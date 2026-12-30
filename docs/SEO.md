@@ -96,7 +96,21 @@ churn rate (subscriptions).
   edition has one (`glossary/terms.tsv`, column `page_tr`). Cross-dock and
   linehaul have no Turkish page, so they print no hreflang link.
 
-## Technical audit of the built site (220 pages)
+## Added with the Turkish edition's third wave (same day, branch `glossary-third-wave`)
+
+- **Two more term pages:** like-for-like growth ("What are like-for-like sales?
+  LFL and same-store sales growth"; same store sales 480 | 20, like for like
+  sales 70 | 110) and part load ("What is less than truckload (LTL)? Part load
+  and groupage explained"). The volume files have no row for LTL or groupage
+  and no new volume call was made; the title leads with the name used most
+  widely and the page says in its first lines that the site says part load.
+- **Three pages brought level with the Turkish pages:** lead time, customer
+  churn, lifetime value. The customer churn title now opens with the form
+  searched most ("What is churn rate? Customer churn and how to measure it in
+  retail"; churn rate 2,900 | 590 against customer churn 1,900 | 390).
+- The site has 19 term pages and 222 pages in all.
+
+## Technical audit of the built site (220 pages at the time)
 
 | Check | Result |
 |---|---|
@@ -111,11 +125,10 @@ churn rate (subscriptions).
 ## Next, in order
 
 1. **Term pages by chance, not by volume alone.** Weeks of supply / cover,
-   supplier scorecard, like-for-like growth (same store sales 480 | 20), dead
-   stock, stockout day. The Turkish edition has already made like-for-like
-   growth and part load pages; port those two first. Price elasticity last: the
+   supplier scorecard, dead stock, stockout day. Price elasticity last: the
    volume is the largest on the list and the first page is textbooks and
-   Investopedia.
+   Investopedia. (Like-for-like growth and part load, which stood here, became
+   pages with the Turkish edition's third wave; see below.)
 2. **Pages the site does not have.** Planned in Turkish first, then ported:
    markup vs margin (5,400 | 1,300), retail math (1,900 | 20), what does a
    merchandiser do (1,600 | 260), abc analysis (1,300 | 260), gmroi (880 | 50).
