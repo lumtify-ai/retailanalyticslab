@@ -1,0 +1,86 @@
+# First page of US Google results for 40 keywords, fetched on 2026-12-30.
+# keyword | monthly searches US | UK | domains in the order they appeared
+# "(video or forum)" stands for a video or a forum thread shown in the results.
+# retailanalyticslab.com appears on none of the forty first pages.
+# Raw answers: Turkish repo, docs/seo/veri/serp-us-*.json. Keyword list: serp-us.txt.
+
+sku meaning | 18100 | 6600
+    en.wikipedia.org, investopedia.com, (video or forum), business.adobe.com, squareup.com, salesforce.com, wise.com, dhl.com, (video or forum), netsuite.com
+what is a sku | 14800 | 2900
+    en.wikipedia.org, investopedia.com, (video or forum), business.adobe.com, squareup.com, netsuite.com, salesforce.com, (video or forum), wise.com, dhl.com
+moq meaning | 12100 | 2900
+    netsuite.com, seleryfulfillment.com, dictionary.cambridge.org, ar-racking.com, inecta.com, quivo.co, (video or forum), (video or forum), qogita.com, (video or forum)
+sell through rate | 6600 | 170
+    (video or forum), spscommerce.com, lightspeedhq.com, klipfolio.com, corporatefinanceinstitute.com, omnicalculator.com, flipweekly.com, ezcomsoftware.com, (video or forum), wallstreetprep.com
+safety stock | 2400 | 170
+    ibm.com, en.wikipedia.org, netsuite.com, zoho.com, web.mit.edu, accountingcoach.com, (video or forum), log-hub.com, (video or forum), logio.com
+safety stock formula | 1600 | 170
+    business.amazon.com, web.mit.edu, abcsupplychain.com, ascm.org, en.wikipedia.org, (video or forum), netsuite.com, scmdojo.com, acctivate.com, (video or forum)
+cannibalization | 14800 | 720
+    en.wikipedia.org, investopedia.com, simon-kucher.com, merriam-webster.com, oxfordlearnersdictionaries.com, carto.com, johngalt.com, circana.com, (video or forum), corporatefinanceinstitute.com
+rate of sale | 390 | 110
+    get-lumina.com, firstfriday.biz, (video or forum), (video or forum), circana.com, spscommerce.com, lightspeedhq.com, help.paintscout.com, trackingplan.com, replo.app
+inventory turnover ratio | 12100 | 720
+    investopedia.com, netsuite.com, xero.com, sage.com, corporatefinanceinstitute.com, (video or forum), allianz-trade.com, en.wikipedia.org, kardex.com, acumatica.com
+inventory turnover formula | 5400 | 1000
+    investopedia.com, netsuite.com, corporatefinanceinstitute.com, allianz-trade.com, smartsheet.com, en.wikipedia.org, acumatica.com, (video or forum), zoho.com, wallstreetprep.com
+open to buy | 480 | 70
+    board.com, retaildogma.com, lightspeedhq.com, shopify.com, inventory-planner.com, stylearcade.com, (video or forum), relexsolutions.com, management-one.com, linenow.co
+lead time | 12100 | 3600
+    en.wikipedia.org, investopedia.com, atlassian.com, (video or forum), dictionary.cambridge.org, ie.indeed.com, merriam-webster.com, explitia.com, pipedrive.com, dhl-freight-connections.com
+what is lead time | 3600 | 880
+    en.wikipedia.org, investopedia.com, atlassian.com, agilealliance.org, dictionary.cambridge.org, (video or forum), netsuite.com, business.adobe.com, pipedrive.com, merriam-webster.com
+cross docking | 12100 | 480
+    netsuite.com, en.wikipedia.org, maersk.com, (video or forum), zebra.com, anchanto.com, (video or forum), warehousebasics.com, magaya.com, prologis.com
+linehaul | 3600 | 390
+    (video or forum), lot.dhl.com, dhl-freight-connections.com, linehaulnews.com, (video or forum), acceleratedusa.net, indeed.com, shipbob.com, merriam-webster.com, linehaul.info
+customer lifetime value | 3600 | 880
+    ibm.com, executiveeducation.wharton.upenn.edu, qualtrics.com, en.wikipedia.org, netsuite.com, salesforce.com, (video or forum), coursera.org, stripe.com, klipfolio.com
+clv formula | 1900 | 320
+    ibm.com, twilio.com, wallstreetprep.com, churnzero.com, salesforce.com, netsuite.com, (video or forum), clv-calculator.com, zendesk.com, en.wikipedia.org
+churn rate | 2900 | 590
+    en.wikipedia.org, zendesk.com, investopedia.com, (video or forum), business.linkedin.com, churnzero.com, stripe.com, wallstreetprep.com, baremetrics.com, forbes.com
+dead stock | 2400 | 320
+    (video or forum), netsuite.com, en.wikipedia.org, deadstocktrading.com, christydawn.com, (video or forum), wearethinkvintage.com, dictionary.cambridge.org, (video or forum), faire.com
+stockout | 1900 | 260
+    en.wikipedia.org, netsuite.com, leandna.com, slimstock.com, dictionary.cambridge.org, replo.app, geeksforgeeks.org, lokad.com, shiptify.com, portless.com
+price elasticity of demand | 33100 | 8100
+    investopedia.com, en.wikipedia.org, (video or forum), courses.ems.psu.edu, ebsco.com, (video or forum), khanacademy.org, openstax.org, economicshelp.org, acumatica.com
+weeks of supply | 90 | 10
+    wair.ai, gooddaysoftware.com, inventoros.com, vendeepro.app, sparkinventory.com, nventory.io, getstash.io, community.thoughtspot.com, (video or forum), apqc.org
+same store sales | 480 | 20
+    investopedia.com, en.wikipedia.org, fool.com, corporatefinanceinstitute.com, wallstreetprep.com, restaurant.org, investopedia.com, (video or forum), growthfactor.ai, omnixm.com
+supplier scorecard | 720 | 70
+    lockheedmartin.com, ivalua.com, (video or forum), artofprocurement.com, business.amazon.com, procurement.wayne.edu, (video or forum), indeed.com, gartner.com, tacto.ai
+markup vs margin | 5400 | 1300
+    (video or forum), xero.com, investopedia.com, rippling.com, jobtread.com, patriotsoftware.com, conseroglobal.com, (video or forum), sellickpartnership.co.uk, americanexpress.com
+retail math | 1900 | 20
+    indeed.com, retaildogma.com, (video or forum), (video or forum), shopify.com, study.com, (video or forum), delta-assoc.com, toolio.com, cottonworks.com
+abc analysis | 1300 | 260
+    netsuite.com, en.wikipedia.org, sage.com, (video or forum), quickbooks.intuit.com, leandna.com, logio.com, gep.com, eazystock.com, abcsupplychain.com
+gmroi | 880 | 50
+    investopedia.com, en.wikipedia.org, toolio.com, omnicalculator.com, ww1.namm.org, (video or forum), portal.paladinpos.com, slimstock.com, apqc.org, retalon.com
+what does a merchandiser do | 1600 | 260
+    indeed.com, form.com, (video or forum), repsly.com, (video or forum), ziprecruiter.com, (video or forum), indeed.com, careerexplorer.com, fieldpie.com
+replenishment meaning | 2400 | 590
+    dictionary.cambridge.org, dictionary.com, merriam-webster.com, (video or forum), vocabulary.com, (video or forum), netsuite.com, techtarget.com, collinsdictionary.com, dictionary.cambridge.org
+markdown meaning | 590 | 140
+    en.wikipedia.org, ibm.com, (video or forum), merriam-webster.com, markdownguide.org, (video or forum), dictionary.cambridge.org, (video or forum), (video or forum), miaoyan.app
+repeat order | 110 | 50
+    dictionary.cambridge.org, repeatordersg.com, forum.wordreference.com, support.ecwid.com, collinsdictionary.com, woocommerce.com, metrilo.com, amazon.com, facebook.com, powerthesaurus.org
+sku rationalization | 480 | 30
+    plantemoran.com, cin7.com, spscommerce.com, shopify.com, fishbowl.ai, wolterskluwer.com, linkedin.com, thoughtspot.com, openbrand.com, relexsolutions.com
+merchandise planning | 480 | 50
+    o9solutions.com, board.com, anaplan.com, (video or forum), arkieva.com, centricsoftware.com, shopify.com, merchandiseplanninginstitute.com, gartner.com, aptos.com
+assortment planning | 260 | 20
+    o9solutions.com, board.com, oracle.com, centricsoftware.com, toolio.com, (video or forum), dataviva.com, ibf.org, shipbob.com, board.com
+retail analytics | 390 | 70
+    analytics8.com, coursera.org, oracle.com, brightpearl.com, mastercard.com, intel.com, endava.com, marketsandmarkets.com, thoughtspot.com, growthfactor.ai
+demand forecasting | 1300 | 260
+    ibm.com, netsuite.com, en.wikipedia.org, (video or forum), haslam.utk.edu, sap.com, coursera.org, bigtime.net, cips.org, (video or forum)
+route optimization | 1600 | 140
+    planner.myrouteonline.com, mapsplatform.google.com, salesforce.com, verizonconnect.com, developers.google.com, mapquest.com, routexl.com, geotab.com, esri.com, ezrouteplanner.com
+order picking | 880 | 110
+    malinusa.com, quickbooks.intuit.com, logisticsbureau.com, (video or forum), ziprecruiter.com, elementlogic.net, (video or forum), raymondcorp.com, indeed.com, inboundlogistics.com
+warehouse slotting | 170 | 20
+    netsuite.com, kardex.com, manh.com, (video or forum), doss.com, mwpvl.com, (video or forum), stonge.com, exotec.com, ecseco.com

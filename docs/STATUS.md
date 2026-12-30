@@ -822,6 +822,94 @@ Phase 0 (glossary):
      was tested and committed in a temporary worktree of `main`, since removed; that
      checkout and its branch were left as they were.
 
+18. **Glossary second and third wave, search fixes (2026-12-30, branch `glossary-wave-2-seo`,
+   from `main` e6c776a).** Three jobs from the owner: port the two term pages the Turkish
+   edition added, do the English counterpart of the Turkish search fixes, and close the
+   English site's own search gaps from the volume data. The plan is `docs/SEO.md`.
+   - **Port status at the start:** two terms not ported (`stok-devir-hizi`, `otb`) and 26
+     pages edited later: the two articles, twenty series covers and three stage pages the
+     owner listed, **and one not on the list:** `sozluk/str.md` (the Turkish STR page now
+     links its stock-turn paragraph to the new page; done here too).
+   - **Glossary first:** `terms.tsv` rows `inventory-turnover` ("Inventory turnover") and
+     `open-to-buy` ("Open to buy"), and a new column `page_tr` (below).
+   - **Two term pages ported:** `/glossary/inventory-turnover/` ("Inventory turnover ratio:
+     formula and how to calculate it"; aliases stock turn, stock turnover, inventory turnover
+     ratio) and `/glossary/open-to-buy/` ("What is open to buy? The OTB formula in retail";
+     aliases OTB, buying budget). The sections are the Turkish page's. The illustrative
+     round numbers are the same, in TRY. The Lumoda numbers are those of the English
+     articles and link to them: 164 pairs, 5,036 units, TRY 1,657 thousand (What is
+     slow-moving stock?); 24%–37% and 29% (Cleaning up last year); ninety-three and seven
+     (From forecast to buy). No date, year or season code. Term links added in What is
+     slow-moving stock? and The third Monday; the STR page's paragraph links the new page.
+   - **Independent reading** of the two pages against the Turkish pages and the cited English
+     articles (one reader): no meaning error, no number error, nothing missing or added, no
+     broken link. About twenty findings on wording, applied (decisions log).
+   - **Turkish search fixes, one by one:**
+     - *Article titles carry the series name* (Turkish 9d8e637): **looked, not needed.** The
+       built English site had no two pages with the same `<title>`. The test "no two pages
+       carry the same `<title>`" is added all the same, and one for descriptions.
+     - *Demo descriptions* (9d8e637): needed. The twenty demo pages printed one template
+       with the series name in it. Each series now has a `demoDescription` (question, what
+       you choose, what you see), written from that demo's English parameter labels, not
+       translated; the demo page refuses to build without one.
+     - *Stage titles and the three /rpt/ subheadings* (ea1ef51): **not ported, by the owner's
+       instruction.** The English stage titles were reviewed with English volume data
+       instead (below).
+     - *Glossary shelf* (ef37b05): done. The home page has a Glossary section listing the
+       term pages by search title, and the glossary page opens with an index of the same
+       terms; both are generated from the entries with `page: true`.
+     - *A word glued to a link* (8ba25f1): **looked, not needed.** No built page has it, and
+       the all-pages test has been there since 2026-12-04.
+     - *WebSite markup on the home page* (c006861): **looked, not needed**; already there.
+   - **Search plan** (`docs/SEO.md`): volume is in definition questions, as in Turkish, but
+     some series topics are searched in English and the definition results are held by
+     Wikipedia, NetSuite and Investopedia; this site is on none of forty first pages. First
+     page of US results for 40 keywords fetched with the Turkish repository's script
+     (USD 0.16; ledger total USD 0.836 of the 0.85 ceiling); no volume or expansion call.
+     The list and a summary are in `docs/seo/`; the raw answers are in the Turkish
+     repository's `docs/seo/veri/`, the only place written there.
+   - **Third wave, five short entries promoted** (the top five of the owner's candidates by
+     volume): `/glossary/lead-time/`, `/glossary/cross-dock/`, `/glossary/lifetime-value/`,
+     `/glossary/linehaul/`, `/glossary/customer-churn/`. 649 to 736 words; every Lumoda
+     number is from a published article and links to it; each is cited with a term link
+     from at least one published article. The cross-dock and linehaul links on the Network
+     Design cover now go to the pages. Not written: dead stock, stockout day, price
+     elasticity (in that order in the plan).
+   - **Titles:** five of the ten older term pages and three stage pages reworded to the
+     searched form; five stage pages given a search title for the first time. The list is in
+     `docs/SEO.md`. Title and H1 stay equal.
+   - **Spelling:** unchanged (British). "Also spelled SKU rationalization" added once on the
+     SKU page and on the collection stage page; cannibalisation already had the alias and
+     the sentence. The cost is written in `docs/SEO.md`.
+   - **hreflang for terms.** Every row of `terms.tsv` used to give a Turkish path, so a term
+     page here would have named a Turkish URL that is only an anchor there. `terms.tsv` has
+     a new column, `page_tr` (`yes` when the Turkish edition has a page for the term; 17
+     rows). `editions.ts` gives each pair `trPage`, and `turkishPage()` is what the layout
+     and `export-pairs` use: cross-dock and linehaul print no hreflang. `export-pairs`
+     checks the column against the Turkish checkout before it writes and stops on a
+     difference; `port-status` reports the same difference (exit code 1) and lists the terms
+     that are a page in Turkish and a short entry here.
+   - **The Turkish third wave arrived during the session.** Another session committed
+     de479a4 on the Turkish branch `sozluk-ucuncu-dalga` (not merged, not pushed): five term
+     pages (lead time, like-for-like growth, part load, customer churn, lifetime value) and
+     term links in eleven articles. Done here: the same eleven term links (three were
+     already in). **Not done:** like-for-like growth and part load stay short entries
+     (`port-status` lists them under "A page in Turkish, a short entry here"). The English
+     lead-time, customer-churn and lifetime-value pages were written before the Turkish
+     ones existed, from the English articles; read against the Turkish pages afterwards,
+     no number disagrees, but they are not ports: the Turkish pages have sections these do
+     not (the three decisions before the LTV sum; the fifty-thousand list on the churn
+     page; cycle time and production time on the lead-time page). To align when the
+     Turkish branch is merged.
+   - **`page_tr` is `yes` for the five terms of that unmerged Turkish branch.** If this
+     branch goes live before the Turkish third wave, three English pages (lead time,
+     customer churn, lifetime value) name Turkish pages that are not live yet, and
+     `export-pairs` must be run with the Turkish checkout on the branch that is published.
+   - Site: 220 pages, 521 tests passed, 1 skipped. Glossary: 78 tests passed; the article-number tests of the eight cases whose articles got a term link pass. `port-status`: 251 pages paired,
+     nothing unported; the two terms above are the only pages edited later in Turkish.
+   - **Not done, waiting for the owner:** merge into `main`, push, deploy, and
+     `export-pairs` (which changes the Turkish repository's `ingilizce.json`).
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -1540,3 +1628,37 @@ Phase 0 (glossary):
   article ("Your regular hasn't come."); "in that top box", which settles what the Turkish
   leaves to the reader; "20–30%" with an en dash, as number ranges are written in the other
   series.
+- 2026-12-30 (glossary second and third wave, search fixes; all decided here, none asked):
+  **Names.** "Inventory turnover" is the term and the word used in prose on the site,
+  because it is what is searched (12,100 US for "inventory turnover ratio" against 50 for
+  "stock turn"); the page says once that British retailers say stock turn, and stock turn
+  is an alias. "Open to buy" without hyphens, as searched. **Visible words in the two
+  articles:** "inventory turnover" in What is slow-moving stock? (one sentence added, as in
+  the Turkish) and "buying budget" in The third Monday (the Turkish links "alım bütçesi");
+  "buying budget" is therefore an alias of open to buy, though the owner named only OTB.
+  **Titles** follow the most searched form: "ratio" and "formula" for inventory turnover,
+  the question for open to buy. **Kept level with the Turkish on purpose:** "the ratio is
+  inflated by the profit margin" (strictly it is the mark-up; the Turkish says "kâr marjı
+  kadar", to correct there first) and "stock that is not selling" used loosely on both
+  pages, where the cited article keeps "non-selling stock" for pairs with no sale at all.
+  **The reader's wording findings applied:** "valued at cost" and "on the same basis" for
+  "written at"; "that month" in the OTB example (the Turkish says "bu ay" after "gelecek
+  ay"); "the order is placed"; "what it costs" for "its price"; "budget" for "money" where
+  it is the budget; "That stock is also what pulls…" (the pronoun pointed at the money);
+  "loosely, it is also just called the buying budget". **Demo descriptions:** one field on
+  the series, at most 220 characters, in the form "question? Choose …; see …"; a test holds
+  the form and that no page prints the old template. **Stage titles:** the question form
+  ("What is … in retail?") where the stage name is itself searched; CRM and warehousing
+  left long until Search Console says which half is found. **Third wave:** the five with
+  the most searches among the owner's candidates; aliases added for the searched forms
+  (order lead time, cross dock, line haul, CLTV, churn rate). No gain is claimed on the
+  lifetime-value and customer-churn pages that the articles do not claim; the Ankara
+  cross-dock is called the series' own assumption. **hreflang** is decided by a column in
+  `terms.tsv` and not by reading the Turkish repository at build time, so the deployed
+  build does not depend on a sibling checkout; the two scripts that do have the Turkish
+  checkout (`port-status`, `export-pairs`) check the column against it. **Not ported from
+  the unmerged Turkish branch:** the like-for-like growth and part load pages, because
+  that branch can still change before it is merged; the eleven term links are ported
+  because they change no text. **Spelling:** the site stays British; the American form
+  goes into aliases and one "also spelled" mention, and the price of that is in
+  `docs/SEO.md`.

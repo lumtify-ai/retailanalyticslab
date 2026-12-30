@@ -1,0 +1,51 @@
+# Keywords whose first page of US results was fetched on 2026-12-30
+# (python <Turkish repo>/docs/seo/dataforseo.py serp --ulke us --liste <this file>).
+# Raw answers: Turkish repo, docs/seo/veri/serp-us-*.json. Summary: serp-us-summary.txt.
+
+# terms that have a page
+sku meaning
+what is a sku
+moq meaning
+sell through rate
+safety stock
+safety stock formula
+cannibalization
+rate of sale
+inventory turnover ratio
+inventory turnover formula
+open to buy
+
+# short entries that could get a page
+lead time
+what is lead time
+cross docking
+linehaul
+customer lifetime value
+clv formula
+churn rate
+dead stock
+stockout
+price elasticity of demand
+weeks of supply
+same store sales
+supplier scorecard
+
+# not on the site
+markup vs margin
+retail math
+abc analysis
+gmroi
+what does a merchandiser do
+
+# stage pages and series topics
+replenishment meaning
+markdown meaning
+repeat order
+sku rationalization
+merchandise planning
+assortment planning
+retail analytics
+demand forecasting
+route optimization
+order picking
+warehouse slotting
