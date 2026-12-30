@@ -1122,10 +1122,12 @@ Phase 0 (glossary):
      their titles and their Turkish `hreflang` pair, and are in the sitemap.
      `export-pairs`: 228 pairs, 4 of them new, written to the Turkish repository's
      `site/src/data/ingilizce.json`; the Turkish checkout was on `main`.
-   - **Not done, waiting for the owner:** the commit and push of `ingilizce.json` in the
-     Turkish repository (until then the Turkish pages do not point back at their English
-     pair). The four new addresses are not in `docs/search-console-queue.md`: that file
-     belongs to the scheduled indexing task and was not touched here.
+     The Turkish site's 519 tests pass with it, and the Turkish `main` was pushed
+     (80eb9c8, owner asked), which its Workers Build published: the four Turkish pages
+     carry their English `hreflang` pair.
+   - **Left to the indexing task or the owner:** the four new addresses are not in
+     `docs/search-console-queue.md`; that file belongs to the scheduled indexing task
+     and was not touched here.
 
 ## Decisions log
 
