@@ -1116,9 +1116,16 @@ Phase 0 (glossary):
      page, the shelf, the merchandiser article (desktop and mobile) and the retail math
      article (mobile) checked in the preview. `port-status`: 256 pages paired, nothing
      unported, exit code 0; the three old lines above remain.
-   - **Not done, waiting for the owner:** merge into `main`, push, deploy; then
-     `npm run export-pairs` (four new pairs) and the commit and push of
-     `ingilizce.json` in the Turkish repository.
+   - **Live (2026-12-30, owner asked for merge and publication):** fast-forwarded into
+     `main` (74751f7), pushed, deployed to Cloudflare Workers (`npx wrangler deploy` from
+     `site/`, 230 pages). The four new pages answer 200 on retailanalyticslab.com with
+     their titles and their Turkish `hreflang` pair, and are in the sitemap.
+     `export-pairs`: 228 pairs, 4 of them new, written to the Turkish repository's
+     `site/src/data/ingilizce.json`; the Turkish checkout was on `main`.
+   - **Not done, waiting for the owner:** the commit and push of `ingilizce.json` in the
+     Turkish repository (until then the Turkish pages do not point back at their English
+     pair). The four new addresses are not in `docs/search-console-queue.md`: that file
+     belongs to the scheduled indexing task and was not touched here.
 
 ## Decisions log
 
