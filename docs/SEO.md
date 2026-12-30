@@ -133,6 +133,28 @@ churn rate (subscriptions).
   480). It now has a Turkish page to pair with and prints hreflang.
 - No new volume call. The site has 23 term pages and 226 pages in all.
 
+## Added with the Turkish gross margin page and Foundations articles (same day, branch `foundations-and-margin`)
+
+Three of the four "pages the site does not have" (US | UK a month):
+
+- **Gross margin**, a new term and a page: "Markup vs margin: the difference,
+  the formulas and a conversion table" (markup vs margin 5,400 | 1,300). The
+  term stays "Gross margin"; the title and the second heading carry the
+  searched phrase.
+- **"What does a merchandiser do? Buyer, merchandise planner and allocator"**
+  (what does a merchandiser do 1,600 | 260; merchandise planner 480 | 50). The
+  first part is written for the English uses of the word, American and British,
+  not translated.
+- **"Retail math formulas: the retail KPIs and how to calculate them"** (retail
+  math 1,900 | 20; retail kpis 480 | 390; retail math formulas 110 | 10). The
+  searched name is American, so the title says "math"; the text says once that
+  the British say retail maths. Every measure links to its term page.
+- **"What is retail? Retail vs wholesale, and how a retailer makes money"**, a
+  short article, not a port. The volume files have no row for this question in
+  either country and no call was made; the page is there to open the shelf and
+  to keep the two editions paired, not for a volume that was measured.
+- No new volume call. The site has 24 term pages and 230 pages in all.
+
 ## Technical audit of the built site (220 pages at the time)
 
 | Check | Result |
@@ -152,10 +174,9 @@ churn rate (subscriptions).
    elasticity, which stood here, became pages with the Turkish edition's third
    wave; see above.)
 2. **Pages the site does not have.** Planned in Turkish first, then ported:
-   markup vs margin (5,400 | 1,300), retail math (1,900 | 20), what does a
-   merchandiser do (1,600 | 260), gmroi (880 | 50). Retail math and gmroi have
-   the thinnest first pages of the four. (ABC analysis, the fifth, is a page
-   now.)
+   gmroi (880 | 50), which has a thin first page. (ABC analysis, markup vs
+   margin, retail math and what does a merchandiser do are pages now; see
+   above.)
 3. **Series covers for the three searched topics** (demand forecasting, route
    optimization, order picking): check that the cover's title and first
    paragraph use the searched phrase. No rewrite before Search Console shows

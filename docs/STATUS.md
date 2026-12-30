@@ -1054,6 +1054,72 @@ Phase 0 (glossary):
      clean, so no temporary worktree was needed. The Turkish site's 513 tests pass with
      it, and the Turkish `main` was pushed (d0fb5c9), which its Workers Build publishes.
 
+21. **Gross margin and three Foundations articles (2026-12-30, branch
+   `foundations-and-margin`, from `main` cf34aff).** The Turkish edition added a term
+   page (kâr marjı) and three articles to the Foundations shelf (Turkish main 7a4f6a0,
+   commit ffa34dd, pushed). This was the last of the four briefs in the Turkish
+   repository's `docs/ingilizce-istem.md`.
+   - **Preconditions.** This repository was clean but for `docs/search-console-queue.md`,
+     which the daily Search Console task writes and does not commit; it is not part of
+     this branch. The rest of the third wave is on `main`. Turkish `main` shows the commit
+     for `kar-marji.md`.
+   - **Port status at the start** was the owner's list: one new term, three new articles,
+     and five pages edited later (the inventory turnover entry, two series articles, the
+     two older Foundations articles). **Three more lines were not on the list** and are
+     old: the Network Design cover and the linehaul and part-load entries, listed since
+     entry 20 and checked there (the Turkish commit a779500 only turned a cross-dock anchor
+     into the page link these three already had). Nothing new was found.
+   - **Glossary first:** `terms.tsv` row `kar-marji` → Gross margin (`gross-margin`,
+     `page_tr` yes); three article rows in `site.tsv`.
+   - **`/glossary/gross-margin/`**, "Markup vs margin: the difference, the formulas and a
+     conversion table". The sections are the Turkish page's. The Lumoda table is the one in
+     What is a customer worth? (8,104; −1,146; 6,958; −2,844; 4,114), with the same
+     population (customers who came for the first time within one year, followed for two
+     years); margin (about 59%) and markup (about 145%) are worked out from those rows, and
+     a test does the division again.
+   - **`/foundations/what-does-a-merchandiser-do/`**, "What does a merchandiser do? Buyer,
+     merchandise planner and allocator". The first part is written anew on the English
+     uses of the word (in America mostly the person who sets shelves in a store, or visual
+     merchandising, with the head-office work under buyer, planner and allocator; in
+     British fashion retail the planner beside the buyer). The cast, the table, the Monday
+     scene and the nine series links are the Turkish article's.
+   - **`/foundations/retail-math/`**, "Retail math formulas: the retail KPIs and how to
+     calculate them". Fifteen measures link to their term pages and four to their short
+     entries; every formula is the one on the term's page, and a test compares them. The
+     example is the Turkish one (100 units, 40 sold in four weeks).
+   - **`/foundations/what-is-retail/`**, "What is retail? Retail vs wholesale, and how a
+     retailer makes money": a short English article, not a port (decisions log).
+   - **Shelf order** as in Turkish: what is retail, what is retail analytics, product
+     hierarchy, merchandiser, retail math (`order` 1 to 5).
+   - **The two older Foundations articles.** What is retail analytics? said four series
+     were written, "published in the Turkish edition and … being written in English", and
+     named them without links. It now says more than twenty (24 series are published
+     here) and links the four, and the test that waited for those series runs. The product
+     hierarchy's last sentence links to the first article of Block Transfer instead of
+     saying "the next article".
+   - **Term links** at the Turkish places: "Gross profit" in Initial Allocation's How
+     success is measured, Veli's "let's look at gross profit" in Markdown Calendar's How
+     the markdown decision is made; the inventory turnover page links "profit margin" to
+     the new page.
+   - **Tests:** the paged-entry list has a sixth group (`WITH_FOUNDATIONS`); one test for
+     the margin page (the table, the two ratios, the conversion table, the kept notes) and
+     one block for the three articles (titles, sitemap, summaries, shelf order on the
+     shelf and on the home page, formulas against the term pages, cross links, the
+     American and British uses, the scene without a number, Lumoda's figures against the
+     dataset page, no date). The published-URL list has the three addresses.
+   - **Independent reading** of the four pages against the Turkish pages and the English
+     sources (one reader): every number, formula, name and link agrees; no gendered
+     pronoun, date, season code or dash. Eleven findings and some fifteen of wording,
+     applied (decisions log).
+   - Site: 230 pages, 532 tests passed, none skipped; glossary 78; Foundations case 48;
+     the article-number tests of Initial Allocation and Markdown Calendar pass. The margin
+     page, the shelf, the merchandiser article (desktop and mobile) and the retail math
+     article (mobile) checked in the preview. `port-status`: 256 pages paired, nothing
+     unported, exit code 0; the three old lines above remain.
+   - **Not done, waiting for the owner:** merge into `main`, push, deploy; then
+     `npm run export-pairs` (four new pairs) and the commit and push of
+     `ingilizce.json` in the Turkish repository.
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
@@ -1861,3 +1927,46 @@ Phase 0 (glossary):
   has it. **Kept against the reader's suggestion:** the heading "What does it gain, and
   what does it cost?" (speed is a gain too, not a saving), "the profit they leave" (the
   series' wording), "treatment group" where one article says "test group".
+- 2026-12-30 (gross margin and the Foundations articles, entry 21; all decided here, none
+  asked): **"What is retail?" is written, short, and is not a port.** The volume files
+  (`ozet-us.csv`, `ozet-uk.csv`) have no row for the question in either country, and no
+  call was made, so nothing measured speaks for the page. It was written all the same:
+  the shelf opens with it in Turkish and the two shelves stay in the same order, the page
+  pairs with the Turkish one, and the alternative had a cost. `port-status` has no way to
+  leave a Turkish page out on purpose; an article without a glossary row stays under "Not
+  ported yet" and the script exits 1 on every run. Dropped as belonging to the Turkish
+  word: its Persian origin, the section on the electricity bill, the bank and the fuel
+  station, and the closing joke about the electricity retailer. Kept: the definition,
+  wholesale, the types, the retail price, how a retailer earns, why fashion is harder,
+  Lumoda (8,506 SKUs "over all its seasons"; gross profit after the tax is taken out).
+  **Titles** follow the English searches the brief gave. "Retail math" is the name of the
+  subject in the title and once in the text, with "the British [say] retail maths"; the
+  rest of the site stays British. "Markup" is written as one word, as searched and as
+  "markdown" is. **Names:** the term is "Gross margin" (aliases gross profit margin, profit
+  margin, margin); "çarpan" is "multiplier" (the reader: in Britain a "multiple" is first
+  of all a chain); "etiket marjı" is intake margin, "gerçekleşen marj" achieved margin.
+  **The Turkish sentence that a buyer is also called "ürün müdürü" or "satın almacı"** is
+  left out; "A British retailer would call Pelin the merchandiser" stands in its place.
+  **General-knowledge additions that neither the Turkish pages nor an article has,** each
+  a sentence or two and each read by the independent reader: keystone; VAT on the ticket
+  in Britain and Europe and sales tax added at the till in the United States; initial
+  markup (IMU) and maintained markup, which American buyers work out on the selling
+  price, so that an American reader of "markup vs margin" is not misled by this page's
+  cost-based markup; landed cost; the Old French origin of "retail"; retail banking and
+  retail investor; multichannel against omnichannel; that Britain has field merchandisers
+  too; that a head-office title with "merchandiser" or "merchant" in it in America sits
+  nearer the buyer; weeks of supply and same-store sales as the American names. **One
+  sentence made more exact than the Turkish:** an empty shelf lowers the rate of sale "if
+  the week's sales are still divided by seven", because the formula four paragraphs above
+  it divides by the days on the shelf. **The reader's points, applied:** the retail price
+  "with the tax in it" contradicted the margin page for an American reader; "in most
+  places" for "çoğu yerde" (the draft had "almost everywhere"); "rather than with
+  experience" (the draft had "not with experience alone"); "The product is on the shelf"
+  (the draft said it "looks as if" it is); "will sell well"; the last line of What is
+  retail? no longer says "half"; "in British fashion retail it usually means" in the
+  merchandiser summary; and the wording points (planogram, signs off, weekly snapshot,
+  "It is a lost sale", "that is replenishment", the table's row labels). **In What is
+  retail analytics?** "more than twenty of these decisions …, a series for each" gives
+  "them" something to point at; the Turkish "bunların" has the same looseness.
+  **For the Turkish edition (not changed from here):** nothing wrong was found in the four
+  Turkish pages.
