@@ -36,7 +36,7 @@ HEADERS = {
     "value_columns.tsv": ["table_tr", "column_tr", "form", "domain", "note"],
     "codes.tsv": ["id_kind", "part", "code_tr", "code_en", "note"],
     "names.tsv": ["kind", "name_tr", "role_tr", "name_en", "role_en", "note"],
-    "terms.tsv": ["slug_tr", "term_tr", "term_en", "slug_en", "note"],
+    "terms.tsv": ["slug_tr", "term_tr", "term_en", "slug_en", "note", "page_tr"],
     "site.tsv": ["kind", "slug_tr", "name_tr", "slug_en", "name_en", "note"],
     "hidden.tsv": ["name_tr", "name_en", "note"],
     "library.tsv": ["kind", "name_tr", "name_en", "note"],
@@ -173,6 +173,8 @@ def test_terms_and_slugs():
     one_to_one(((r["slug_tr"], r["slug_en"]) for r in rows), "slug")
     for r in rows:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r["slug_en"]), r["slug_en"]
+        # "yes" when the Turkish edition has a page of its own for the term (hreflang).
+        assert r["page_tr"] in ("", "yes"), r["slug_tr"]
 
 
 
