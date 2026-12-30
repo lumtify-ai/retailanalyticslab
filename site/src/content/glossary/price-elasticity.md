@@ -42,20 +42,20 @@ with the price down 10% and sales up 15%, revenue grows by 3.5%.
 price comes down 10% and sales rise by only 5%, revenue shrinks by 5.5%.
 
 Revenue and profit are not the same thing. On a markdown the margin left on
-every unit gets smaller, and profit can fall while revenue rises. There is
-this too: marking down stock that would have sold out anyway lowers revenue
+every unit gets smaller, and profit can fall while revenue rises. One more
+thing: marking down stock that would have sold out anyway lowers revenue
 whatever the elasticity.
 
 The threshold is exactly 1 for small price changes. In the simple percentage
 sum above it moves up a little for large markdowns: at 10% off, revenue
-grows only if sales rise by more than 11%.
+grows only if sales rise by a little more than 11%.
 
 ## How is it measured?
 
 No table tells you the elasticity; it is estimated from past sales.
-[How much a markdown lifts sales](/markdown/markdown-calendar/how-much-a-markdown-lifts-sales/)
-tries three ways on the same data, that of [Lumoda](/dataset/), the example
-chain of this site. Because the data is synthetic, the true elasticity is
+[How much does a markdown lift sales?](/markdown/markdown-calendar/how-much-a-markdown-lifts-sales/)
+tries three ways on the data of [Lumoda](/dataset/), the example chain of
+this site. Because the data is synthetic, the true elasticity is
 known as well.
 
 | Where it was measured | Elasticity |
@@ -88,8 +88,8 @@ before and after a markdown. Over the two seasons the calendar built with
 the second leaves TRY 15.26 million less contribution, and
 [dead stock](/glossary/#dead-stock) is 284,001 units instead of 145,028.
 
-What was expected was that a calendar which thinks a markdown sells little
-would mark down deeper. The opposite happened. It marked down fewer
+You would expect a calendar that thinks a markdown sells little to mark
+down deeper. The opposite happened. It marked down fewer
 products: in one season, 127 of the 210 products instead of 208. And where
 it did mark down, it stayed shallower. To a model that believes a markdown
 sells little, a deep markdown is a bad deal. It finds it more profitable to
@@ -121,7 +121,7 @@ the markdown.
 
 **A promotion may not be clean either.** Lumoda's promotions are set without
 looking at how the product is performing. In most chains a promotion too
-goes on the product that is not selling, in the week it is not selling, in
+goes on the product that is not selling, in the week it is not selling, often in
 every store at once. Then there is no store left to compare with.
 
 **A short price cut and a permanent one are not the same.** Customers hurry

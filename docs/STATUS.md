@@ -907,8 +907,8 @@ Phase 0 (glossary):
      `export-pairs` must be run with the Turkish checkout on the branch that is published.
    - Site: 220 pages, 521 tests passed, 1 skipped. Glossary: 78 tests passed; the article-number tests of the eight cases whose articles got a term link pass. `port-status`: 251 pages paired,
      nothing unported; the two terms above are the only pages edited later in Turkish.
-   - **Not done, waiting for the owner:** merge into `main`, push, deploy, and
-     `export-pairs` (which changes the Turkish repository's `ingilizce.json`).
+   - **Merged (2026-12-30, owner approved):** fast-forwarded into `main` (85fe21b);
+     published with entry 20.
 
 19. **The Turkish third wave in English (2026-12-30, branch `glossary-third-wave`, from `main`
    85fe21b).** The Turkish edition made five glossary entries pages of their own (Turkish
@@ -969,9 +969,64 @@ Phase 0 (glossary):
      branch is merged, `page_tr` gets `yes` for the four, the cross-dock page gets its
      hreflang link, and the hreflang test's list of pages without a Turkish page shrinks to
      linehaul.
-   - **Not done, waiting for the owner:** push of `main` (it holds entry 18, unpublished),
-     merge of this branch, deploy, and `export-pairs` (which changes the Turkish
-     repository's `ingilizce.json`).
+   - **Merged (2026-12-30, owner asked):** fast-forwarded into `main` (0377615) before
+     entry 20 started; published with it.
+
+20. **The rest of the Turkish third wave in English (2026-12-30, branch
+   `glossary-third-wave-2`, from `main` 0377615).** The Turkish edition made five more
+   glossary entries pages of their own (Turkish main dd4ebdd, commit a779500, pushed);
+   the owner pointed at the brief in the Turkish repository
+   (`docs/ingilizce-istem.md`, section 1) and asked for it to be done, then merged and
+   published.
+   - **Preconditions.** The owner's message asked for the merge, so `glossary-third-wave`
+     was fast-forwarded into `main` first (0377615). Turkish `main` shows the commit for
+     `abc-analizi.md`.
+   - **Port status at the start** was the owner's list exactly: one new term
+     (`abc-analizi`), four term pages (`aktarma`, `cover`, `fiyat-esnekligi`,
+     `kontrol-grubu`), six glossary entries with one link each, five articles and the
+     Network Design cover.
+   - **Earlier briefs checked against what was done** (sections 3 and 2 of the same file):
+     nothing found undone or done against the brief.
+   - **Glossary:** `abc-analizi` → ABC analysis (`abc-analysis`) is a new row; `page_tr` is
+     `yes` for the four entries that became pages in Turkish.
+   - **Four new pages:** `/glossary/abc-analysis/` ("What is ABC analysis? How to do it,
+     with an example and the Pareto rule"), `/glossary/cover/` ("What is weeks of supply?
+     Weeks of cover, stock cover and the formula"), `/glossary/price-elasticity/` ("What
+     is price elasticity of demand? The formula and how to measure it"),
+     `/glossary/control-group/` ("What is a control group? Control and treatment groups,
+     with a retail example"). Sales volume grade stays a short entry and names the ABC
+     analysis page.
+   - **Cross-dock brought level, not rewritten.** Added from the Turkish page: the
+     supplier-side sense of the word, the four lines a facility brings, the TRY 5.0 million
+     of the cheapest assignment, "in all eight networks the bill grows", the Ankara
+     cross-dock and DC (0.31 days, TRY 9.0 and 17.7 million, the article's own
+     assumption), store-to-store transfer, the linehaul paid whole (TRY 24,938), the
+     number of stores served (9.0 against 5.2 million), no stock no buffer. Kept though
+     the Turkish page does not have them: the carrier's two conditions and the ceiling of
+     350 pallets a week, both from the article.
+   - **No number disagreed** between a Turkish page and the English article it comes from.
+   - **Left out as Turkish-only:** the parcel-hub item on the cross-dock page (it answers
+     a Turkish parcel-tracking search). **Replaced, not dropped:** the psychology sentence
+     on the ABC page, because English has the same collision (the ABC of behaviour
+     analysis) and one more (activity-based costing).
+   - **Links:** `<T k>` in five articles at the Turkish places (two to `abc-analysis`,
+     three to `control-group`); page links to cover from open to buy and inventory
+     turnover, and to control group from customer churn. The cross-dock links on the
+     linehaul and part-load pages and the Network Design cover were page links already.
+   - **Tests:** the paged-entry list has a fifth group (`TURKISH_THIRD_WAVE_REST`); the
+     figure test holds nineteen more strings on the five pages; the hreflang test expects
+     linehaul alone to be without a Turkish page; the `termUrl` unit test uses a term that
+     is still a short entry.
+   - **Independent reading** of the five pages against the Turkish pages and the English
+     articles (one reader): no wrong number, scope or link, the arithmetic of the
+     illustrative examples holds, no date or season code. Six points of strength or
+     precision and some twenty of wording, applied (decisions log).
+   - Site: 226 pages, 522 tests passed, 1 skipped; glossary 78; the article-number tests
+     of the three cases whose articles got a term link pass. `port-status`: 252 pages
+     paired, nothing unported, exit code 0. It still lists the linehaul and part-load
+     entries and the Network Design cover as edited later in Turkish: **checked, nothing
+     needed**, the Turkish change turned a cross-dock anchor into the page link these
+     three already had.
 
 ## Decisions log
 
@@ -1757,3 +1812,26 @@ Phase 0 (glossary):
   39%–42% and 61% are those of the test in The second year; "will look high" without
   "always". **Kept against the reader's suggestion:** "the profit a customer will leave",
   the series' own wording of the definition (decision of 2026-12-29).
+- 2026-12-30 (rest of the Turkish third wave, entry 20): **titles** from the English
+  volumes the brief gave, no new call. Cover leads with the American "weeks of supply"
+  (the larger volume) and carries the two British names; the term stays "Cover", with
+  "weeks of stock" and "coverage" added as aliases. Control group says "treatment group"
+  in the title, the name English readers search with it; "experimental group" is in the
+  first paragraph. Cross-dock keeps its title. **Illustrative examples** are in TRY and
+  were recomputed (ABC cumulative shares; 10% off with 15% more units is +3.5% revenue,
+  with 5% more is -5.5%). **General-knowledge additions that neither the Turkish pages
+  nor the articles have,** each one sentence or one item and each read by the independent
+  reader: activity-based costing and the ABC of behaviour analysis; transloading;
+  coverage, days of supply and forward cover; elastic and inelastic; price sensitivity;
+  holdout group and universal holdout; that British retailers say weeks of cover and
+  American ones weeks of supply. **Words follow the articles:** "promotion" in the
+  markdown series, "campaign" and "voucher" in CRM, "artic", "rail". **The reader's
+  points, applied:** the 28.6% is of "the hours spent picking and moving", not of "the
+  warehouse's hours" (**the Turkish page says "deponun saatinin"; the same looseness**);
+  the Ankara figures say "more than the corrected network"; "In retail it usually works
+  like this" restores the Turkish page's hedge; availability is glossed with the
+  article's own definition; "a little more than 11%" (the threshold is 11.1%; **the
+  Turkish page rounds the same way**); "often in every store at once", as the article
+  has it. **Kept against the reader's suggestion:** the heading "What does it gain, and
+  what does it cost?" (speed is a gain too, not a saving), "the profit they leave" (the
+  series' wording), "treatment group" where one article says "test group".

@@ -61,12 +61,12 @@ in the warehouse and still to come from the supplier, and the rate is
 measured over the last two weeks.
 
 **In replenishment from the warehouse.** When the warehouse does not have
-enough for everyone, the stores have to be put in an order. One rule serves
+enough for everyone, the stores have to be ranked. One rule serves
 first the store whose stock, even after the delivery, will last the shortest
 time. At Lumoda this rule was raced against serving the biggest need first
-and against sharing equally. In availability, the share of the time the
-product is on the shelf, the gap between the three stayed under half a
-point. With the warehouse deliberately left short it still did not pass one
+and against sharing equally. In availability, the share of the days with demand
+for a size on which that size was on the rail, the gap between the three
+stayed under half a point. With the warehouse deliberately left short it still did not pass one
 point. The measurement is in
 [Ten units, ten stores](/replenishment/warehouse-to-store/packs-or-eaches/).
 
@@ -84,7 +84,7 @@ Malatya was sent 154 of that jumper and had sold 51: 33.1%.
 
 **Inventory turnover.**
 [Inventory turnover](/glossary/inventory-turnover/) sums up a past period,
-usually for the whole company. The two are two faces of the same division:
+usually for the whole company. The two are two sides of the same sum:
 stock that turns four times a year is roughly 13 weeks' cover.
 
 **Safety stock.** [Safety stock](/glossary/safety-stock/) is a number of

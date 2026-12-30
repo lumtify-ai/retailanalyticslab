@@ -17,7 +17,8 @@ in at one dock door, across the floor, out at another.
 
 ## How does it work?
 
-A large vehicle brings the goods of many stores during the night. At the
+In retail it usually works like this. A large vehicle brings the goods of
+many stores during the night. At the
 cross-dock they are unloaded, split by store and loaded onto smaller
 vehicles. In the morning those vehicles go out to the stores of the region.
 
@@ -78,7 +79,7 @@ in all eight networks tried there, the bill grows.
 The other return on a cross-dock is speed. In the same article a cross-dock
 in Ankara, with the stores assigned to the fastest facility, gets the goods
 that replace what a store has sold there 0.31 days sooner on average, and
-costs TRY 9.0 million a year more. A DC in Ankara gains the same 0.31 days
+costs TRY 9.0 million a year more than the corrected network. A DC in Ankara gains the same 0.31 days
 and costs TRY 17.7 million more. The cross-dock in Ankara is not in the data
 set; it is the article's own assumption.
 
@@ -94,8 +95,9 @@ hubs, together with other companies' goods. Those hubs work as cross-docks,
 but they are the carrier's. You pay a tariff, not a rent.
 
 **Transloading.** Transloading moves goods from one mode of transport to
-another, from a container to a lorry, say. The goods may be stored in
-between. A cross-dock passes goods between road vehicles and stores nothing.
+another: from rail to road, say, or out of a sea container into a road
+trailer. The goods may be stored in between. A cross-dock usually passes
+goods between road vehicles, and stores nothing.
 
 **Store-to-store transfer.** A transfer sends stock that is already in one
 store to another store. A cross-dock is a stop on the way from the DC to the
@@ -114,8 +116,8 @@ Lumoda one artic trip from the main DC to Ankara is TRY 24,938.
 
 **How many stores it serves changes the answer.** Assign few stores and few
 pallets carry the fixed cost. Assign many and the linehaul grows. At Lumoda
-the Ankara cross-dock costs TRY 9.0 million a year more with the stores
-assigned to the fastest facility, and TRY 5.2 million more with each city
+the Ankara cross-dock costs TRY 9.0 million a year more than the corrected
+network with the stores assigned to the fastest facility, and TRY 5.2 million more with each city
 assigned to the cheapest.
 
 **It has a ceiling.** The cross-docks in the series take 350 pallets a week.

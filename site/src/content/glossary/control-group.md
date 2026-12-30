@@ -19,7 +19,8 @@ campaign on purpose are the control group.
 ## The difference between a control group and a treatment group
 
 The only thing that separates the two groups should be the treatment itself.
-The lot sees to that. Chance, not you, decides who falls into which group.
+Drawing lots sees to that. Chance, not you, decides who falls into which
+group.
 
 An example. Say a thousand people are set aside by lot from a list of ten
 thousand. The other nine thousand are sent a voucher; the thousand are sent
@@ -65,18 +66,18 @@ So a campaign that does nothing, measured with a small control group, can
 look as if it gained two or three points. Just as easily it can look as if
 it lost two or three.
 
-The size you need depends on the effect you are looking for. In the sum of
-the same article, a TRY 200 voucher pays for itself if it raises the share
+The size you need depends on the effect you are looking for. In that
+article's sum, a TRY 200 voucher pays for itself if it raises the share
 of the list that comes back by 1.4 points. A group of a thousand will not
 show that. With five thousand it is on the edge; with ten thousand it can
 just be made out. The voucher is that sum's assumption; Lumoda's data has no
 personal voucher.
 
 It gets no easier when the thing measured is money, because customers spend
-so differently from one another. In the
-[Lifetime Value](/crm/lifetime-value/how-success-is-measured/) series,
-telling from chance the effect a TRY 200 gift needs to pay for itself takes
-about ten thousand people in each group, twenty thousand in all.
+so differently from one another. In the [Lifetime Value](/crm/lifetime-value/) series it takes about ten
+thousand people in each group, twenty thousand in all, to tell from chance
+the effect a TRY 200 gift needs to pay for itself
+([How a value estimate's success is measured](/crm/lifetime-value/how-success-is-measured/)).
 
 ## Beyond customers
 
@@ -99,7 +100,7 @@ not the control group. That customer made their own choice; they were not
 set aside by lot.
 
 **A/B test.** It is the same idea with two options. The control group is
-usually the option where nothing is done.
+usually the option where nothing is changed.
 
 **Holdout group.** In marketing it is another name for the same thing. A
 universal holdout is a group kept out of every campaign for a period, to
@@ -107,7 +108,7 @@ measure what all of them together add.
 
 ## When does it mislead?
 
-**When there is no lot.** If you set aside the worst customers because
+**When the group is not drawn by lot.** If you set aside the worst customers because
 "there's no hope anyway", the campaign looks better than it is. If you set
 aside all the customers of one store, you measure the fate of that store,
 not the campaign.
@@ -121,7 +122,7 @@ and products sell in each other's place, the decision made in the treatment
 group moves the control group's sales as well. The warning is from
 [Without a referee](/business-intelligence/algorithm-success/without-a-referee/).
 
-**When its price is not accepted.** A control group means deliberately not
+**When nobody will pay its price.** A control group means deliberately not
 doing something that might work, for some customers or stores. You have to
 accept losing sales. When that is not accepted the group is made smaller,
 and the measurement says nothing.
