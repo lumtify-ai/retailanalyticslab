@@ -304,7 +304,11 @@ describe('glossary term pages', () => {
   // already (lead time, customer churn, lifetime value) and were brought level
   // with the Turkish pages; these two were short entries and became pages.
   const TURKISH_THIRD_WAVE = ['like-for-like-growth', 'part-load']
-  const LATER_WAVES = [...SECOND_WAVE, ...THIRD_WAVE, ...TURKISH_THIRD_WAVE]
+  // The rest of the Turkish third wave: five more pages there. Cross-dock was a
+  // page here already and was brought level; ABC analysis is a new entry; the
+  // other three were short entries and became pages.
+  const TURKISH_THIRD_WAVE_REST = ['abc-analysis', 'cover', 'price-elasticity', 'control-group']
+  const LATER_WAVES = [...SECOND_WAVE, ...THIRD_WAVE, ...TURKISH_THIRD_WAVE, ...TURKISH_THIRD_WAVE_REST]
 
   it('only the entries of the waves have their own page, and every wave after the first is complete', () => {
     const paged = pagedEntries().map((e) => e.id)
@@ -312,7 +316,7 @@ describe('glossary term pages', () => {
     for (const id of LATER_WAVES) expect(paged).toContain(id)
   })
 
-  it('no page links to the anchor of an entry that has a page; the five terms of the Turkish third wave carry their Lumoda figures', () => {
+  it('no page links to the anchor of an entry that has a page; the ten terms of the Turkish third wave carry their Lumoda figures', () => {
     const anchors: string[] = []
     const paged = pagedEntries().map((e) => e.id)
     for (const { path, html } of allPages()) {
@@ -336,8 +340,31 @@ describe('glossary term pages', () => {
     expect(page('customer-churn')).toContain('it would have been TRY 60.6 million')
     expect(page('lifetime-value')).toContain('gave TRY 2,810 a head. What happened was TRY 1,375')
     expect(page('lifetime-value')).toContain('only 63% show in the record')
+    // The rest of the wave. Each figure keeps the condition its article gives it.
+    expect(page('abc-analysis')).toContain('13 are A, 20 are B and 34 are C')
+    expect(page('abc-analysis')).toContain('came out at 0.035')
+    expect(page('abc-analysis')).toContain('this rule saved 28.6% of the warehouse')
+    expect(page('abc-analysis')).toContain('hours when orders were picked one by one. With up to twenty orders picked on the same tour the saving stayed at 6.9%')
+    expect(page('abc-analysis')).toContain('contribution by TRY 14.53 million over two seasons')
+    expect(page('cross-dock')).toContain('The annual bill ends up TRY 5.4 million larger')
+    expect(page('cross-dock')).toContain('it is still TRY 5.0 million larger')
+    expect(page('cross-dock')).toContain('there 0.31 days sooner on average, and costs TRY 9.0 million a year more')
+    expect(page('cross-dock')).toContain('TRY 5.2 million more with each city assigned to the cheapest')
+    expect(page('cover')).toContain('sells 9.60 a week. Its cover is 10.7 weeks')
+    expect(page('cover')).toContain('the gap between the three stayed under half a point')
+    expect(page('cover')).toContain('on paper earned 2.3% more')
+    expect(page('price-elasticity')).toContain('leaves TRY 15.26 million less contribution')
+    expect(page('price-elasticity')).toContain('is 284,001 units instead of 145,028')
+    expect(page('price-elasticity')).toContain('in one season, 127 of the 210 products instead of 208')
+    for (const n of ['0.159', '1.207', '1.768', '1.891']) expect(page('price-elasticity')).toContain(n)
+    expect(page('control-group')).toContain('19,794 of them came on their own and spent TRY 192 million')
+    expect(page('control-group')).toContain('for nineteen draws out of twenty')
+    expect(page('control-group')).toContain('about ten thousand people in each group, twenty thousand in all')
+    // The short entry that stays names the page of the general method.
+    expect(read('glossary/index.html')).toMatch(/id="sales-volume-grade"[\s\S]*?href="\/glossary\/abc-analysis\/"/)
     // Turkish-only disambiguations are not carried over.
     expect(page('part-load')).not.toMatch(/medicine|medical/i)
+    expect(page('cross-dock')).not.toMatch(/parcel/i)
   })
 
   it('a first-wave entry waiting for its article is written but switched off, and says so', () => {
@@ -4628,7 +4655,7 @@ describe('hreflang pairs with the Turkish edition', () => {
     }
     expect(wrong).toEqual([])
     expect(paired).toBeGreaterThan(100)
-    // Only glossary terms can be without a Turkish page, and today these two are.
-    expect(noTurkishPage.sort()).toEqual(['/glossary/cross-dock/', '/glossary/linehaul/'])
+    // Only glossary terms can be without a Turkish page, and today this one is.
+    expect(noTurkishPage.sort()).toEqual(['/glossary/linehaul/'])
   })
 })

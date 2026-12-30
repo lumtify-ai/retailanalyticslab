@@ -19,8 +19,8 @@ function article(id: string, body: string, status?: string): TermArticle {
 describe('termUrl', () => {
   it('a term with a page goes to its own URL, one without goes to the anchor', () => {
     expect(termUrl('sell-through-rate', true)).toBe('/glossary/sell-through-rate/')
-    expect(termUrl('cover', false)).toBe('/glossary/#cover')
-    expect(termUrl('cover', undefined)).toBe('/glossary/#cover')
+    expect(termUrl('dead-stock', false)).toBe('/glossary/#dead-stock')
+    expect(termUrl('dead-stock', undefined)).toBe('/glossary/#dead-stock')
   })
 })
 

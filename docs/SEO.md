@@ -22,7 +22,7 @@ searches, US | UK:
 
 | Keyword | US | UK | Page on this site |
 |---|---:|---:|---|
-| price elasticity of demand | 33,100 | 8,100 | short entry |
+| price elasticity of demand | 33,100 | 8,100 | /glossary/price-elasticity/ (page since the rest of the Turkish third wave) |
 | sku meaning | 18,100 | 6,600 | /glossary/stock-keeping-unit/ |
 | cannibalization | 14,800 | 720 | /glossary/cannibalisation/ |
 | moq meaning | 12,100 | 2,900 | /glossary/minimum-order-quantity/ |
@@ -110,6 +110,29 @@ churn rate (subscriptions).
   retail"; churn rate 2,900 | 590 against customer churn 1,900 | 390).
 - The site has 19 term pages and 222 pages in all.
 
+## Added with the rest of the Turkish third wave (same day, branch `glossary-third-wave-2`)
+
+- **Four more term pages**, titles built on the English searches (US | UK a
+  month), not on the Turkish titles:
+  - ABC analysis, a new entry: "What is ABC analysis? How to do it, with an
+    example and the Pareto rule" (abc analysis 1,300 | 260). It stood under
+    "pages the site does not have".
+  - Cover: "What is weeks of supply? Weeks of cover, stock cover and the
+    formula" (weeks of supply formula 260 | 10, weeks of supply 90 | 10, weeks
+    of cover 10 | 10). The title carries the American name first and both
+    British names; the term stays "Cover", the word the articles use.
+  - Price elasticity: "What is price elasticity of demand? The formula and how
+    to measure it" (33,100 | 8,100). The first page is textbooks and
+    Investopedia; what this page has that they do not is four measurements of
+    the same elasticity next to the true one.
+  - Control group: "What is a control group? Control and treatment groups, with
+    a retail example" (22,200 | 590). Most of that volume is school science;
+    the page answers the definition first and then stays in retail.
+- **Cross-dock brought level with the Turkish page.** Title unchanged ("What is
+  cross-docking? How a cross-dock differs from a DC"; cross docking 12,100 |
+  480). It now has a Turkish page to pair with and prints hreflang.
+- No new volume call. The site has 23 term pages and 226 pages in all.
+
 ## Technical audit of the built site (220 pages at the time)
 
 | Check | Result |
@@ -124,15 +147,15 @@ churn rate (subscriptions).
 
 ## Next, in order
 
-1. **Term pages by chance, not by volume alone.** Weeks of supply / cover,
-   supplier scorecard, dead stock, stockout day. Price elasticity last: the
-   volume is the largest on the list and the first page is textbooks and
-   Investopedia. (Like-for-like growth and part load, which stood here, became
-   pages with the Turkish edition's third wave; see below.)
+1. **Term pages by chance, not by volume alone.** Supplier scorecard, dead
+   stock, stockout day. (Like-for-like growth, part load, cover and price
+   elasticity, which stood here, became pages with the Turkish edition's third
+   wave; see above.)
 2. **Pages the site does not have.** Planned in Turkish first, then ported:
    markup vs margin (5,400 | 1,300), retail math (1,900 | 20), what does a
-   merchandiser do (1,600 | 260), abc analysis (1,300 | 260), gmroi (880 | 50).
-   Retail math and gmroi have the thinnest first pages of the five.
+   merchandiser do (1,600 | 260), gmroi (880 | 50). Retail math and gmroi have
+   the thinnest first pages of the four. (ABC analysis, the fifth, is a page
+   now.)
 3. **Series covers for the three searched topics** (demand forecasting, route
    optimization, order picking): check that the cover's title and first
    paragraph use the searched phrase. No rewrite before Search Console shows

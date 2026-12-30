@@ -66,7 +66,7 @@ seasonal product that will not be bought again, STR says more. Turnover is the
 measure of stock that is continually replaced, and of the company as a
 whole.
 
-**Cover.** Cover says how many weeks of sales the stock on hand will meet,
+**Cover.** [Cover](/glossary/cover/) says how many weeks of sales the stock on hand will meet,
 and it looks forward. Turnover sums up a past period. They are two sides
 of the same sum: stock that turns four times a year means roughly 13
 weeks of cover.

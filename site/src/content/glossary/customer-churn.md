@@ -130,6 +130,6 @@ The detail is in [Who to call?](/crm/customer-churn/who-to-call/).
 
 **Not everyone who comes back was brought by the campaign.** Some of them
 were going to come anyway. Without a
-[control group](/glossary/#control-group) the campaign's share is not known.
+[control group](/glossary/control-group/) the campaign's share is not known.
 The series does not claim a rescue either: its data has no message or
 voucher addressed to a customer.

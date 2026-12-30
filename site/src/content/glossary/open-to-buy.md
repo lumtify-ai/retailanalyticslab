@@ -67,7 +67,7 @@ will be bought. OTB is an amount of money, and it says how much is left for
 that list.
 
 **Stock target.** The closing stock in the formula is usually set with a
-cover target: "leave eight weeks of sales in stock at the end of the month."
+[cover](/glossary/cover/) target: "leave eight weeks of sales in stock at the end of the month."
 OTB is the result of that target, not the target itself.
 
 ## When does it mislead?

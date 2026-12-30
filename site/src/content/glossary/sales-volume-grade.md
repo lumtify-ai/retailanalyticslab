@@ -15,3 +15,6 @@ without even six months of history stays out of the ranking and gets C.
 The grade is easy to calculate and hardly changes from season to season. But
 it carries only scale: a large store and a small store may be selling the
 same things.
+
+The general name of the method is [ABC analysis](/glossary/abc-analysis/);
+that page also shows how it is applied to products and to customers.

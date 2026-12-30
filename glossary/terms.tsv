@@ -5,9 +5,9 @@ atil-stok	Atıl stok	Slow-moving stock / Non-selling stock	slow-moving-stock	ter
 beden-egrisi	Beden eğrisi	size curve	size-curve	term_en seeded from TR ingilizce field	
 benzer-urun	Benzer ürün	Lookalike	lookalike	term_en seeded from TR ingilizce field	
 ciro-sinifi	Ciro sınıfı	sales volume grade	sales-volume-grade	term_en seeded from TR ingilizce field	
-cover	Cover	Cover / Weeks of Supply	cover	term_en seeded from TR ingilizce field	
+cover	Cover	Cover / Weeks of Supply	cover	term_en seeded from TR ingilizce field	yes
 depoda-tutma	Depoda tutma	Hold-back	hold-back	term_en seeded from TR ingilizce field	
-fiyat-esnekligi	Fiyat esnekliği	price elasticity	price-elasticity	term_en seeded from TR ingilizce field	
+fiyat-esnekligi	Fiyat esnekliği	price elasticity	price-elasticity	term_en seeded from TR ingilizce field	yes
 ikame	İkame	Substitution	substitution	term_en seeded from TR ingilizce field	
 ilk-sevkiyat	İlk sevkiyat	Initial allocation	initial-allocation	term_en seeded from TR ingilizce field	
 kanibalizasyon	Kanibalizasyon	Cannibalisation	cannibalisation	seeded Cannibalization; British spelling, owner 2026-12-04	yes
@@ -45,12 +45,13 @@ gruplama	Gruplama	Batching	batching	defined in the Warehouse Picking articles; n
 son-vardiyadan-sonra-baslayan	Son vardiyadan sonra başlayan tur saati	Hours of tours started after the last shift	started-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; not the same measure as the next row	
 son-vardiyadan-sonra-calisilan	Son vardiyadan sonra çalışılan saat	Hours worked after the last shift	worked-after-hours	defined in the Warehouse Picking articles; no glossary page in either edition; includes tours that start before the shift ends and run over	
 vardiya-asimi	Toplayıcının kendi vardiyasını aşan saat	Hours past the picker's own shift	past-own-shift-hours	defined in the Warehouse Picking articles; no glossary page in either edition	
-aktarma	Aktarma	Cross-dock	cross-dock	a distribution point that holds no stock; first used in Network Design	
+aktarma	Aktarma	Cross-dock	cross-dock	a distribution point that holds no stock; first used in Network Design	yes
 ana-hat	Ana hat	Linehaul	linehaul	transport from the main DC to a regional facility; one word everywhere (the table is linehaul_tariff), never trunk	
 musteri-terki	Müşteri terki (churn)	Customer churn	customer-churn	a customer leaving for good; in retail nobody announces it, it is estimated from silence. Aliases: churn, customer attrition	yes
-kontrol-grubu	Kontrol grubu	Control group	control-group	customers chosen at random and left out of a campaign on purpose	
+kontrol-grubu	Kontrol grubu	Control group	control-group	customers chosen at random and left out of a campaign on purpose	yes
 tedarikci-karnesi	Tedarikçi karnesi	Supplier scorecard	supplier-scorecard	a summary of a supplier's past deliveries: lateness, defective goods and what it charges for the same product. Aliases: vendor scorecard, supplier performance	
 ayni-magaza-buyumesi	Aynı mağaza büyümesi	Like-for-like growth	like-for-like-growth	the change in the sales of the stores open in both periods; stores that opened or closed are left out. Aliases: like-for-like, LFL, same-store growth	yes
 yasam-boyu-deger	Yaşam boyu değer (LTV)	Lifetime value (LTV)	lifetime-value	the estimate, made today, of the profit a customer will leave from now on; it means nothing unless it says over what period and which profit. Aliases: LTV, CLV, customer lifetime value	yes
 stok-devir-hizi	Stok devir hızı	Inventory turnover	inventory-turnover	how many times stock is sold and replaced in a period: cost of goods sold over average stock. Aliases: stock turn, stock turnover, inventory turnover ratio. A page of its own (second wave)	yes
 otb	OTB	Open to buy	open-to-buy	the value of orders that can still be placed for a period: what the plan needs less the stock on hand and on order. Alias: OTB. A page of its own (second wave)	yes
+abc-analizi	ABC analizi	ABC analysis	abc-analysis	ranking items by one measure and splitting them into three classes; the general name of the sales volume grade	yes
