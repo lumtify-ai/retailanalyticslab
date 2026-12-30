@@ -9,6 +9,10 @@ summary: >-
   products are sorted?
 algorithms: [returns-packing]
 demo: true
+demoDescription: >-
+  Should returns be sorted at the desk or searched for at the shelf? Choose the
+  extra time for sorting and for searching, and the carton; see how many hours
+  each way takes.
 ---
 
 Which carton should a returned product go into, and how should that carton get

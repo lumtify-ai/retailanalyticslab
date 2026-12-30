@@ -7,6 +7,10 @@ summary: >-
   stores really alike? Rule-based groups and clusters found by machine
   learning from the sales mix compete on the same stores.
 demo: true
+demoDescription: >-
+  What should stores be grouped by, and into how many clusters? Choose the
+  feature set and the number of clusters; see how stable the clusters are and
+  how far they agree with the referee.
 ---
 
 This series works out from the ground up how a chain should group its

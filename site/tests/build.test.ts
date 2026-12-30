@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { findAlgorithm, findStage, MAP } from '../src/data/map'
-import { TURKISH_SITE, turkishPath } from '../src/lib/editions'
+import { TURKISH_SITE, turkishPage, turkishPath } from '../src/lib/editions'
 import {
   activeAlgorithms,
   AREA_ROOT,
@@ -293,8 +293,18 @@ describe('glossary term pages', () => {
     'stock-keeping-unit',
   ]
 
-  it("only the first wave's entries have their own page", () => {
-    for (const id of pagedEntries().map((e) => e.id)) expect(FIRST_WAVE).toContain(id)
+  // Second wave: two searched terms the site had no entry for, written in the
+  // Turkish edition first and ported (inventory turnover, open to buy).
+  const SECOND_WAVE = ['inventory-turnover', 'open-to-buy']
+  // Third wave: short entries of this edition raised to a page, ranked by the
+  // US and UK search volume of their question (docs/SEO.md). A new page joins
+  // one of these lists on purpose.
+  const THIRD_WAVE = ['lead-time', 'cross-dock', 'lifetime-value', 'linehaul', 'customer-churn']
+
+  it('only the entries of the three waves have their own page, and the second and third wave all do', () => {
+    const paged = pagedEntries().map((e) => e.id)
+    for (const id of paged) expect([...FIRST_WAVE, ...SECOND_WAVE, ...THIRD_WAVE]).toContain(id)
+    for (const id of [...SECOND_WAVE, ...THIRD_WAVE]) expect(paged).toContain(id)
   })
 
   it('a first-wave entry waiting for its article is written but switched off, and says so', () => {
@@ -380,11 +390,79 @@ describe('glossary term pages', () => {
     }
   })
 
+  it('no two pages carry the same <title>', () => {
+    // On the Turkish site thirteen articles were all called "Başarı Nasıl
+    // Ölçülür" and printed the same <title>; Search Console left most of them
+    // at "Crawled – currently not indexed" (2026-12-29). Here every series
+    // words that title for itself ("How a ranking's success is measured"), so
+    // the titles already differ; this test keeps it so.
+    const pages = new Map<string, string[]>()
+    for (const { path, html } of allPages()) {
+      const title = html.match(/<title>([^<]*)<\/title>/)![1]
+      pages.set(title, [...(pages.get(title) ?? []), path])
+    }
+    expect([...pages].filter(([, paths]) => paths.length > 1)).toEqual([])
+  })
+
+  it('no two pages carry the same description', () => {
+    const pages = new Map<string, string[]>()
+    for (const { path, html } of allPages()) {
+      const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1]
+      expect(description, path).toBeTruthy()
+      pages.set(description!, [...(pages.get(description!) ?? []), path])
+    }
+    expect([...pages].filter(([, paths]) => paths.length > 1)).toEqual([])
+  })
+
+  it('the home page and the glossary link straight to every term page', () => {
+    // The term pages are the pages closest to what people search for; the home
+    // page takes most of the links from outside. One click should join them.
+    const home = read('index.html')
+    const glossary = read('glossary/index.html')
+    const start = glossary.indexOf('class="term-pages"')
+    expect(start).toBeGreaterThan(-1)
+    const index = glossary.slice(start, glossary.indexOf('</nav>', start))
+    const shelfStart = home.indexOf('class="term-shelf')
+    const shelf = home.slice(shelfStart, home.indexOf('</section>', shelfStart))
+    const paged = pagedEntries()
+    expect(paged.length).toBeGreaterThanOrEqual(12)
+    for (const { id, data } of paged) {
+      expect(shelf, id).toContain(`<a href="/glossary/${id}/">${escapeHtml(String(data.searchTitle))}</a>`)
+      expect(index, id).toContain(`<a href="/glossary/${id}/">${escapeHtml(String(data.term))}</a>`)
+    }
+    // Only paged entries are on the shelf and in the index.
+    expect(shelf.match(/<li>/g)?.length).toBe(paged.length)
+    expect(index.match(/<li>/g)?.length).toBe(paged.length)
+  })
+
+  it("every demo page prints its own series' description, not a shared template", () => {
+    // Twenty demo pages printed "… demo: change the parameters and see how the
+    // recommendation changes."; only the series' name differed.
+    const withDemo = seriesList().filter((s) => s.demo)
+    expect(withDemo.length).toBeGreaterThanOrEqual(20)
+    const root = fileURLToPath(new URL('../src/content/series/', import.meta.url))
+    for (const { area, series } of withDemo) {
+      const id = `${area}/${series}`
+      const { data } = matter(readFileSync(join(root, area, `${series}.md`), 'utf-8'))
+      const description = String(data.demoDescription ?? '').replace(/\s+/g, ' ').trim()
+      expect(description.length, id).toBeGreaterThan(80)
+      expect(description, id).toMatch(/\? .*; see /)
+      const html = read(`${id}/demo/index.html`)
+      // an attribute value keeps its apostrophes; only & and " are escaped there
+      const attribute = description.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+      expect(html, id).toContain(`<meta name="description" content="${attribute}">`)
+      expect(html, id).not.toContain('change the parameters')
+    }
+  })
+
   it('a stage page with a search title carries it in <title>; its H1 stays the name on the map', () => {
     // On the Turkish site: RPT, replenishment, markdown, collection, warehousing, CRM and sourcing. The rule
     // is generic: any area whose frontmatter has `searchTitle`.
     const withSearchTitle = areaEntries().filter((a) => typeof a.data.searchTitle === 'string')
-    expect(withSearchTitle.map((a) => a.id).sort()).toEqual(['collection', 'crm', 'markdown', 'replenishment', 'rpt', 'sourcing', 'warehousing'])
+    expect(withSearchTitle.map((a) => a.id).sort()).toEqual([
+      'allocation', 'assortment', 'collection', 'crm', 'markdown', 'range-plan', 'replenishment', 'rpt', 'sourcing',
+      'store-clustering', 'transfer', 'warehousing',
+    ])
     for (const { id, data } of withSearchTitle) {
       const html = read(`${id}/index.html`)
       expect(html, id).toContain(`<title>${escapeHtml(String(data.searchTitle))} · retailanalyticslab.com</title>`)
@@ -1584,7 +1662,7 @@ describe('the Network Design series', () => {
     const { content, data } = matter(readFileSync(join(__dirname, '../src/content/series/warehousing/network-design.md'), 'utf-8'))
     expect(data).toMatchObject({ title: 'Network Design', area: 'warehousing', algorithms: ['network-design'], demo: true })
     expect(content.trim()).toMatch(/^[^.]+\?/)
-    for (const words of ['Levent', 'Deniz', 'Pars', '](/warehousing/route-optimisation/)', '](/glossary/#cross-dock)', '](/glossary/#linehaul)']) expect(content).toContain(words)
+    for (const words of ['Levent', 'Deniz', 'Pars', '](/warehousing/route-optimisation/)', '](/glossary/cross-dock/)', '](/glossary/linehaul/)']) expect(content).toContain(words)
     const words = content.replace(/\s+/g, ' ')
     expect(words).toContain("a haulier that carries the goods on the same vehicle as other companies' loads")
     expect((content + data.summary).match(/\d+(?:\.\d+)?/g)).toEqual(['16.7'])
@@ -1593,11 +1671,15 @@ describe('the Network Design series', () => {
     expect(words).toContain('first the rule, then a facility if one is still needed')
   })
 
-  it('the glossary lists cross-dock and linehaul; they have no page of their own', () => {
+  it('the glossary lists cross-dock and linehaul, and each has a page of its own that leads back to the series', () => {
+    // Short entries when the series was ported; pages since the third wave
+    // (docs/SEO.md). Their numbers are this series' numbers.
     const html = read('glossary/index.html')
     for (const id of ['cross-dock', 'linehaul']) {
       expect(html).toContain(`id="${id}"`)
-      expect(existsSync(DIST + `glossary/${id}/index.html`), id).toBe(false)
+      const page = read(`glossary/${id}/index.html`)
+      expect(page, id).toContain('href="/warehousing/network-design/what-a-network-costs/"')
+      expect(page, id).toContain('href="/warehousing/network-design/where-should-a-second-facility-go/"')
     }
   })
 
@@ -4479,6 +4561,7 @@ describe('hreflang pairs with the Turkish edition', () => {
   it('every indexed page names itself and its Turkish page; noindex pages and the 404 name none', () => {
     const wrong: string[] = []
     let paired = 0
+    const noTurkishPage: string[] = []
     for (const { path, html } of allPages()) {
       const links = [...html.matchAll(ALTERNATE)].map((m) => [m[1], m[2]])
       const urlPath = '/' + path.replace(/index\.html$/, '')
@@ -4486,9 +4569,16 @@ describe('hreflang pairs with the Turkish edition', () => {
         if (links.length > 0) wrong.push(`${path}: hreflang on a page that is not indexed`)
         continue
       }
-      const tr = turkishPath(urlPath)
-      if (tr === undefined) {
+      if (turkishPath(urlPath) === undefined) {
         wrong.push(`${path}: indexed page with no Turkish pair in the glossary`)
+        continue
+      }
+      const tr = turkishPage(urlPath)
+      if (tr === undefined) {
+        // A term the Turkish edition keeps as an entry on /sozluk/ (terms.tsv,
+        // page_tr): there is no Turkish page to name, so no link is printed.
+        if (links.length > 0) wrong.push(`${path}: hreflang to a Turkish page that does not exist`)
+        noTurkishPage.push(urlPath)
         continue
       }
       const self = SITE + urlPath
@@ -4502,5 +4592,7 @@ describe('hreflang pairs with the Turkish edition', () => {
     }
     expect(wrong).toEqual([])
     expect(paired).toBeGreaterThan(100)
+    // Only glossary terms can be without a Turkish page, and today these two are.
+    expect(noTurkishPage.sort()).toEqual(['/glossary/cross-dock/', '/glossary/linehaul/'])
   })
 })

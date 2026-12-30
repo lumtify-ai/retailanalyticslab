@@ -7,6 +7,9 @@ summary: >-
   stays low down in the list. We separate how much of a click belongs to
   the product and how much to the place it stands in, and order the list again.
 demo: true
+demoDescription: >-
+  Should an online list be ordered by sales or by interest? Choose a list and
+  the rule that orders it; see how the clicks change.
 ---
 
 Should the best seller go at the top of the online shop? Lumoda does it that way. Every morning

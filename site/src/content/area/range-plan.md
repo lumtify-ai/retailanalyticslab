@@ -1,4 +1,5 @@
 ---
+searchTitle: What is a range plan? Range planning and the product life cycle
 definition: >-
   The range plan decides which products go into the stores in a season, in
   what breadth and with what timing. It rests on an assumption about how each

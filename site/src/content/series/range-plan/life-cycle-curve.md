@@ -11,6 +11,10 @@ summary: >-
   not declare a winner at the end; it shows, as it is, which criterion
   favours which method.
 demo: true
+demoDescription: >-
+  Which method should estimate a product's life-cycle curve? Choose the curve
+  method and the season; see how the curve error and the season contribution
+  change.
 ---
 
 This series tries to read from sales how a product's sales rise and fade

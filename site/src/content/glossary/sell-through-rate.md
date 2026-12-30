@@ -6,7 +6,7 @@ aliases:
   - STR
   - sell-thru
 page: true
-searchTitle: What is sell-through rate? How to calculate STR
+searchTitle: "Sell-through rate (STR): what it is and how to calculate it"
 ---
 
 Sell-through rate (STR) is the percentage of the stock a store received that
@@ -46,7 +46,8 @@ goes to the right store sells before it reaches markdown.
 
 ## What is it confused with?
 
-**Stock turn.** Sales divided by average stock, usually calculated at cost
+**Inventory turnover.** [Inventory turnover](/glossary/inventory-turnover/),
+or stock turn, is sales divided by average stock, usually calculated at cost
 and over a year. It says how many times a year the stock turns over. STR
 looks at how much of a given lot of stock has cleared over a given period.
 For a seasonal product STR means more, because the stock does not come

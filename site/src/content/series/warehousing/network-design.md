@@ -8,6 +8,10 @@ summary: >-
   much does goods arriving sooner add to sales?
 algorithms: [network-design]
 demo: true
+demoDescription: >-
+  Is a second facility beside Gebze worth opening? Choose the network, the
+  transport rule and which facility serves a store; see the annual bill and the
+  mean delivery days.
 ---
 
 Should Lumoda open a second facility beside its DC in Gebze? Levent looks at
@@ -17,10 +21,10 @@ looking for, Deniz says, is always in the other one. Pars asks both of them the
 same question: have we done the best that can be done with today's DC?
 
 The series opens with this argument, then takes the cost of a network apart
-line by line: the transport to the store, the [linehaul](/glossary/#linehaul)
+line by line: the transport to the store, the [linehaul](/glossary/linehaul/)
 from Gebze to the new facility, the goods being handled once more there, the
 facility's own cost and the price of opening it. The second facility can be a
-DC that holds stock; it can also be a [cross-dock](/glossary/#cross-dock),
+DC that holds stock; it can also be a [cross-dock](/glossary/cross-dock/),
 which holds none and sends out in the morning the goods that came in at night.
 
 Before a facility is opened, today's network comes under review: which goods

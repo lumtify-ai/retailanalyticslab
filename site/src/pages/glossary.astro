@@ -10,6 +10,11 @@ const entries = (await getCollection('glossary')).sort((a, b) =>
   a.data.term.localeCompare(b.data.term, 'en-GB'),
 )
 
+// The terms that have a page of their own, in one list at the top: scattered
+// through a long glossary, a reader and a crawler alike would have to look
+// for them one by one.
+const paged = entries.filter((entry) => entry.data.page)
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTermSet',
@@ -36,6 +41,19 @@ const structuredData = {
     article on this site: when a term is underlined with dots in an article, its
     definition comes from here.
   </p>
+
+  <nav class="term-pages" aria-label="Terms with a page of their own">
+    <p>Explained on a page of their own, with a formula and an example:</p>
+    <ul>
+      {
+        paged.map((entry) => (
+          <li>
+            <a href={termUrl(entry.id, true)}>{entry.data.term}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 
   {
     entries.map((entry) => (

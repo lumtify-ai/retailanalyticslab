@@ -10,6 +10,9 @@ summary: >-
   deliveries that arrive late.
 algorithms: [routing]
 demo: true
+demoDescription: >-
+  Can the same deliveries be carried for less? Choose who builds the plan; see
+  the trips, the transport cost and the late deliveries.
 ---
 
 This series asks how the same Monday deliveries could be carried for less.

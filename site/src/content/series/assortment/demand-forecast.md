@@ -7,6 +7,10 @@ summary: >-
   from last year's sales. We rebuild demand from sales, measure the plan's
   error and play the same seasons again with different forecasts.
 demo: true
+demoDescription: >-
+  Should the buy follow last year's sales or rebuilt demand? Choose a category
+  and what the order is based on; see how the forecast and the initial order
+  change.
 ---
 
 Should we just buy what we sold last year? Pelin, Lumoda's planner, has to answer that

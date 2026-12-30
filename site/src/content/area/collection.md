@@ -11,6 +11,8 @@ have been drawn and sampled. Not all of them go into production. The buyer
 weighs giving every option a place against keeping the collection narrow:
 choice draws customers in, but the budget, the units and the share of each
 store given to every option get smaller the more ways they are split.
+Taking options out of a collection on purpose is called SKU rationalisation
+(also spelled SKU rationalization), or a range review.
 
 The decision is usually made at option level, and the hardest part is not
 knowing in advance what will happen to the sales of the option that is cut.

@@ -1,4 +1,5 @@
 ---
+searchTitle: What is a store-to-store transfer? Moving stock between stores
 definition: >-
   A transfer is the decision to move a product that is not selling in one
   store, or whose size set has broken, to another store that can sell it.

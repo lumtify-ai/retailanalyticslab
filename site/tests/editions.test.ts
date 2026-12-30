@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
-import { pairs, turkishPath } from '../src/lib/editions'
+import { pairs, turkishPage, turkishPath } from '../src/lib/editions'
 import { portStatus } from '../src/lib/portStatus'
 
 const CONTENT = fileURLToPath(new URL('../src/content/', import.meta.url))
@@ -38,6 +38,19 @@ describe('pairs with the Turkish edition', () => {
     expect(turkishPath('/collection/sku-rationalisation/demo/')).toBe('/koleksiyon/sku-rasyonalizasyonu/demo/')
     expect(turkishPath('/rpt/repeat-order/the-third-monday/')).toBe('/rpt/tekrar-siparis/ucuncu-pazartesi/')
     expect(turkishPath('/glossary/stock-keeping-unit/')).toBe('/sozluk/sku/')
+  })
+
+  it('names a Turkish page for hreflang only where the Turkish edition has one', () => {
+    // A term the Turkish edition keeps as an entry on /sozluk/ is still a pair
+    // for the port report, but it has no page to link to (terms.tsv, page_tr).
+    expect(turkishPage('/glossary/stock-keeping-unit/')).toBe('/sozluk/sku/')
+    expect(turkishPage('/glossary/inventory-turnover/')).toBe('/sozluk/stok-devir-hizi/')
+    expect(turkishPath('/glossary/linehaul/')).toBe('/sozluk/ana-hat/')
+    expect(turkishPage('/glossary/linehaul/')).toBeUndefined()
+    expect(turkishPage('/markdown/')).toBe('/indirim/')
+    expect(turkishPage('/no-such-page/')).toBeUndefined()
+    const notTerms = pairs().filter((p) => p.kind !== 'term' && !p.trPage)
+    expect(notTerms).toEqual([])
   })
 
   it('accepts a path without its trailing slash', () => {
@@ -122,5 +135,42 @@ describe('port report', () => {
     // an uncommitted English edit counts as newer than any Turkish commit
     write(join(en, 'site/src/content/article/x/s/one.mdx'), 'one, revised')
     expect(portStatus({ enRepo: en, trRepo: tr }).editedLater).toEqual([])
+  })
+
+  it('checks page_tr against the Turkish entries and lists terms that are a page only in Turkish', () => {
+    const en = join(tmp, 'en-terms')
+    const tr = join(tmp, 'tr-terms')
+    for (const repo of [en, tr]) {
+      mkdirSync(repo, { recursive: true })
+      git(repo, 'init', '-q')
+    }
+    const tsv = (header: string, rows: string[]) => [header, ...rows].join('\n') + '\n'
+    write(join(en, 'glossary/site.tsv'), tsv('kind\tslug_tr\tname_tr\tslug_en\tname_en\tnote', []))
+    write(join(en, 'glossary/names.tsv'), tsv('kind\tname_tr\trole_tr\tname_en\trole_en\tnote', []))
+    write(join(en, 'glossary/terms.tsv'), tsv('slug_tr\tterm_tr\tterm_en\tslug_en\tnote\tpage_tr', [
+      'bir\tBir\tOne\tone\t\tyes', // a page in both
+      'iki\tİki\tTwo\ttwo\t\tyes', // marked yes, Turkish entry is short
+      'uc\tÜç\tThree\tthree\t\t', // a page in Turkish, not marked, short here
+      'dort\tDört\tFour\tfour\t\t', // short in both
+    ]))
+    const entry = (flag: string) => `---\nterim: x\n${flag}---\n\ntext\n`
+    write(join(tr, 'site/src/content/sozluk/bir.md'), entry('sayfa: true\n'))
+    write(join(tr, 'site/src/content/sozluk/iki.md'), entry(''))
+    write(join(tr, 'site/src/content/sozluk/uc.md'), entry('sayfa: true\n'))
+    write(join(tr, 'site/src/content/sozluk/dort.md'), entry(''))
+    write(join(en, 'site/src/content/glossary/one.md'), entry('page: true\n'))
+    write(join(en, 'site/src/content/glossary/two.md'), entry('page: true\n'))
+    write(join(en, 'site/src/content/glossary/three.md'), entry(''))
+    write(join(en, 'site/src/content/glossary/four.md'), entry(''))
+    commit(tr, '2026-01-01T00:00:00Z')
+    commit(en, '2026-02-01T00:00:00Z')
+
+    const s = portStatus({ enRepo: en, trRepo: tr })
+    expect(s.paired).toBe(4)
+    expect(s.termPagesDisagree.map((i) => [i.tr, i.reason])).toEqual([
+      ['site/src/content/sozluk/iki.md', 'not a page in Turkish, page_tr is yes'],
+      ['site/src/content/sozluk/uc.md', 'a page in Turkish, page_tr is empty'],
+    ])
+    expect(s.termPagesNotPromoted.map((i) => i.en)).toEqual(['site/src/content/glossary/three.md'])
   })
 })

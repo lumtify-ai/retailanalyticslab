@@ -8,6 +8,10 @@ summary: >-
   the decisions for the stores Lumoda opened and closed, and count what the
   sending store loses as well.
 demo: true
+demoDescription: >-
+  Where should a new store's stock come from, and where should a closing store's
+  stock go? Choose a store and a decision; see the stock moved, the revenue and
+  the transport cost.
 ---
 
 Who should give a newly opened store its stock, and where should a closing

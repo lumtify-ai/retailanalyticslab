@@ -1,7 +1,7 @@
 ---
 // site/src/layouts/Base.astro
 import '../styles/site.css'
-import { TURKISH_SITE, turkishPath } from '../lib/editions'
+import { TURKISH_SITE, turkishPage } from '../lib/editions'
 
 interface Props {
   title: string
@@ -25,10 +25,12 @@ const fullTitle = `${title} · retailanalyticslab.com`
 
 // The same page on the Turkish edition (src/lib/editions.ts), announced to
 // search engines with hreflang so each reader is shown their own language. A
-// noindex page announces no pair: it is not meant to be found at all. Google
-// honours the pair only once the Turkish page links back.
+// noindex page announces no pair: it is not meant to be found at all. Neither
+// does a glossary term the Turkish edition keeps as an entry on its glossary
+// page: there is no Turkish page to name. Google honours the pair only once the
+// Turkish page links back.
 const canonical = new URL(Astro.url.pathname, Astro.site)
-const turkish = noindex ? undefined : turkishPath(Astro.url.pathname)
+const turkish = noindex ? undefined : turkishPage(Astro.url.pathname)
 
 const organisation = {
   '@context': 'https://schema.org',

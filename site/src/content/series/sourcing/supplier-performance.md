@@ -7,6 +7,9 @@ summary: >-
   suppliers, write defective goods, delay and the repeat order that arrives
   too late next to the cost price, and hand out the orders again.
 demo: true
+demoDescription: >-
+  Is the cheap supplier really cheap? Choose a category and how the supplier is
+  chosen; see how the money spent on purchases and the money from sales change.
 ---
 
 Is the cheap supplier really cheap? Banu, Lumoda's buyer, took the dresses away

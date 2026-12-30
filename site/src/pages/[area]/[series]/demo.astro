@@ -33,7 +33,15 @@ const areaEntry = required(rawArea, 'area', areaId)
 // draftSeriesUrls).
 const noindex = !seriesArticles(all, areaId, seriesId).some((article) => article.status === 'published')
 
-const description = `${entry.data.title} demo: change the parameters and see how the recommendation changes.`
+// The description belongs to the series: its question and what the reader
+// chooses in the demo. A shared template ("… demo: change the parameters …")
+// printed the same sentence on every demo page.
+const description = entry.data.demoDescription
+if (!description) {
+  throw new Error(
+    `The series "${entry.id}" has a demo but no "demoDescription": src/content/series/${entry.id}.md`,
+  )
+}
 ---
 
 <Base title={`${entry.data.title} · Demo`} description={description} noindex={noindex}>

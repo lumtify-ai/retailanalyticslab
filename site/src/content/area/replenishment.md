@@ -1,5 +1,5 @@
 ---
-searchTitle: What is replenishment? Restocking stores from the warehouse
+searchTitle: What is replenishment in retail? Restocking stores from the warehouse
 definition: >-
   Replenishment is the weekly or daily process that decides which store the
   warehouse's limited stock goes to, in which size, and whether as packs or as

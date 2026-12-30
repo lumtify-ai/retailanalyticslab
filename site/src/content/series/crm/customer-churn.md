@@ -7,6 +7,10 @@ summary: >-
   calling? We test Ece's list, work out the probability of leaving, and
   rewrite the list with one multiplication.
 demo: true
+demoDescription: >-
+  Has a customer who has not come for six months gone, and who is worth
+  calling? Choose how the list is picked and how many customers go on it; see
+  how many of them did not come the next year.
 ---
 
 Has a customer who has not shopped for six months gone? Ece, Lumoda's CRM

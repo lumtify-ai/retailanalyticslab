@@ -10,6 +10,10 @@ summary: >-
   saves.
 algorithms: [warehouse-layout]
 demo: true
+demoDescription: >-
+  What is gained by moving the most wanted products next to dispatch? Choose how
+  the orders are picked and where the products stand; see the picking time and
+  the late orders.
 ---
 
 Which product should stand where in a warehouse? Lumoda's answer today is a

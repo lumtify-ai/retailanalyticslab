@@ -9,6 +9,10 @@ summary: >-
   and measures what narrowing the collection gains and what it loses.
 algorithms: [sku-rationalisation]
 demo: true
+demoDescription: >-
+  What does cutting options from the collection gain, and what does it lose?
+  Choose the method and the season in the Scarf options; see the demand that
+  moves to a neighbour and the demand lost.
 ---
 
 This series asks what taking options out of the collection before the season

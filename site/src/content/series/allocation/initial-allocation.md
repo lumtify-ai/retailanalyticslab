@@ -8,6 +8,10 @@ summary: >-
   category plan, the history of similar products and a forecasting model
   compete in the same season.
 demo: true
+demoDescription: >-
+  What should a new product's first shipment follow, and how much should stay in
+  the warehouse? Choose the share source and the share held back; see
+  availability and what is left at the end of the season.
 ---
 
 This series builds a new product's first shipment to the stores at the start

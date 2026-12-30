@@ -6,7 +6,7 @@ aliases:
   - minimum order
   - minimums
 page: true
-searchTitle: What is MOQ? Minimum order quantity explained
+searchTitle: "MOQ meaning: what is minimum order quantity?"
 ---
 
 MOQ (minimum order quantity) is the smallest number of units a supplier will

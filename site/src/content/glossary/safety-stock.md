@@ -4,7 +4,7 @@ short: Extra stock held so the shelf is not left empty when sales speed up or st
 aliases:
   - buffer stock
 page: true
-searchTitle: What is safety stock, and how is it calculated?
+searchTitle: "Safety stock formula: how to calculate safety stock"
 ---
 
 Safety stock is extra stock held for the days when sales run faster than

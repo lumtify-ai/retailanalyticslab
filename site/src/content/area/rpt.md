@@ -1,5 +1,5 @@
 ---
-searchTitle: What is RPT? The repeat-order decision
+searchTitle: What is a repeat order? The RPT decision in fashion retail
 definition: >-
   RPT is short for repeat, that is, a repeat order. A repeat order is the
   decision to have a supplier make more of a product that is selling faster

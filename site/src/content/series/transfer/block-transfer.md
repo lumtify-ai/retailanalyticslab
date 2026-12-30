@@ -7,6 +7,10 @@ summary: >-
   most basic algorithm in the transfer family; the decision is binary and the
   input is sales performance.
 demo: true
+demoDescription: >-
+  Which store's stock should be taken, and which store should get it? Set the
+  cover limits of the sending and the receiving store and the solution method;
+  see the units moved and the net gain.
 ---
 
 Block Transfer is a binary decision problem whose decision unit is the

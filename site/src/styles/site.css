@@ -485,3 +485,10 @@ main.layout-article { max-width: 72rem; margin-inline: auto; }
   .article-body table { position: relative; z-index: 2; background: var(--bg);
     width: max-content; min-width: 100%; max-width: var(--wide-measure); box-sizing: border-box }
 }
+
+/* Glossary: the index of the terms that have a page of their own, a wrapped
+   row at the top of the page (src/pages/glossary.astro). */
+.term-pages { font-family: var(--font-ui); font-size: .9375rem; margin-block: 1.5rem }
+.term-pages p { margin: 0 0 .4rem; color: var(--muted) }
+.term-pages ul { display: flex; flex-flow: row wrap; gap: .3rem 1.1rem; margin: 0; padding: 0; list-style: none }
+.term-pages li { margin: 0 }

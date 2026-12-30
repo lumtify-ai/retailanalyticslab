@@ -10,6 +10,9 @@ summary: >-
   are late.
 algorithms: [warehouse-picking]
 demo: true
+demoDescription: >-
+  Should orders be picked one by one or in batches? Choose how the orders are
+  picked; see the distance walked and the time per order.
 ---
 
 This series asks how the pickers in the warehouse spend their day. In Deniz's

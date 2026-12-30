@@ -17,13 +17,22 @@ import { FOUNDATIONS } from '../data/map'
 import { areaArticles } from '../lib/tree'
 import { areaTitle } from '../lib/areaTitle'
 import { seriesLinks } from '../lib/mapInput'
+import { termUrl } from '../lib/glossaryPage'
 import { required } from '../lib/required'
 
-const [series, articles, rawFoundations] = await Promise.all([
+const [series, articles, rawFoundations, glossary] = await Promise.all([
   getCollection('series'),
   getCollection('article'),
   getEntry('area', FOUNDATIONS),
+  getCollection('glossary'),
 ])
+// The terms that have a page of their own. The home page takes most of the
+// links from outside, and the term pages are the pages closest to what people
+// search for ("what is …"). Without a link from here they are reached only
+// through the glossary and the terms inside articles (docs/SEO.md).
+const termPages = glossary
+  .filter((entry) => entry.data.page)
+  .sort((a, b) => a.data.term.localeCompare(b.data.term, 'en-GB'))
 const links = seriesLinks(series, articles)
 const foundations = required(rawFoundations, 'area', FOUNDATIONS)
 const foundationArticles = areaArticles(articles, FOUNDATIONS)
@@ -84,6 +93,20 @@ const structuredData = {
         }
         <li><a href="/glossary/">Glossary</a> — definitions of the terms</li>
         <li><a href="/dataset/">Dataset</a> — the data behind every case</li>
+      </ul>
+    </section>
+
+    <section class="term-shelf measure">
+      <h2><a href="/glossary/">Glossary</a></h2>
+      <p>The terms explained on a page of their own, with the definition, the formula and an example from this site:</p>
+      <ul class="article-list">
+        {
+          termPages.map((entry) => (
+            <li>
+              <a href={termUrl(entry.id, true)}>{entry.data.searchTitle}</a>
+            </li>
+          ))
+        }
       </ul>
     </section>
   </section>

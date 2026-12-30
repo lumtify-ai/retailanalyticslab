@@ -2,12 +2,14 @@
 //
 // Lists what the Turkish edition has that this site has not ported, English
 // pages whose Turkish source is gone, and Turkish pages committed after their
-// English page last changed (src/lib/portStatus.ts).
+// English page last changed (src/lib/portStatus.ts). For glossary terms it also
+// says where terms.tsv (page_tr) and the Turkish edition disagree on which terms
+// have a page, and which terms are a page there and a short entry here.
 //
 // Usage: tsx scripts/port-status.ts [--warn]
 // The Turkish repository is TR_EDITION_REPO, or ../perakendeanalitigi next to
 // this repository. Without it the script says so and exits 0. Exit code 1 when
-// something is missing or orphaned, unless --warn (the build runs it that way,
+// something is missing or orphaned or page_tr is wrong, unless --warn (the build runs it that way,
 // so a new Turkish article never blocks a deploy of this site).
 
 import { existsSync } from 'node:fs'
@@ -35,7 +37,12 @@ console.log(`Port status: ${s.paired} pages paired with the Turkish edition at $
 show('Not ported yet', s.missing, (i) => `${i.tr} — ${i.reason}${i.en ? ` (${i.en})` : ''}`)
 show('English with no Turkish source', s.orphans, (i) => `${i.en}`)
 show('Turkish committed after the English last changed', s.editedLater, (i) => `${i.tr} → ${i.en}`)
-if (s.missing.length === 0 && s.orphans.length === 0 && s.editedLater.length === 0) {
+show('glossary/terms.tsv page_tr is wrong', s.termPagesDisagree, (i) => `${i.tr} — ${i.reason}`)
+show('A page in Turkish, a short entry here', s.termPagesNotPromoted, (i) => `${i.tr} → ${i.en}`)
+const nothing = [s.missing, s.orphans, s.editedLater, s.termPagesDisagree, s.termPagesNotPromoted]
+if (nothing.every((list) => list.length === 0)) {
   console.log('Everything in the Turkish edition is ported, and nothing changed there since.')
 }
-if (!warnOnly && (s.missing.length > 0 || s.orphans.length > 0)) process.exitCode = 1
+if (!warnOnly && (s.missing.length > 0 || s.orphans.length > 0 || s.termPagesDisagree.length > 0)) {
+  process.exitCode = 1
+}

@@ -1,4 +1,5 @@
 ---
+searchTitle: What is store clustering? Grouping stores by what they sell
 definition: >-
   Store clustering is the grouping that brings together stores whose
   customers buy the same things, so that the plan, the assortment and the

@@ -1,4 +1,5 @@
 ---
+searchTitle: What is assortment planning? Size curves and packs
 definition: >-
   Assortment planning is the plan, made before the season starts, of which
   product sells in which store, in what quantity and with what size mix. It

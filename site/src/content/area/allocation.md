@@ -1,4 +1,5 @@
 ---
+searchTitle: What is allocation in retail? The initial allocation to stores
 definition: >-
   On this site, allocation is the first shipment of a product new to the
   season: how many packs go to which store, decided before a single sale has

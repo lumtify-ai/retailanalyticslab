@@ -34,6 +34,12 @@ const series = defineCollection({
     // listed nowhere (spec §0.1 item 7).
     algorithms: z.array(z.string()).min(1),
     demo: z.boolean().default(false),
+    // The demo page's description (the meta description and the sentence under
+    // the title): the series' question and what the reader chooses in the demo.
+    // Every series with a demo carries one (src/pages/[area]/[series]/demo.astro);
+    // a shared template made twenty demo pages look like one page to a search
+    // engine.
+    demoDescription: z.string().max(220).optional(),
     // Concept series: explainer articles that define a measure; it needs no
     // story or results article (src/lib/validate.ts · validateSeriesContent,
     // Ruling R32).

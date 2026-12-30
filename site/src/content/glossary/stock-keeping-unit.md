@@ -5,7 +5,7 @@ aliases:
   - stock keeping unit
   - stock code
 page: true
-searchTitle: What is an SKU? Stock keeping units in retail
+searchTitle: "SKU meaning: what is a stock keeping unit?"
 ---
 
 An SKU (stock keeping unit) is the smallest product unit counted separately
@@ -65,7 +65,8 @@ more bin in the warehouse, one more hanger in the store and one more row in
 the report. As the collection widens, each SKU gets less depth and the
 chance of broken sizes rises.
 
-SKU rationalisation, despite its name, is usually done at option level: we
+SKU rationalisation (also spelled SKU rationalization), despite its name, is
+usually done at option level: we
 take a colour out of the collection, not a size. The
 [Narrowing the Collection](/collection/sku-rationalisation/) series measures
 what that decision leads to.

@@ -1,5 +1,5 @@
 ---
-searchTitle: What is markdown? Markdown planning and the markdown calendar
+searchTitle: What is a markdown in retail? Markdown planning and the markdown calendar
 definition: >-
   The markdown plan sets which product sells at what price through the
   season, when, and with how deep a reduction. It looks at the calendar of

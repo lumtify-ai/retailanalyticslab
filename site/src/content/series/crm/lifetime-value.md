@@ -7,6 +7,9 @@ summary: >-
   welcome gift to the biggest baskets. We separate the size of the first basket
   from what is in it and rebuild the list.
 demo: true
+demoDescription: >-
+  What is a new customer worth? Choose what was in the first basket, where it
+  was bought and what happened next; see how the remaining value changes.
 ---
 
 What is a new customer worth? Seven thousand people walk through Lumoda's door for the first time every week. Ece's gift budget covers a fifth of them. The first idea that comes to mind is to give it to those who make the biggest first purchase.

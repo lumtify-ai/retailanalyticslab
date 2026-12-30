@@ -7,6 +7,10 @@ summary: >-
   packs or as eaches? A rule-based method and LightGBM compete on the same
   demand.
 demo: true
+demoDescription: >-
+  How should the warehouse's limited stock be shared between the stores? Choose
+  the DC buy, the need calculation and the loose picking cap; see availability
+  and lost sales.
 ---
 
 This series builds the weekly warehouse-to-store replenishment decision from

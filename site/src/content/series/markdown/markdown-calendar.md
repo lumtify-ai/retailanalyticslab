@@ -9,6 +9,10 @@ summary: >-
   each product is marked down on a rule, on measurement and on optimisation,
   and compares the results with the same stock.
 demo: true
+demoDescription: >-
+  Which product should be marked down when, and by how much? Choose the decision
+  rule and the season; see how contribution, dead stock and the markdown cost
+  change.
 ---
 
 This series builds a chain's markdown calendar from the ground up. It starts

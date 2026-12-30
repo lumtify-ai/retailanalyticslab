@@ -5,7 +5,7 @@ aliases:
   - ROS
   - sales rate
 page: true
-searchTitle: What is ROS? How to calculate rate of sale in retail
+searchTitle: "Rate of sale (ROS): what it is and how to calculate it in retail"
 ---
 
 ROS (rate of sale) is how fast, on average, a product sells over a given

@@ -8,6 +8,10 @@ summary: >-
   rule and optimisation compete with the same stock; what each one gains is
   seen side by side.
 demo: true
+demoDescription: >-
+  What is gained when missing sizes are filled with sizes left in other stores?
+  Choose the decision rule, the transfer cost and the season; see the net
+  difference and the change in broken sizes.
 ---
 
 This series builds the end-of-season decision to complete size sets that

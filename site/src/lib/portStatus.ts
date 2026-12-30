@@ -12,9 +12,15 @@
 // is newer than the last commit of the English file (an uncommitted English file
 // counts as changed now). That is a hint, not a verdict: a Turkish commit that
 // only fixes a typo is listed too.
+//
+// Glossary terms get two more checks, because a term is either a short entry or
+// a page of its own in each edition. `termPagesDisagree`: terms.tsv (column
+// page_tr, which decides the hreflang link) says something else than the
+// Turkish entry's `sayfa: true`. `termPagesNotPromoted`: the Turkish edition
+// has made the term a page and this one still has the short entry.
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { readTsv } from './editions'
 
@@ -41,6 +47,10 @@ export type PortStatus = {
   editedLater: Item[]
   /** Pairs found. */
   paired: number
+  /** Terms whose page_tr in terms.tsv is not what the Turkish entry says. */
+  termPagesDisagree: Item[]
+  /** Terms that are a page in the Turkish edition and a short entry here. */
+  termPagesNotPromoted: Item[]
 }
 
 export type Options = {
@@ -124,7 +134,30 @@ export function portStatus({ enRepo, trRepo }: Options): PortStatus {
   const enDirty = uncommitted(enRepo, 'site/src')
   const rel = (repo: string, path: string) => relative(repo, path).split(sep).join('/')
 
-  const status: PortStatus = { missing: [], orphans: [], editedLater: [], paired: 0 }
+  const status: PortStatus = {
+    missing: [],
+    orphans: [],
+    editedLater: [],
+    paired: 0,
+    termPagesDisagree: [],
+    termPagesNotPromoted: [],
+  }
+  const flag = (file: string, key: string) =>
+    existsSync(file) && new RegExp(`^${key}:\\s*true\\s*$`, 'm').test(readFileSync(file, 'utf-8'))
+  for (const row of readTsv(join(enRepo, 'glossary', 'terms.tsv'))) {
+    const trFile = join(trSite, 'content', 'sozluk', `${row.slug_tr}.md`)
+    const enFile = join(enSite, 'content', 'glossary', `${row.slug_en}.md`)
+    if (!existsSync(trFile)) continue
+    const trPage = flag(trFile, 'sayfa')
+    const item = { collection: 'term', tr: rel(trRepo, trFile), en: rel(enRepo, enFile) }
+    if (trPage !== (row.page_tr === 'yes')) {
+      status.termPagesDisagree.push({
+        ...item,
+        reason: trPage ? 'a page in Turkish, page_tr is empty' : 'not a page in Turkish, page_tr is yes',
+      })
+    }
+    if (trPage && existsSync(enFile) && !flag(enFile, 'page')) status.termPagesNotPromoted.push(item)
+  }
   for (const c of COLLECTIONS) {
     const trRoot = join(trSite, c.tr)
     const enRoot = join(enSite, c.en)
