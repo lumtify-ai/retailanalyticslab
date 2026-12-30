@@ -94,8 +94,8 @@ the stock held through the year.
 
 **The numerator and the denominator must be valued on the same basis.** If
 the numerator is at selling price and the denominator at cost, the ratio is
-inflated by the profit margin. Before comparing two companies' turnover,
-check that both use the same method.
+inflated by the [profit margin](/glossary/gross-margin/). Before comparing
+two companies' turnover, check that both use the same method.
 
 **A markdown fixes the number; it may not fix the profit.** The easiest way
 to raise turnover is to mark the stock down. The stock clears and the ratio

@@ -55,3 +55,4 @@ yasam-boyu-deger	Yaşam boyu değer (LTV)	Lifetime value (LTV)	lifetime-value	th
 stok-devir-hizi	Stok devir hızı	Inventory turnover	inventory-turnover	how many times stock is sold and replaced in a period: cost of goods sold over average stock. Aliases: stock turn, stock turnover, inventory turnover ratio. A page of its own (second wave)	yes
 otb	OTB	Open to buy	open-to-buy	the value of orders that can still be placed for a period: what the plan needs less the stock on hand and on order. Alias: OTB. A page of its own (second wave)	yes
 abc-analizi	ABC analizi	ABC analysis	abc-analysis	ranking items by one measure and splitting them into three classes; the general name of the sales volume grade	yes
+kar-marji	Kâr marjı	Gross margin	gross-margin	gross profit over sales; markup is the same profit over cost. Aliases: gross profit margin, profit margin, margin. A page of its own	yes

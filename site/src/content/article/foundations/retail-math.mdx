@@ -1,0 +1,161 @@
+---
+title: "Retail math formulas: the retail KPIs and how to calculate them"
+type: explainer
+order: 5
+summary: >-
+  Retail math is the set of measures a chain of stores uses to follow its
+  stock, sales, profit and customers: sell-through, cover, inventory turnover,
+  gross margin, open to buy, like-for-like and the rest. The formula for each,
+  and the question it answers, are on this page.
+author: Sabri Suyunu
+status: published
+---
+
+import T from '../../../components/T.astro'
+
+Everyone who starts work in retail has the same experience in the first week.
+In a meeting somebody says "STR's stuck at forty, cover is fourteen weeks and
+we've no OTB left", and everyone at the table nods. The newcomer nods too,
+then goes back to the desk and quietly looks all three up.
+
+This article is here to take that sentence apart. I have gathered the
+measures I explain one by one across the site: the formula for each, what it
+says in one sentence, and where the detail is. Americans call the subject
+retail math and the British retail maths; the measures themselves are the
+retail KPIs of any trading meeting.
+
+One warning before we start. None of these measures is enough to decide on by
+itself. Each answers one question, and misleads when it is used for another. So I
+have set them out not alphabetically but by the question they answer.
+
+## Is the stock selling?
+
+- **<T k="sell-through-rate">Sell-through rate (STR)</T>** = units sold ÷
+  units received. What percentage of the stock that came into the store has
+  sold?
+- **<T k="rate-of-sale">Rate of sale (ROS)</T>** = units sold in the period ÷
+  days the product was on the shelf. While the product is on the shelf, how
+  many units does it sell a day? Multiply by seven to quote it per week.
+- **<T k="season-to-date">Season to date (STD)</T>**. Not a formula but a
+  total: the sales built up from the start of the season to today.
+
+An example: a store receives 100 units of a jumper and sells 40 of them in
+four weeks. The STR is 40%. If the jumper was on the shelf for all four
+weeks, the ROS is 10 units a week.
+
+## Is there enough stock, or too much?
+
+- **<T k="cover">Cover</T>** = stock on hand ÷ weekly sales. How many weeks
+  will this stock last at this rate? The store in the example has 60 jumpers
+  left; its cover is 6 weeks. American retailers call it weeks of supply.
+- **<T k="inventory-turnover">Inventory turnover</T>** = cost of goods sold ÷
+  average inventory. How many times was the stock sold and replaced in a
+  year?
+- **<T k="broken-size-set">Broken-size rate</T>** = number of broken sizes ÷
+  number of sizes. The product is on the shelf, but how many of its sizes are
+  missing?
+- **<T k="slow-moving-stock">Slow-moving stock</T>**. Not a ratio but a list:
+  stock that has stood on the shelf for weeks and sold very little.
+- **<T k="safety-stock">Safety stock</T>**. Extra stock held so that the shelf
+  is not left empty when sales speed up or a delivery is late.
+
+STR looks back; cover looks forward. They do not say the same thing: a store
+that received its stock last week shows a low STR, and its cover may still be
+short.
+
+## How much money is left?
+
+- **<T k="gross-margin">Gross margin</T>** = gross profit ÷ selling price,
+  where gross profit is the selling price less the cost price. What
+  percentage of the sale stays with me? Divide the same profit by the cost
+  and you have markup; the two are not the same number.
+- **<T k="markdown">Markdown</T>**. A permanent cut in a product's price
+  during the season. Its value is the gap between the ticket price and the
+  selling price, added up over the units sold.
+- **<T k="price-elasticity">Price elasticity</T>** = percentage change in
+  demand ÷ percentage change in price. How much more does a markdown sell?
+
+## How much can I buy?
+
+- **<T k="open-to-buy">Open to buy (OTB)</T>** = planned sales + planned
+  markdowns + planned closing stock − opening stock − stock on order. How
+  much can I still order for this period?
+- **<T k="lead-time">Lead time</T>** = the day the goods enter the warehouse −
+  the day the order was placed. If I order today, when do the goods arrive?
+- **<T k="minimum-order-quantity">MOQ</T>**. Minimum order quantity: the
+  smallest number of units a supplier will accept for an order.
+
+## Are we growing?
+
+- **<T k="like-for-like-growth">Like-for-like growth (LFL)</T>** = (this
+  period's sales of the same stores ÷ last period's sales of the same stores)
+  − 1. Leaving out the stores that opened and closed, how much did sales
+  change? American retailers say same-store sales.
+
+## Are the customers staying?
+
+- **<T k="customer-churn">Churn rate</T>** = customers who left during the
+  period ÷ customers at the start of the period. How many of the customers
+  went?
+- **<T k="lifetime-value">Lifetime value (LTV)</T>** = annual contribution per
+  customer ÷ annual churn rate. How much profit will a customer leave from
+  now on? This is the crudest form; the detail is on the term's page.
+
+## The measure that is not in the report
+
+Most of the measures above are read straight from a record: the till receipt,
+the stock count, the order date. A few are estimated from the record. One
+measures something no record is kept of.
+
+- **<T k="lost-sales">Lost sales</T>**. The sales that could not be made
+  because the shelf was empty: the customer came, did not find it and left
+  without buying anything.
+
+With no record at the till there is no sale, but the demand was there. This
+is called <T k="censored-demand">censored demand</T>, and it quietly spoils
+most of the measures above. If the shelf stood empty for three days and the
+week's sales are still divided by seven, the rate of sale comes out lower
+than it was and the cover longer. Lost sales cannot be measured, only
+estimated; how they are estimated is the subject of the
+[Lost Sales](/business-intelligence/lost-sales/) series.
+
+## Which measure belongs to whom?
+
+Three people look at the same product with three different measures. The
+buyer, who chooses the product and talks to the supplier, looks at margin and
+lead time. The planner, who builds the budget, looks at OTB, STR and
+inventory turnover. The allocator, who spreads the stock across the stores,
+looks at cover and broken sizes. What these jobs are is the subject of
+[What does a merchandiser do?](/foundations/what-does-a-merchandiser-do/)
+
+The trouble is that all three can be right by their own measure. The buyer
+who holds out against a markdown to protect the margin pulls STR down. The
+planner who buys little to push STR up leaves the shelf empty. That is why
+the measures are read together and not one by one.
+
+## What is hard in your data
+
+The formulas are easy. The hard part is what the words in a formula
+correspond to in your own tables.
+
+- **What does "units received" cover?** Is stock that came in by transfer
+  from another store included? If it is, the sending store's STR changes as
+  well.
+- **Is there a record of "days on the shelf"?** In most systems the stock
+  position is kept only as a weekly snapshot. On the days in between nobody
+  knows whether the shelf
+  was full or empty, and ROS drifts accordingly.
+- **Cost or selling price?** Finance works out inventory turnover at cost;
+  the stores work it out at selling price. The two numbers meet in the same
+  meeting.
+- **Which day and which store is a return booked to?** An online order
+  returned to a store may be lowering that store's sales.
+
+The same measure coming out as two different numbers in two departments is
+the argument I see most often in retail. The answer is not a better formula.
+It is writing the definition down once and having everyone read from the
+same table.
+
+Back to that sentence in the meeting: forty per cent of the stock we sent out
+has sold, the stock we hold will last fourteen weeks, and there is no budget
+left to place a new order. Doesn't sound good, does it? 🙂

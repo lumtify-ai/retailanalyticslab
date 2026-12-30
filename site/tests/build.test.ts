@@ -34,8 +34,6 @@ const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const SITE = 'https://retailanalyticslab.com'
 /** The tag src/layouts/Base.astro prints for `noindex`. */
 const NOINDEX = '<meta name="robots" content="noindex">'
-/** The skip reason for checks that need a series with a published article. */
-const NEEDS_SERIES = 'needs a published series; phase 4'
 /** The skip reason for checks that need a demo scenario file. */
 const NEEDS_DEMO = 'needs a demo scenario; phase 4'
 const REPO = 'https://github.com/lumtify-ai/retailanalyticslab'
@@ -308,7 +306,16 @@ describe('glossary term pages', () => {
   // page here already and was brought level; ABC analysis is a new entry; the
   // other three were short entries and became pages.
   const TURKISH_THIRD_WAVE_REST = ['abc-analysis', 'cover', 'price-elasticity', 'control-group']
-  const LATER_WAVES = [...SECOND_WAVE, ...THIRD_WAVE, ...TURKISH_THIRD_WAVE, ...TURKISH_THIRD_WAVE_REST]
+  // Gross margin: a new entry and a page from the start, written in the Turkish
+  // edition together with three Foundations articles and ported with them.
+  const WITH_FOUNDATIONS = ['gross-margin']
+  const LATER_WAVES = [
+    ...SECOND_WAVE,
+    ...THIRD_WAVE,
+    ...TURKISH_THIRD_WAVE,
+    ...TURKISH_THIRD_WAVE_REST,
+    ...WITH_FOUNDATIONS,
+  ]
 
   it('only the entries of the waves have their own page, and every wave after the first is complete', () => {
     const paged = pagedEntries().map((e) => e.id)
@@ -365,6 +372,64 @@ describe('glossary term pages', () => {
     // Turkish-only disambiguations are not carried over.
     expect(page('part-load')).not.toMatch(/medicine|medical/i)
     expect(page('cross-dock')).not.toMatch(/parcel/i)
+  })
+
+  it('the gross margin page takes its Lumoda example from "What is a customer worth?" and works the two ratios out from it', () => {
+    const text = (path: string) =>
+      read(path)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&#39;/g, "'")
+        .replace(/\s+/g, ' ')
+    const html = read('glossary/gross-margin/index.html')
+    const page = text('glossary/gross-margin/index.html')
+    const article = text('crm/lifetime-value/what-is-a-customer-worth/index.html')
+    expect(html).toContain('<title>Markup vs margin: the difference, the formulas and a conversion table · retailanalyticslab.com</title>')
+    expect(html).toContain('href="/crm/lifetime-value/what-is-a-customer-worth/"')
+    // The five rows of the article's table, digit for digit.
+    for (const figure of ['8,104', '−1,146', '6,958', '−2,844', '4,114']) {
+      expect(page, figure).toContain(figure)
+      expect(article, figure).toContain(figure)
+    }
+    // Margin on net sales, markup on cost; both recomputed here from the article's rows.
+    const [net, cost, left] = [6958, 2844, 4114]
+    expect(net - cost).toBe(left)
+    expect(Math.round((left / net) * 100)).toBe(59)
+    expect(Math.round((left / cost) * 100)).toBe(145)
+    expect(page).toContain('The gross margin is 4,114 ÷ 6,958, which is about 59%')
+    expect(page).toContain('The markup is 4,114 ÷ 2,844, which is about 145%')
+    // The population is the article's: first-time customers of one year, followed for two.
+    expect(page).toContain('the customers who came for the first time within one year were followed for two years')
+    // The conversion table: margin = markup ÷ (1 + markup).
+    for (const [markup, multiple, margin] of [
+      ['25%', '1.25', '20%'], ['50%', '1.5', '33.3%'], ['100%', '2', '50%'], ['150%', '2.5', '60%'], ['300%', '4', '75%'],
+    ]) {
+      const m = Number(markup.slice(0, -1)) / 100
+      expect(Number(multiple)).toBeCloseTo(1 + m, 10)
+      expect((m / (1 + m)) * 100).toBeCloseTo(Number(margin.slice(0, -1)), 1)
+      expect(html.replace(/\s+/g, ' '), markup).toMatch(
+        new RegExp(`<td[^>]*>${markup}</td>\\s*<td[^>]*>${multiple.replace('.', '\\.')}</td>\\s*<td[^>]*>${margin.replace('.', '\\.')}</td>`),
+      )
+    }
+    // What the Turkish page says on purpose: markdown against markup, intake against achieved
+    // margin, tax on both sides or neither, and that some series use another measure of profit.
+    expect(html).toContain('href="/glossary/#markdown"')
+    expect(page).toContain('Intake margin and achieved margin.')
+    // An American buyer's initial and maintained markup are worked out on the selling price.
+    expect(page).toContain('Both are worked out on the selling price, so in this page')
+    expect(page).toMatch(/VAT/)
+    expect(page).toMatch(/sales tax/)
+    expect(page).toContain('Some series use another measure of profit')
+    expect(page).toContain('looks at season contribution instead')
+    // The entry is reached from the two series articles and from the inventory turnover page.
+    for (const path of [
+      'allocation/initial-allocation/how-success-is-measured/index.html',
+      'markdown/markdown-calendar/how-the-decision-is-made/index.html',
+      'glossary/inventory-turnover/index.html',
+    ]) {
+      expect(read(path), path).toContain('href="/glossary/gross-margin/"')
+    }
+    // No date, year or season code on the page.
+    expect(page.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g)).toBeNull()
   })
 
   it('a first-wave entry waiting for its article is written but switched off, and says so', () => {
@@ -659,18 +724,20 @@ describe('"What is retail analytics?" article', () => {
     expect(read('sitemap-0.xml')).toContain(`<loc>${SITE}/foundations/${WHAT_IS}/</loc>`)
   })
 
-  it('is the first article on the Foundations shelf', () => {
+  it('comes before the product hierarchy on the Foundations shelf', () => {
     const html = read('foundations/index.html')
     const whatIs = html.indexOf(`href="/foundations/${WHAT_IS}/"`)
     expect(whatIs).toBeGreaterThan(-1)
     expect(whatIs).toBeLessThan(html.indexOf(`href="/foundations/${PRODUCT_HIERARCHY}/"`))
   })
 
-  // needs a published series; phase 4
-  it.skip(`links to the four series it names (${NEEDS_SERIES})`, () => {
-    // The Turkish article links its four published series; until they are
-    // ported here, the English article names them in plain text.
+  it('links to the four series it names, and counts the series in words that hold', () => {
+    // The article used to say four series were written and being ported; all of
+    // them are published here now. "More than twenty" has to stay true.
     const html = read(PATH)
+    expect(html.replace(/\s+/g, ' ')).toContain('I have written more than twenty of these decisions up end to end, a series for each')
+    expect(html).not.toMatch(/being written in English/)
+    expect(seriesList().length).toBeGreaterThan(20)
     for (const series of [
       '/transfer/block-transfer/',
       '/replenishment/warehouse-to-store/',
@@ -678,6 +745,174 @@ describe('"What is retail analytics?" article', () => {
       '/business-intelligence/lost-sales/',
     ]) {
       expect(html, series).toContain(`href="${series}"`)
+    }
+  })
+})
+
+// The three Foundations articles written for search (the Turkish edition's SEO
+// plan C): they bring in readers from outside the trade and tie the cast and
+// the term pages together in one place. The first is a short English article,
+// not a port: the Turkish one answers a question about a Turkish word.
+describe('Foundations: what is retail, merchandiser, retail math', () => {
+  const ARTICLES: [string, string][] = [
+    ['what-is-retail', 'What is retail? Retail vs wholesale, and how a retailer makes money'],
+    ['what-does-a-merchandiser-do', 'What does a merchandiser do? Buyer, merchandise planner and allocator'],
+    ['retail-math', 'Retail math formulas: the retail KPIs and how to calculate them'],
+  ]
+  // Visible text with straight quotes: the build sets typographic ones.
+  const text = (slug: string) =>
+    read(`foundations/${slug}/index.html`)
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&#39;|[\u2018\u2019]/g, "'")
+      .replace(/&quot;|[\u201C\u201D]/g, '"')
+      .replace(/\s+/g, ' ')
+
+  it('all three are built, carry the query in the title and are in the sitemap', () => {
+    const sitemap = read('sitemap-0.xml')
+    for (const [slug, title] of ARTICLES) {
+      const html = read(`foundations/${slug}/index.html`)
+      expect(html, slug).toContain(`<title>${title} · retailanalyticslab.com</title>`)
+      expect(html, slug).toContain(`<h1>${title}</h1>`)
+      expect(html, slug).toContain('"@type":"Article"')
+      expect(sitemap, slug).toContain(`<loc>${SITE}/foundations/${slug}/</loc>`)
+    }
+    // The searched forms: "what does a merchandiser do", "merchandise planner",
+    // "retail math", "retail math formulas", "retail kpis" (any case).
+    expect(ARTICLES[1][1].toLowerCase()).toContain('what does a merchandiser do')
+    expect(ARTICLES[1][1].toLowerCase()).toContain('merchandise planner')
+    expect(ARTICLES[2][1].toLowerCase()).toContain('retail math formulas')
+    expect(ARTICLES[2][1].toLowerCase()).toContain('retail kpis')
+  })
+
+  it('the summary opens with the definition', () => {
+    expect(read('foundations/what-is-retail/index.html')).toMatch(/<p class="summary">Retail is /)
+    expect(read('foundations/what-does-a-merchandiser-do/index.html')).toMatch(/<p class="summary">A merchandiser is /)
+    expect(read('foundations/retail-math/index.html')).toMatch(/<p class="summary">Retail math is /)
+  })
+
+  it('shelf order: what is retail, what is retail analytics, product hierarchy, merchandiser, retail math', () => {
+    const order = ['what-is-retail', WHAT_IS, PRODUCT_HIERARCHY, 'what-does-a-merchandiser-do', 'retail-math']
+    for (const path of ['foundations/index.html', 'index.html']) {
+      const html = read(path)
+      // On the home page the shelf is one section; "What is retail analytics?" is also linked above it.
+      const from = path === 'index.html' ? html.indexOf('class="foundations-shelf') : html.indexOf('<main')
+      expect(from, path).toBeGreaterThan(-1)
+      const places = order.map((slug) => html.indexOf(`href="/foundations/${slug}/"`, from))
+      expect(places.every((p) => p > -1), path).toBe(true)
+      expect([...places].sort((a, b) => a - b), path).toEqual(places)
+    }
+    // The product hierarchy no longer says "the next article": the next one on the shelf is not the story it means.
+    const hierarchy = read(`foundations/${PRODUCT_HIERARCHY}/index.html`)
+    expect(hierarchy).not.toMatch(/In the next article/)
+    expect(hierarchy).toContain('href="/transfer/block-transfer/the-stores-problem/"')
+  })
+
+  it('the retail math article links every measure that has a page to that page, with the page\'s formula', () => {
+    const html = read('foundations/retail-math/index.html')
+    const article = text('retail-math')
+    const paged = new Set(pagedEntries().map((e) => e.id))
+    const linked = [
+      'sell-through-rate', 'rate-of-sale', 'cover', 'inventory-turnover', 'broken-size-set', 'slow-moving-stock',
+      'safety-stock', 'gross-margin', 'price-elasticity', 'open-to-buy', 'lead-time', 'minimum-order-quantity',
+      'like-for-like-growth', 'customer-churn', 'lifetime-value',
+    ]
+    for (const id of linked) {
+      expect(paged.has(id), id).toBe(true)
+      expect(html, id).toContain(`href="/glossary/${id}/"`)
+    }
+    // Terms without a page go to their short entry.
+    for (const id of ['season-to-date', 'markdown', 'lost-sales', 'censored-demand']) {
+      expect(paged.has(id), id).toBe(false)
+      expect(html, id).toContain(`href="/glossary/#${id}"`)
+    }
+    // Each formula is the one printed on the term's own page, word for word
+    // after the equals sign.
+    const term = (id: string) =>
+      read(`glossary/${id}/index.html`)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+    const FORMULAS: [string, string][] = [
+      ['sell-through-rate', '= units sold ÷ units received'],
+      ['rate-of-sale', '= units sold in the period ÷ days the product was on the shelf'],
+      ['cover', '= stock on hand ÷ weekly sales'],
+      ['inventory-turnover', '= cost of goods sold ÷ average inventory'],
+      ['gross-margin', '= gross profit ÷ selling price'],
+      ['price-elasticity', '= percentage change in demand ÷ percentage change in price'],
+      ['open-to-buy', '= planned sales + planned markdowns + planned closing stock − opening stock − stock on order'],
+      ['lead-time', '= the day the goods enter the warehouse − the day the order was placed'],
+      ['like-for-like-growth', "= (this period's sales of the same stores ÷ last period's sales of the same stores) − 1"],
+      ['customer-churn', '= customers who left during the period ÷ customers at the start of the period'],
+      ['lifetime-value', '= annual contribution per customer ÷ annual churn rate'],
+    ]
+    for (const [id, formula] of FORMULAS) {
+      expect(article, id).toContain(formula)
+      expect(term(id).replace(/&#39;|[\u2018\u2019]/g, "'"), id).toContain(formula)
+    }
+    // The broken-size rate is stated in words on its page.
+    expect(article).toContain('= number of broken sizes ÷ number of sizes')
+    expect(term('broken-size-set')).toContain('the number of broken sizes divided by the number of sizes')
+    // The example stays the Turkish one: 100 units, 40 sold in four weeks.
+    expect(article).toContain('a store receives 100 units of a jumper and sells 40 of them in four weeks. The STR is 40%')
+    expect(article).toContain('the ROS is 10 units a week')
+    expect(article).toContain('has 60 jumpers left; its cover is 6 weeks')
+    // Read from a record, estimated from it, or not recorded at all.
+    expect(article).toContain('Most of the measures above are read straight from a record')
+    expect(article).toContain('A few are estimated from the record. One measures something no record is kept of.')
+  })
+
+  it('the three link to each other and to "What is retail analytics?"', () => {
+    const retail = read('foundations/what-is-retail/index.html')
+    expect(retail).toContain(`href="/foundations/${WHAT_IS}/"`)
+    expect(retail).toContain('href="/foundations/what-does-a-merchandiser-do/"')
+    const merchandiser = read('foundations/what-does-a-merchandiser-do/index.html')
+    expect(merchandiser).toContain('href="/foundations/retail-math/"')
+    expect(merchandiser).toContain(`href="/foundations/${WHAT_IS}/"`)
+    expect(read('foundations/retail-math/index.html')).toContain('href="/foundations/what-does-a-merchandiser-do/"')
+  })
+
+  it('the merchandiser article separates the American and the British use, and keeps the cast as it is', () => {
+    const article = text('what-does-a-merchandiser-do')
+    expect(article).toContain('In an American job advert this is what the word most often means')
+    expect(article).toContain('In a British fashion retailer "merchandiser" is the title of one job on that team')
+    // The split into three jobs is said of most places, as in the Turkish, not of all.
+    expect(article).toContain('the work is split in most places into three: buyer, planner and allocator')
+    // The Turkish senses of the word are not carried over.
+    expect(article).not.toMatch(/textile|garment|customer representative|account manager/i)
+    // The region split holds in season only; the repeat order is a joint decision; the scene has no number.
+    expect(article).toContain("In season the Istanbul stores are Ali's and the Anatolian stores are Veli's")
+    expect(article).toContain('Whether the stock is ordered again is a decision Banu and Pelin make together')
+    const start = article.indexOf('One Monday morning')
+    const scene = article.slice(start, article.indexOf('Where does analytics come in?'))
+    expect(start).toBeGreaterThan(-1)
+    expect(scene.length).toBeGreaterThan(500)
+    expect(scene).not.toMatch(/\d/)
+    const html = read('foundations/what-does-a-merchandiser-do/index.html')
+    for (const series of [
+      '/sourcing/supplier-performance/', '/collection/sku-rationalisation/', '/rpt/repeat-order/',
+      '/assortment/demand-forecast/', '/assortment/size-and-pack/', '/markdown/markdown-calendar/',
+      '/allocation/initial-allocation/', '/replenishment/warehouse-to-store/', '/transfer/block-transfer/',
+    ]) {
+      expect(html, series).toContain(`href="${series}"`)
+    }
+  })
+
+  it('"What is retail?" gives the dataset page\'s Lumoda and works gross profit out after tax', () => {
+    const article = text('what-is-retail')
+    expect(article).toContain('84 stores, an online channel, 18 suppliers, a single warehouse and, over all its seasons, 8,506 separate SKUs')
+    const dataset = read('dataset/index.html').replace(/<[^>]+>/g, ' ')
+    for (const figure of ['84 stores', '8,506', '18 suppliers']) expect(dataset, figure).toContain(figure)
+    expect(article).toContain("Once the tax is taken out of the retail price, the difference between the two is the retailer's gross profit")
+    // The ticket carries the tax in Britain and Europe, not in the United States; the margin page says the same.
+    expect(article).toContain('with VAT in it; in the United States sales tax is added at the till')
+    expect(read('foundations/what-is-retail/index.html')).toContain('href="/glossary/gross-margin/"')
+    // What belongs to the Turkish word only is not carried over.
+    expect(article).not.toMatch(/Persian|electricity|petrol station/i)
+  })
+
+  it('none of them carries a date, a year or a season code', () => {
+    for (const [slug] of ARTICLES) {
+      const source = readFileSync(join(ARTICLE_ROOT, 'foundations', `${slug}.mdx`), 'utf-8')
+      expect(source.match(/\b(?:19|20)\d\d\b|\b(?:AW|SS)\d{2}\b/g), slug).toBeNull()
     }
   })
 })
@@ -3788,7 +4023,13 @@ describe('URLs', () => {
     // Every link shared outside depends on this list; if one slips it becomes a
     // 404 with no redirect. Add each article as it is published, and when an
     // address has to move, add its 301 to public/_redirects.
-    const PUBLISHED: string[] = [`foundations/${WHAT_IS}`, `foundations/${PRODUCT_HIERARCHY}`]
+    const PUBLISHED: string[] = [
+      `foundations/${WHAT_IS}`,
+      `foundations/${PRODUCT_HIERARCHY}`,
+      'foundations/what-is-retail',
+      'foundations/what-does-a-merchandiser-do',
+      'foundations/retail-math',
+    ]
     expect(PUBLISHED.length).toBeGreaterThan(0)
     const missing = PUBLISHED.filter((path) => !existsSync(DIST + path + '/index.html'))
     expect(missing).toEqual([])
