@@ -1027,6 +1027,15 @@ Phase 0 (glossary):
      entries and the Network Design cover as edited later in Turkish: **checked, nothing
      needed**, the Turkish change turned a cross-dock anchor into the page link these
      three already had.
+   - **Live (2026-12-30, owner asked for merge and publication):** fast-forwarded into
+     `main` (3d6fa1f), pushed, deployed to Cloudflare Workers (`npx wrangler deploy` from
+     `site/`, 226 pages). The same deploy published entries 18 and 19, which were on
+     `main` or its branch but not live. The ten new or changed term pages answer 200 on
+     retailanalyticslab.com. `export-pairs`: 224 pairs, 12 of them new (the twelve term
+     pages of the second wave and of both halves of the third), written to the Turkish
+     repository's `site/src/data/ingilizce.json`; the Turkish checkout was on `main` and
+     clean, so no temporary worktree was needed. The Turkish site's 513 tests pass with
+     it, and the Turkish `main` was pushed (d0fb5c9), which its Workers Build publishes.
 
 ## Decisions log
 
