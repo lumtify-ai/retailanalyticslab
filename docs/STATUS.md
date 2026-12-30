@@ -304,6 +304,23 @@ Phase 0 (glossary):
      lists `sitemap-0.xml`, 123 URLs, served 200 application/xml to a Googlebot user
      agent). Google's first read, minutes after the name-server switch, said "Couldn't
      fetch"; check again once DNS has settled and resubmit if it still says so.
+   - Search Console, looked at on 2026-12-30 (through the owner's Chrome): the sitemap is
+     read ("Success", last read 2026-12-29) but with 162 URLs, while the live
+     `sitemap-0.xml` has 225; resubmitted the same day. Pages report (last updated
+     2026-12-25): 136 indexed, 7 not (3 "Page with redirect", 3 "Discovered – currently
+     not indexed", 1 "Crawled – currently not indexed"). Sitemap minus the indexed list is
+     89 URLs: the 14 term pages of the second and third wave, the CRM and sourcing areas
+     with their four series, demand forecast, opening and closing transfer, network
+     design, and the later articles of markdown calendar, returns consolidation,
+     warehouse picking and warehouse slotting. Indexing was requested by URL inspection
+     for `/glossary/open-to-buy/`; the second request (`/glossary/like-for-like-growth/`)
+     answered "Quota exceeded", so the other 88 wait for the sitemap or for the next
+     day's quota (term pages first, then the area and series pages). The 88 are queued in
+     `docs/search-console-queue.md`, which also keeps a dated log; a daily scheduled
+     task (`gsc-indexing-retailanalyticslab`, 15:45, from 2026-12-31) goes on from the
+     top of it until the quota is full, and pauses itself when the queue is empty. The
+     Turkish property's daily task runs at 14:00 and the quota looks shared, so the
+     English run takes what that one leaves.
 5. Wording review done (2026-12-06; see the decisions log).
 6. Keeping the two editions together (2026-12-07):
    - **Port report.** `npm run port-status` (from `site/`) pairs every Turkish content
