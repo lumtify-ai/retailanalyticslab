@@ -1148,7 +1148,10 @@ Phase 0 (glossary):
    - **`/glossary/lifetime-value/`: not changed.** It has said "about 46%" since entry 19.
    - `number_check.py`: every number is in `rapor.txt`; `tests/test_articles.py` 9 passed;
      site build 230 pages, 532 tests passed.
-   - **Not merged, not pushed, not deployed.**
+   - **Live (2026-12-31, owner approved):** fast-forwarded into `main` (003591e), pushed,
+     deployed to Cloudflare Workers (`npx wrangler deploy` from `site/`; one changed
+     file). The page answers 200 on retailanalyticslab.com with the new sentence.
+     `export-pairs` was not needed: no page was added or renamed.
    - **`port-status` on the day:** the Turkish edition has a new series this one does not
      (Kampanya Planı, markdown stage, Turkish main 63b787b: six articles and the series
      page, no glossary rows yet). Not started.
