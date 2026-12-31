@@ -1125,9 +1125,14 @@ Phase 0 (glossary):
      The Turkish site's 519 tests pass with it, and the Turkish `main` was pushed
      (80eb9c8, owner asked), which its Workers Build published: the four Turkish pages
      carry their English `hreflang` pair.
-   - **Left to the indexing task or the owner:** the four new addresses are not in
-     `docs/search-console-queue.md`; that file belongs to the scheduled indexing task
-     and was not touched here.
+   - **Indexing (2026-12-31, owner asked):** the four new addresses were added to
+     `docs/search-console-queue.md`, at the top (92 pending), so the daily scheduled task
+     `gsc-indexing-retailanalyticslab` requests them first; no new task was needed. They
+     are ahead of the file's usual order because they were written for the searches with
+     the largest volumes. The four Turkish pages were added the same way to the top of the
+     Turkish queue (`docs/search-console-kuyruk.md` in the Turkish repository's `docs/`
+     repository, 10 pending), not committed: that queue's own task commits and pushes it
+     on its next run.
 
 ## Decisions log
 

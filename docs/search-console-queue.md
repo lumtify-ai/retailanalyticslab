@@ -9,8 +9,17 @@ and the quota seems to be shared with the Turkish property's daily run at 14:00)
 A URL leaves "Pending" when its request is accepted or when inspection says it is
 already on Google. Order: term pages, then area and series pages, then articles and demos.
 
+The four pages published on 2026-12-30 (the gross margin term page and the three
+Foundations articles) were added on 2026-12-31 at the owner's request. They sit at the
+top, ahead of that order, because they were written for the searches with the largest
+volumes; move them down if the older pages should go first.
+
 ## Pending
 
+https://retailanalyticslab.com/glossary/gross-margin/
+https://retailanalyticslab.com/foundations/retail-math/
+https://retailanalyticslab.com/foundations/what-does-a-merchandiser-do/
+https://retailanalyticslab.com/foundations/what-is-retail/
 https://retailanalyticslab.com/glossary/abc-analysis/
 https://retailanalyticslab.com/glossary/broken-size-set/
 https://retailanalyticslab.com/glossary/control-group/
@@ -105,3 +114,9 @@ https://retailanalyticslab.com/warehousing/warehouse-slotting/which-first/
 - 2026-12-30: sitemap resubmitted (Google had read 162 of 225 URLs). 1 request accepted
   (`/glossary/open-to-buy/`); quota exceeded at `/glossary/like-for-like-growth/`;
   88 left.
+- 2026-12-30 (scheduled run, same day): 0 requests accepted, none already on Google;
+  quota exceeded at the first URL, `/glossary/abc-analysis/` (inspection: not on
+  Google); 88 left.
+- 2026-12-31 (not a run): four addresses added at the top of the queue, published on
+  2026-12-30: `/glossary/gross-margin/`, `/foundations/retail-math/`,
+  `/foundations/what-does-a-merchandiser-do/`, `/foundations/what-is-retail/`; 92 left.
