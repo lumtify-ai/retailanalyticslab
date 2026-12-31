@@ -1134,6 +1134,25 @@ Phase 0 (glossary):
      repository, 10 pending), not committed: that queue's own task commits and pushes it
      on its next run.
 
+22. **The second year, one sentence (2026-12-31, branch `second-year-formula-sentence`,
+   from `main` ae3e470).** The Turkish edition corrected the formula sentence of "İkinci
+   Yıl" (Turkish main 135098d, commit eef7771): 2,399 ÷ 0.46 is not 5,239, because the
+   report divides by the rate before it is rounded.
+   - **Report lines compared first:** line 183 of the Turkish `rapor.txt` and of this
+     repo's `output/report.txt` carry the same numbers (2,399; 46%; 5,239; 2.2 years;
+     4,114; 79%).
+   - **The sentence:** "By calendar year, about 46% of those who come in one year do not
+     come in the next. Divide by the rate before it is rounded and you get TRY 5,239." No
+     number changed and none was added. This closes the note of 2026-12-30 in the
+     decisions log (the bare 46% in the article).
+   - **`/glossary/lifetime-value/`: not changed.** It has said "about 46%" since entry 19.
+   - `number_check.py`: every number is in `rapor.txt`; `tests/test_articles.py` 9 passed;
+     site build 230 pages, 532 tests passed.
+   - **Not merged, not pushed, not deployed.**
+   - **`port-status` on the day:** the Turkish edition has a new series this one does not
+     (Kampanya Planı, markdown stage, Turkish main 63b787b: six articles and the series
+     page, no glossary rows yet). Not started.
+
 ## Decisions log
 
 - 2026-12-04: separate repository rather than an `/en/` section of the Turkish site,
